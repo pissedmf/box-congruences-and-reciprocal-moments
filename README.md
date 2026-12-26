@@ -6,7 +6,7 @@ How many points in a translated integer box have a prescribed product modulo $q$
 
 For a unit product in a box of volume $M$, the paper obtains a bound of order $M^\varepsilon(1+M/q)$ in fixed dimension, assuming the truncated height inequality **(V)**. For reciprocal sums, even a small subset of the lists can force extra collisions. The paper studies how the conductors of these subsets affect the bound.
 
-[Beyond Box Congruences](beyond-box-congruences) extends the Lean project to overlapping linear measurements, polynomial paths, [divisor smoothing](beyond-box-congruences/smoothing.md) and [products in rational arcs](beyond-box-congruences/rectangles.md). The [project history](history.md) records what changed and which questions remain open.
+[Beyond Box Congruences](beyond-box-congruences) extends the Lean project to overlapping linear measurements, polynomial paths, [divisor smoothing](beyond-box-congruences/smoothing.md), [products in rational arcs](beyond-box-congruences/rectangles.md) and [quadratic pair correlation](beyond-box-congruences/quadratic.md). The pair results derive the proposed resolutions of Heath-Brown's Conjecture 1 and Truelsen's Conjecture 2.2 from two explicitly stated published estimates. The [project history](history.md) records what changed and which questions remain open.
 
 ## Explore the proofs
 

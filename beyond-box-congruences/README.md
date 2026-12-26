@@ -1,6 +1,6 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing and a rational product asymptotic. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing a rational product asymptotic and quadratic pair correlation. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
 
@@ -27,7 +27,7 @@ Start at [BeyondBox.lean](../box-congruences-and-moments/lean/BeyondBox.lean). N
 
 ## Quadratic pair correlation
 
-The [rectangle proof guide](rectangles.md) follows the argument from elementary estimates for a single row to a uniform rational product asymptotic. It lists the two analytic inputs, their published sources and the precise specializations. The [divisor smoothing guide](smoothing.md) describes the Fourier step. The current conclusion, [Dilation.rational](../box-congruences-and-moments/lean/BeyondBox/Dilation/Anchored.lean), treats anchored rectangles and half-open arcs. The irrational and triangular cases still require a transfer argument.
+Start at the [pair-correlation guide](quadratic.md). It links to the exact statements for Heath-Brown's Conjecture 1, Truelsen's Conjecture 2.2 and the wider range of irrationality exponents below three. The conclusions are derived from **two published analytic estimates** taken as explicit hypotheses. The [rectangle guide](rectangles.md) explains their specializations and the proof of the rational product asymptotic. The [divisor smoothing guide](smoothing.md) follows the finite frequency argument.
 
 ## Reproduce
 
