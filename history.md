@@ -8,6 +8,8 @@ Aditya Bhattad supplied the manuscripts and directed the project. He credits **6
 
 [The Lean counterexample](box-congruences-and-moments/lean/BeyondBox/Avoid/Counterexample.lean) addresses the [Rudnick–Sarnak–Zaharescu correlation conjecture, p. 38, equation (1.5)](https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=2). It supplies an irrational of every type above two whose convergent denominators have asymptotically full squarefree part on the logarithmic scale. A fixed smooth test has fourth correlation strictly above the Poisson integral along a subsequence. Every order from five on has unbounded upper limit for the corresponding test. The theorem takes no external mathematical estimate as a hypothesis.
 
+[The set defined by the arithmetic conditions and the recurrence](beyond-box-congruences/correlations.md#size-of-the-set) has Hausdorff dimension exactly $3/4$. A separate [variance argument](beyond-box-congruences/metric.md) bounds fluctuations of the pair count. It reuses the rational grid lemma and adds a finite Hardy inequality for repeated approximations.
+
 The key move is to offset a prime-square fraction just beyond convergent accuracy while retaining its cluster of multiples. A [separated construction and two summable exclusions](beyond-box-congruences/correlations.md) preserve both arithmetic conditions. The separate questions of convergence in distribution of random-window counts and of consecutive spacings remain open here.
 
 ## 26 December 2026 · Shrinking windows and consecutive targets

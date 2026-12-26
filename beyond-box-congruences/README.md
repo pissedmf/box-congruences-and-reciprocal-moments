@@ -35,7 +35,7 @@ The [shrinking-window guide](thin.md) follows the proof for arcs of length $c/(N
 
 ## Higher correlations
 
-The [higher-correlation guide](correlations.md) compares the formal counterexample with equation (1.5) of Rudnick, Sarnak and Zaharescu. It also explains why the same proof leaves the separate distributional question open.
+The [higher-correlation guide](correlations.md) compares the formal counterexample with equation (1.5) of Rudnick, Sarnak and Zaharescu. It also explains why the same proof leaves the separate distributional question open. The offset construction has exact Hausdorff dimension $3/4$ for squares. The [variance guide](metric.md) gives the finite probability bounds for close pairs.
 
 ## Reproduce
 
