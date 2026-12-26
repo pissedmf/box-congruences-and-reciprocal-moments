@@ -33,6 +33,10 @@ The [endpoint guide](endpoint.md) gives an exact criterion at arbitrary irration
 
 The [shrinking-window guide](thin.md) follows the proof for arcs of length $c/(NH)$, its minimum-gap consequence and the asymptotic for consecutive congruence targets. It lists the additional ordinary mean-value estimate used here.
 
+## Higher correlations
+
+The [higher-correlation guide](correlations.md) compares the formal counterexample with equation (1.5) of Rudnick, Sarnak and Zaharescu. It also explains why the same proof leaves the separate distributional question open.
+
 ## Reproduce
 
 From the repository root, with [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later installed, run

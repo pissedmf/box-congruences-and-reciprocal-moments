@@ -4,6 +4,12 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 26 December 2026 · Fourth-order failure for dilated squares
+
+[The Lean counterexample](box-congruences-and-moments/lean/BeyondBox/Avoid/Counterexample.lean) addresses the [Rudnick–Sarnak–Zaharescu correlation conjecture, p. 38, equation (1.5)](https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=2). It supplies an irrational of every type above two whose convergent denominators have asymptotically full squarefree part on the logarithmic scale. A fixed smooth test has fourth correlation strictly above the Poisson integral along a subsequence. Every order from five on has unbounded upper limit for the corresponding test. The theorem takes no external mathematical estimate as a hypothesis.
+
+The key move is to offset a prime-square fraction just beyond convergent accuracy while retaining its cluster of multiples. A [separated construction and two summable exclusions](beyond-box-congruences/correlations.md) preserve both arithmetic conditions. The separate questions of convergence in distribution of random-window counts and of consecutive spacings remain open here.
+
 ## 26 December 2026 · Shrinking windows and consecutive targets
 
 The [shrinking-window theorem](beyond-box-congruences/thin.md) extends the product and quadratic pair laws to arcs shorter by any fixed power of the logarithm below one half. It gives a minimum-gap consequence and a uniform relative asymptotic for blocks of targets, including blocks longer than the modulus. The proof adds the ordinary Shiu bound as an explicit input. For small moduli, the [finite completion estimate](box-congruences-and-moments/lean/BeyondBox/Targets/Expansion.lean) is unconditional. The square-root logarithm endpoint remains open here.

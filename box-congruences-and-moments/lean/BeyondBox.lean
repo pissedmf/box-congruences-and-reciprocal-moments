@@ -1,5 +1,6 @@
 module
 
+public import BeyondBox.Avoid.Counterexample
 public import BeyondBox.BaseCase.Structured
 public import BeyondBox.Bilinear
 public import BeyondBox.Examples.Boundary

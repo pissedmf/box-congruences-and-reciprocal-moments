@@ -1,0 +1,46 @@
+# A counterexample for higher correlations of dilated squares
+
+[Rudnick, Sarnak and Zaharescu, p. 38](https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=2) ask whether two arithmetic conditions force Poissonian correlations of **every** order, as defined in their equation (1.5). [The Lean theorem](../box-congruences-and-moments/lean/BeyondBox/Avoid/Counterexample.lean) supplies a counterexample at order four. All orders at least five have unbounded upper limit for the indicated tests.
+
+```lean
+import BeyondBox.Avoid.Counterexample
+
+open BeyondBox.Pairs.Correlation
+#check Cantor.rsz
+#print axioms Cantor.rsz
+```
+
+The statement has no unproved mathematical input. Its axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`. The separate theorem `Cantor.pair_and_fourth` adds a proof of the centered circular pair law using the [two published inputs](rectangles.md). This distinction matters when reading a proof that imports earlier files.
+
+## Matching the statement
+
+| Published convention | Formal statement |
+| --- | --- |
+| Type $2+\varepsilon$ for every $\varepsilon>0$ | [Regular.power](../box-congruences-and-moments/lean/BeyondBox/Avoid/Type.lean) proves the inequality for all sufficiently large denominators, even without reducing the fraction. Scaling gives a positive uniform constant for the remaining denominators. |
+| If $q=\widetilde q s^2$ with $\widetilde q$ squarefree, then $\log\widetilde q/\log q\to1$ along convergents | [Regular.convergents](../box-congruences-and-moments/lean/BeyondBox/Avoid/Convergents.lean) applies the stronger bound $s\le(\log q)^2$ to Mathlib's real continued-fraction convergents. The decomposition of $q$ is the one in [Appendix A](https://arxiv.org/pdf/math/0002139#page=19). |
+| Symmetric, translation-invariant test with compact support modulo diagonal translations | [Test](../box-congruences-and-moments/lean/BeyondBox/Correlation/Test.lean) proves smoothness, permutation symmetry and invariance. Nonzero values require diameter below $6/1000$. |
+| Sum over increasing ranks of $k$ observations, divided by $N$ | [Statistic](../box-congruences-and-moments/lean/BeyondBox/Correlation/Statistic.lean) sums over $k$-element subsets of the original indices. Sorting permutes these subsets, and symmetry removes the order within each subset. There is no wrap around the endpoints. |
+| Poisson comparison integral | [Poisson](../box-congruences-and-moments/lean/BeyondBox/Correlation/Poisson.lean) pins the first coordinate to zero and integrates over the ordered cone in $k-1$ variables. Thus `poisson 3` is the comparison for order four. |
+
+The [random-window formulation in Technau and Walker, Conjecture 1.2](https://arxiv.org/pdf/2005.01490#page=2) asks for convergence in distribution. A vanishing fraction of dense clusters can change high moments. The proof here leaves that question and the distribution of consecutive gaps open.
+
+## Why the counterexample works
+
+For $q=p^2$, take a coefficient in $[A/q+2/q^2,A/q+3/q^2]$. The offset puts the special fraction outside the $1/q^2$ test. Yet all multiples of $p$ up to $N=Lp$ have scaled fractional parts between zero and $3/1000$ when $(10L)^3\le p$. The [test](../box-congruences-and-moments/lean/BeyondBox/Correlation/Test.lean) equals one there. For the largest such $L$ one has $p\le(20L)^3$. Counting subsets gives
+
+$$
+R_4\ \ge\ \frac{\binom L4}{Lp}\ \ge\ \frac{1}{3\,200\,000}
+\ >\ (6/1000)^3\ \ge\ I_4
+$$
+
+for sufficiently large $p$. [Excess](../box-congruences-and-moments/lean/BeyondBox/Correlation/Excess.lean) uses this coarse bound to avoid asymptotic rounding. [Unbounded](../box-congruences-and-moments/lean/BeyondBox/Correlation/Unbounded.lean) handles higher orders. The same construction with $q=p^d$ gives third-order excess for cubes and unbounded third correlations for each $d\ge4$.
+
+## Constructing a coefficient
+
+1. [Prime grids](../box-congruences-and-moments/lean/BeyondBox/Grids/Primes.lean) come from Mathlib's elementary Chebyshev estimates. For $P<p\le8P$, write $X=P^d$, $C=8^d$ and let $M$ count these primes. A parent has length $1/R$. Choose $P$ sufficiently large with $R^2\le\log P$.
+2. [Prune near coincidences](../box-congruences-and-moments/lean/BeyondBox/Grids/Delete.lean). At fixed denominators every close encounter forces a small nonzero integer determinant. [The residue lemma](../box-congruences-and-moments/lean/BeyondBox/Grids/Residue.lean) bounds their number without a rounding term, including for nonunit multipliers. Keep equally many children per parent, each of length $1/(CX)^2$.
+3. [Addresses](../box-congruences-and-moments/lean/BeyondBox/Cantor/Address.lean) in $[0,1)$ allocate equal mass to each child. Their nested intervals produce actual real coefficients. The [mesh estimate](../box-congruences-and-moments/lean/BeyondBox/Cantor/Mesh.lean) controls preimages of intervals using the full grids.
+4. [Exclude bad approximations](../box-congruences-and-moments/lean/BeyondBox/Avoid/Estimate.lean). For $1/b^4\le w\le1/b^2$ the set of addresses within $w$ of any fraction of denominator $b$ has outer measure $O_d(\sqrt{\log b}\,bw)$. If $p^d$ divides a small $b$, [the offset](../box-congruences-and-moments/lean/BeyondBox/Avoid/Forbidden.lean) rules the event out. In the remaining cases use the nonzero determinant count or the mesh at the next level.
+5. [Borel–Cantelli](../box-congruences-and-moments/lean/BeyondBox/Avoid/Summable.lean) applies to two dyadic error series, each bounded by a constant times $\sum n^{-3/2}$. Almost every address satisfies both inequalities, while every address has the required recurrence.
+
+The construction and the distinction between high moments and local distributions come from the supplied higher-correlation manuscript and its cited predecessors. The Lean proof changes the scale choice, the test, the prime-counting argument and the implementation of the limiting measure.
