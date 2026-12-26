@@ -1,0 +1,289 @@
+\nextsection
+\section{Fifth powers and the limits of projection}\label{sec:limits}
+Let the three exponents now be five, at odd primes. After the same sign
+partitions, only depths one and two can lose a digit. A conflict requires
+all three edges to have a forbidden relative sign. Denote the corresponding
+depths by $h_\ell$.
+
+\begin{proposition}[Two deeper cancellations]\label{prop:fifth}
+Under \V, on a strict tile \eqref{eq:tristrict} within the indicated
+partitions, the nonnegative contribution of conflicting collisions with
+at least two $h_\ell=2$ is $\ll_{\gamma,\ep} Q^\ep W$.
+\end{proposition}
+\begin{proof}
+Take $h_p=h_r=2$ with $p<r$ and $h_s=h\in\{1,2\}$. Choose cancellation
+at $p$ alone and match classes to depths $h_\ell$ as before.
+The six-copy cycle bound still applies. Now
+\[
+ D_1=p^2s^h,\quad D_2=p^2r^2,\quad D_3=r^2s^h,\qquad
+ V\le prs^{5-2h}Q^{-\gamma}.
+\]
+As in the preceding section take $L_i=H_i/D_i>1$ after treating a
+fixed input by the pair theorem. Divide the edge equations by
+$\ell^{h_\ell}$, giving $R_p=p^3,R_r=r^3,R_s=s^{5-h}$.
+At $p$ the mixed term has valuation four, so the equation is linear.
+The other mixed exponents are $2,h$. Leading products on an integral
+piece are divisible at the three edges by
+\[
+ E_p=1,\qquad E_r=r^2,\qquad E_s=s^{5-2h}.
+\]
+At $r$ use linearity modulo $r^2$ and the top term modulo $r^3$.
+At $s$ use the top term alone. Their product is at least $prs^{5-2h}$,
+excluding a piece with all coordinates moving. If one is fixed the two
+others acquire full powers on the edges to the fixed input. After scaling
+the two fixed classes the area is $\ll V/(R_uR_v)\ll R_\ell Q^{-\gamma}$
+at the remaining edge $\ell$, giving the same contradiction by extraction.
+
+Use the integer widths and $G$ of Section~\ref{sec:wide}.
+A pair with width product at most $R_\ell/G^2$ gives a piece
+by the same two extractions since $B^2\ll L_iL_j/E_\ell$ and
+$(BL_k)^2\ll V L_k/E_\ell\le(R_u R_v)^2Q^{-\gamma}$, using
+$prs^{5-2h}\le E_\ell R_uR_v$. For $h=2$ some pair is short
+by $V^2\le(prs)^2 Q^{-2\gamma}$ and $R_pR_rR_s=(prs)^3$.
+
+Let $h=1$ and suppose all pairs are wide. On the $s$ edge we get
+$s\le 4prG^2Q^{-\gamma}\le pr$ since $L_2>1$. Thus $s^2\le pr^3$.
+On the $r$ edge this gives
+\[
+ L_1\le 4ps^3 G^2Q^{-\gamma}/r^2\le p^2rs .
+\]
+Use Lemma~\ref{lem:period} with central edge $r$, so
+$F=r$, $T=r^2$, $L=p^3$, $R=s^4$, $Z=\ceil{L_1}$ and $X,Y$
+the remaining rounded lengths. The mixed term at $r$ has exactly
+the required valuation two, and the linear edge at $p$ is allowed
+as an outer equation. Now $XYZ^2\le 8V p^2rs\le 8TLR Q^{-\gamma}$.
+Both alternatives in the lemma have been excluded. Recombining the
+profiles proves the proposition.
+\end{proof}
+
+\subsection{A limitation at depth one}
+For clarity, a polynomial period is a translation preserving all
+edge polynomials coefficientwise. For an edge $\ell=ij$ of modulus
+$\ell^n$ and mixed valuation $\nu$ capped at $n$, its conditions are
+\begin{equation}\label{eq:period}
+ \ell^{n-\nu}\mid w_i,w_j,\qquad A_\ell w_i+B_\ell w_j=0\bmod\ell^n .
+\end{equation}
+The coefficients of the translated difference force the divisibilities.
+They kill its mixed constant term, leaving the linear test. The local
+index is $\ell^{2n-\nu}$, since after taking out the compulsory powers
+one primitive linear test remains modulo $\ell^\nu$. Put
+$\lambda(w)=\max_i |w_i|/L_i$.
+
+\begin{proposition}\label{prop:obstruction}
+For comparable odd primes $p,r,s\asymp P\to\infty$ at exponent five
+there are intervals of lengths $\floor{P^{5-1/12}}$, coefficients and a
+diagonal collision with conflicting depth-one cancellations such that in
+each of the three single-cancellation readings every nonzero polynomial
+period satisfies
+$\lambda(w)/(N/V)\gg P^{1/12}$ with $N=(prs)^4$. All pair areas exceed
+their edge moduli by powers of $P$.
+\end{proposition}
+\begin{proof}
+Let $P\le p,r,s\le CP$ be distinct, $T=\ceil{P^{1/4}}$ and
+$H=\floor{P^{5-1/12}}$. For example $C=8$ suffices for existence by
+Bertrand's postulate on three consecutive dyadic intervals.
+Orient the edges $12,23,31$ cyclically. At $p^5$ take input residues
+$(a,1,1)$ and coefficient residues $(a,p-1,0)$, where $1\le a<P$.
+Use the cyclic versions with $b,c$ at $r^5,s^5$. CRT gives unit inputs
+and the required three conductors. Start each interval immediately
+before its chosen representative. The two copies are identical.
+The phases at $p$ are $1,p-1,0$, so equal signs give depth one and
+opposite signs depth zero. The same holds cyclically.
+
+Consider the reading with cancellation at $p$. On each edge normalize
+the first sign to $+1$ and call the relative sign $\sigma$. At $p$
+the reduced equation, after dividing by one $p$, is
+\[
+ -sX-\sigma(p-1)arY-p(1+\sigma(p-1))srXY=0\bmod p^4 .
+\]
+Use $\sigma=1$ here and $-1$ at both cyclic variants. If all entries
+of a nonzero period have magnitude at most $P^6 T$, \eqref{eq:period}
+forces $(p^2s^3u,p^2r^3v,r^3s^3t)$ with
+$|u|,|v|\le PT$, $|t|\le T$. The remaining tests are
+\[
+ s^4u=(1-p)ar^4v\bmod p^2,\quad
+ p^3v=-bs^4t\bmod r,\quad cp^3u=-r^4t\bmod s .
+\]
+Fix $b,c$. There are at most $(2T+1)^3$ candidates:
+$t,\floor{u/P},\floor{v/P}$ determine $u,v$ by the last two tests.
+Each nonzero candidate forbids at most one $a$. Indeed the difference
+of two choices is a unit at $p$, so $p^2\mid v,u$, forcing $v=u=0$
+since $T<P$. The outer tests then force $t=0$. Even summing over
+the three readings excludes at most $3(P-1)^2(2T+1)^3<(P-1)^3$
+choices for large $P$.
+
+Now $L_i\le H/P^2$, $V=H^3/(prs)^2$ and $H\ge P^{59/12}/2$.
+Thus $\lambda(w)V/N>P^8 T H^2/(prs)^6\ge P^{1/12}/(4C^{18})$.
+Each pair area divided by its edge modulus is at least
+$H^2/(CP)^8\ge P^{11/6}/(4C^8)$.
+\end{proof}
+
+For $X-Y-p^2XY\bmod p^4$, taking $X=Y=pT$ gives a coefficientwise
+solution with leading valuation sum two, one below the desired three.
+The preceding proposition concerns a projection criterion, and this
+example concerns a local leading term. Neither supplies excess moment.
+
+\subsection{What the fourth reading gives}\label{sec:fourth}
+In a conflict one can realize all three cancellations at the same time.
+Start with cancellation at $12$ alone. Changing the sign at vertex $3$
+leaves that depth fixed. Changing instead at $1$ would give units at $12$
+and $23$, hence cancellation at $31$ by conflict. This last depth is
+unchanged if we also switch vertex $2$, giving the original change at
+$3$ up to overall sign. The argument at $23$ is identical.
+
+Mark one digit at each edge. On a class of a fixed signed target,
+subtract one solution and divide the three differences by $ps,pr,rs$.
+The new moduli are $\ell^4$. The linear coefficients are units, and
+the mixed coefficients are divisible by $\ell^2$, since the target
+already contains one factor $\ell$. Put $N=(prs)^4$. For the unrounded
+lengths $L_i$ of this class let $V=\prod L_i$. Then $V\le(prs)^3Q^{-\gamma}$
+on \eqref{eq:tristrict}. Each local index is at most $\ell^6$. Thus the
+minimum nonzero period in the weighted norm satisfies
+\[
+  (\lambda_1 V/N)^3\le (prs)^6 V^2/N^3\le Q^{-2\gamma}.
+\]
+Indeed set $t=((prs)^6/V)^{1/3}$. The integer points in
+$\prod_i[0,t L_i]$ number strictly more than $(prs)^6$, and two with
+identical local records differ by a period. The next lemma gives the
+integral version used for a polynomial piece.
+
+\clearpage
+\begin{lemma}[An integral quotient plane]\label{lem:quotient}
+On the three edges let the moduli $m_e$ be pairwise coprime, the two
+linear coefficients units, and $C_e$ the mixed coefficient, divisible
+by every prime of $m_e$. Write
+\[
+ N=\prod m_e,\qquad K=\prod_e\frac{m_e}{\gcd(m_e,C_e)}.
+\]
+Use positive integer side lengths $X_i$, set $U=\prod X_i$ and
+$R(w)=\max_i |w_i|U/X_i$. There is a shortest nonzero period $gv$,
+with $v$ primitive and $g\mid N$, and two integral forms $a,b$ on the
+quotient by $\Z v$ giving coordinates on $\Z^2$. Their widths
+$W(a)=\sum_i|a_i|X_i$ and $W(b)$ satisfy
+\[
+ R(gv)^3\le NKU^2,\qquad g W(a)W(b)\le6R(gv).
+\]
+The projected equations have combined modulus $N/g$, degree at most
+two and a nonzero gradient at each surviving prime.
+\end{lemma}
+\begin{proof}
+For edge $ij$ of modulus $m$ record $x_i\bmod m/\gcd(m,C)$ and
+$Ax_i+Bx_j\bmod m$. Equal records are equivalent to a period difference
+by \eqref{eq:period} and invertibility of $B$. Thus at most $NK$ records
+occur. Minimize the positive integer $R=R(gv)$. The grid with
+$\ceil{RX_i/U}$ consecutive integers in coordinate $i$ has distinct
+records. Its size is at least $R^3/U^2$. Also $Nv$ is a period, so
+$\gcd(g,N)v$ is one too. Minimality gives $g\mid N$.
+
+Complete $v$ to a unimodular basis by two B\'ezout identities.
+Choose two rows with $a\times b=v$ and a third row $c$ with $c\cdot v=1$.
+The inverse matrix has last column $v$. Scale each row entry by $X_i$
+and denote the first two scaled rows by $a',b'$. Among the allowed
+pairs minimize $\|a'\|^2+\|b'\|^2$. Adding or subtracting a row from
+the other shows that $2|a'\cdot b'|$ is at most each squared length.
+The cross product has entries $v_i U/X_i$, so
+\[
+ \tfrac34\|a'\|^2\|b'\|^2\le \|a'\times b'\|^2\le 3R(v)^2.
+\]
+As $W(a)\le\sqrt3\|a'\|$, and likewise for $b$, the width bound follows.
+
+At modulus $m$ divide the period tests by $\gcd(m,g)$. They say that
+$v$ is a period modulo $m/\gcd(m,g)$. Substitution of an arbitrary
+multiple of $v$ preserves the equation coefficientwise. Its last
+derivative is therefore zero in the new coordinates, so one of the first
+two survives at every remaining prime by unimodularity. The reduced
+moduli multiply to $N/g$.
+\end{proof}
+
+\lead{Application to the fourth reading}
+If $L_i\le1$ the class fixes that coordinate. Otherwise $X_i=\ceil{L_i}$
+gives $U\le8V$, $K\le(prs)^2$. With $G=\ceil{Q^{\gamma/100}}$ we have
+\[
+ \frac{KU^2(6G)^3}{N^2}\le 64(6G)^3 Q^{-2\gamma}\le1
+\]
+for large $Q$. The lemma gives $W(a)W(b)G\le N/g$. For a class of size
+at least $G^\alpha$, a fibre has more than $G^{\alpha/2}$ points or the
+image has at least that many. In the first case all those points lie on
+a single integral line, with direction $v$.
+
+In the second case write $M=N/g$. Since $G\le M\le Q\le G^k$ for a
+fixed $k>100/\gamma$, the projected width product is at most
+$M^{1-1/k}$ and there are at least $M^{\alpha/(2k)}$ distinct sites.
+The regular equation can be chosen separately at each prime of $M$.
+Under \V, Lemma~\ref{lem:patch} therefore gives a bounded-degree
+integral parametrization with a power of $G$ distinct nodes. The three
+projected equations hold coefficientwise at their respective moduli.
+
+\clearpage
+\subsection{Choosing the direction and bounding the parameters}
+The preceding construction used a shortest period. In some applications
+a different direction is prescribed by the shape of the box. We give the
+precise alternatives for that situation. Let $\tau(N)$ denote the number
+of positive divisors of $N$.
+
+\begin{corollary}[A prescribed direction]\label{cor:ray}
+Assume the edge conditions of Lemma~\ref{lem:quotient} and the patch
+lemma. Fix $k>0$ and $\alpha>0$. Suppose $N\le G^k$ and a box of
+integer widths $X_i$ contains a set $E$ of at least $G^\alpha$ solutions.
+Let $w$ be any nonzero period satisfying $6G R(w)\le N$.
+For large $G$ one of the following holds.
+\begin{enumerate}[leftmargin=1.75em,itemsep=.25em]
+\item A parametrization by three integral polynomials of degree at most
+one solves the three original equations coefficientwise and meets $E$
+at $G^{\alpha/4}$ or more distinct points on integer parameters.
+\item In the quotient by the direction of $w$, a bounded-degree
+integral parametrization solves the projected equations coefficientwise.
+At least $G^\beta$ distinct points on it have distinct preimages in $E$
+and distinct integer parameters in $[1,N/g]$, where $g$ is the least
+positive period multiplier on the primitive ray.
+\end{enumerate}
+Here $\beta>0$ and the degree bound depend only on $\alpha,k$.
+\end{corollary}
+\begin{proof}
+Write $w=l v$ with $l>0$ and $v$ primitive. The positive multipliers
+of $v$ that give periods are exactly the multiples of $g$, since periods
+form a group. In particular $g\mid l,N$. The basis reduction and
+elimination in Lemma~\ref{lem:quotient} use only the direction and the
+divisibility $g\mid N$. Thus $G W(a)W(b)\le 6G R(w)/l\le N/g$.
+Either a fibre exceeds $G^{\alpha/2}$ or the image has at least that size.
+
+For the image apply Lemma~\ref{lem:patch} with the three tests, as on the
+preceding page. For distinct integer parameters $u,t$ giving distinct
+sites, $u-t$ divides both coordinate differences since the polynomials
+are integral. One difference is nonzero. Hence $|u-t|<\max(W(a),W(b))\le
+N/g$. Translate the parameter so that its least value is one. This
+preserves the degree and all identities. Choose one preimage per point.
+
+On a large fibre, write the sites as $x_0+t v$. The edge equations
+become quadratic congruences in $t$. Fix a parameter $z$ of one site.
+Group all the parameters by $\gcd(N,t-z)$. Choose the
+largest group $T$ and $x\in T$. At modulus $m\mid N$ all
+$\gcd(m,t-z)$, $t\in T$, have the same value $d$. Put
+$r=m/d$ and $h=\gcd_{t\in T}(t-x)$. For a test $f(t)=A+Bt+Ct^2$,
+\[
+  m\mid f(t)-f(z)=(t-z)(B+C(t+z)),\qquad
+  r\mid B+C(t+z).
+\]
+Subtract at $x$ to get $r\mid Ch$. Also $d\mid h,x-z$. Thus
+$m\mid h(B+2Cx)$ and $m\mid Ch^2$, proving the coefficientwise
+congruence after $t=x+hT'$ simultaneously for all edges. The class
+has more than $G^{\alpha/2}/\tau(N)\ge G^{\alpha/4}$ members for large
+$G$ by the divisor bound, so $h\ne0$ and every member is recovered.
+\end{proof}
+
+\lead{Remaining question}
+Lifting the projected curve and comparing leading coefficients
+at three cancelling edges remain unresolved here for the patterns
+$(1,1,1)$ and $(1,1,2)$ up to permutation.
+
+\lead{Why four readings need not suffice}
+Let $p_0,p_1,p_2,p_3>3$ be distinct primes. Use modulus $q=\prod p_j^3$,
+lengths $p_0^3,p_1^3,p_2^3p_3^3$ and two copies of $(1,1,1)$. In
+reading $j$ prescribe the three signed coefficients at $p_j^3$ to be
+$1,1,p_j-2$. Undo the signs and combine by CRT. All coefficients are
+units. Reading $j$ has depth one at $p_j$ and zero at the other primes,
+since a different reading flips exactly one sign up to overall reversal.
+At the assigned prime \eqref{eq:Wp} gives $W_{p_j}=2$ instead of three.
+Thus each reading supplies full-target modulus $q/p_j$ for a volume
+of $q$. This shows an arbitrarily large loss in the selection rule.
+It gives no lower bound for excess collisions.

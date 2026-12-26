@@ -1,0 +1,368 @@
+\nextsection
+\section{Conductor triangles and periods}\label{sec:triangle}
+\begin{theorem}[Three edges]\label{th:triangle}
+Assume \V. For distinct primes $p,r,s$ and any
+$d_p,d_r,d_s\in\{3,4\}$ suppose
+\[
+ m_1=p^{d_p}s^{d_s},\qquad m_2=p^{d_p}r^{d_r},\qquad
+ m_3=r^{d_r}s^{d_s}.
+\]
+Then $\cM\ll_\ep M^\ep W\max(1,H_1/m_1,H_2/m_2,H_3/m_3,M/Q)$.
+The three lengths are independent.
+\end{theorem}
+Label edges $12,23,31$ by $p,r,s$. Each pair order is $Q$.
+Use \eqref{eq:tripletile} with $L=1$ if $Q\ge M^2$, then apply
+the large-modulus argument. Otherwise take $L=Q^\gamma$, with
+$0<\gamma<1$ arbitrarily small. The cost rises by at most $Q^\gamma$
+and the new lengths satisfy
+\begin{equation}\label{eq:tristrict}
+ M\le Q^{1-\gamma},\qquad H_i\le m_i .
+\end{equation}
+Here $Q\le M^2$ refers to volume before the final tiling. It suffices to
+prove a $Q^{o(1)}$ bound times $W$ on these tiles.
+
+\subsection{Six copies and three equations}
+Use the partitions of Section~\ref{sec:triples}. At each edge only the
+two endpoints contribute. At an odd prime at most one relative sign
+allows positive depth, and at levels three and four only depth one can
+lose a digit. If an edge has no loss or its prime is bounded, avoid losses
+on the other two edges. Otherwise the three relative signs must multiply
+to $+1$, and this is sufficient. If they cannot simultaneously avoid
+all forbidden choices, we can place the single forbidden choice at any
+edge. We now work with odd primes, positive depth one available on every
+edge, and choose the cancellation at $p$ as specified below.
+
+Use the signed reading with the single cancellation at $p$. Write
+$z_i(x)=c_i/x$ with signs absorbed, and $x_i,y_i$ for the two copies.
+Modulo $p$ the parallel labels $z_1(x_1),-z_2(x_2)$ agree, as do their
+$y$ versions. At $s,r$ the forbidden signs are the other way round:
+$z_1(x_1)=z_3(y_3)\bmod s$ and $z_2(x_2)=z_3(y_3)\bmod r$, and conversely
+with $x,y$ exchanged. Each label fixes an input class. The six copies thus
+form two triangles on $(x_1,x_2,y_3)$ and $(y_1,y_2,x_3)$. For each,
+the sum of products of restricted norms is
+$\sum_{a,b,c}U_{ab}V_{ac}W_{bc}\le\norm U_F\norm V_F\norm W_F$
+by Cauchy--Schwarz first in $a$ and then in $(b,c)$. These Frobenius
+norms are the original weight norms by disjointness. This proves the
+six-copy bound without any power of a prime.
+
+Both profiles now have targets of depth one at $p$ and unit targets
+at $r,s$. Drop the other conditions using nonnegativity. Set
+\[
+ n_\ell=d_\ell-1,\quad R_\ell=\ell^{n_\ell},\quad G_\ell=R_\ell/\ell,
+ \qquad D_1=ps,\quad D_2=pr,\quad D_3=rs .
+\]
+If $H_i\le D_i$ the fixed class determines that input and
+Theorem~\ref{th:pair} suffices. Otherwise
+\[
+ L_i=H_i/D_i>1,\qquad V=L_1L_2L_3\le G_pG_rG_s Q^{-\gamma}.
+\]
+At a target and base solution $x^0$ write $x_i=x_i^0+D_iX_i$,
+$|X_i|\le L_i$. On edge $\ell=ij$ absorb signs into the coefficients.
+Subtract the cleared equation at the base and divide by $\ell$. This gives
+\begin{equation}\label{eq:edge}
+ F_\ell=A_\ell X_i+B_\ell X_j-\ell^{\nu_\ell}C_\ell X_iX_j
+ =0\bmod R_\ell,\qquad \nu_p=2,\quad\nu_r=\nu_s=1 .
+\end{equation}
+The partial derivatives before rescaling are $-c_i x_j^0/x_i^0$ and
+$-c_jx_i^0/x_j^0$. The mixed coefficient comes from $-tD_iD_j/\ell$.
+All displayed coefficients are units at their edge prime. In fixed input
+classes $A_\ell,B_\ell\bmod\ell$ are independent of the target. The same
+holds for $C_\ell$ at the two unit edges.
+
+\subsection{What a polynomial piece would imply}
+A set has power size if it contains at least $Q^\alpha$ sites on a sequence,
+for fixed $\alpha>0$. We may pass to a smaller positive power a bounded
+number of times. A polynomial piece is an integral parametrization in
+one integer parameter of bounded degree, satisfying \eqref{eq:edge}
+coefficientwise, with nonconstant coefficients $O(L_i)$.
+Here is the span estimate we will use. Let a nonconstant integral
+polynomial of degree $e$ and leading coefficient $u$ take values in an
+interval of $H$ consecutive integers at more than $e$ distinct integer
+parameters. If $B$ counts the integers from the least to the greatest
+parameter inclusive, then
+\begin{equation}\label{eq:span}
+ |u|B\le 3(e+1)H.
+\end{equation}
+Choose $e+1$ nodes including both extremes and subtract one of the
+values. In Lagrange interpolation each denominator has absolute value
+at least $\max(1,(B-1)/2)$, since at least one distance reaches half
+the diameter and all the others are positive integers. Take the
+coefficient of degree $e$. This proves \eqref{eq:span} simultaneously
+for every moving coordinate. For the remaining positive degrees,
+use the interpolation estimate
+in Lemma~\ref{lem:patch}, with scale one and a minimizing node among
+$d+1$ parameters for the common degree bound $d$. The minimizing
+node may be used as the origin for all coordinates.
+
+All applications below use integral patches with every required test
+included. The modulus is at most $Q^{O(1)}$ and the area is smaller
+than the modulus by a fixed power of $Q$. Since a nonempty box has
+area at least one, the modulus is also at least a fixed power of $Q$.
+Thus a fixed number of successive applications preserves power size.
+
+When both ends of an edge move, the leading coefficients $u_i,u_j$
+satisfy
+\begin{equation}\label{eq:edgelead}
+ v_\ell(u_i u_j)\ge n_\ell-\nu_\ell
+\end{equation}
+by the top mixed term. If some exponent is four, put the cancellation
+at a fourth power. At $p$ the lower bound improves to two. The equation
+is linear modulo $p^2$. Unequal degrees force $p^2$ into the higher
+leading coefficient. Equal degrees force their valuations to agree below
+two, while \eqref{eq:edgelead} excludes two units. Consequently if all
+three move, $G_pG_rG_s\mid u_1u_2u_3$, impossible since
+$0<|u_1u_2u_3|\ll V$ on a strict tile.
+
+If one input is fixed on a power-sized set, each remaining coordinate
+is fixed modulo $R_u,R_v$ at its respective edge to the fixed input.
+Two fixed inputs determine all by the singleton widths. Otherwise rescale
+the two classes. The remaining smooth equation at edge $\ell$ has area
+$\ll V/(R_uR_v)\le G_\ell Q^{-\gamma}/(uv)$ in the new variables.
+Lemma~\ref{lem:patch} gives a piece. Its moving coefficients are divisible
+by $R_u,R_v$ and satisfy \eqref{eq:edgelead} with the stated improvement.
+This contradicts the volume bound in the fourth-power case.
+For three cubes put the cancellation at the smallest prime $p$. At a
+remaining $p$ edge the required product is at least $(rs)^2\ge prs$,
+and at a remaining unit edge it is at least $\ell(uv)^2\ge prs$.
+Thus a fixed coordinate on a power-sized set is impossible in either case.
+
+\subsection{Three cubes}\label{sec:cubes}
+Suppose $d_p=d_r=d_s=3$, $p\le r,s$. By multiplying the three pair
+widths some edge $\ell=ij$ has $L_iL_j\le\ell^2 Q^{-2\gamma/3}$.
+Projection to this pair is injective since the two incident equations
+determine the omitted input modulo its order. Apply Lemma~\ref{lem:patch}
+to that pair modulo $\ell^2$. Both coordinates move. For parameter span
+$B$ and the other primes $u,v$, interpolation and \eqref{eq:edgelead} give
+\[
+ B^2\ll L_iL_j/\ell^{2-\nu_\ell},\qquad
+ (BL_k)^2\ll prs\, Q^{-\gamma}L_k/\ell^{2-\nu_\ell}
+ \ll(uv)^4Q^{-\gamma}.
+\]
+Here $L_k\le(uv)^2$, and on the cancelling edge $p\le rs$.
+The other two equations on the parameter and $X_k$ combine to a smooth
+congruence modulo $(uv)^2$ by the unit derivative in $X_k$. Apply the
+patch lemma again, compose and normalize. This gives a polynomial piece
+inside any prescribed power-sized subset of the fibre.
+
+We have $rs\mid u_1u_2u_3$ and $|u_1u_2u_3|\ll prsQ^{-\gamma}$.
+No further factor $p,r,s$ occurs because $p$ is smallest. Linearity at
+$p$ forces equal degrees of inputs one and two. At either unit edge
+$\ell$ the valuation sum is exactly one, so the linear relation modulo
+$\ell$ forces unequal degrees, with the higher leading coefficient divisible
+by $\ell$ and the lower a unit. Recenter at a retained point. With
+lower and higher changes $U,W$ write $AU+BW-\ell CUW=0\bmod\ell^2$.
+Then
+\begin{equation}\label{eq:double}
+ W=-\frac AB U-\ell\frac{AC}{B^2}U^2\bmod\ell^2 .
+\end{equation}
+The coefficient at twice the lower degree has valuation exactly one,
+and every higher coefficient vanishes modulo $\ell^2$. Thus the higher
+degree is exactly twice the lower. List three is on the same side of both
+degree comparisons.
+
+Remove the compulsory factors $r,s$, writing $u_i=D'_iv_i$,
+$\prod D'_i=rs$. Then $|v_i|\le Z_i=C L_i/D'_i$ and
+$\prod Z_i\ll pQ^{-\gamma}$, with $Z_i\ge1$ for a nonempty group.
+On each unit edge \eqref{eq:double} fixes the higher $v$ divided by
+the square of the lower $v$ modulo the prime, independently of the target.
+Lemma~\ref{lem:ratios} gives $Q^{o(1)}$ rational values for each ratio.
+The quotient of the two ratios gives $v_2/v_1$ or its square up to
+inversion. Thus $u_2/u_1$ has $Q^{o(1)}$ possibilities across all targets.
+
+At $p$, linearity modulo $p^2$ at every recentered site gives
+\[
+ \frac{D_2u_2}{D_1u_1}=-\frac{c_1}{c_2}(x_2/x_1)^2\bmod p^2 ,
+\]
+cancelling the common $p$ first. For each rational ratio there are at
+most two roots since $p$ is odd. Fix a root and matching input classes
+modulo $p^2$. Suppose a power-sized set remains at a fixed target in these classes.
+Extract a fresh integral piece in that set. By \eqref{eq:span},
+$B\ll\min_i L_i/|u_i|\ll (V/(rs))^{1/3}<p$ for large $Q$.
+The first polynomial has unit leading coefficient modulo $p$ but
+is constant modulo $p$ on the retained parameters. They are distinct
+modulo $p$ by the span bound. The polynomial root bound gives a
+contradiction.
+
+In fact $c_1(x_2/x_1)+c_2=t_px_2\bmod p^2$ by the original equation.
+Since $p\mid t_p$ and $x_2$ is fixed modulo $p$, the ratio is constant
+on the entire target fibre. Outside the listed ratios each fibre has
+fewer than $Q^\alpha$ sites for any fixed $\alpha>0$ and large $Q$,
+so Cauchy--Schwarz costs $Q^{\alpha/2}$ in profile norm. For each listed
+ratio sum over the matched classes modulo $p^2$ by Cauchy--Schwarz on
+lists one and two, using the refined fibre bound. Let $\alpha$ decrease
+and recombine the six classes. This proves the cube case.
+
+\subsection{From short pairs to a single period}\label{sec:wide}
+Write $G=\ceil{Q^{\gamma/100}}$, so $8G^4\le Q^\gamma$ for large $Q$.
+For the fourth-power case, cancel
+at an edge of exponent four. Use integer widths $\ceil{L_i}$ after
+fixing the matched classes. These lie between $L_i$ and $2L_i$ and
+are at most the product of the two incident reduced moduli. Their
+product is at most $8V$. If the product of two such widths times
+$G^2$ is at most their edge modulus, apply the two planar extractions
+of Section~\ref{sec:cubes}. Indeed, on edge $\ell$ the product
+of the two leading coefficients is divisible by $G_\ell$, including
+the improvement on the cancelling edge. For the omitted coordinate
+$k$ and the remaining primes $u,v$ this gives
+\[
+ B^2\ll L_iL_j/G_\ell,\qquad
+ (BL_k)^2\ll V L_k/G_\ell
+ \le (R_u R_v)^2(uv)^{-1}Q^{-\gamma}.
+\]
+Composing the two integral parametrizations preserves the original
+equations coefficientwise. This contradicts the leading product bound.
+
+It remains to treat the case of three wide pairs. We give a direct
+argument that uses a period with a prescribed zero coordinate. It
+applies also when the set lies in a plane. The key is to leave one
+coordinate unchanged. Its width then controls the span of the first
+parameter, and the second patch can use that parameter together with
+one of the original coordinates. The price for insisting on this form
+of the projection is the extra factor $Z$ in the last area condition
+below. Section~\ref{sec:center} explains how to choose which coordinate
+to keep.
+
+\Needspace{15\baselineskip}
+\begin{lemma}[Projection and lift]\label{lem:period}
+Assume Lemma~\ref{lem:patch}. Let $F$ be an odd prime, $T=F$ or
+$F^2$, and let $TF,L,R$ be pairwise coprime positive integers.
+On $(x,y,w)$ consider three equations
+\[
+ Ax+By+TCxy=0\bmod TF,\qquad
+ f(x,w)=0\bmod L,\qquad j(y,w)=0\bmod R .
+\]
+Here $A,B,C$ are units at $F$. Each outer polynomial has the form
+$A'x+B'w+C'xw$ in its two variables, with unit linear coefficients
+and mixed coefficient zero modulo every prime of its modulus.
+Let $N=TFLR\le G^k$ for fixed $k$ as $G\to\infty$. Suppose the
+three integer widths $X,Y,Z$ satisfy
+\begin{equation}\label{eq:wide}
+ XZG^2>L,\qquad YZG^2>R,\qquad XYZ^2G^4\le TLR .
+\end{equation}
+For each $\alpha>0$, a set of at least $G^\alpha$ solutions contains
+either a power-sized subset with $w$ fixed or a bounded-degree
+integral polynomial piece of power size satisfying all three
+congruences coefficientwise. The degrees and positive exponents
+depend only on $\alpha,k$ and the patch bounds. Here power size
+is measured with respect to $G$.
+\end{lemma}
+\begin{proof}
+Map integer pairs in the rectangle with lower corner zero and side
+limits
+\[
+ U_0=\frac{TR}{YZG^2},\qquad V_0=\frac{TL}{XZG^2}
+\]
+to $ALu+BRv\bmod T$. Both limits are strictly below $T$ and
+$U_0 V_0\ge T$. The rectangle has more than $T$ lattice points.
+The difference $(u,v)$ at a repeated value has both entries nonzero
+by the unit conditions. Then $(FLu,FRv,0)$ is a period. Write its
+first two entries as a common positive multiple of $(a,b)$ with
+$\gcd(a,b)=1$. Set
+\[
+ h_0=\gcd(T,Aa+Bb),\quad h_L=\gcd(L,a),\quad h_R=\gcd(R,b),
+ \quad H=h_0h_Lh_R .
+\]
+The least positive multiplier giving a period on this ray is
+\[
+ g=g_0g_Lg_R,\qquad g_0=TF/h_0,\quad g_L=L/h_L,\quad g_R=R/h_R .
+\]
+Indeed the central equation requires the multiplier to contain $F$
+by primitivity, and requires $TF$ to divide its product with $Aa+Bb$.
+The outer equations require divisibility of the respective entries
+by $L,R$. These conditions are sufficient by expansion. Thus $gH=N$
+and the two upper bounds give
+\[
+ |a|YZG^2\le H,\qquad |b|XZG^2\le H .
+\]
+Also $FL\mid ga$ and $FR\mid gb$. Since
+$XYZ^2G^4\le TLR\le F^2LR$, after exchanging endpoints we have
+\begin{equation}\label{eq:liftarea}
+ XZG^2\le |a|g\le N.
+\end{equation}
+
+\lead{Projection}
+Choose $bc-ad=1$, put $U=bx-ay$ and write
+$x=cU+az,\ y=dU+bz$. The inverse has $z=cy-dx$. In $(U,w,z)$,
+each equation has the form
+\[
+ C_i(U,w)+B_i(U,w)z+a A_i z^2\pmod {h_i g_i},
+ \qquad i\in\{0,L,R\}.
+\]
+Here $A_0=TCb$, $A_L=A_R=0$ and $h_i$ divides both $B_i$ and $A_i$.
+For the central equation $B_0=Aa+Bb+TC(ad+bc)U$.
+Project onto $(U,w)$ and impose $C_i=0\bmod h_i$. At outer primes
+the $w$ derivative is a unit. At a prime of $h_0$ the derivative
+$Ac+Bd$ is a unit since $Aa+Bb$ vanishes there and the substitution
+is unimodular. Combine the equations by CRT, retaining each as a test.
+The box has area at most $(|b|X+|a|Y)Z\le 2H/G^2$.
+
+If any fibre above a projected point is large, $w$ is fixed there.
+Otherwise there are at least $G^{\alpha/2}$ distinct projected points,
+and Lemma~\ref{lem:patch} gives integral $U=P(t),w=Q_0(t)$ of bounded
+degree satisfying the three projected congruences coefficientwise on
+a power-sized piece. Keep the preimages of those points. If $Q_0$ is
+constant we are done. Otherwise \eqref{eq:span} gives a parameter
+interval of length $O(Z)$. Distinct projected points have distinct
+parameters, and conversely on this piece.
+
+\lead{Lifting with overlapping prime factors}
+After substitution divide $C_i,B_i,A_i$ by $h_i$, writing
+$C'_i,B'_i,A'_i$ for the integral quotients. On $(t,x)$ put
+$D=x-cP(t)$ and use the tests
+\begin{equation}\label{eq:lift}
+ D=0\bmod |a|,\qquad
+ K_i=a C'_i+B'_iD+A'_iD^2=0\bmod |a|g_i .
+\end{equation}
+When $D=az$, the latter expression is exactly $a$ times the divided
+equation. This explains why no prime of $a$ can be dropped from
+the modulus. We need one smooth equation at the full local precision
+of $|a|g$ at each prime. Off $g$ the first test works. At a prime of
+$g_L$ the $x$ derivative of $K_L$ is $a/h_L$ times a unit, hence a
+unit by the gcd definition. Use $b/h_R$ on the right.
+
+If $h_0<T$, then $T/h_0$ vanishes modulo $F$ and $(Aa+Bb)/h_0$
+is a unit. Thus $K_0$ works. If $h_0=T$, then $g_0=F$ and $a,b$
+are both units at $F$ by primitivity and the linear relation. Split
+according as $\partial_x K_0$ vanishes modulo $F$, keeping the larger
+part. Where it vanishes use this derivative as the smooth equation,
+since $2Cb$ is a unit. Retain $K_0$ as a test in either case.
+Now CRT supplies a smooth equation on all selected sites and
+\eqref{eq:lift} supplies the extra tests.
+
+The area is $O(ZX)\ll |a|g/G^2$ by \eqref{eq:liftarea}.
+The pair $(t,x)$ determines $z$ and hence all three coordinates.
+A second application of the patch lemma gives integral polynomials
+$t,x$ satisfying \eqref{eq:lift} coefficientwise. Recover $z=D/a$
+integrally, compose, and cancel the common factors. This gives
+the required three congruences, and distinct sites remain distinct
+since the projected parametrization is injective on its nodes.
+\end{proof}
+
+\lead{Why the overlap matters}
+For example, take $L=5^3$ and $(a,b)=(5,1)$. Then $h_L=5$,
+$g_L=5^2$ and the left test in \eqref{eq:lift} is needed modulo $5^3$.
+Combining a test modulo $5^2$ with $5\mid D$ would still control
+$K_L$ only modulo $5^2$. Dividing by $a$ would leave one digit of
+the divided equation, where two are needed.
+
+\subsection{Choosing the central edge}\label{sec:center}
+Some edge $\ell$ is opposite an input with $L_k\le uv$ for the
+other two primes $u,v$. Otherwise $V>(prs)^2$, impossible.
+If possible choose such a fourth-power edge and cancel there.
+Otherwise cancel at any fourth-power edge and use a cubic edge
+opposite a small input as the central edge. The central mixed term
+then has order exactly $n_\ell-1$ in both cases. Take
+\[
+ F=\ell,\quad T=G_\ell,\quad L=R_u,\quad R=R_v,\quad Z=\ceil{L_k}.
+\]
+With $X,Y$ the other rounded lengths, $Z\le uv$ and
+$XYZ\le8TLR\,Q^{-\gamma}/(uv)$. Thus \eqref{eq:wide} holds
+for large $Q$ if no pair was short. The modulus $N$ is at most
+a fixed power of $G$. Lemma~\ref{lem:period} gives one of the two
+alternatives already ruled out by the fixed-coordinate and moving
+leading-product arguments.
+
+All fixed-class fibres in the fourth-power case therefore have size
+$Q^{o(1)}$. Cauchy--Schwarz on each fibre bounds the profile. Summing on
+the cycles of the six copies and choosing $\gamma$ small in
+\eqref{eq:tristrict} proves Theorem~\ref{th:triangle}.

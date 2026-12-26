@@ -1,0 +1,14 @@
+# Local build products
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

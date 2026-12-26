@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.lean text eol=lf
+*.py text eol=lf
+*.tex text eol=lf
+*.html text eol=lf
+box-congruences-and-moments/guide/ProofGraph.html linguist-generated=true

@@ -1,0 +1,211 @@
+\partline{IV \quad THREE LISTS}
+\section{The full-volume term}\label{sec:triples}
+For three lists write
+\[
+ \Delta_L=\max\left(\max_{J\subsetneq[3]}H_J/m_J,\ LM/Q\right),
+ \qquad j_p=\#\{i:p^a\mid m_i\}\quad(p^a\parallel Q).
+\]
+Thus $\Delta_1=D(m)$. Proper subsets have no extra loss in the following
+bound.
+\begin{theorem}\label{th:triple}
+Assume \V. With
+\[
+ L_*=\prod_{\substack{p^a\parallel Q,\ a\ge3\\j_p=2}}p^{\floor{2a/3}/4}
+       \prod_{\substack{p^a\parallel Q,\ a\ge3\\j_p=3}}p^{\floor{a/3}/4},
+ \qquad \cM\ll_\ep M^\ep\Delta_{L_*}W .
+\]
+One may use $L=1$ instead if twice the number of double ties at levels
+$\ge3$ plus the number of triple ties there is below four. One may also
+use $L=1$ if all ties there are double and their pairs form a forest
+without parallel edges. In particular three unit coefficients allow any
+three prime powers times a coprime cube-free integer.
+\end{theorem}
+For $1\le L\le Q$ apply Lemma~\ref{lem:allocate} with capacities
+$\min(m_J,Q/L)$. Truncation preserves multiplicative submodularity.
+If neither set reaches the cap, the original inequality suffices.
+Otherwise bound the union by the cap and the intersection by the smaller
+truncated capacity. The largest new ratio is $LM/Q$ since $H_J\le M$.
+Tiling at the floors of the allocated lengths costs $O(\Delta_L)$ and gives
+\begin{equation}\label{eq:tripletile}
+ H_J\le m_J\quad(J\subsetneq[3]),\qquad M\le Q/L .
+\end{equation}
+As before use absolute weights after orthogonality. A reading chooses signs
+modulo simultaneous reversal and exchanges the two copies of each
+negatively signed input. There are four readings. In each, both triples
+give the same signed target. Their joint contribution is bounded by the
+product of the two restricted profile norms.
+
+\subsection{When a pair test is too weak}
+At $p^a\parallel Q$ put $b_i=v_p(m_i)$, let $\tau$ be the order exponent
+of the full target and $s=a-\tau$. For a pair $i,j$ with complement $k$,
+write $b=\max(b_i,b_j)$, $c$ for its actual signed sum order exponent,
+and $w=b_k$. Define
+\[
+ B_p=\min(b,\max(c,2(b-c))),\qquad D_p=(w-\min(c,\tau))^+ .
+\]
+The first is available by the product test of Section~\ref{sec:adelic},
+since cancellation requires equal positive levels in the pair.
+Suppose available full exponents $W_p\le a$ satisfy $W_p\le B_p+D_p$ for
+all three pairs, and $M\ll\prod p^{W_p}$. For $Q\le M^{O(1)}$ stratify
+by the orders of all pair sums and the full sum. If $H_iH_j\le\prod p^{B_p}$
+for every pair, the combined polynomial and Lemma~\ref{lem:labels} give
+a profile norm $\ll M^{o(1)}\prod\norm{w_i}_2$.
+
+Otherwise choose a failing pair. At a fixed target the remaining phase
+is known modulo the subgroup of order $p^c$ at each prime, giving its
+input modulo $p^{(w-c)^+}$. Also the full target belongs to the subgroup
+of order $p^\tau$, so the pair sum itself prescribes this input modulo
+$R=\prod p^{(w-\tau)^+}$. Together the target and the latter record fix
+the input modulo $\prod p^{D_p}\gg H_k$. There are boundedly many choices.
+For a record $\rho\bmod R$ restrict the pair profile $A_\rho$ to the
+disjoint pair targets prescribing it. Cauchy--Schwarz over the bounded
+number of inputs at each output, then summation over outputs, costs
+$\ll\norm{w_{k,\rho}}_2\norm{A_\rho}_2$ since translation for a fixed
+input is injective. Sum over the disjoint records by Cauchy--Schwarz and
+use Theorem~\ref{th:pair} with the true pair bounds in \eqref{eq:tripletile}.
+This proves the same profile estimate.
+
+\subsection{Choosing one of four readings}
+At a double tie set $d=a-\min_i b_i>0$. The full exponents used are
+\begin{equation}\label{eq:Wp}
+ W_p=\begin{cases}
+ a&j_p=1,\\
+ \min(a,\max(a-s,s+\min(s,d)))&j_p=2,\\
+ \min(a,\max(a-s,2s))&j_p=3 .
+ \end{cases}
+\end{equation}
+The last record increment is at least $\min(s,d)$ at a double tie and
+equals $s$ at a triple tie. If $w=a$, then $B_p\ge c$ and $D_p\ge a-c$.
+If the unique maximum is in the pair, $c=a$. For a pair of top indices
+with $w=a-d$, if $c>w$ then $\tau=c$ and $W_p=B_p$. If $c<w$ then
+$\tau=w$, $s=d$ and $B_p+D_p$ covers both $w$ and $\min(a,2d)$.
+If $c=w$ then $s\ge d$, $D_p=s-d$ and
+$B_p\ge\max(w,\min(a,2d))$. Hence the preceding argument applies.
+Levels at most two have no loss.
+
+First suppose $Q<M^2$. Split each nonzero phase by its unit part
+modulo opposite pairs at odd primes and modulo four at two when possible.
+Use the same piece on both copies. Stratify by the four full target
+orders and later by the pair orders on each side as needed. All these
+costs are $M^{o(1)}$. Flipping index $i$ changes the target by the signed
+sum of its two phases. At odd primes this has exact valuation $a-b_i$
+if $b_i>0$, at two at most $a-b_i+1$ capped at $a$.
+At a triple tie any two readings differ by one flip up to reversal,
+so at most one has positive depth at an odd prime and its loss is at most
+$\floor{a/3}$.
+
+At a double tie pair the four readings by the lower-index flip. Write
+$\delta=1$ at two and $0$ elsewhere. Across pairs a top index flips, so
+only one pair can contain depths above $\delta$. Within it at least
+one depth is at most $d+\delta$, by the lower-index flip. This includes
+a zero lower phase with $d=a$. The deficit at depth $s$ is
+\[
+ \ell(s)=\min\{s,(a-s-\min(s,d))^+\}.
+\]
+If $3d\ge a$ then $\ell(s)\le a/3$ for all $s$. If $3d\le a$, each
+deficit is at most $(a-d)/2$, and one is at most $d+\delta$.
+The sum in the pair is therefore at most $\floor{2a/3}+\delta$.
+At a triple tie at most one depth exceeds $\delta$, and every deficit
+is at most $\floor{a/3}$.
+
+Multiply the four factors $\prod_p p^{a-W_p}$, one for each reading.
+Their product is at most $2^4 L_*^4$, so one reading costs at most
+$2L_*$. Both sides have the same full target for this reading. On
+\eqref{eq:tripletile} they therefore satisfy the profile bounds above. Fewer than
+four forbidden readings leave one with no unbounded loss. On a forest
+of double ties each edge forbids at most one relative sign, ignoring a
+bounded dyadic loss. Propagate along the forest as before.
+
+\lead{Arbitrarily large orders}
+For $Q\ge M^2$ use the positive reading. If some pair $J$ with
+$U=H_J$ has $m_J<U^2$, then $m_J H_k<UM\le M^2\le Q$ for the remaining
+index $k$. Multiplication by $m_J$ kills the pair. The remaining
+coefficient now has order $Q/m_J>H_k$, so equal targets force equal
+remaining inputs. Apply Theorem~\ref{th:pair} on the other two lists.
+Otherwise keep singleton orders and request half the digits, rounded
+up at every prime, on all larger subsets. These budgets cover the
+width products since $m_J\ge H_J^2$ for $|J|\ge2$. The selection in
+Section~\ref{sec:adelic} uses only $2^{|\mathcal P|}=M^{o(1)}$ in cost
+for the primes, with subpower stratum counts, even when $Q$ is arbitrarily
+large. This proves Theorem~\ref{th:triple}.
+
+\subsection{Unit frequencies and special widths}
+\begin{theorem}\label{th:widths}
+Under \V, if $m_i=q$ for all three lists, \eqref{eq:sharp} holds at every
+modulus when, up to a permutation, either $H_1^2H_3,H_2^2H_3$ lie on the
+same side of $q$ or $H_1^2,(H_2H_3)^2$ do. Equality with $q$ is allowed
+on either side. This includes $H_1=H_2$ and $H_1=H_2H_3$.
+\end{theorem}
+\begin{proof}
+For unit-frequency sums $A,B$ of lengths $H,K$ with weights $w,v$, set
+$\mathbb E_q=q^{-1}\sum_{u\bmod q}$ and $D(x)=\max(1,x/q)$.
+For $j=1,2$ we first prove, in this order,
+\begin{equation}\label{eq:repeat}
+ \mathbb E_q |A|^4|B|^{2j}\ll_\ep(HK)^\ep D(H^2K^j)
+        \norm w_2^4\norm v_2^{2j}.
+\end{equation}
+Put $U=H^2K^j$ and $D_n(x)=\max(1,x/n)$. We can afford any
+$U^{o(1)}$ factor since $U\le(HK)^2$. At $q=1$ use Cauchy--Schwarz on
+each list. Otherwise take absolute weights in collisions and reduce to
+a divisor $n>1$ that is prime or at most $U^2$, with $n=q$ or $n\ge U$,
+as in the repeated-list proof. Thus $D_n(U)=D(U)$.
+
+Suppose first that signs have been chosen so that all full targets
+have order at least $n/2$. Write $U_J$ for the product of the widths in
+a nonempty proper subset $J$ of the copies. On the tuples where every
+such subsum has order at least $U_J$, use Theorem~\ref{th:plc} with
+$C=2$. Take lengths between one and the original widths with product
+$\min(n,U)$. The proper tests still hold and the cost is $D_n(U)$.
+
+Group the other tuples by a failing $J$ and its order $d=n/g<U_J$.
+Write $f$ for the nonnegative profile of $J$ restricted to this order
+and $h$ for the unrestricted complement profile. Since $f$ is supported
+on multiples of $g$, the triangle inequality for translates on each coset
+gives
+\[
+ \norm{f*h}_2^2\le\norm f_2^2\sum_{a\bmod g}
+    \left(\sum_{t\equiv a\bmod g}h(t)\right)^2 .
+\]
+Bound these factors by the unrestricted squared profile norms modulo
+$n$ and $g$. Use inversion for a singleton and Theorem~\ref{th:pair}
+for pairs. For $j=2$ each proper triple contains two equal widths.
+Cauchy--Schwarz in frequency repeats each of those lists in turn,
+so the $j=1$ result applies. The density factors satisfy
+\[
+ D_n(U_J)D_g(U_{J^c})\le D_n(U).
+\]
+Indeed for $U_J\le n$ use $1/g=d/n<U_J/n$, and for $U_J>n$ use
+$D_g(U_{J^c})\le U_{J^c}$. This handles long lists directly. Summing
+the profile norms costs $U^{o(1)}$ by the divisor bound, also for prime $n$.
+
+It remains to arrange the full targets. Use $B+A-A'$ for $j=1$ and
+$A+A'+B-B'$ for $j=2$, with the names denoting phases. Reversing a
+phase and conjugating the weights preserves the absolute value.
+At every odd $p\mid n$ choose $k_p\in\F_p$. Keep a site of the first
+list if the least residue of $k_p B$ for $j=1$, or $2k_p A$ for $j=2$,
+lies in $[\floor{p/3},2\floor{p/3})$ for every such $p$. Each site is
+kept for exactly $R=\prod_{p\mid n,\ p>2}\floor{p/3}$ choices out of
+$T=\prod_{p\mid n,\ p>2}p$, and $T/R\le5^{\omega(n)}$.
+For fixed choices split both lists by the $32$ equal arcs of each
+dilated phase divided by $p$, and modulo four when $4\mid n$.
+The central residue stays away from zero after at most two errors of
+size $<p/32$. Modulo four the targets are odd or twice an odd unit
+respectively. Thus the full order is at least $n/2$.
+
+For a wave $F$ covered with constant multiplicity $R$, the restricted
+waves satisfy $\sum_i F_i=RF$. Hence
+$|F|^{2a}\le (T/R)^{2a}T^{-1}\sum_i |F_i|^{2a}$ for $a\ge1$.
+Use this first for the dilation choices, then for both arc partitions
+with multiplicity one. Each restricted squared norm is bounded by
+the original one. The cost is $O(C^{\omega(n)})=U^{o(1)}$ for an
+absolute $C$, proving \eqref{eq:repeat}.
+
+If $W=0$ the claim is immediate. Otherwise Cauchy--Schwarz and
+\eqref{eq:repeat} bound $\cM/W$, up to $O_\ep(M^\ep)$, by each of
+\[
+ \sqrt{D(H_1^2H_3)D(H_2^2H_3)},\qquad
+ \sqrt{D(H_1^2)D((H_2H_3)^2)} .
+\]
+For the second bound use Theorem~\ref{th:pair} on the repeated first
+list. In either stated range the corresponding geometric mean is $D(M)$.
+\end{proof}
