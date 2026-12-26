@@ -67,3 +67,15 @@ open BeyondBox.Pairs.Spectrum
 The [exceptional-set estimate](metric.md#exceptional-sets) costs dimension at most $2\sigma/(2+\sigma)$, strictly less than $3/4$ for these exponents. [Transfer](../box-congruences-and-moments/lean/BeyondBox/Gauge/Transfer.lean) removes a countable family of null sets of addresses. [Endpoints](../box-congruences-and-moments/lean/BeyondBox/Intervals/Endpoints.lean) allows either endpoint convention.
 
 A circular difference of size $s/N$ that crosses zero requires both observations to be near the cut. [The boundary estimate](../box-congruences-and-moments/lean/BeyondBox/Boundary/Removal.lean) bounds the exceptional dimension by $2/3$ for the assertion that the square of their count is $o(N)$. Thus discarding such differences has vanishing effect. The last step [approximates a continuous function by step functions](../box-congruences-and-moments/lean/BeyondBox/Ordinary/Approximate.lean) on the positive distance axis. For a symmetric translation-invariant test on two points only the restriction $f(0,y)$ for $y\ge0$ matters.
+
+## The exact-congruence mechanism
+
+[Multiplicity.dimension and with_pair_laws](../box-congruences-and-moments/lean/BeyondBox/Mechanism/Exact.lean) give the matching upper and lower bound $3/4$ for the following larger set in $[0,1]$. Infinitely many $N$ admit a fraction $a/q$ within $B/N^3$ and at least $cN$ **ordered** quadruples of distinct indices in $[1,N]$ with congruent squares modulo $q$, for fixed positive $B,c$. The dimension is unchanged on imposing the arithmetic restriction and the two pair laws.
+
+Here is a short route to the upper bound discovered in the formalization. For a nonzero difference, each multiple of $q$ up to $N^2$ allows at most twice its divisor count in ordered pairs. Put $A=\max_{1\le w\le N^2}\tau(w)$ and let $g$ be largest with $g^2\mid q$. Given one index $i$, another index $j$ admits a split $q=de$ with $d\mid j-i$ and $e\mid j+i$. For a fixed split, all solutions agree modulo $\operatorname{lcm}(d,e)\ge q/g$. [Together these bounds](../box-congruences-and-moments/lean/BeyondBox/Mechanism/Quadruples.lean) give
+
+$$
+T(N,q)\le 2N^2 A q^{-1}\big(A(2Ng/q+3)\big)^2.
+$$
+
+Write $q=g^2m$. [The divisor estimate from Box](../box-congruences-and-moments/lean/BoxMoments/Widths/Loss.lean) yields $g^4m^3\ll_{c,\varepsilon}N^{3+\varepsilon}$ if $T\ge cN$. For $r>3/4$ the [double sum](../box-congruences-and-moments/lean/BeyondBox/Mechanism/Series.lean) of $g^{2-4r}m^{1-3r}$ converges. This bounds the number of fractions per dyadic band and gives summable covering costs above dimension $3/4$. The lower bound uses four disjoint blocks of multiples of $p$ in the offset family.

@@ -4,6 +4,12 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 26 December 2026 · Almost sure limits near the inverse-square scale
+
+[The uniform metric theorem](beyond-box-congruences/metric.md#almost-every-coefficient) reaches intervals of length $(\log N)^{2+\varepsilon}/N^2$ and all larger widths up to the stated fixed cutoff. In the ordered statistic it covers the entire range $0<t<2$ simultaneously. The proof cuts off repeated approximations and uses a harmonic estimate for equal products. It gives the critical exceptional dimension upper bound $2t/(2+t)$.
+
+[The exact square-congruence mechanism](beyond-box-congruences/correlations.md#the-exact-congruence-mechanism) also has dimension $3/4$ with or without the arithmetic and pair requirements. Splitting the modulus over a difference and a sum gives a shorter proof using the Box divisor estimate.
+
 ## 26 December 2026 · Fourth-order failure for dilated squares
 
 [The Lean counterexample](box-congruences-and-moments/lean/BeyondBox/Avoid/Counterexample.lean) addresses the [Rudnick–Sarnak–Zaharescu correlation conjecture, p. 38, equation (1.5)](https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=2). It supplies an irrational of every type above two whose convergent denominators have asymptotically full squarefree part on the logarithmic scale. A fixed smooth test has fourth correlation strictly above the Poisson integral along a subsequence. Every order from five on has unbounded upper limit for the corresponding test. The theorem takes no external mathematical estimate as a hypothesis.
