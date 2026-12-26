@@ -1,6 +1,6 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing a rational product asymptotic and quadratic pair correlation. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing, a rational product asymptotic and a continued-fraction criterion for quadratic pair correlation. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
 
@@ -28,6 +28,8 @@ Start at [BeyondBox.lean](../box-congruences-and-moments/lean/BeyondBox.lean). N
 ## Quadratic pair correlation
 
 Start at the [pair-correlation guide](quadratic.md). It links to the exact statements for Heath-Brown's Conjecture 1, Truelsen's Conjecture 2.2 and the wider range of irrationality exponents below three. The conclusions are derived from **two published analytic estimates** taken as explicit hypotheses. The [rectangle guide](rectangles.md) explains their specializations and the proof of the rational product asymptotic. The [divisor smoothing guide](smoothing.md) follows the finite frequency argument.
+
+The [endpoint guide](endpoint.md) gives an exact criterion at arbitrary irrational rotations. Necessity and the divergence theorem use no analytic estimates. Sufficiency adds the published unit rectangle estimate to the two preceding inputs. The proof includes the reduction to unit right sides and a discrete average over moving bands.
 
 ## Reproduce
 

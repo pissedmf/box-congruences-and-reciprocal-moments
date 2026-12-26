@@ -44,21 +44,32 @@ theorem parity (P : ℕ → Prop) (X : ℝ) :
   simp only [one_dvd,true_and,and_true,ite_true]
   split_ifs <;> first | norm_num1; done | omega
 
-theorem subtriangle (m : Mertens) (a : Tail.Mean) (h : Below α) (hp : 0 < p) (hq : 0 < q)
+def Dilations (α : ℝ) := ∀ d : ℕ, 0 < d → Law (constant (α*d))
+
+theorem Below.dilations (h : Below α) (m : Mertens) (a : Tail.Mean) : Dilations α :=
+  fun _ hd => irrational m a (h.times hd.ne')
+
+theorem Dilations.subtriangle (h : Dilations α) (hp : 0 < p) (hq : 0 < q)
     (hc : 0 < c) (he : 0 < ε) :
     ∀ᶠ X : ℝ in atTop, ∀ u P, ArcTest α u (c/X) P →
       |((sector P X p q).card:ℝ)/X - c*(1/((p:ℝ)*q))| < ε := by
-  have hi := irrational m a (h.times (Nat.mul_pos hp hq).ne')
+  have hi := h _ (Nat.mul_pos hp hq)
   have hh := area.scale (by exact_mod_cast hp : (1:ℝ) ≤ p) (by exact_mod_cast hq : (1:ℝ) ≤ q)
   filter_upwards [hh.limit hi hc he,eventually_gt_atTop (0:ℝ)] with X hz hx
   intro u P hP
   rw [detach P hp hq hx]
   exact hz _ rfl u _ (hP.lift p q)
 
-theorem same (m : Mertens) (a : Tail.Mean) (h : Below α) (hc : 0 < c) (he : 0 < ε) :
+theorem subtriangle (m : Mertens) (a : Tail.Mean) (h : Below α) (hp : 0 < p) (hq : 0 < q)
+    (hc : 0 < c) (he : 0 < ε) :
+    ∀ᶠ X : ℝ in atTop, ∀ u P, ArcTest α u (c/X) P →
+      |((sector P X p q).card:ℝ)/X - c*(1/((p:ℝ)*q))| < ε :=
+  (h.dilations m a).subtriangle hp hq hc he
+
+theorem Dilations.same (h : Dilations α) (hc : 0 < c) (he : 0 < ε) :
     ∀ᶠ X : ℝ in atTop, ∀ u P, ArcTest α u (c/X) P →
       |((equal P X).card:ℝ)/X - c/2| < ε := by
-  have hh {p q : ℕ} := subtriangle (p:=p) (q:=q) m a h (c:=c) (ε:=ε/5)
+  have hh {p q : ℕ} := Dilations.subtriangle (p:=p) (q:=q) h (c:=c) (ε:=ε/5)
   have hε : 0 < ε/5 := by positivity
   have h₁ : 0 < (1:ℕ) := by decide
   have h₂ : 0 < (2:ℕ) := by decide
@@ -72,6 +83,11 @@ theorem same (m : Mertens) (a : Tail.Mean) (h : Below α) (hc : 0 < c) (he : 0 <
   norm_num at e₀ e₁ e₂ e₃
   rw [parity,add_div,sub_div,sub_div,mul_div_assoc,abs_lt]
   constructor <;> linarith
+
+theorem same (m : Mertens) (a : Tail.Mean) (h : Below α) (hc : 0 < c) (he : 0 < ε) :
+    ∀ᶠ X : ℝ in atTop, ∀ u P, ArcTest α u (c/X) P →
+      |((equal P X).card:ℝ)/X - c/2| < ε :=
+  (h.dilations m a).same hc he
 
 end Limit
 

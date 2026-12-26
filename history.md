@@ -4,6 +4,12 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 26 December 2026 · An arithmetic criterion beyond the exponent test
+
+The [continued-fraction criterion](beyond-box-congruences/endpoint.md) identifies exactly which irrational rotations give the quadratic pair law, assuming the two estimates below and the [published unit rectangle bound](https://arxiv.org/abs/1103.2879). The criterion also gives the moving-arc law uniformly in the center. [Necessity and divergence](box-congruences-and-moments/lean/BeyondBox/Endpoint/Obstruction.lean) use no analytic input.
+
+The [finite averaging proof](box-congruences-and-moments/lean/BeyondBox/Drift/Model.lean) replaces integration over a moving band with a telescoping count of multiples. The proof uses a [reduction to a unit right side](box-congruences-and-moments/lean/BeyondBox/Hyperbola/Transform.lean) and isolates a single possible exceptional label.
+
 ## 26 December 2026 · Quadratic pair correlation and restricted divisors
 
 The project now derives two proposed problem resolutions from [two explicit published estimates](beyond-box-congruences/rectangles.md#inputs-to-this-theorem). The [pair-correlation theorem](beyond-box-congruences/quadratic.md) covers every irrational of exponent below three and all fixed positive arc lengths on the mean-spacing scale, uniformly in the center. The [centered case](box-congruences-and-moments/lean/BeyondBox/Limit/Conjecture.lean) includes [Heath-Brown's Conjecture 1](https://arxiv.org/abs/0904.0714). The [restricted divisor sum](box-congruences-and-moments/lean/BeyondBox/Limit/Truelsen.lean) covers [Truelsen's Conjecture 2.2](https://arxiv.org/abs/0908.4389) without the additional rational type hypothesis.
