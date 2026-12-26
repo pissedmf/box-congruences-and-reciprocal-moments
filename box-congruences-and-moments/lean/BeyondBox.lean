@@ -2,7 +2,7 @@ module
 
 public import BeyondBox.BaseCase.Structured
 public import BeyondBox.Bilinear
-public import BeyondBox.Endpoint.Criterion
+public import BeyondBox.Examples.Boundary
 public import BeyondBox.Mixed.Cartesian
 public import BeyondBox.Mixed.Circle
 public import BeyondBox.Osculation.Conclusion

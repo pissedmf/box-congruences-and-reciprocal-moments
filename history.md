@@ -8,6 +8,8 @@ Aditya Bhattad supplied the manuscripts and directed the project. He credits **6
 
 The [continued-fraction criterion](beyond-box-congruences/endpoint.md) identifies exactly which irrational rotations give the quadratic pair law, assuming the two estimates below and the [published unit rectangle bound](https://arxiv.org/abs/1103.2879). The criterion also gives the moving-arc law uniformly in the center. [Necessity and divergence](box-congruences-and-moments/lean/BeyondBox/Endpoint/Obstruction.lean) use no analytic input.
 
+The [two boundary examples](beyond-box-congruences/endpoint.md#two-examples-with-the-same-irrationality-exponent) have exponent three and satisfy the same growth condition on every integer denominator. The first has the pair law under the three inputs. The second has unbounded centered statistics at every positive radius without the analytic inputs.
+
 The [finite averaging proof](box-congruences-and-moments/lean/BeyondBox/Drift/Model.lean) replaces integration over a moving band with a telescoping count of multiples. The proof uses a [reduction to a unit right side](box-congruences-and-moments/lean/BeyondBox/Hyperbola/Transform.lean) and isolates a single possible exceptional label.
 
 ## 26 December 2026 · Quadratic pair correlation and restricted divisors
