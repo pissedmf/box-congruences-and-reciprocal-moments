@@ -1,0 +1,27 @@
+# Project history
+
+Dates record work in this repository and its predecessor. They indicate when results were checked or added to the project. Priority in the literature and independent mathematical review are separate questions.
+
+Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
+
+## 26 December 2026 · From boxes to measured blocks
+
+[The follow-up development](beyond-box-congruences) studies overlapping linear measurements. Its [structured-set theorem](box-congruences-and-moments/lean/BeyondBox/BaseCase/Structured.lean) controls the rigid solutions simultaneously over the admissible weights. The deduction uses geometric model and arithmetic hypotheses as well as the truncated height inequality. The extension of the count to general measured blocks remains conditional on these data.
+
+Two useful steps now have direct finite proofs. The [partition argument](box-congruences-and-moments/lean/BeyondBox/Cut/Image.lean) tracks subgroup densities under grid cuts. The [prime selection argument](box-congruences-and-moments/lean/BeyondBox/Specialization/Prime.lean) counts valuations after repeated division by linear factors. These proofs were developed while translating the original manuscript into Lean.
+
+### Polynomial motion in the plane
+
+A vanishing two-column determinant alone does not produce a bounded polynomial path on the original equation. The [contact-to-curve theorem](box-congruences-and-moments/lean/BeyondBox/Size/Source.lean) constructs a path on the relations of the motion. One part of the proof replaces a weighted resultant argument with a [one-variable interpolation](box-congruences-and-moments/lean/BeyondBox/Eliminant/Line.lean). The ordinary projective resultant remains an explicit input.
+
+A [finite osculation test](box-congruences-and-moments/lean/BeyondBox/Osculation/Conclusion.lean) bounds exceptional starts. A [formal series argument](box-congruences-and-moments/lean/BeyondBox/Series) controls coefficients after normalization. Connecting all the required geometric and valuation data for the proposed stronger plane estimate is still open in this development.
+
+## 26 December 2026 · Dedicated repository
+
+Moved the two earlier Lean projects here from [their source revision](https://github.com/pissedmf/optimizationproblems/commit/ee56274d6b75b64cc3e593c0f68ef1b9d09df380). The [first standalone edition](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/8d74e736cb2b3764761c50c297af579a08061c58) joins the integrated paper to a guide and a declaration graph.
+
+## 23 December 2026 · Box congruences and reciprocal moments
+
+The [integrated paper](box-congruences-and-moments/paper/BoxCongruences.pdf) organizes the translated unit-product count and the obstruction from subsets of reciprocal lists. The [companion argument](modular-hyperbolas-lean/Companion.lean) bypasses an unresolved geometric alternative in the initial translated-box proof. The [geometric inputs](box-congruences-and-moments/INPUTS.md) and the general mixed-conductor question remain visible in the statements.
+
+Four results were separately checked against [independent target statements](box-congruences-and-moments/lean/Challenge.lean). They cover the finite polynomial path test, a uniform leading-ratio estimate, a lower bound for every subset of lists, and a long-period obstruction for three fifth powers. See the [proofs](box-congruences-and-moments/lean/Solution.lean) and [verification record](box-congruences-and-moments/lean/VERIFICATION.txt). The comparison with additional kernels applies to these four targets and their dependencies.

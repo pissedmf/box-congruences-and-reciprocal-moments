@@ -6,6 +6,8 @@ How many points in a translated integer box have a prescribed product modulo $q$
 
 For a unit product in a box of volume $M$, the paper obtains a bound of order $M^\varepsilon(1+M/q)$ in fixed dimension, assuming the truncated height inequality **(V)**. For reciprocal sums, even a small subset of the lists can force extra collisions. The paper studies how the conductors of these subsets affect the bound.
 
+[Beyond Box Congruences](beyond-box-congruences) extends the Lean project to overlapping linear measurements and polynomial paths. The [project history](history.md) records what changed and which questions remain open.
+
 ## Explore the proofs
 
 | Start here | What to look for |
@@ -40,6 +42,6 @@ See the [main verification record](box-congruences-and-moments/lean/VERIFICATION
 
 ## Credits and source
 
-Aditya ([@pissedmf](https://github.com/pissedmf)) supplied the manuscripts and directed the project. OpenAI Codex prepared the integrated exposition, Lean development and automated checks. See the [source concordance](box-congruences-and-moments/paper/sections/notes.tex), [formalization metadata](box-congruences-and-moments/lean/formalization.yaml) and [license](LICENSE).
+Aditya Bhattad ([@pissedmf](https://github.com/pissedmf)) supplied the manuscripts and directed the project. He credits 6.3 Astra with the primary mathematical research. OpenAI Codex (GPT-6) prepared the integrated exposition, Lean development and automated checks. See the [source concordance](box-congruences-and-moments/paper/sections/notes.tex), [formalization metadata](box-congruences-and-moments/lean/formalization.yaml) and [license](LICENSE).
 
-The two project directories were copied from [the verified source revision](https://github.com/pissedmf/optimizationproblems/commit/ee56274d6b75b64cc3e593c0f68ef1b9d09df380). All Lean files retain their original contents.
+The two project directories were copied from [the verified source revision](https://github.com/pissedmf/optimizationproblems/commit/ee56274d6b75b64cc3e593c0f68ef1b9d09df380). The [standalone edition](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/8d74e736cb2b3764761c50c297af579a08061c58) preserves the original Lean sources.
