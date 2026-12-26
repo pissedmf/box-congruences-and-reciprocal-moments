@@ -10,7 +10,7 @@ open BeyondBox.Pairs.Correlation
 #print axioms Cantor.rsz
 ```
 
-The statement has no unproved mathematical input. Its axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`. The separate theorem `Cantor.pair_and_fourth` adds a proof of the centered circular pair law using the [two published inputs](rectangles.md). This distinction matters when reading a proof that imports earlier files.
+The statement has no unproved mathematical input. Its axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`. The [simultaneous theorem](#ordinary-pairs-on-the-same-set) now gives the ordinary pair law and several scales without external estimates. A different theorem `Cantor.pair_and_fourth` gives the centered circular pair law for **every** coefficient in the offset family using the [two published inputs](rectangles.md).
 
 ## Matching the statement
 
@@ -50,3 +50,20 @@ The construction and the distinction between high moments and local distribution
 [Cantor.three_quarters](../box-congruences-and-moments/lean/BeyondBox/Dimension/Exact.lean) gives Hausdorff dimension exactly $3/4$ for the coefficients in $(0,1)$ satisfying both the stronger arithmetic condition and the offset recurrence. Every such coefficient is a counterexample. The formula for the analogous set in degree $d\ge2$ is $(d+1)/(2d)$. The dimension of **all** coefficients with fourth-order failure could be larger.
 
 For the upper bound, [cover the recurrence](../box-congruences-and-moments/lean/BeyondBox/Dimension/Upper.lean) by $O(p^d)$ intervals of length $p^{-2d}$ per denominator base $p$. For the lower bound, take any smaller positive exponent $s$. At a radius between successive cell lengths there are two estimates. Above the fine grid spacing $1/X$, use the conditional mesh bound in one parent. Below $1/X$, [count the separated children](../box-congruences-and-moments/lean/BeyondBox/Dimension/Spacing.lean) and use the lower bound for the number of addresses per level. The scale choice absorbs logarithmic losses, giving [a bound by a constant times the radius to the power $s$](../box-congruences-and-moments/lean/BeyondBox/Dimension/Frost.lean). [Counting covers](../box-congruences-and-moments/lean/BeyondBox/Dimension/Distribution.lean) transfers this estimate to Hausdorff dimension even after any null family of addresses is discarded.
+
+## Ordinary pairs on the same set
+
+[The simultaneous result](../box-congruences-and-moments/lean/BeyondBox/Ordinary/Simultaneous.lean) gives a set of Hausdorff dimension $3/4$ with all the arithmetic and higher-correlation properties, the ordinary pair law for **every** admissible continuous test, and the centered circular pair asymptotic at every $s N^{-\sigma}$ with $s>0$ and $0<\sigma<6/5$. It takes no mathematical input. To inspect it, use
+
+```lean
+import BeyondBox.Ordinary.Simultaneous
+
+open BeyondBox.Pairs.Spectrum
+#check simultaneous_result
+#check Ordinary.two
+#print axioms simultaneous_result
+```
+
+The [exceptional-set estimate](metric.md#exceptional-sets) costs dimension at most $2\sigma/(2+\sigma)$, strictly less than $3/4$ for these exponents. [Transfer](../box-congruences-and-moments/lean/BeyondBox/Gauge/Transfer.lean) removes a countable family of null sets of addresses. [Endpoints](../box-congruences-and-moments/lean/BeyondBox/Intervals/Endpoints.lean) allows either endpoint convention.
+
+A circular difference of size $s/N$ that crosses zero requires both observations to be near the cut. [The boundary estimate](../box-congruences-and-moments/lean/BeyondBox/Boundary/Removal.lean) bounds the exceptional dimension by $2/3$ for the assertion that the square of their count is $o(N)$. Thus discarding such differences has vanishing effect. The last step [approximates a continuous function by step functions](../box-congruences-and-moments/lean/BeyondBox/Ordinary/Approximate.lean) on the positive distance axis. For a symmetric translation-invariant test on two points only the restriction $f(0,y)$ for $y\ge0$ matters.
