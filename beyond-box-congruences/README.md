@@ -1,6 +1,6 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths and a smoothing estimate for divisor sums. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing and a rational product asymptotic. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
 
@@ -27,7 +27,7 @@ Start at [BeyondBox.lean](../box-congruences-and-moments/lean/BeyondBox.lean). N
 
 ## Quadratic pair correlation
 
-The [proof guide for divisor smoothing](smoothing.md) follows the argument from the prime sums to the uniform estimate over squarefree products. [PrimeBins.divisor_smoothing](../box-congruences-and-moments/lean/BeyondBox/Pairs/B03.lean) proves this step from a classical reciprocal-prime estimate. The [bound for retained products](../box-congruences-and-moments/lean/BeyondBox/Pairs/Retained.lean) assumes an upper bound per class of products. Further estimates are needed for the full pair-correlation theorem.
+The [rectangle proof guide](rectangles.md) follows the argument from elementary estimates for a single row to a uniform rational product asymptotic. It lists the two analytic inputs, their published sources and the precise specializations. The [divisor smoothing guide](smoothing.md) describes the Fourier step. The current conclusion, [Dilation.rational](../box-congruences-and-moments/lean/BeyondBox/Dilation/Anchored.lean), treats anchored rectangles and half-open arcs. The irrational and triangular cases still require a transfer argument.
 
 ## Reproduce
 

@@ -4,6 +4,10 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 26 December 2026 · Rational products in changing rectangles
+
+The [rectangle theorem](beyond-box-congruences/rectangles.md) gives the main term uniformly in the position of a microscopic half-open arc and in reduced fractions throughout a power window. A row estimate applies even to an arbitrary sparse set of first coordinates. We combined it with a sieve, a bound for products with repeated primes and the divisor smoothing result below. A finite family of smooth cutoffs suffices to control all the divisor intervals. Two analytic estimates from the literature enter explicitly. This is the rectangle step in the proposed resolution of the pair-correlation problem.
+
 ## 26 December 2026 · Uniform smoothing of divisor sums
 
 A [finite frequency proof](beyond-box-congruences/smoothing.md) replaces the continuous moment calculation in the revised quadratic pair-correlation draft. Grouping the eighth power by its total frequency makes the sixteenth moment uniform in shifts chosen after sampling. The [squarefree divisor estimate](box-congruences-and-moments/lean/BeyondBox/Pairs/B03.lean) follows from a classical reciprocal-prime estimate and Mathlib's Fourier inversion theorem. The proof also permits arbitrarily many primes in a bin above the required lower threshold. This result handles the smoothing step in the pair-correlation argument.
