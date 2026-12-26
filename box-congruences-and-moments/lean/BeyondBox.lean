@@ -10,6 +10,7 @@ public import BeyondBox.Osculation.Parameter
 public import BeyondBox.Size.Source
 public import BeyondBox.Slicing.Higher
 public import BeyondBox.Smooth.Grid
+public import BeyondBox.Targets.Consecutive
 
 /-!
 # Beyond box congruences

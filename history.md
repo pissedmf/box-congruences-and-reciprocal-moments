@@ -4,6 +4,10 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 26 December 2026 · Shrinking windows and consecutive targets
+
+The [shrinking-window theorem](beyond-box-congruences/thin.md) extends the product and quadratic pair laws to arcs shorter by any fixed power of the logarithm below one half. It gives a minimum-gap consequence and a uniform relative asymptotic for blocks of targets, including blocks longer than the modulus. The proof adds the ordinary Shiu bound as an explicit input. For small moduli, the [finite completion estimate](box-congruences-and-moments/lean/BeyondBox/Targets/Expansion.lean) is unconditional. The square-root logarithm endpoint remains open here.
+
 ## 26 December 2026 · An arithmetic criterion beyond the exponent test
 
 The [continued-fraction criterion](beyond-box-congruences/endpoint.md) identifies exactly which irrational rotations give the quadratic pair law, assuming the two estimates below and the [published unit rectangle bound](https://arxiv.org/abs/1103.2879). The criterion also gives the moving-arc law uniformly in the center. [Necessity and divergence](box-congruences-and-moments/lean/BeyondBox/Endpoint/Obstruction.lean) use no analytic input.
