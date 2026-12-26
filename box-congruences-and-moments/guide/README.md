@@ -2,7 +2,7 @@
 
 37 numbered items · 71 statement checks · 6,628 named declarations · 42,872 references
 
-[Paper](../paper/BoxCongruences.pdf) · [Detailed proof map](../PROOF_MAP.md) · [Download the offline graph](https://github.com/pissedmf/optimizationproblems/raw/refs/heads/modular-hyperbolas-lean/box-congruences-and-moments/guide/ProofGraph.html)
+[Paper](../paper/BoxCongruences.pdf) · [Detailed proof map](../PROOF_MAP.md) · [Download the offline graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/box-congruences-and-moments/guide/ProofGraph.html)
 
 Save the graph and open it in a browser. **Trace to inputs** displays a shortest path to each recorded input reachable from a selected Lean declaration. Exploration works offline. Only the links to GitHub and published sources need a connection.
 

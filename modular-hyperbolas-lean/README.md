@@ -33,13 +33,13 @@ The [proof map](PROOF_MAP.md) records the correspondence with the manuscript, ch
 Use [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later. The project pins Lean 4.37.1 and [Mathlib at 58f6e1ab](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). From an existing checkout or the extracted archive, start in the directory containing `lakefile.toml`. For a fresh checkout, run the first two commands as well.
 
 ```sh
-git clone --single-branch --branch modular-hyperbolas-lean https://github.com/pissedmf/optimizationproblems.git
-cd optimizationproblems/modular-hyperbolas-lean
+git clone https://github.com/pissedmf/box-congruences-and-reciprocal-moments.git
+cd box-congruences-and-reciprocal-moments/modular-hyperbolas-lean
 lake exe cache get
 python3 scripts/verify.py
 ```
 
-To check the [companion proof](Companion.lean), keep both folders from this branch next to each other. Starting in this folder, run
+To check the [companion proof](Companion.lean), keep both project folders next to each other. Starting in this folder, run
 
 ```sh
 (cd ../box-congruences-and-moments/lean && lake exe cache get)

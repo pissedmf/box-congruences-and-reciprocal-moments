@@ -16,8 +16,8 @@ P = GUIDE.parent / "lean"
 M = GUIDE.parents[1] / "modular-hyperbolas-lean"
 CACHE = P / ".lake" / "proof-guide"
 INDEX = CACHE / "declarations.json"
-PIN = "modular-hyperbolas-lean"
-REPO = "https://github.com/pissedmf/optimizationproblems"
+PIN = "main"
+REPO = "https://github.com/pissedmf/box-congruences-and-reciprocal-moments"
 PATHS = ["box-congruences-and-moments/lean", "modular-hyperbolas-lean"]
 
 
