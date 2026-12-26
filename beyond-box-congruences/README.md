@@ -1,10 +1,10 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The first installment covers arguments about measured blocks and polynomial paths. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths and a smoothing estimate for divisor sums. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
 
-## Reading the first installment
+## Measured blocks and polynomial paths
 
 Start at [BeyondBox.lean](../box-congruences-and-moments/lean/BeyondBox.lean). Names below are relative to the `BeyondBox` namespace. Each link goes to an actual Lean source file. The hypotheses in the theorem statements are part of the claims.
 
@@ -24,6 +24,10 @@ Start at [BeyondBox.lean](../box-congruences-and-moments/lean/BeyondBox.lean). N
 * [BaseCase.Layout.Models](../box-congruences-and-moments/lean/BeyondBox/BaseCase/Realization.lean) quantifies over supports, and requires both geometric data and the lifting of suitable arithmetic tuples to the prescribed open sets. This is a substantive geometric requirement beyond the height hypothesis. The proof uses [height limits](../box-congruences-and-moments/lean/BeyondBox/Height), [joint determinants](../box-congruences-and-moments/lean/BeyondBox/Joint), [polarizations](../box-congruences-and-moments/lean/BeyondBox/Polarization) and [contact inequalities](../box-congruences-and-moments/lean/BeyondBox/Contact).
 * The [chart](../box-congruences-and-moments/lean/BeyondBox/Specialization) still requires arithmetic elimination and height information. The [scalar and mixed endpoints](../box-congruences-and-moments/lean/BeyondBox/BaseCase/Endpoint.lean) expose the corresponding assumptions. The upstream [Vojta input](../box-congruences-and-moments/INPUTS.md) remains external.
 * The stronger plane estimate is **proposed**. The [ordinary resultant facts](../box-congruences-and-moments/lean/BeyondBox/Eliminant/Ordinary.lean) are an explicit premise. The [nonlinear transformation law](../box-congruences-and-moments/lean/BeyondBox/Eliminant/Weight.lean) is proved here. Producing the large independent family from the geometry of the special fibre, passing to a normalization with a regular inverse, and constructing the needed valuations from the same sequence remain distinct obligations. The relation for the infinitesimal motion and the original equation are different objects.
+
+## Quadratic pair correlation
+
+The [proof guide for divisor smoothing](smoothing.md) follows the argument from the prime sums to the uniform estimate over squarefree products. [PrimeBins.divisor_smoothing](../box-congruences-and-moments/lean/BeyondBox/Pairs/B03.lean) proves this step from a classical reciprocal-prime estimate. The [bound for retained products](../box-congruences-and-moments/lean/BeyondBox/Pairs/Retained.lean) assumes an upper bound per class of products. Further estimates are needed for the full pair-correlation theorem.
 
 ## Reproduce
 

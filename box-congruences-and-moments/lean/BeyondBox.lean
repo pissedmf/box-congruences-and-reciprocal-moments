@@ -6,6 +6,7 @@ public import BeyondBox.Mixed.Cartesian
 public import BeyondBox.Mixed.Circle
 public import BeyondBox.Osculation.Conclusion
 public import BeyondBox.Osculation.Parameter
+public import BeyondBox.Pairs.Retained
 public import BeyondBox.Size.Source
 public import BeyondBox.Slicing.Higher
 public import BeyondBox.Smooth.Grid
