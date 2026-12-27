@@ -13,12 +13,12 @@ Let $C$ count $1\le m<n\le N$ with $\alpha(n^2-m^2)$ in $[u,u+p)$ modulo one. Wr
 
 [MetricLaw and metric_and_ordered](../box-congruences-and-moments/lean/BeyondBox/MetricLaw/Uniform.lean) give a single set of full Lebesgue measure on which, simultaneously for all $\varepsilon>0$ and bounded intervals $J$ of positive length,
 
-$
+$$
 \frac{C_N(\alpha,\lambda J)}{\binom N2\lambda}\longrightarrow |J|
 \quad\text{uniformly for}\quad
 \frac{(\log N)^{2+\varepsilon}}{N^2}\le\lambda\le
 \frac{1}{32(1+\max_{x\in\overline J}|x|)}.
-$
+$$
 
 Here the count uses positive differences $n^2-m^2$ with $m<n$. The theorem also gives the ordered law at every power $N^{-t}$ with $0<t<2$. It takes no external analytic input. For comparison see [Hille, Theorem 1.3](https://arxiv.org/pdf/2203.06266#page=4), which treats each fixed exponent below $(9-\sqrt{17})/4$. The expected count still grows throughout our range. We make no claim about a fixed multiple of $N^{-2}$.
 
@@ -67,3 +67,19 @@ $$
 $$
 
 Sum over the geometric widths with $1/p\le\gamma^{2j}/j^{2+2\sigma}$. [The result](../box-congruences-and-moments/lean/BeyondBox/MetricLaw/Series.lean) is summable in $j$. Taking $\sigma$ smaller than $\varepsilon/2$ absorbs fixed factors when passing to the final grid. The same interpolation as for the exceptional-set bound finishes the proof.
+
+## Exact dimension at each threshold
+
+Fix $0<t<2$. Put $\nu=1+2/t$ and $D=2/\nu$. For either the ordered law on all bounded intervals or its centered version, let $s_*$ be the supremum of the successful exponents in $(0,2)$ together with zero. [scale_spectrum](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Dimension.lean) gives
+
+$$
+\dim_{\rm H}\{\text{failure at }t\}
+=\dim_{\rm H}\{s_*=t\}=D.
+$$
+
+Both sets of coefficients with irrationality exponent $\nu$, success at **every** smaller positive exponent and failure at **every** larger exponent below two still have dimension $D$ when either outcome at $t$ is prescribed. In fact both statistics can be required to have the same outcome.
+
+* **Upper bounds.** [The rank argument](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Ranks.lean) places the level set inside the failure set for each $s$ strictly between $t$ and 2. Take $s$ down to $t$. No monotonicity of the pair law is necessary.
+* **Obstruction.** For a reduced approximant with error at most $c q^{-\nu}$, $c=(4\cdot 10^\nu)^{-1}$, take $N=\lfloor(10q)^{1/t}\rfloor$. [The annulus](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Annulus.lean) from $N^{-t}$ to $2N^{-t}$ is empty. Infinitely many such approximants contradict the two centered limits. This also [fixes the irrationality exponent](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Type.lean) once the subcritical limits hold.
+* **Lower bounds.** The sole external hypothesis here is [RationalTransfer](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Transfer.lean), a rational-grid consequence of [Beresnevich and Velani, Theorem 2](https://arxiv.org/pdf/math/0412141#page=7). For $0<D<1$ and integer $k\ge0$, take $f(r)=r^D/(-\log r)^k$ near zero. Both gauge monotonicities hold near zero. If $f(r_q)\ge b/q^2$ eventually for $b>0$ and $r_q\to0$, apply the theorem with $f/b$. Dirichlet approximation gives full measure for the enlarged balls about reduced fractions. Restricting to $|a|\le q^2$ retains all sufficiently good approximants at each real point. The original limsup has positive $f$-measure in $(0,1)$ after removal of the rationals. Changing a fixed gauge factor or replacing radii with diameters preserves positivity.
+* **Two outcomes.** [Lean verifies](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Precision.lean) the hypotheses with $r_q=c q^{-\nu}(\log q)^{k/D}$. For $k=0$ the obstruction forces failure and the losses below $t$ are null. For $k=6$ the losses at $t$ itself are null for this gauge. The [intersection argument](../box-congruences-and-moments/lean/BeyondBox/Obstruction/Transition.lean) uses countably many controls at rational exponents to recover all smaller real exponents.

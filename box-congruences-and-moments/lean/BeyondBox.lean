@@ -4,9 +4,9 @@ public import BeyondBox.BaseCase.Structured
 public import BeyondBox.Bilinear
 public import BeyondBox.Examples.Boundary
 public import BeyondBox.Mechanism.Exact
-public import BeyondBox.MetricLaw.Uniform
 public import BeyondBox.Mixed.Cartesian
 public import BeyondBox.Mixed.Circle
+public import BeyondBox.Obstruction.Dimension
 public import BeyondBox.Osculation.Conclusion
 public import BeyondBox.Osculation.Parameter
 public import BeyondBox.Size.Source

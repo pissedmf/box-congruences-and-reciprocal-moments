@@ -1,6 +1,6 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing, a rational product asymptotic, a continued-fraction criterion for quadratic pair correlation and a shrinking-window law. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing, a rational product asymptotic, a continued-fraction criterion for quadratic pair correlation, shrinking windows, higher correlations and the exact spectrum of power scales. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
 
@@ -35,7 +35,7 @@ The [shrinking-window guide](thin.md) follows the proof for arcs of length $c/(N
 
 ## Higher correlations
 
-The [higher-correlation guide](correlations.md) compares the formal counterexample with equation (1.5) of Rudnick, Sarnak and Zaharescu. It also explains why the same proof leaves the separate distributional question open. The offset construction has exact Hausdorff dimension $3/4$ for squares. The [variance guide](metric.md) gives the finite probability bounds for close pairs and a critical Hausdorff estimate and an almost sure limit down to logarithmic multiples of the inverse-square scale. [The simultaneous theorem](correlations.md#ordinary-pairs-on-the-same-set) adds the ordinary pair law for every admissible test to the counterexamples.
+The [higher-correlation guide](correlations.md) compares the formal counterexample with equation (1.5) of Rudnick, Sarnak and Zaharescu. It also explains why the same proof leaves the separate distributional question open. The offset construction has exact Hausdorff dimension $3/4$ for squares. The [variance guide](metric.md) derives the almost sure limit down to logarithmic multiples of the inverse-square scale. The [exact dimension theorem](metric.md#exact-dimension-at-each-threshold) uses one explicit mass transference input for its lower bounds. [The simultaneous theorem](correlations.md#ordinary-pairs-on-the-same-set) adds the ordinary pair law for every admissible test to the counterexamples.
 
 ## Reproduce
 

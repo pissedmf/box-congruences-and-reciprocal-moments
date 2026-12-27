@@ -6,7 +6,7 @@ Aditya Bhattad supplied the manuscripts and directed the project. He credits **6
 
 ## 26 December 2026 · Almost sure limits near the inverse-square scale
 
-[The uniform metric theorem](beyond-box-congruences/metric.md#almost-every-coefficient) reaches intervals of length $(\log N)^{2+\varepsilon}/N^2$ and all larger widths up to the stated fixed cutoff. In the ordered statistic it covers the entire range $0<t<2$ simultaneously. The proof cuts off repeated approximations and uses a harmonic estimate for equal products. It gives the critical exceptional dimension upper bound $2t/(2+t)$.
+[The uniform metric theorem](beyond-box-congruences/metric.md#almost-every-coefficient) reaches intervals of length $(\log N)^{2+\varepsilon}/N^2$ and all larger widths up to the stated fixed cutoff. In the ordered statistic it covers the entire range $0<t<2$ simultaneously. The proof cuts off repeated approximations and uses a harmonic estimate for equal products. The [exact dimension theorem](beyond-box-congruences/metric.md#exact-dimension-at-each-threshold) gives $2t/(2+t)$ for the failures and for each threshold level. The upper bounds are unconditional. The lower bounds use the mass transference principle of Beresnevich and Velani through an explicit rational-grid consequence. We obtain this same dimension for either choice of behavior at the threshold, simultaneously for the centered and ordered laws.
 
 [The exact square-congruence mechanism](beyond-box-congruences/correlations.md#the-exact-congruence-mechanism) also has dimension $3/4$ with or without the arithmetic and pair requirements. Splitting the modulus over a difference and a sum gives a shorter proof using the Box divisor estimate.
 
