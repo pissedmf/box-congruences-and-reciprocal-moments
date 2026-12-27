@@ -1,0 +1,263 @@
+\subsection{Path-free comparison and exceptional tuples}
+
+Write $d=(d_1,\dots,d_t)$ with $t,d_j>0$, and put
+\[
+ P_d(x)=\sum_j(d_jx-1)_+,\qquad Q_d(N,p)=\prod_j\max\{1,N^{d_j}/p\}.
+\]
+Call a common zero of $G_1,\ldots,G_t$ regular at level $a$ if every
+polynomial map of degree at most $a$ through it, over the algebraic
+closure and contained in the zero set, is constant. This condition
+also makes sense at singular points.
+
+\begin{proposition}
+Fix $n\ge1$, $d$, a doubling bound and $\eps>0$. Assume the proper
+progression and sparse comparison inputs and the geometric data
+described below, with truncated Vojta for the indicated fixed pairs.
+There exist $a,D$ such that, for every prime $p$, every $1\le N\le p$,
+every product of $n$ sets in $\F_p$ of sizes at most $N$ satisfying
+the doubling bound and every system $\deg G_j\le d_j$, the number of
+common zeros regular at level $a$ in the product is at most
+$D N^\eps Q_d(N,p)$.
+\end{proposition}
+
+\begin{proof}
+An empty factor is immediate. For $N^{\max d_j}\le p$, every monomial
+in the simplex of degree $\max d_j$ fits the scalar box. Apply the
+sparse grid comparison with exponent $\eps/n$. The volume is at most
+$N^n$. This gives the desired estimate with $Q_d=1$, and is sufficient
+for the specialization to exact equations. See
+\leanref{BeyondBox/MomentGeometry/Small}{31}{BeyondBox.MomentGeometry.Arithmetic.small_case} and
+\leanref{BeyondBox/MomentGeometry/Models}{49}{BeyondBox.MomentGeometry.SmallModels.input}.
+
+Suppose the remaining range fails. At level $m$ take a counterexample
+with $D=(m+1)^n$. The trivial bound $p^n$ gives $p>m$.
+Writing $x=\log_pN$, the loss is exactly
+$p^{x\eps+P_d(x)}$. Pass to a subsequence with
+$x\to\alpha\in[1/\max d_j,1]$. Fix $\beta$ strictly between
+$P_d(\alpha)$ and $P_d(\alpha)+\alpha\eps$. There are eventually at
+least $p^\beta$ sites. Choose rational $\theta,v,r$ and an integral
+path level $L>3$ so that
+\[
+ \theta>\alpha,\quad 0<v\le1,\quad N\le p^v,\quad
+ r\ge 2/3,\quad r\theta>1,\quad rv<1,\qquad
+ h:=P_d(\theta)+3n/L<\sigma<\beta .
+\]
+Indeed one can first take $\theta$ close to $\alpha$, then choose
+$v$ between $\alpha$ and $\min(1,\theta)$ if $\alpha<1$, and $v=1$
+otherwise. The interval for $r$ is nonempty. The level $L$ is fixed
+before returning to the sequence. These choices are formalized in
+\leanref{BeyondBox/MomentGeometry/Escaping}{88}{BeyondBox.MomentGeometry.Arithmetic.escape} and
+\leanref{BeyondBox/MomentGeometry/Escaping}{185}{BeyondBox.MomentGeometry.Arithmetic.choose_rates}.
+
+Use the proper progression enclosure of Green and Ruzsa,
+\emph{Freiman's theorem in an arbitrary abelian group}, Theorem 1.1
+(\url{https://arxiv.org/pdf/math/0505198}).
+In the prime cyclic group the whole-group case uses one digit of
+length $p$. Unit lengths pad the ranks. Properness bounds each
+digit by $p-1$. Use positive representatives of the projection
+coefficients and the row lifts described in the moment argument.
+Extra constant rows leave $P_d$ unchanged. The scalar determinant
+bound from the sparse comparison applies because each progression
+has size $O(p^v)$ and is proper.
+
+Fix a common integral path witness from the finite list. On the
+resulting family apply the prime-support descent starting at an
+exponent $\alpha'\in(\sigma,\beta)$. For $b$ digit coordinates,
+decrease by $(\alpha'-\sigma)/(b+1)$ each time a strictly larger prime
+ideal of relations is imposed. The height bound stops the descent.
+This gives a stable support of size exceeding every fixed multiple
+of $p^{\tau+\gamma}$ on the chosen ultrafilter, with $\tau\ge\sigma$
+and $\gamma>0$. Every subfamily exceeding every fixed multiple of
+$p^\tau$ there has the same relations. See
+\leanref{BeyondBox/MomentGeometry/Series}{70}{BeyondBox.MomentGeometry.Arithmetic.Series.choose_support}.
+
+\paragraph{Choosing a single auxiliary congruence.}
+Here are the chart assumptions in
+\leanref{BeyondBox/MomentGeometry/Assembly}{57}{BeyondBox.MomentGeometry.Arithmetic.Model.Charts} and
+\leanref{BeyondBox/MomentGeometry/Trial}{127}{BeyondBox.MomentGeometry.Selection.Prepared}. Fix $B\ge1$ with
+$B>\sigma$ and a parameter height constant $C_1$ before the number
+$R$ of copies. For any required open, chart tests of polynomial height
+are nonzero on at least half the support. A prime
+$p^B<\ell\ll p^B$ preserves a further half by the sparse prime
+selection lemma. Set $U=\lfloor\ell p^{-\sigma}\rfloor$ and
+$\pi=U/\ell\ge p^{-\sigma}/2$. On these sites the data give integral
+evaluation columns $v_x$ with Gram determinant at most $p^D$.
+Any subset on which the evaluations lose rank has size $O(p^\tau)$.
+The auxiliary columns $c(u)$ vanish off $1\le u\le U$ and satisfy
+$\mathbb E_u c(u)c(u)^t=\pi I$, with squared entries bounded by $M$.
+If $s$ is the dimension of the tensor of the two systems,
+$s^2 M=O(1)$. A polynomial specifying the desired open has a
+nonzero evaluation before selection. Separately in each site and
+auxiliary integer it expands in the indicated tensor basis, and
+separately in each form coefficient it has degree less than $p$.
+Successful integral tuples must lift to the desired open.
+
+Choose $\tau<q<q'<\tau+\gamma$, set $\eta=p^{-q}$ and
+$J=\lceil p^{q'}\rceil$. After at most $J$ deletions independence
+persists. Normalize the evaluation columns to $b_x$ with
+$\sum_x b_x b_x^t=I$, by taking an orthonormal basis of the span.
+Deleting $x$ multiplies the original Gram determinant by
+$1-\|b_x\|^2$. Delete a site whenever any squared entry exceeds
+$\eta$, renormalizing each time. The determinant remains a positive
+integer, and $(1-\eta)^Jp^D<1$, so the procedure stops before $J$
+deletions. This is \leanref{BeyondBox/MomentGeometry/Pruning}{82}{BeyondBox.MomentGeometry.Selection.prune}.
+
+For a uniform random affine form $a$ modulo $\ell$, distinct remaining
+sites have pairwise independent uniform images, since the digits are
+separated modulo $\ell$. Write $G$ for the Gram matrix of
+$b_x\otimes c(a(x))$. Each entry of $G-\pi I$ is a sum of centered
+terms. Its mean square is at most $\eta M\pi$ by pairwise independence,
+$\sum_x(b_{xi}b_{xj})^2\le\eta$ and
+$\mathbb E(c_i c_j)^2\le M\pi$. Consequently
+\[
+ \mathbb E\|G-\pi I\|_{\mathrm F}^2\le s^2\eta M\pi<\pi^2 .
+\]
+For one form the sampled evaluations are injective on the tensor
+space by Cauchy--Schwarz. Apply this in each of the $R$ places and
+use univariate interpolation on the $p$ lifts of each coefficient.
+Vanishing on all selected tuples would give identical vanishing
+before selection. This proves existence of an allowed tuple with
+$1\le u_i\le U$, $a(x_i)\equiv u_i\bmod\ell$ and form coefficients
+in $[0,p\ell)$. See \leanref{BeyondBox/MomentGeometry/Trial}{78}{BeyondBox.MomentGeometry.Selection.Trial.choose}
+and \leanref{BeyondBox/MomentGeometry/Records}{136}{BeyondBox.MomentGeometry.Selection.OpenData.hit}.
+
+\paragraph{The height inequality.}
+For the original model use the class
+$H=K_Y+D_Y+2B_0+(1+Rh)F$. The geometric height hypotheses are
+\leanref{BeyondBox/MomentGeometry/Graph}{34}{BeyondBox.MomentGeometry.Arithmetic.Evaluation}. They include the
+graph blowup formula with discrepancy $R-1$, exceptional height at
+least $\log\ell-O(1)$ from the congruence, bounded truncated count,
+ample height $O(\log p)$, and upper bounds $C_1\log p+O(1)$ and
+$\log p+O(1)$ for $B_0$ and $F$. Truncation on the allowed fixed pair
+costs at most $\log p+O(1)$ by taking its rational error small enough.
+The integers and form coefficients cost at most
+$R(\log\ell-\sigma\log p)+(b+1)(\log p+\log\ell)$.
+Combining gives
+\[
+ h_H\le[-R(\sigma-h)+B+(b+1)(B+1)+2C_1+2]\log p+O(1).
+\]
+Choose $R\ge3$ so the bracket is at most $-1$. This proves
+\leanref{BeyondBox/MomentGeometry/Graph}{103}{BeyondBox.MomentGeometry.Arithmetic.Heights.negative}.
+
+\paragraph{The unequal contact orders.}
+Use the marked deformation, reduction and restriction data of the
+sparse comparison with the given supports and corrected class $H$.
+More precisely, \leanref{BeyondBox/MomentGeometry/Surface}{25}{BeyondBox.MomentGeometry.Arithmetic.ComparisonClass}
+and \leanref{BeyondBox/MomentGeometry/Dimension}{132}{BeyondBox.MomentGeometry.Contact.Spread} specify the bundle
+and curve realizations, the slope steps and marked families with the
+tangent and equation counts. At a place of contact $m$ and common
+pole allowance $a_0$, add
+$e_j=\lceil m(d_j\theta-1)_+\rceil$ coefficients of
+$G_j(x+y)-G_j(x)$ starting at order $m$ after accounting for the
+common pole clearing. Taking differences retains the base point.
+Together with the moving zeros from the clustered interpolation
+argument the expense is at most $hm+O(1)$ per place.
+
+If the dimension exceeds the resulting number of equations, the
+normalization argument produces a moving direction. Normalize its
+largest pole to order one. The marked sections detect a nonzero
+coefficient of order at most $vm$ before the pole shift. At slope
+$r/m$ the peak has size $g\ge1-rv>0$, and each row enjoys the margin
+\[
+ -d_j+(m+e_j)r/m\ge r-1/\theta>0 .
+\]
+For the witness exponent $C$ and support degree $\Delta$, choose
+$N_0\ge2$ so that
+$(C+\Delta+1)r/N_0<\min(r-1/\theta,(1-rv)/L)$.
+The active place has $m>N_0a_0$. The bound $r\ge2/3$ and
+$2a_0<m$ exclude terms above degree $2m$ in the leading polynomial.
+The clustered jet estimate gives a zero of multiplicity at most $L$.
+The second substitution at that zero leaves precision greater than
+$Ca_0r/m$, contradicting the surviving path witness.
+This proves the dimension bound
+\leanref{BeyondBox/MomentGeometry/Interpolation}{42}{BeyondBox.MomentGeometry.Contact.height}.
+
+The marked tangent and equation estimates now give the corrected
+curve inequality up to a fixed error. At sufficiently large reduction
+characteristic the iterated slope cost divided by the Frobenius power
+is at most the initial cost plus any prescribed positive error.
+Letting the power grow removes the fixed error
+(\leanref{BeyondBox/MomentGeometry/Dimension}{139}{BeyondBox.MomentGeometry.Contact.Spread.curve}). Polarization
+therefore gives a nonnegative normalized value on $H$ for the height
+functional satisfying the determinant tests. The required height
+rules, symmetry and frame realizations are part of the model data.
+Selection makes the generic filter nontrivial, so the negative height
+bound contradicts this value. This proves the conditional comparison
+in \leanref{BeyondBox/MomentGeometry/Large}{71}{BeyondBox.MomentGeometry.Arithmetic.proposition_two}.
+The construction of the chart and geometric model data themselves
+remains external.
+\end{proof}
+
+\paragraph{Excluding paths at the critical number of coordinates.}
+Let $K=\sum_j k_j$ for distinct positive $k_j$, and
+$H=\prod_j F_{K,j}$, where $F_{K,j}=\sum_{i=1}^K x_i^{k_j}$.
+The geometric premise
+\leanref{BeyondBox/MomentGeometry/Charts}{43}{BeyondBox.MomentGeometry.GenericInput} supplies a logarithmic
+chart for $dx_1\wedge\cdots\wedge dx_K/H$ at infinity along a
+polynomial arc meeting $H\ne0$. The next subsection derives it from
+jet-flatness for power sums, a general jet criterion and the local
+description of a resolution. Here is why the latter description is
+appropriate. Homogeneity gives the dehomogenized pair on
+each chart by splitting off the invertible scaling variable. At
+infinity add the transverse coordinate divisor. Since $\deg H=K$
+the displayed form has just the additional simple boundary pole.
+On a log resolution choose local parameters at the centre of the
+arc over infinity, translating ordinary parameters to units.
+The resulting logarithmic expression has a coefficient $A/B$
+regular there, hence $\deg A\le\deg B$.
+
+\begin{lemma}
+Under this chart premise, at any fixed path level and all sufficiently
+large primes the full path locus is contained in a nonzero hypersurface
+of uniformly bounded degree. Together with the regular comparison this
+gives both counts of \leanref{BeyondBox/MomentGeometry/Counts}{23}{BeyondBox.MomentGeometry.Counts}.
+\end{lemma}
+\begin{proof}
+Write $f$ for the arc and $u_i/v_i$ for its resolution coordinates.
+For any list of derivations $\delta_j$ the cleared chart identity is
+\[
+ B\prod_i(u_iv_i)\det(\delta_j f_i)
+ =A H(f)\det(v_i\delta_j u_i-u_i\delta_j v_i).
+\]
+Suppose the initial coordinates are algebraically independent in
+characteristic zero and all power sums are constant along the arc.
+They are nonzero by independence. Derivations dual to the initial
+coordinates give a Jacobian equal to the identity at zero. If the
+arc moves, its derivative vector is nonzero, so replacing some
+column by this vector leaves the determinant nonzero. In the new
+column on the right every nonzero entry has degree strictly below
+$\deg u_i+\deg v_i$. In every other column the same inequality holds
+weakly. The determinant identity is impossible by degree. See
+\leanref{BeyondBox/MomentGeometry/Pole}{94}{BeyondBox.MomentGeometry.LogChart.vanish} and
+\leanref{BeyondBox/MomentGeometry/Obstruction}{34}{BeyondBox.MomentGeometry.generic}.
+
+If uniformity failed, the product-of-fields construction of
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/Generic}{\src{BeyondBox.Generic}} would give an independent point in
+characteristic zero. The bounded-degree paths assemble coefficient
+by coefficient. The positive-degree coefficients generate the unit
+ideal in the product since at each point one is nonzero and the
+list is finite. Hence motion survives passage to the field quotient,
+a contradiction. This proves \leanref{BeyondBox/MomentGeometry/Transfer}{77}{BeyondBox.MomentGeometry.hypersurface}.
+
+Choose the path cutoff uniformly over the finitely many nonempty
+coordinate sets. Start with the full test of degree at most $b$ over
+the algebraic closure. Descending to $I$, for each $j\notin I$
+specialize coordinate $j$ of the parent test on $I\cup\{j\}$ at a
+constant leaving it nonzero. Multiply these specializations.
+The new test is nonzero, has degree at most $b(K+1)^{|I^c|}$ and
+excludes paths because a path can be padded by a constant coordinate.
+The empty test is a nonzero constant.
+
+Choose a passing set $I$ of maximum cardinality for each tuple.
+For fixed retained coordinates the parent test in each omitted
+variable is nonzero by construction, and must vanish at the omitted
+coordinate. Root counting gives at most $(b(K+1)^K+1)^K$ completions.
+Conversely, fixing the omitted coordinates and the full sum specifies
+the retained power sums by subtraction. The retained tuple passes
+the regularity test, so there are at most $D N^\eps Q_k(N,p)$ choices.
+For empty $I$ there is at most one choice. At bounded primes use the
+full set of coordinates and enlarge $D$ by a bounded factor.
+These are \leanref{BeyondBox/MomentGeometry/Hierarchy}{106}{BeyondBox.MomentGeometry.tests},
+\leanref{BeyondBox/MomentGeometry/Completions}{95}{BeyondBox.MomentGeometry.completion_bound} and
+\leanref{BeyondBox/MomentGeometry/Partition}{80}{BeyondBox.MomentGeometry.counts}.
+\end{proof}

@@ -1,0 +1,122 @@
+\subsection*{Visible solutions and the first projected box}
+
+\begin{proposition}
+Let $q\ge2$, let $a$ be a unit modulo $q$, and let $I,J\subset[1,q]$
+be intervals of $X,Y$ consecutive integers with $XY\ge q^{3/2}$.
+Assume the monic product bound of BC, Corollary 1.2, for degrees
+$(2,1,1)$ and the completed modular hyperbola estimate.
+The number of solutions of $xy\equiv a\bmod q$ in $I\times J$ with
+$\gcd(x,y)=1$ is
+\[
+ \frac{6XY}{\pi^2 q}
+ \prod_{\ell\mid q,\ \ell\ {\rm prime}}(1+1/\ell)^{-1}
+ +O_\eps\bigl(\sqrt{XY}\,q^{-1/4+\eps}\bigr).
+\]
+\leanref{BeyondBox/ProjectedBoxes/Visible}{75}{BeyondBox.ProjectedBoxes.visible_asymptotic}
+\end{proposition}
+
+\begin{proof}
+For $d\ge1$ let $f(d)$ count the pairs $(u,v)$ with
+$du\in I$, $dv\in J$ and $d^2uv\equiv a\bmod q$. The desired count is
+$\sum_{d\le q}\mu(d) f(d)$ by summing over the divisors of the gcd.
+Nonunits $d$ give zero. Write $W=XY$, $B=\varphi(q)W/q^2$,
+$T=\sqrt W\,q^{-3/4}$, $t=\lfloor T\rfloor$ and $r=\lceil\sqrt q\rceil$.
+We have $1\le t\le r\le q$, $t\ge T/2$ and $r\le2\sqrt q$.
+
+For $d\le t$ coprime to $q$, use the completed estimate with target
+$a/d^2$ on the two quotient intervals. We use formula (10) after
+Theorem 13 of I.~E. Shparlinski, \emph{Modular Hyperbolas},
+\url{https://arxiv.org/abs/1103.2879}. The lengths differ from $X/d,Y/d$
+by at most one, so the product error is at most $2q$ and the main-term
+error at most two. The total completion error is
+$O_\delta(t q^{1/2+\delta})$. Extending the main sum to infinity costs
+at most $B/t$ by comparison with the telescoping sum of $1/(d(d-1))$.
+The principal Dirichlet character modulo $q$ gives
+\[
+ \sum_{(d,q)=1}\frac{\mu(d)}{d^2}
+ =\left(\frac{\pi^2}{6}
+   \prod_{\ell\mid q,\ \ell\ {\rm prime}}(1-\ell^{-2})\right)^{-1}.
+\]
+Multiplying by $B$ gives the asserted main term.
+\leanref{BeyondBox/ProjectedBoxes/Euler}{75}{BeyondBox.ProjectedBoxes.density}
+
+For $t<d\le r$ apply the monic product bound with the divisor coordinate
+fixed, using length one. The two remaining lengths have product at most
+$W/d^2+2q$. Thus the middle sum is
+$O_\delta(q^{3\delta}(r+W/(qt)))$. Here the ordinary volume in the
+subpower factor is at most $q^3$.
+
+For the large divisors use overlapping intervals instead of a dyadic
+partition. At each endpoint $r\le n\le2q$ retain $r<d\le q$ with
+$d\le n\le d+\lfloor d/(2r)\rfloor$. All retained $d$ lie in an
+interval ending at $n$ of length $D=1+\lfloor n/(2r)\rfloor$.
+Both other coordinates are at most $U=\lfloor2q/n\rfloor$, since $2d\ge n$.
+From $Dr\le2n$ and $Un\le2q$ we get $D^2U^2\le16q$.
+The product bound therefore gives $O_\delta(q^{3\delta})$ for each
+endpoint. Each $d$ occurs for more than $d/(2r)$ endpoints $n\le2d$,
+hence receives total weight at least one when endpoint $n$ has
+weight $4r/n$. Summing yields $O_\delta(rq^{4\delta})$.
+Now $W/(qt)\le2T\sqrt q$ and $T\ge1$. Taking $\delta=\eps/4$ gives
+the claimed error. The Lean argument uses BC's
+\leanref{BoxMoments/Counting/Products}{107}{BoxMoments.products_of_leading} and
+\leanref{BoxMoments/Counting/Endpoint}{128}{BoxMoments.Leading.tiled_endpoint} to supply the product input
+from the strict-range hypothesis for these degrees.
+\end{proof}
+
+\begin{remark}
+Unrestricted shifts change the problem. Keep a modulus $M$ divisible by
+$q$ and by all primes already assigned to offset pairs. For the next
+pair $(i,j)$ choose a prime $\ell>M+i+j$. Apply the Chinese remainder
+theorem separately to each shift, preserving both modulo $M$ and
+requiring residues $-i,-j$ modulo $\ell$. Replace $M$ by $M\ell$.
+Starting at zero shifts and $M=q$ preserves every modular product and
+makes every final pair nonprimitive.
+\leanref{BeyondBox/ProjectedBoxes/Shift}{55}{BeyondBox.ProjectedBoxes.shift_obstruction}
+\end{remark}
+
+\begin{lemma}
+On $(ax+by+c)(z+d)=\lambda$ over a field with $ab\lambda\ne0$, the
+line $(x+bT,y-aT,z)$ leaves both measured factors constant. If a
+second equation of degree at most $D$ is independent of the surface,
+the projection of the common solutions to $(x,z)$ satisfies a nonzero
+polynomial of degree at most $3D$.
+\leanref{BeyondBox/ProjectedBoxes/Curve}{91}{BeyondBox.ProjectedBoxes.reduce_to_curve}
+\end{lemma}
+
+\begin{proof}
+The line identity follows by cancellation of $abT$. Write the surface
+as $uY-v$ over the polynomial ring in $(x,z)$, where $u=b(z+d)$
+and $v=\lambda-(ax+c)(z+d)$. These generate the unit ideal because
+$\lambda$ is a unit. For the second polynomial $P=\sum_{i=0}^m P_iY^i$
+take $Q=\sum_i P_i u^{m-i}v^i$. Its degree is at most $D+2m$, and
+it vanishes at every projected solution. If $Q=0$ then $uY-v$
+divides $u^mP$ by the factor theorem applied before replacing the
+variable by $uY$. Coprimality with $u$ forces $uY-v$ to divide $P$.
+On a proper box $z$ already determines both digits since $z+d\ne0$.
+\end{proof}
+
+\begin{lemma}
+Write $X=Y=\lfloor p^{1/4}\rfloor$, $Z=\lfloor p^{1/2}\rfloor$.
+For $0<\xi<1/8$ the widths
+$w=\lfloor p^{1/4-\xi}\rfloor$ and $w'=\lfloor p^{1/2-2\xi}\rfloor$
+give a cover by at most $27p^{4\xi}$ boxes of sides $w,w,w'$.
+For an injective first measurement on the original two-digit box and
+any nonzero integral direction $(u,v)$ let
+$g=\max(|u|/w,|v|/w)$. Then
+\[
+ -\log g -(1/2-\xi)\log p\,{\bf 1}_{au+bv\ne0\bmod p}\le0.
+\]
+\leanref{BeyondBox/ProjectedBoxes/Degrees}{71}{BeyondBox.ProjectedBoxes.direction_bound}
+\end{lemma}
+
+\begin{proof}
+The original volume is at most $p$. The floor of a real number at
+least one is at least half that number. Hence shortening one exponent
+by $\eta$ needs at most $\lceil 2p^\eta\rceil\le3p^\eta$ pieces.
+Multiply for $\eta=\xi,\xi,2\xi$. If the residue vanishes, $g<1$
+would give two distinct digit pairs in the short box with equal
+images by taking coordinatewise positive and negative parts.
+Thus $g\ge1$. Otherwise $g\ge 1/w^2$, whereas
+$\log(w^2),\log w'\le(1/2-2\xi)\log p$. This also gives the strict
+two-dimensional determinant inequality.
+\end{proof}

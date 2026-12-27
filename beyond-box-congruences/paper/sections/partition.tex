@@ -1,0 +1,115 @@
+\section{A partition by counting sums of two flats}\label{sec:partition}
+We give an alternative proof of the cutting step of \src{Sparse_Varieties},
+Lemma~6. It also works in a finite abelian group. The argument uses a sum
+of two subsets of the digit box. The number of ways to write a given sum
+detects the intersection of their directions.
+
+Let $B=\prod_{i=1}^n[0,H_i)\cap\Z^n$ with positive integral widths.
+Let $a:\Z^n\to W$ be a homomorphism to a finite abelian group. Assume
+that every strict chain of subgroups of $a(\Z^n)$ has at most $m$ strict
+inclusions. For $t\ge0$ put
+\[
+ d_B(T)=\max_{b\in W}\frac{\#\{x\in B:a(x)\in b+T\}}{|T|^t},
+ \qquad P(B)=\max_{T\le W} d_B(T).
+\]
+An arbitrary affine offset is allowed because the maximum absorbs it.
+One has $P(B)\ge1$ by using the zero subgroup. We may replace $W$ by the
+image of $a$. Indeed, a coset which meets the image cuts it in a coset
+of the intersection subgroup, whose denominator is no larger.
+
+\begin{theorem}[A finite partition theorem]\label{thm:partition}
+For some $C,r$ depending only on $n,m$, the box $B$ has a partition into
+at most
+\[
+                3^n P(B)\big(1+\log P(B)\big)^r
+\]
+translated boxes, each with flat count at most $C$. The partition is
+obtained by one rectangular mesh, truncated at the boundary. In
+$W=\F_p^s$ one may take $m=n$, independently of $s$ and $p$.
+\end{theorem}
+
+\begin{proof}
+In the prime-field case $a$ factors through reduction of the $n$ digits
+modulo $p$, so its image has dimension at most $n$. In general let
+$r(T)$ be the maximum length of a chain ending at $T$, counting strict
+inclusions. Write $D=2^n$ and $P=P(B)$.
+
+\capline{An intersection estimate}
+Choose maximizing preimages $X,Y\subseteq B$ for $G,T$ respectively.
+Their sums lie in a single coset of $G+T$ after applying $a$, and in
+a box of doubled widths before applying it. Cover that larger box by
+$D$ translates of $B$. For each sum fix a representation $x_0+y_0$.
+Every other representation $x+y$ has
+$a(x-x_0)=a(y_0-y)\in G\cap T$, and $x$ determines $y$.
+Consequently
+\[
+ |X|\,|Y|\le DP\,|G+T|^t\,d_B(G\cap T)|G\cap T|^t .
+\]
+The addition map $G\times T\to G+T$ has kernel isomorphic to $G\cap T$.
+Division yields
+\begin{equation}\label{eq:flat-intersection}
+                 d_B(G)d_B(T)\le DP\,d_B(G\cap T).
+\end{equation}
+
+\capline{A direction common to every large fibre}
+Fix an integer $k\ge1$. Choose $G$ maximizing
+$d_B(G)/(Dk)^{r(G)}$. Then $P\le d_B(G)(Dk)^m$, and
+$Dk\,d_B(R)\le d_B(G)$ for $R<G$.
+By \eqref{eq:flat-intersection}, if $d_B(T)>P/k$, we must have
+$G\subseteq T$.
+
+Suppose $k^n(Dk)^m<P$. A maximizing preimage for $G$ has more than
+$k^n$ points since $|G|^t\ge1$. Two of them agree on every integer
+$\lfloor k x_i/H_i\rfloor$. Their nonzero difference $v$ has $a(v)\in G$
+and $k|v_i|<H_i$ for all $i$. Take the largest positive integral multiple
+$w$ of $v$ retaining these strict inequalities. Doubling $w$ now fails
+one inequality. Thus for some $j$,
+\[
+                       k|w_j|<H_j\le2k|w_j|.
+\]
+Let $B'$ have the same widths except that its $j$th width is $|w_j|$.
+At most $2k$ translates cover $B$.
+
+For $T$ containing $G$, shift a maximizing preimage in $B'$ by the
+vectors $0,w,\ldots,(k-1)w$. The $j$th intervals are disjoint. Adding
+the same offset $\big(\max(0,-kw_i)\big)_i$ puts all points into the
+doubled box, with all outputs in one coset of $T$. Hence
+$k\,d_{B'}(T)\le DP$. If $T$ does not contain $G$, already
+$d_{B'}(T)\le d_B(T)\le P/k$. We have proved
+\[
+                             kP(B')\le DP .
+\]
+
+\capline{The total cost}
+Set $d=4(n+m+1)$, $C=\max(2D,\exp(1))^d$ and $q=d/(d+1)$.
+Take an integer $r\ge0$ with $2Dq^r\le1$. While $P>C$, let
+$x=P^{1/d}$ and $k=\lceil x^2\rceil$. Both $k$ and $Dk$ are at
+most $x^3$, so $k^n(Dk)^m<P$. Writing $Q=P(B')$, we have
+$xQ\le P$. Since $\log x\ge1$ and $\log P=d\log x$,
+\[
+  1+\log Q\le q(1+\log P),\qquad
+  2kQ(1+\log Q)^r\le P(1+\log P)^r .
+\]
+One width decreases strictly. Induction on the number of points gives
+a cover by at most $P(1+\log P)^r$ translates of a single terminal box
+with widths $h_i\le H_i$. A disjoint mesh of these widths uses at most
+$\prod_i\lceil H_i/h_i\rceil\le 3^n |B|/\prod_i h_i$ pieces. The volume
+ratio is at most the size of the cover. Restricting to edge pieces can
+only decrease the flat counts. This proves the assertion.
+\end{proof}
+
+\begin{corollary}[Determinant form]\label{cor:det-partition}
+For a prime field and $0\le t\le1$, let $L\ge0$ bound every $D_t(U)$
+in the original box. There is a partition into
+$O_n(e^L(1+L)^{O_n(1)})$ translated boxes on each of which every
+determinant degree is bounded above by a constant depending only on $n$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{pr:converse} bounds the initial flat count by $O_n(e^L)$.
+Apply Theorem~\ref{thm:partition}, then Lemma~\ref{pr:flat} on each piece.
+\end{proof}
+
+This proof was developed in the course of the Lean formalization.
+The conclusion in the determinant form was already in the source draft.
+The finite argument applies to all $t\ge0$. Only the passage back from
+determinants to flat counts uses $t\le1$.

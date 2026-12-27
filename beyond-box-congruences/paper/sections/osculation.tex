@@ -1,0 +1,65 @@
+\subsection{A finite test and a uniform bound on its exceptions}
+\label{sp:excess}
+
+Here are details of the finite test in \src{Projected_Curves},
+Section~2. For given caps $e_1,e_2$ let $h=e_1+e_2$. Treat all
+coefficients of $G$ and both starting coordinates as independent
+parameters over $\Z$. Introduce the positive coefficients of the
+two components through degree $h$ and give a coefficient of index $i$
+weight $i$. Set entries above the individual caps to zero, and impose
+the vanishing of coefficients $0,\ldots,h$ of the composition.
+These conditions are stable under the action of scaling the path
+variable. Require at least one positive coefficient to be nonzero.
+
+On each chart set one such coefficient equal to one. Contract its
+ideal to the parameter ring and intersect the finitely many contracted
+ideals. Any finite generating set gives the required test polynomials.
+Indeed any solution over an algebraically closed field can be scaled
+onto one of the charts. Conversely a prime containing the intersection
+contains one of the contracted ideals, since the intersection is
+finite. There is a geometric point of that chart whose base kernel
+is contained in the given prime. To specialize, factor the base through
+a valuation subring of the generic field with the prescribed special
+kernel. Scale the positive coefficients so that all are integral
+and one is a unit. This is possible by extracting roots of the
+appropriate weights and dividing by one of largest absolute value.
+Reducing preserves the equations. The two fields with the same
+kernel contain the fraction field of the base quotient. A point
+over the residue extension descends to the desired algebraically
+closed field by specialization of a finitely generated algebra over
+that fraction field. This proves closedness, including change of
+characteristic. The argument is in \texttt{Cone.finite\_test}
+and \texttt{Osculation.criterion}.
+
+For the size assertion we may discard the singular locus, bounded
+by B\'ezout for an integral plane curve of bounded degree in large
+characteristic. The following stronger statement about the smooth
+locus does not require irreducibility. For fixed caps and a degree
+bound on $G$, smooth starting points with
+\[
+       0\ne F=G(x(T),y(T))\equiv0\pmod{T^{h+1}}
+\]
+are bounded in number uniformly in characteristic zero and all
+sufficiently large characteristics. The coefficients of $G$ may vary.
+
+To see this, apply the quotient construction of Lemma~\ref{sp:jac}
+to one starting coordinate. If no uniform degree bound for a nonzero
+polynomial annihilating that coordinate exists, the quotient gives
+a characteristic-zero field with this coordinate transcendental over
+the ground field of coefficients. Assemble the bounded polynomials
+$x,y,G$ there. The identity through degree $h$ survives. Also $F$
+remains nonzero and some gradient entry at zero is nonzero, by
+the finite-coefficient argument of that lemma. Choose a coefficient
+derivation $D$ fixing the ground field and taking the chosen coordinate
+to one. The two derivative identities for $F'$ and $DF$ give
+\[
+           T^h\mid x'Dy-y'Dx
+\]
+by eliminating with the unit gradient entry. The determinant is zero
+since its degree when nonzero is at most $h-1$. Thus for the chosen
+component $u$ we have $F'Du=(DF)u'$. If $F$ has order $a$, the left
+side has order $a-1$ and the right side has order at least $a$.
+This contradiction gives the uniform bound for each coordinate
+and hence for the pair. A finite union handles a bounded range of caps.
+For a path-free curve equality $F=0$ is excluded for a nonconstant
+pair. See \texttt{Osculation.bound} and \texttt{Osculation.path\_free}.

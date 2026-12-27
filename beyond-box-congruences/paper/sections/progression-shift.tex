@@ -1,0 +1,76 @@
+\subsection{Power cancellation on proper progressions}
+
+\begin{theorem}
+Assume the multiplicative energy estimate for sets of doubling at most
+$4\cdot2^d$, with an arbitrarily small positive power loss.
+For every $\delta>0$ there is $\omega>0$ such that, for every proper
+progression $A\subseteq\F_p$ of rank $d$ and size $N\ge p^{1/4+\delta}$
+and every nonprincipal character $\chi$ modulo $p$,
+\[
+ \left|\sum_{a\in A}\chi(a)\right|\ll_{d,\delta}N p^{-\omega}.
+\]
+The complete character moment used below is an explicit external input.
+\end{theorem}
+
+\begin{proof}
+Write $A=b+P$ with $P$ the additive image of the integer digit box
+$\prod_i[0,H_i)$. Put $r=2d$, $\theta=\min(\delta,1/4)$ and
+$\eta=\theta/(2r+2)$. Choose a positive integer $k$ with
+$k\eta>1/2$, and take $\omega=\eta/(2k)$,
+$U=k+\lceil p^\eta\rceil$.
+Use the same digit map without the offset to form $B$ from the sides
+$\lceil H_i/U^2\rceil$. Properness gives $N\le |B|U^r$.
+For $t\in B$ and $1\le u\le U$, at most $H_i/U$ digits in
+coordinate $i$ can leave the original interval on adding the
+corresponding digit of $ut$. Hence a proportion at least
+$(1-1/U)^d\ge 1-d/U$ of the box survives. The original and translated
+character sums differ by at most $2dN/U$.
+
+We use a common container $S=P+\{0,b\}$ for $A$ and $B$.
+It has size at most $2N$ and doubling at most $4\cdot 2^d$, since
+$|P+P|\le 2^d|P|$. Write $M=N|B|$ and
+\[
+ f(x)=\left|\sum_{u=1}^U\chi(x+u)\right|,\qquad
+ w(x)=\#\{(t,a)\in B\times A:t\ne0,\ a/t=x\},\qquad
+ V=\sum_x w(x)f(x).
+\]
+Factoring $\chi(t)$ from the shifted sum for each nonzero denominator
+and treating $t=0$ trivially gives
+\[
+ |B|U\left|\sum_{a\in A}\chi(a)\right|\le V+NU+2dM.
+\]
+Swapping denominators sends each collision injectively to an energy
+quadruple $at'=a't$ in $S$, including collisions at $x=0$. Thus
+$\sum w^2\le E_\times(S)$. Jensen's inequality averaged over the $M$
+pairs, with value zero assigned to zero denominators, followed by
+Cauchy--Schwarz over $x$, gives
+\[
+ (V/M)^{2k}M^2
+ \le \left(\sum_x w(x)f(x)^k\right)^2
+ \le E_\times(S)\sum_x f(x)^{2k}.
+\]
+For this last moment we use E.~Trevi\~no,
+\emph{The Burgess inequality and the least $k$-th power non-residue},
+Theorem~A, \url{https://arxiv.org/abs/1412.3062}.
+Its restriction $k\le9U$ holds here. Since $U^k\ge\sqrt p$,
+the bound $O_k(pU^k+\sqrt p\,U^{2k})$ is $O_k(\sqrt p\,U^{2k})$.
+
+Finally $p^{1/2+2\theta}\le\min(N^2,p)$, so both terms in the
+energy bound give
+\[
+ E_\times(S)\ll_{d,\eta} p^\eta N^4 p^{-1/2-2\theta}.
+\]
+Consequently
+\[
+ \left(\frac{V}{MU}\right)^{2k}
+ \ll_{d,\eta,k}p^{\eta+2r\eta-2\theta}\le p^{-2k\omega}.
+\]
+Also $|B|^{-1}\le U^r/N\ll_{d,k}p^{-\omega}$ and
+$U^{-1}\le p^{-\omega}$. This covers the entire size range without
+cutting a large progression into smaller ones.
+\end{proof}
+
+The energy reduction is \leanref{BeyondBox/ProgressionShift/Burgess}{33}{BeyondBox.ProgressionShift.burgess}.
+Its specialization to the progression fibre hypotheses is
+\leanref{BeyondBox/ProgressionShift/Main}{22}{BeyondBox.ProgressionShift.quarter_threshold}. The published
+moment is isolated in \leanref{BeyondBox/ProgressionShift/Base}{37}{BeyondBox.ProgressionShift.CompleteMoment}.

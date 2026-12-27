@@ -1,0 +1,266 @@
+\section{One structured input and two consequences for curves}
+All Lean names below belong to
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/StructuredEnergy}{\src{BeyondBox.StructuredEnergy}} unless indicated otherwise.
+The hypothesis \leanref{BeyondBox/ExpansionReduction/Scale}{32}{ExpansionReduction.PlaneInput} is the proposed
+projected-curve estimate \eqref{sp:area}. We write it as (C).
+The mixed energy estimate remains an open input in general.
+
+\subsection{From mixed energy to expansion}
+
+Let $A,B\subset\F_p$ have size $N>0$ and assume $|A+A|\leq K N$.
+Write $D=(A-A)\setminus\{0\}$. The condition \leanref{BeyondBox/StructuredEnergy/Base}{72}{Mixed} means that
+\[
+ E_\times(D,W)\leq J N^\eps (N^2+N^4/p)
+ \qquad(0\notin W,\quad |W|\leq N).
+\]
+Here $E_\times(D,W)$ counts ordered collisions of the product map on
+$D\times W$. If $W=D^{-1}$ is admissible, the fibre at $1$ has at least
+$|D|$ elements, by the injection $u\mapsto(u,u^{-1})$ in
+\leanref{BeyondBox/StructuredEnergy/Ratio}{25}{ratio_inverse}. The energy measures the sum of squared multiplicities.
+
+\begin{proposition}
+Assume (C) and the displayed mixed estimate for $A$.
+If $F$ depends on $X$ and is outside $Q(X+R(Y))$, then
+\[
+ \sum_t r_F(t)^2\ll_{d,K,\eps,J} N^\eps(N^2+N^4/p),\qquad
+ |F(A,B)|\gg_{d,K,\eps,J} N^{-\eps}\min(N^2,p).
+\]
+Here $r_F$ counts preimages on $A\times B$ and $d$ bounds both variable degrees.
+\end{proposition}
+\begin{proof}
+For $p\leq d$ use the trivial $N^4$ bound for collisions.
+Otherwise let $e=\deg_X F>0$, $L=[X^e]F$ and $U=\{y\in B:L(y)\ne0\}$.
+At most $d$ rows are lost. A pair with a regular row contributes at most
+$eN$ and a pair of lost rows at most $N^2$. The total cost of all pairs
+involving lost rows is at most $(d^2+2de)N^2$.
+
+For $y,z\in U$, the separated-row calculation in
+\leanref{BeyondBox/ExpansionReduction/Cover}{110}{ExpansionReduction.good_cover} leaves at most $e$ lines
+$x'=\lambda x+b$ with $\lambda^e L(z)=L(y)$, at a cost of
+$O_d(1+M)$ points off them. Here $M$ bounds (C) on $A\times A$.
+For constant $L$, \leanref{BeyondBox/ExpansionReduction/Rows}{72}{ExpansionReduction.good_rare} bounds the number of
+row pairs admitting a line by $d^3N$ outside the exceptional form.
+The test excludes an identity over $\F_p$, so it applies in particular
+under the geometric exclusion in the statement. These bounds give
+\leanref{BeyondBox/StructuredEnergy/Rows}{92}{constant_rows}.
+
+For nonconstant $L$, subtract one hit of each line from the remaining hits.
+Each resulting pair $(u,v)$ lies in $D^2$ and satisfies
+$u^e L(y)=v^e L(z)$. Summing leaves at most $e$ times the collision count of
+$(u,y)\mapsto u^eL(y)$ on $D\times U$, plus $eN^2$ first hits
+(\leanref{BeyondBox/StructuredEnergy/Line}{23}{extra_line}, \leanref{BeyondBox/StructuredEnergy/Rows}{122}{variable_rows}).
+
+Here is a direct comparison with a single mixed energy.
+Choose $L(y)=b_y^e c_y$ with $b_y\ne0$ and a fixed representative $c_y$
+for each power coset. Each chosen root occurs at most $de$ times.
+Indeed, for a fixed $b$ count the pairs $(y,s)$ with $b_y=b$,
+$s\in\F_p^\times$, by the value $s^eL(y)$. For each value the coset is
+fixed, hence so is $L(y)$. There are at most $d$ choices of $y$ and $e$
+choices of $s$. Cancelling $p-1$ proves \leanref{BeyondBox/StructuredEnergy/RootChoice}{67}{chosen_fibre}.
+
+Set $W=\{b_y:y\in U\}$. Equal values $u^eL(y)$ force equal representatives
+and equal powers $(ub_y)^e$. Replacing $y$ by $b_y$ costs at most $(de)^2$
+in the collision count. Merging the product fibres under the power map
+costs at most $e$ by Cauchy--Schwarz on each fibre of that map. Thus
+\leanref{BeyondBox/StructuredEnergy/Mixed}{25}{aux_le_mixed} gives $(de)^2 e E_\times(D,W)$.
+Use (C) with exponent $\eps/2$ and the mixed estimate, and sum both cases.
+Finally Cauchy--Schwarz gives $N^4\leq |F(A,B)|\sum_t r_F(t)^2$.
+The combined statement is \leanref{BeyondBox/StructuredEnergy/One}{126}{one_structured}.
+\end{proof}
+
+\subsection{The balanced Gaussian progression}
+
+\begin{proposition}
+Suppose $\tau^2=-1$ in $\F_p$ and $H^4\leq p<(H+1)^4$, $H\geq1$.
+For $A=\{i+\tau j:1\leq i,j\leq H\}$ we have $N=|A|=H^2$ and
+$|A+A|\leq 4N$. The mixed estimate follows from finite-order Hecke GRH
+over $\Q(i)$ with the classical analytic inputs specified below.
+\end{proposition}
+\begin{proof}
+A difference $a+\tau b=0$ in the box forces $p\mid a^2+b^2$ and
+$0\leq a^2+b^2\leq 2(H-1)^2<p$. This proves injectivity.
+Every nonzero difference lifts to a Gaussian integer of norm at most $2H^2$.
+Write the lift as $i^j z$ with $0\leq j<4$ and
+$\Re z>0$, $\Im z\geq0$. These $z$ represent nonzero integral ideals
+without repetition because $\Z[i]$ is principal and its units are powers of $i$.
+
+Fix a smooth $0\leq V\leq1$ on the nonnegative axis equal to $1$ on $[0,2]$
+and supported on $[0,4]$. Give each rotated lift weight $V(|z|^2/H^2)$.
+All relevant generators have coordinates at most $2H$. Adding weights
+over each nonzero residue gives a majorant $f\geq 1_D$.
+Its principal coefficient is bounded by $24H^2$.
+For a multiplicative character $\chi$ extended by zero, the sum over the
+four rotations vanishes if $\chi(\tau)\ne1$. Otherwise it yields four
+times the sum over canonical generators, denoted by \leanref{BeyondBox/StructuredEnergy/Radial}{32}{idealSum}.
+
+When $\chi$ is nonprincipal and $\chi(\tau)=1$, reduction
+$\phi:i\mapsto\tau$ induces the nonprincipal ray character
+$\psi((z))=\chi(\phi(z))$. Indeed the unit ambiguity disappears,
+$\phi$ is onto, and the kernel is a prime of norm $p$. Since the
+ordinary ideal class group is trivial, the conductor is that prime.
+The Lean definition \leanref{BeyondBox/StructuredEnergy/Hecke}{32}{Continuation} specifies a holomorphic continuation
+on $\Re s>0$ by its Dirichlet series over those canonical generators.
+
+The external input \leanref{BeyondBox/StructuredEnergy/Hecke}{54}{MellinShift} is smooth Mellin inversion followed
+by the shift to the critical line. In the usual notation its kernel is
+\[
+ K_H(t)=(2\pi)^{-1}\widetilde V(1/2+it)H^{1+2it}.
+\]
+Start on $\Re s=2$, where absolute convergence permits termwise inversion.
+The nonprincipal $L$-function is entire and grows polynomially in fixed
+vertical strips. Repeated integration by parts gives rapid decay of
+$\widetilde V$ there, so the shift has no residue and
+$\int(2+|t|)^2|K_H(t)|\,dt\ll H$.
+For these analytic properties see A. Zaman,
+\href{https://arxiv.org/abs/1502.05679}{Explicit estimates for the zeros
+of Hecke $L$-functions}, Section 2, especially Lemma 2.1.
+
+We keep \leanref{BeyondBox/StructuredEnergy/Hecke}{40}{HeckeGRH} separate from \leanref{BeyondBox/StructuredEnergy/Hecke}{46}{ChandeeEstimate}.
+The latter is the Lindel\"of consequence of V. Chandee,
+\href{https://arxiv.org/abs/0906.4177}{Explicit upper bounds for
+$L$-functions on the critical line}, Corollary 1.1.
+Apply it to the height shift of the degree-two series. The local parameters
+have modulus at most one and the analytic conductor is $O(p(2+|t|)^2)$.
+For $0<\delta\leq1$ this gives
+$|L(1/2+it,\psi)|\ll_\delta p^\delta(2+|t|)^2$ under GRH.
+The Lean proof integrates this bound to obtain the nonprincipal estimate
+$|\widehat f(\chi)|\ll_\delta Hp^\delta$ in \leanref{BeyondBox/StructuredEnergy/Hecke}{62}{hecke_estimate}.
+The scope statement for
+\href{https://github.com/openai/math/blob/main/lean/docs/384.md}{family 384}
+describes the Hecke zero assertion. It is an explicit hypothesis here.
+
+By positivity and character orthogonality,
+\[
+ (p-1)E_\times(D,W)\leq
+ \sum_\chi |\widehat f(\chi)|^2|\widehat{1_W}(\chi)|^2
+ \ll_\delta H^4|W|^2+H^2p^{2\delta}(p-1)|W|.
+\]
+The weighted Parseval identity and the separation of the principal term
+are \leanref{BeyondBox/StructuredEnergy/Parseval}{44}{weighted_parseval} and \leanref{BeyondBox/StructuredEnergy/Majorant}{62}{energy_majorant}. Now $|W|\leq H^2$,
+$H^4\leq 2(p-1)$ and $p\leq16H^4$. Taking
+$\delta=\min(1,\eps/4)$ proves \leanref{BeyondBox/StructuredEnergy/Gaussian}{83}{gaussian_uniform}.
+\end{proof}
+
+\subsection{Nonlinear curves without a path restriction}
+
+\begin{proposition}
+Assume (C). For $|A|=|B|=N$, both doubling constants at most $K$ and
+$N^2\leq p$, every geometrically integral nonlinear plane curve of bounded
+degree has $O_{d,K,\eps}(N^{1/2+\eps})$ points on $A\times B$.
+\end{proposition}
+\begin{proof}
+Work over $k=\overline{\F}_p$ and lift the finite sets into $k$.
+A geometric component not defined over $\F_p$ is handled by intersection
+with a distinct conjugate, as in the projected-curve reduction.
+The two classical normalization inputs are isolated in
+\leanref{BeyondBox/StructuredEnergy/Geometry}{33}{PlaneLuroth} and \leanref{BeyondBox/StructuredEnergy/Geometry}{44}{SmoothProjection}.
+
+If the curve admits a polynomial path, the map from the affine line
+extends to a surjection of smooth projective models. L\"uroth's theorem
+and the single possible point above infinity identify its affine
+normalization with the affine line. The resulting polynomial pair
+$(P,Q)$ covers every geometric point by finiteness and surjectivity of
+normalization. Its degrees are bounded by the degree of the curve by
+pullback of a general line. For separate degrees at most $d$ this is at
+most $2d$. Exchange coordinates so that
+$1\leq\deg P\leq m=\deg Q$. Nonlinearity excludes $P=aQ+b$.
+Using geometric parameters avoids any descent condition at singular points.
+
+For $p>2d$, consider $Q(u)-Q(v)=t$. Outside the at most $m^2$ differences
+of critical values its projective closure is smooth, by the derivative
+test in the affine part and the simple roots of $Z^m-1$ at infinity.
+Hence it is integral by B\'ezout. The closure of its image under
+$(u,v)\mapsto(P(u),P(v))$ is integral of degree at most $m^2$,
+by pulling back a general line. If this image admits a polynomial path,
+its normalization is again the affine line. The normal source lifts to
+that normalization. Its common parameter is a regular function $H$
+on the affine source, represented by a polynomial of $v$-degree below $m$
+by division in $v$. Thus for some $U,V,A_0,B_0$,
+\[
+ U(H)-P(u)=A_0 G,\qquad V(H)-P(v)=B_0 G,
+ \qquad G=Q(v)-Q(u)+t .
+\]
+These are the data in \leanref{BeyondBox/StructuredEnergy/Path}{66}{Pullback}. For the classical facts see
+the Stacks Project on
+\href{https://stacks.math.columbia.edu/tag/035E}{normalization}
+and \href{https://stacks.math.columbia.edu/tag/0BXX}{curves and function fields}.
+The field-theoretic statement is also available as
+\href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/FieldTheory/RatFunc/Luroth.lean\#L499}{\src{RatFunc.Luroth.algEquiv}} in Mathlib.
+
+Here is a polynomial proof of the obstruction in both degree cases.
+Substitute $(u,v)=(T,ZT)$ and take leading coefficients in $T$.
+The leading coefficient of $G$ is $[X^m]Q\,(Z^m-1)$.
+Every coefficient of the substituted $H$ has $Z$-degree below $m$.
+If $A_0$ has positive total degree, then $U(H)$ has degree greater than
+$m$, so $Z^m-1$ divides a power of the leading coefficient of $H$.
+Squarefreeness contradicts its degree bound. Thus $A_0$ is constant
+and the same holds for $B_0$. On the diagonal $v=u$ the polynomial
+$H(u,u)$ is nonconstant since $P$ is. Subtracting the identities there
+forces $U-V$ constant. Subtracting at $v=0$ then gives $P=aQ+b$.
+This proves the desired path exclusion in \leanref{BeyondBox/StructuredEnergy/Path}{107}{Pullback.affine}
+and \leanref{BeyondBox/StructuredEnergy/Geometry}{64}{good_image}.
+
+Pick one parameter for each point counted and let $r$ be their number.
+For each good $t$ the projected pairs lie on a path-free curve on
+$A\times A$, with at most $(\deg P)^2$ lifts per pair.
+A bad $t$ costs at most $mr$ by fixing $u$.
+Pl\"unnecke--Ruzsa gives $|B-B|\leq K^2 N$.
+Consequently \leanref{BeyondBox/StructuredEnergy/Pairs}{64}{parameter_count} gives
+$r^2\ll_d r + K^2 N\,O_{d,K,\eps}(N^\eps)$.
+Taking square roots, including the direct path-free case and absorbing
+$p\leq2d$ by the trivial estimate proves \leanref{BeyondBox/StructuredEnergy/Consequences}{31}{plane_under_estimate}.
+\end{proof}
+
+\subsection{A third input}
+
+\begin{proposition}
+Keep the plane hypotheses and take any $S$ of size $N$. A geometrically
+irreducible surface of degree between $2$ and $d$ has
+$O_{d,K,\eps}(N^{3/2+\eps})$ points in $A\times B\times S$ outside
+$F=H(aX+bY,Z)$ with $(a,b)\ne(0,0)$. If $S$ also has doubling constant
+at most $K$, the estimate holds for every such surface.
+\end{proposition}
+\begin{proof}
+The classical inputs \leanref{BeyondBox/StructuredEnergy/SurfaceGeometry}{88}{SurfaceClassics} consist of factorization of
+nonzero plane sections, polynomiality of coordinate restrictions, exclusion
+of an affine plane and a special case of B\'ezout. A vanishing coordinate
+section or a contained plane would give a linear factor, excluded by
+irreducibility. Factorization leaves at most $d$ nonlinear components
+and at most $d$ lines per section. Each nonlinear component contributes
+$O(N^{1/2+\eps})$ by the preceding proposition.
+
+Use translations to count repeated directions without a characteristic
+restriction. For a slope $\lambda$, translate by $(t,\lambda t,0)$.
+If some translate changes $F$, the difference has degree at most $d-1$,
+is nonzero, and vanishes on every line in that direction on the surface.
+The two equations have no common component, so there are at most
+$d(d-1)$ such lines over all sections. The same argument applies to
+vertical lines. For the degree bound on intersections see Z. Dvir,
+\href{https://www.ias.edu/sites/default/files/math/csdm/08-09/zdvir_extractors_for_varieties.pdf}{Extractors for Varieties},
+Theorem 2.2. If every translate in a direction preserves $F$, set
+$t=-X$ to obtain dependence on $Y-\lambda X,Z$ alone, or set $t=-Y$
+for a vertical direction. This proves \leanref{BeyondBox/StructuredEnergy/Directions}{63}{outside_cylinder}.
+
+For the remaining count write $D=(A-A)\setminus\{0\}$ and
+$E=(B-B)\setminus\{0\}$. A nonaxis line costs one point plus at most
+$r_{D,E}(\lambda)=\#\{(u,v)\in D\times E:v=\lambda u\}$.
+By exchanging the second coordinates in a collision and grouping by ratios,
+\[
+ \sum_\lambda r_{D,E}(\lambda)^2=E_\times(D,E)
+ =\sum_\lambda r_{D,D}(\lambda)r_{E,E}(\lambda)
+ \leq \tfrac12\big(E_\times(D,D)+E_\times(E,E)\big).
+\]
+The formal inequality \leanref{BeyondBox/StructuredEnergy/Ratio}{90}{ratio_mean} works on any finite set of slopes.
+The two energies are $O(N^{2+\eps})$ by (C) on $xy=c\ne0$ applied to
+the full difference sets, whose sizes and doubling are controlled by
+Pl\"unnecke--Ruzsa. Each axis direction can be charged $N$, adding $2N^2$
+to the sum of squared costs. Cauchy--Schwarz over at most $dN$ lines
+with at most $d(d-1)$ repeats gives the stated bound.
+
+In the invariant case with $S$ structured, freeze a coordinate transverse
+to the translation. Any line in such a section would sweep out a plane,
+a contradiction proved in \leanref{BeyondBox/StructuredEnergy/Directions}{85}{transverse}. Only the nonlinear estimate
+is needed there. The complete implication is
+\leanref{BeyondBox/StructuredEnergy/Consequences}{46}{surface_under_estimate}. Neither geometric consequence uses the
+open mixed estimate.
+\end{proof}

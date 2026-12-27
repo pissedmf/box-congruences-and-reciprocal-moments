@@ -1,0 +1,264 @@
+\subsection{Squarefree denominators for the prescribed coefficient}
+
+Write $L=\log P$, $P=N^{1/20}$. The quantitative argument uses only
+\[
+ (q_0,q_1)=1,\qquad P^{31}\le q_i\le P^{31.001},\qquad
+ T=P^{8.9},\quad Q(m,n)=m q_0+n q_1,\quad T<m,n\le2T.
+\]
+For large $P$, these values are distinct. Equality gives equality of
+the second coordinates modulo $q_0$ and hence equality of both coordinates.
+They are at most $P^{39.91}$. The sieve thresholds are
+\[
+ D=P^{17.6},\quad \rho=17/40,\quad\beta=7/10,\quad
+ z=D^\rho=P^{7.48},\quad y=D^\beta,\quad c_0=149/200.
+\]
+
+\begin{proposition}
+Assume the two dimension-one linear sieve bounds specified below and the
+reciprocal-prime estimate of Dusart. For all sufficiently large $P$, uniformly
+in the displayed band, at least $P^{17.8}/(10000\log P)$ pairs are primitive
+and have $Q$ coprime to $q_0q_1$, squarefree, with at most three prime factors,
+all at least $z$.
+\end{proposition}
+
+\begin{proof}
+For a finite list indexed by $i$ write
+$r_d=\#\{i:d\mid Q_i\}-Y/d$. The linear sieve inputs are the lower and
+upper bounds for the count with no prime factor strictly below $z$.
+Put $s=\log D/\log z$. In the normalization obtained from the Mertens
+product formula their respective main terms are
+\[
+ \frac{2Y}{\log D}(\log(s-1)-\eps)\quad (2<s\le4),\qquad
+ \frac{2Y}{\log D}(1+\eps)\quad (1\le s\le3).
+\]
+For each fixed $\eps>0$ the bounds hold for all sufficiently large $z$,
+subtracting or adding $\sum_{d\le D,(d,m)=1}|r_d|$ respectively.
+Here every prime factor of $m$ must be at least $z$, so this sum includes
+every index in the support of the sieve weights.
+See K.~Ford, \emph{Sieve methods}, Part 6, Theorem LS,
+\url{https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf},
+and K.~Matom\"aki and S.~Zuniga-Alterman, \emph{Weighted sieves with switching},
+equations (4)--(5) and Lemma 2.5,
+\url{https://arxiv.org/abs/2405.19063}.
+The Lean hypotheses are \leanref{BeyondBox/SparseSieve/LinearSieve}{41}{BeyondBox.SparseSieve.LowerSieve} and
+\leanref{BeyondBox/SparseSieve/LinearSieve}{49}{BeyondBox.SparseSieve.UpperSieve}.
+
+Take $Y=T^2$. Each $d$ gives a surjective map
+$\Z^2\to\Z/d\Z$ by evaluating the form. With $t_d$ the shortest
+nonzero sup norm in its kernel, the planar lattice estimate gives
+$|r_d|\le1000(1+T/t_d)$. Write $H=P^{8.8}$, $B=P^{0.02}$.
+The library's elementary divisor estimate
+\leanref{BeyondBox/Tail/Divisor}{44}{BeyondBox.Pairs.Tail.pointwise} gives $\tau(w)\le B$ uniformly
+for $1\le w\le P^{70}$ once $P$ is sufficiently large.
+A nonzero vector of norm at most $u\le H$ has nonzero form value since
+$H<q_0$ and $(q_0,q_1)=1$. Its absolute value is at most $P^{70}$.
+Hence at most $9Bu^2$ indices have $t_d\le u$, by counting vectors
+and then divisors. Dyadic summation gives
+\[
+  \sum_{d\le D}\frac1{t_d}\le H+36BH,\qquad
+  \mathcal E=\sum_{d\le D}|r_d|
+    \le 1000\bigl(H^2+T(H+36BH)\bigr).
+\]
+See \leanref{BeyondBox/SparseSieve/Distribution}{85}{BeyondBox.SparseSieve.distribution_cost}.
+
+On the sifted list use the weight
+$c_0-\sum_{z\le p<y,\,p\mid Q}(1-\log p/\log y)$.
+The list marked by $p\mid Q$ has size parameter $Y/p$ at level $D/p$.
+Use $m=p$ in the upper bound. If $D/p<z$, lower the cutoff to $D/p$.
+The normalized main term is unchanged, and $D/p\ge D^{3/10}$.
+Every index $pd$ in the marked errors occurs at most twice since
+$z^3>D$. This contributes at most $2\mathcal E$ in total,
+as formalized by \leanref{BeyondBox/SparseSieve/Marked}{59}{BeyondBox.SparseSieve.sum_marked_cost} and
+\leanref{BeyondBox/SparseSieve/Logs}{46}{BeyondBox.SparseSieve.level_multiplicity}.
+
+For $t=\log p/\log D$ the normalized marked main term involves
+$K(t)=(1-t/\beta)/(1-t)$. For $\log D\ge1000$ the total is at most
+\[
+ \sum_{z\le p<y}\frac{K(t)}p
+ \le \int_\rho^\beta\frac{K(t)}t\,dt+10^{-4}
+ < 0.2202+10^{-4}.
+\]
+Indeed $K(t)=\int_t^\beta(\beta^{-1}-1)(1-u)^{-2}\,du$.
+Interchanging this finite sum and integral reduces the error estimate to
+$\sum_{z\le p<D^u}1/p\le\log(u/\rho)+10^{-4}$.
+This is the strict-endpoint version of P.~Dusart,
+\emph{Estimates of some functions over primes without R.H.},
+Theorem 6.10, \url{https://arxiv.org/abs/1002.0442}.
+The integral equals
+$\log(\beta/\rho)+(\beta^{-1}-1)\log((1-\beta)/(1-\rho))$.
+Expansion of the logarithms in odd powers of $(x-1)/(x+1)$,
+with geometric tail bounds, certifies the displayed estimate and
+$c_0\log(1/\rho-1)>0.2251$.
+Taking $\eps=10^{-3}$ on both branches gives a lower bound
+$2Y/(300\log D)-3\mathcal E$ for the weighted sum.
+A positive weight forces $\omega(Q)<c_0+\log Q/\log y<4$,
+and each weight is at most one. This proves the same lower bound for
+the count before removing common divisors or square factors.
+See \leanref{BeyondBox/SparseSieve/Integral}{143}{BeyondBox.SparseSieve.band_integral} and
+\leanref{BeyondBox/SparseSieve/Weighted}{87}{BeyondBox.SparseSieve.weighted_sieve}.
+
+A common prime of $m,n$ is at least $z$. Bounding both coordinates
+by $2T/z$ after division and summing over at most $2T$ possible primes
+costs at most $2T(2T/z)^2$. For any $d\ge1$ the number of primitive
+pairs with $d\mid Q$ is at most $1+8T^2/d$. To see this, fix one
+such pair $v$. The determinant of $v$ with any other pair is divisible
+by $d$, by Bezout applied to $q_0,q_1$. Its absolute value is at most
+$4T^2$. A determinant class contains at most one point, since equal
+determinants force the difference of the first coordinates to be a
+multiple of $v_1>T$. Thus the cost of primes common to $Q$ and $q_0q_1$
+is at most $B(1+8T^2/z)$. The cost of squares of primes in $[z,T]$
+is at most $T(1+8T^2/z^2)$ and in $(T,P^{17.5}]$ at most $9P^{17.5}$.
+See \leanref{BeyondBox/SparseSieve/Primitive}{101}{BeyondBox.SparseSieve.primitive_count}.
+
+There is a direct difference argument for the remaining squares.
+Write $Q=rk^2$ with $k>P^{17.5}$, so $r\le P^{4.91}$.
+Fix $r$ and let $s_r$ be the number of such points.
+There are at most $(2T+1)^2$ difference vectors.
+For each vector realized by two distinct points the signed difference
+$D'=Q-Q'$ is nonzero. The positive integer $k+k'$ divides $|D'|$,
+and given that divisor one recovers $k-k'=D'/(r(k+k'))$.
+The two denominators and hence the ordered pair of points are determined.
+Thus
+\[
+ s_r(s_r-1)\le(2T+1)^2B,\qquad
+ \sum_{r\le P^{4.91}}s_r\le P^{4.91}\bigl(1+(2T+1)B\bigr).
+\]
+This replaces the exponential-sum estimate for these squares.
+See \leanref{BeyondBox/SparseSieve/LargeSquare}{52}{BeyondBox.SparseSieve.square_fibre} and
+\leanref{BeyondBox/SparseSieve/LargeSquare}{134}{BeyondBox.SparseSieve.large_squares}.
+All losses including $3\mathcal E$ total at most $120000P^{17.75}$,
+which leaves the asserted lower bound for large $P$.
+The combined result is \leanref{BeyondBox/SparseSieve/Squarefree}{52}{BeyondBox.SparseSieve.squarefree_grid}.
+\end{proof}
+
+\subsection{What failure for the prescribed coefficient would force}
+
+Let $\alpha$ be irrational with $\|h\alpha\|\gg_{\alpha,\eps}h^{-1-\eps}$
+for each $\eps>0$. For each $N$ take the first convergent $a_0/q_0$
+whose denominator is at least
+\[
+ P^{31}U,\qquad U=\exp\left(\frac{\log N}{\sqrt{\log\log N}}\right),
+\]
+and let $a_1/q_1$ be the next convergent. Put
+$A=ma_0+na_1$, $\Delta=a_1q_0-a_0q_1$.
+For the square used above, let $\mathcal B_N$ comprise all points
+satisfying the conclusion of the proposition.
+For positive integer $M_1,M_2,K$ put
+$D_f=M_1M_2K/f$, $E_f=F_f/D_f-1$, where $F_f$ counts
+$auv\equiv r\pmod f$ with positive $u\le M_1,v\le M_2,r\le K$.
+Write $\PP_Q$ for the full-conductor character contribution normalized
+by $D_Q\varphi(Q)$. The characters at each conductor are those modulo
+$Q$, vanishing on nonunits.
+
+\begin{theorem}
+Assume the preceding linear sieve and reciprocal-prime inputs.
+Suppose for some fixed $s>0$ that
+\[
+ P^{-18}\#\{1\le i<i'\le N:\|\alpha((i')^2-i^2)\|\le sP^{-22}\}
+ \ \text{does not tend to } s.
+\]
+There exist fixed $0<x,y\le2$, $j\in\{\pm1,\pm2,\pm4\}$,
+$\sigma\in\{-1,1\}$ and $\lambda>0$ such that along a subsequence,
+for every $(m,n)\in\mathcal B_N$,
+\[
+ \sigma\PP_Q(jA;\lfloor xN\rfloor,\lfloor yN\rfloor,
+      \lfloor sQP^{-22}\rfloor)\ge\lambda.
+\]
+Here $Q=P^{39.9+o(1)}$ and $jA$ is a unit modulo $Q$.
+\end{theorem}
+
+\begin{proof}
+For adjacent denominators $q,q'$ the inequality
+$|\alpha q-a|q'\le1$ and the exponent assumption give
+$q'\ll_{\alpha,\eps} q^{1+\eps}$. Apply this twice, starting immediately
+before the first crossing, and use $U=P^{o(1)}$ to obtain
+$q_i=P^{31+o(1)}$. The required band and $Q=P^{39.9+o(1)}$ follow.
+The determinant identity $\Delta^2=1$ gives coprimality of $q_0,q_1$.
+By linearity and the bounds on both convergents,
+\[
+ |\alpha Q-A|(P^{31}U)^2\le Q.
+\]
+See \leanref{BeyondBox/SparseSieve/Convergents}{84}{BeyondBox.SparseSieve.first_band},
+\leanref{BeyondBox/SparseSieve/Scale}{22}{BeyondBox.SparseSieve.first_scale},
+and
+\leanref{BeyondBox/SparseSieve/Drift}{48}{BeyondBox.SparseSieve.Basis.drift}.
+
+Let $B(j,x,y)$ count positive $u\le xN$, $v\le yN$ with
+$\{j\alpha uv\}\in(0,sP^{-22}]$. The two signed arcs are disjoint
+for large $N$ and irrationality excludes the zero residue. Use
+$u=i'-i$, $v=i'+i$ and the parity identity
+\[
+ {\bf1}_{u\equiv v\bmod 2}
+ =1-{\bf1}_{2\mid u}-{\bf1}_{2\mid v}+2{\bf1}_{2\mid u}{\bf1}_{2\mid v}.
+\]
+Dividing even coordinates by two gives multipliers $1,2,2,4$.
+The finite polygon estimate
+\leanref{BeyondBox/ApproxPath/Polygon}{65}{BeyondBox.ApproxPath.GridRectangles.pair_bound} implies that if
+$|B(j,x,y)-sP^{18}xy|\le\eta P^{18}$ on its finite mesh of order $l$
+for both signs and these multipliers, the error in the normalized pair
+statistic is at most $10s/l+40l\eta$.
+For a recurring positive discrepancy choose $l$ large, then $\eta$ small.
+Finite pigeonholing gives fixed data $x,y,j,\sigma$ with
+$\sigma(B(j,x,y)-sP^{18}xy)>\eta P^{18}$ along a subsequence.
+This is \leanref{BeyondBox/SparseSieve/Failure}{71}{BeyondBox.SparseSieve.signed_failure}.
+
+Put $M_1=\lfloor xN\rfloor$, $M_2=\lfloor yN\rfloor$.
+Unimodularity and primitivity give $(A,Q)=1$, and roughness makes $Q$
+odd. Thus $jA$ is a unit. Changing $\alpha$ to $A/Q$ changes each
+phase multiplied by $Q$ by at most $W=16Q/(P^{22}U^2)$.
+If membership changes, an integer representative of the rational
+residue lies within $W$ of $0$ or $sQP^{-22}$. Including the zero residue
+costs at most $4W+4$ integers in these two intervals.
+Each fixed residue admits at most
+$U(M_1M_2/Q+1)$ pairs by counting products in one progression.
+Indeed the library divisor estimate with exponent
+$1/(10\sqrt{\log\log N})$ gives $\tau(w)\le U$ for $w\le P^{60}$.
+Consequently the total cost is bounded by
+\[
+ U(M_1M_2/Q+1)(4W+4)
+ \le 512P^{18}/U+32UP^{0.1}=o(P^{18}).
+\]
+See \leanref{BeyondBox/SparseSieve/Buffer}{78}{BeyondBox.SparseSieve.reserve_cost},
+\leanref{BeyondBox/SparseSieve/Arcs}{166}{BeyondBox.SparseSieve.unchanged_cutoff} and
+\leanref{BeyondBox/SparseSieve/Boundary}{28}{BeyondBox.SparseSieve.edge_cost}.
+
+For $K=\lfloor sQP^{-22}\rfloor$, the three rounding errors give
+\[
+ |D_Q-sP^{18}xy|\le4P^{0.1}+4sP^{-2}=o(P^{18}).
+\]
+Bounding both errors by $\min(1,\eta/4)P^{18}$ gives
+$\sigma E_Q\ge 2\lambda$, where $\lambda=\eta/(4(4s+1))$.
+See \leanref{BeyondBox/SparseSieve/MainTerm}{34}{BeyondBox.SparseSieve.main_term_error} and
+\leanref{BeyondBox/SparseSieve/Persistence}{23}{BeyondBox.SparseSieve.signed_ratio}.
+
+For each proper divisor $f$ of $Q$, $f\le QP^{-7.48}\le P^{33}$.
+The ranges $P^{19.97}\le M_i\le P^{21}$, $K\ge P^{17}$ suffice in
+\leanref{BeyondBox/MultiplierMoment/Endpoint}{216}{BeyondBox.MultiplierMoment.harmonic_end}. With $B=P^{0.02}$ bounding
+divisors and the harmonic factors through $P^{60}$ it gives
+\[
+ |E_f|\le2\left(\frac{B^2 f}{M_1M_2}+\frac{B^2}{K}
+                       +\frac{B^3 f}{M_2K}\right)\le6P^{-2}.
+\]
+Apply the full-conductor inversion, retaining coprimality modulo $Q$
+at every level. By \leanref{BeyondBox/MultiplierMoment/Removal}{237}{BeyondBox.MultiplierMoment.separation},
+$\PP_Q$ differs from $\sum_{f\mid Q}\mu(Q/f)E_f$ by at most
+$8B^4/P^{7.48}\le8P^{-2}$. Since $\tau(Q)\le64$, the loss on passing
+from $\sigma E_Q$ to $\sigma\PP_Q$ is at most $392P^{-2}$.
+This is eventually below $\lambda$. The pointwise implication alone
+uses no sieve inputs, as recorded in \leanref{BeyondBox/SparseSieve/Forced}{60}{BeyondBox.SparseSieve.simultaneous}.
+The result including the denominator count is
+\leanref{BeyondBox/SparseSieve/Main}{24}{BeyondBox.SparseSieve.synthesis}.
+\end{proof}
+
+The points share a common arithmetic structure. For any integers $w,k$,
+unimodularity yields a unique representation
+$(w,k)=(q_0X+q_1Y,a_0X+a_1Y)$ independent of $(m,n)$. Its inverse is
+$X=\Delta(a_1w-q_1k)$, $Y=\Delta(q_0k-a_0w)$. Consequently
+$Aw-Qk=\Delta(nX-mY)$ on the whole grid. When $w=juv$ with $u,v\le2N$
+and $16P^{-22}U^{-2}<\alpha w-k\le sP^{-22}-16P^{-22}U^{-2}$,
+this same integer $k$ gives $1\le Aw-Qk\le\lfloor sQP^{-22}\rfloor$
+for every grid point by the phase bound.
+See \leanref{BeyondBox/SparseSieve/Shared}{24}{BeyondBox.SparseSieve.common_coordinates_identity},
+\leanref{BeyondBox/SparseSieve/Shared}{47}{BeyondBox.SparseSieve.coordinates_unique} and
+\leanref{BeyondBox/SparseSieve/Shared}{68}{BeyondBox.SparseSieve.shared_target}. Separating the shared
+contributions before a large sieve remains a research direction.

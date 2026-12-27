@@ -1,0 +1,160 @@
+\begin{lemma}[Smoothing after sampling]\label{pa:random}
+Put $\lambda=hJ$ and $Q=e^\lambda$. For each choice of counts
+$n_j\ge1.999\lambda$, the sampling law just described satisfies
+\[
+ \mathbb E Z\ll_{F,b} Q^{-10080}=L^{-1.008}.
+\]
+Consequently the sum in \eqref{pa:cost} is $O_{F,b}(L^{0.992})$.
+\end{lemma}
+
+\begin{proof}
+We give the finite frequency argument used in the Lean proof. It applies
+also to complex $F$. The revised source instead integrates a continuous
+moment and its derivative, and uses a zeta function argument for the
+prime sum.
+
+\paragraph{The arithmetic input.}
+For $U=Q^j$, $V=Q^{j+1}$ write
+$M(t)=\sum_{t\le\log p<V}p^{-1}$. For $U\le t\le V$ we use
+\[
+ |M(t)-(\log V-\log t)|\le 2/t^2.
+\]
+Indeed Theorem 6.10 of P.~Dusart,
+\href{https://arxiv.org/abs/1002.0442}{\emph{Estimates of some functions
+over primes without R.H.}}, gives an error at most $1/t^2$ in the
+reciprocal-prime formula up to $e^t$, for $t\ge20$. A left limit gives
+the strict upper endpoint needed when subtracting two such formulas.
+This strict-endpoint consequence is the external estimate in
+\leanref{BeyondBox/Pairs/PrimeBins}{44}{PrimeBins.Mertens}.
+
+If $|z|U\ge1$ and $|z|\le16U$, partial summation with $f(t)=\cos(zt)$
+gives
+\[
+ \sum_{U\le\log p<V}\frac{\cos(z\log p)}p
+ = M(U) f(U)+\int_U^V M(t) f'(t)\,dt.
+\]
+An approximate primitive of the integrand is
+\[
+ A(t)=(\log V-\log t)f(t)+\frac{\sin(zt)}{zt}.
+\]
+Differentiating shows
+$|M(t)f'(t)-A'(t)|\le (2|z|+1/|z|)/t^2$.
+The integral of this majorant is at most $33$. The logarithmic term
+at $U$ cancels up to $2/U^2$, and the two sine quotients contribute
+at most $2$ in total. Thus the sum is bounded by $37$. After division
+by $S_j=\lambda+O(1)$ this gives at most $10^{-9}$ in absolute value
+for all sufficiently large $N$, uniformly in the bins and these $z$.
+
+\paragraph{A mesh chosen after the shifts.}
+Let $H(x)=F(x+b)-F(x)$, and write
+$H(x)=\int_\R W(t)e^{itx}\,dt$ by Fourier inversion.
+The Fourier transform of $F$ is rapidly decreasing, and the difference
+contributes the multiplier $e^{ibt}-1$. Thus $|W(t)|\le C|t|$ and
+$|W(t)|\le C|t|^{-10081}$ for $|t|\ge1$. Truncate at $|t|=Q$.
+For any finite set of evaluation points there is a common symmetric
+Riemann sum
+\[
+ H(x)=\sum_{1\le |k|\le PQ} c_k e^{ikx/P} + O_{F,b}(Q^{-10080}),
+ \qquad c_k=P^{-1}W(k/P), \qquad |c_k|\le C|k|/P^2 .
+\]
+Here $P=n/Q$ for an arbitrarily large integer $n$ chosen so the mesh
+error is at most $C Q^{-10080}$. Require $P\ge Q^{10000}$.
+For each ordered sample $w$ choose an arbitrary shift $x_w$.
+There are finitely many samples and finitely many binary choices in
+each. Apply this approximation simultaneously to all their evaluation
+points. The bound below is independent of $P$ and the chosen shifts.
+
+Averaging the binary choices multiplies the coefficient at $k$ by
+\[
+ \Phi_w(k)=\prod_{p\ {\rm drawn}}\cos\!\left(k\log p/(2P)\right)
+\]
+with one factor per occurrence. Frequencies $|k|\le P Q^{-10000}$
+contribute $O(CQ^{-20000})$ by the coefficient bound alone.
+Partition the remaining nonzero integers into $10001$ bands
+\[
+ R/Q<|k|\le R,\qquad R=P Q^{1-a},\qquad 0\le a\le10000 .
+\]
+
+\paragraph{Group the eighth power before squaring.}
+For one band let $g_w(y)=\sum_k c_k\Phi_w(k)e^{iky}$.
+The eighth power has at most $20R$ distinct frequencies. If its
+coefficient at $r$ is $d_r(w)$, Cauchy--Schwarz gives, for every $y$,
+\[
+ |g_w(y)|^{16}\le 20R\sum_r |d_r(w)|^2 .
+\]
+Expand the square and pair the two ordered octuples with equal sum.
+Negate the second octuple to get a unique signed tuple
+$\mathbf k=(k_1,\ldots,k_{16})$ with $\sum_i k_i=0$.
+Each $\Phi_w$ is even. Take expectation before taking absolute values
+of the expanded terms. Independence of different draws gives
+\begin{align*}
+ \mathbb E |g_w(x_w/P)|^{16}
+ &\le 20R (CR/P^2)^{16}
+   \sum_{\mathbf k}\prod_j |A_j(\mathbf k)|^{n_j},\\
+ A_j(\mathbf k)&=\frac1{S_j}\sum_{p\ {\rm in\ bin}\ j}\frac1p
+                 \prod_{i=1}^{16}\cos\!\left(\frac{k_i\log p}{2P}\right).
+\end{align*}
+In particular a single $p$ occurs in all sixteen cosines inside
+$A_j$. Conjugation of the coefficients is allowed.
+
+\paragraph{Counting sign patterns.}
+Use the $\ell=\max(9997-a,0)$ active bins $j=a+2+i$,
+$0\le i<\ell$. For each let
+\[
+ \mathcal S_i=\{\epsilon\in\{-1,1\}^{16}:
+                 |\epsilon\cdot\mathbf k|\le 2P Q^{1-j}\},
+ \qquad d_i=\dim\operatorname{span}_{\R}\mathcal S_i.
+\]
+The tolerance is $2R Q^{-2-i}<R/Q$. The all-ones vector occurs
+in every set. Upon expanding the product of cosines, the prime estimate
+applies to all signs outside $\mathcal S_i$ with
+$z=\epsilon\cdot\mathbf k/(2P)$ since $|z|Q^j>Q$ and $|z|\le 8Q$.
+This gives
+\[
+ |A_j|\le \#\mathcal S_i/65536 +10^{-9},\qquad
+ \#\mathcal S_i\le \min(2^{d_i},12870).
+\]
+The dimension bound follows by projecting onto independent coordinates.
+Flip the signs of negative frequencies so the weights are positive.
+The sets of plus coordinates then form an antichain, since strict
+inclusion changes the signed sum by more than twice the tolerance.
+Sperner's theorem gives $\binom{16}8=12870$.
+For $d_i\le13$ the negative logarithm of the upper bound on $|A_j|$
+is at least $0.693(16-d_i)-0.0001$. For $d_i\ge14$ it is at least
+$1.58$. In either case the bound for the power is
+\[
+ |A_j|^{n_j}\le Q^{d_i-1-16.15}.
+\]
+
+Fix the entire nested pattern of sets. Among tuples in the pattern
+there are at most
+\[
+ (5R)^{15}\prod_{i=0}^{\ell-1} Q^{-(d_i-1)}
+\]
+possibilities. To see this, begin with the all-ones row whose value is
+zero. Extend to a basis of the smallest span, then through the spans
+in order of increasing tolerance, and finally to the whole dual space
+by coordinate rows. A new sign row at level $i$ takes at most
+$5R Q^{-(i+1)}$ integer values, since $R Q^{-(i+1)}\ge1$.
+A final coordinate row takes at most $5R$ values. The independent
+measurements determine the tuple. Each of the $d_i-1$ extra dimensions
+present at level $i$ has been charged for at least this level of
+shrinkage. Multiplying the counts gives the displayed bound.
+
+The number of patterns depends only on the fixed number of bins.
+The powers of $Q$ involving $d_i-1$ cancel. Bounding the inactive
+averages by one, we obtain
+\[
+ \mathbb E |g_w(x_w/P)|^{16}
+ \ll_{F,b} (R/P)^{32} Q^{-16.15\ell}
+ \le C_{F,b}' Q^{-16\cdot10080}.
+\]
+For the last inequality use $\ell+a\ge9997$ and $a\ge0$.
+Take the sixteenth root and sum the fixed number of bands. Each
+$x_w$ may be chosen within any prescribed error of attaining the
+supremum for $w$, so the same bound holds for $\mathbb E Z$.
+The ordered-list comparison gives the assertion for squarefree
+products. For an arbitrary subset of products it suffices to use the
+injection of its ordered lists into the full sample space. This is
+the version proved in \leanref{BeyondBox/Pairs/B03}{47}{PrimeBins.divisor_smoothing}.
+\end{proof}

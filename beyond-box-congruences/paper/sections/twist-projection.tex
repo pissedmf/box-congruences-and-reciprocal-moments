@@ -1,0 +1,42 @@
+\subsection{Projecting independent pairs to directions}
+
+Put $c=1/8+\alpha>0$ and $T_d=c\log d$. Assume the fixed Kummer geometry,
+the truncated height inequality and the uncut parameter data for each
+surviving cover. On each rational twist subgroup assume the affine point
+description, integral free coordinates $q$ with torsion kernel and the
+canonical multiplication law. For the last two standard inputs see the
+\href{https://web.math.princeton.edu/~shouwu/teaching/RatP.pdf}
+{Princeton notes on rational points, Theorems 4.1 and 4.3}.
+
+Let $P_X$ be the ordered independent pairs of height at most $c\log X$
+on the positive twists through $X$. Finite Kummer support, at most two
+simultaneous signs per parameter, and the uncut estimate
+$O(X^{1/(g+1)})$ with $g\ge2$ give $|P_X|\ll X^{1/3}$.
+Let $U_X$ be the image under
+$(d,P,Q)\mapsto ((d,x(P)),x(Q))$. Thus $|U_X|\le |P_X|$.
+See \leanref{BeyondBox/TwistProjection/Estimate}{38}{BeyondBox.TwistProjection.estimate} and
+\leanref{BeyondBox/TwistProjection/Estimate}{68}{BeyondBox.TwistProjection.charged_le}.
+
+Suppose an eligible $x(P)$ on twist $d$ does not occur in the first
+slot of $U_X$. Then $q(P)\ne0$. Every point $Q$ of height at most
+$T_d$ has $q(Q)$ collinear with $q(P)$. Otherwise a nonzero
+two-by-two minor excludes an integral relation modulo torsion.
+Both affine ordinates are then nonzero and the actual points form an
+ordered pair in $P_X$ since $d\le X$. This charges the omitted direction.
+See \leanref{BeyondBox/TwistProjection/Charge}{32}{BeyondBox.TwistProjection.Coordinates.charge}.
+
+Take the full preimage of the rational line. Project onto a coordinate
+nonzero at $q(P)$ and divide by a generator of the resulting subgroup
+of $\Z$. The normalized map is onto $\Z$ with the same torsion kernel.
+Outside finitely many twists this kernel consists of infinity and the
+rational branches, by finiteness of twists with affine torsion away from
+the branches. All these labels are killed by two, so the multiplication
+law gives invariance under translation by them. A nonzero free coordinate
+forces positive height since otherwise all positive multiples would give
+distinct directions in one bounded rational height box.
+
+Every cutoff $T_d/k^2$ for $k\ge1$ uses the same subgroup. Thus the
+signed-line lemma supplies its primitive generator and unsigned
+multiplicity formula. This proves the alternative required by
+\leanref{BeyondBox/TwistAsymptotic/Coefficient}{46}{BeyondBox.TwistAsymptotic.PairInput} for sufficiently large $d$.
+See \leanref{BeyondBox/TwistProjection/Main}{46}{BeyondBox.TwistProjection.PairData.input}.

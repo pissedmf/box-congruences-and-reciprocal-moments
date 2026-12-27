@@ -1,0 +1,2896 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=155mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,tabularx,longtable,array,fancyhdr,enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132E47}
+\definecolor{sea}{HTML}{006866}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{quiet}{HTML}{465D6D}
+\definecolor{rust}{HTML}{94411B}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Beyond Box Congruences},pdfauthor={Aditya Bhattad},pdfsubject={Short boxes, local laws and arithmetic counting with Lean proofs},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+
+\urlstyle{tt}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\Urlmuskip=0mu plus 1mu
+\DeclareMathOperator{\lcm}{lcm}
+\renewcommand{\paragraph}[1]{\par\addvspace{.7\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\src}[1]{{\small\color{sea}\def\UrlBigBreaks{\do\.\do\_}\def\UrlBigBreakPenalty{40}\def\UrlBreakPenalty{2700}\nolinkurl{#1}}}
+\newcommand{\capline}[1]{\par\medskip{\sffamily\bfseries\small\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\callout}[2]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}\raggedright{\sffamily\bfseries #1}\par\smallskip #2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\rrule}{\par\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{sourceclaim}[theorem]{Input}
+\newtheorem{problem}[theorem]{Problem}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=*}
+\renewcommand{\arraystretch}{1.22}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\makeatletter
+\def\@makechapterhead#1{\vspace*{6pt}{\parindent0pt\raggedright\sffamily\bfseries\color{ink}
+\ifnum\c@secnumdepth>\m@ne\if@mainmatter{\color{sea}\small\MakeUppercase{\@chapapp}\enspace\thechapter}\par\vskip 6pt\fi\fi
+\fontsize{25}{29}\selectfont #1\par\nobreak\vskip 8pt\color{sea}\hrule height 1pt\nobreak\vskip 15pt}}
+\def\@makeschapterhead#1{\vspace*{6pt}{\parindent0pt\raggedright\sffamily\bfseries\color{ink}
+\fontsize{25}{29}\selectfont #1\par\nobreak\vskip 8pt\color{sea}\hrule height 1pt\nobreak\vskip 15pt}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\sffamily\raggedright\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2ex plus -.7ex minus -.2ex}{.9ex plus .2ex}{\normalfont\normalsize\bfseries\sffamily\raggedright\color{sea}}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}BEYOND BOX CONGRUENCES}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Research synthesis\enspace / \enspace December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Beyond Box Congruences}\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\emergencystretch=3em
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=8500 \clubpenalty=8500
+\newcommand{\leanref}[3]{\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/#1.lean\#L#2}{\src{#3}}}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\hfill RESEARCH SYNTHESIS}
+\rrule
+\vspace*{26mm}
+{\raggedright\sffamily\bfseries\color{ink}\fontsize{43}{48}\selectfont
+Beyond Box\\Congruences\par}
+\vspace{9mm}
+{\raggedright\sffamily\color{sea}\fontsize{19}{24}\selectfont
+Counting solutions, controlling fluctuations\\and distinguishing arithmetic objects\par}
+\vspace{18mm}
+{\Large\color{ink}\noindent
+$\displaystyle
+\prod_i f_i(x_i)\equiv\lambda\pmod q
+\qquad\quad
+\#\{\,\Q(\sqrt{F(a,b)})\,\}
+$\par}
+\vspace{6mm}
+\noindent\begin{minipage}{0.84\textwidth}
+\large\color{quiet}
+A count of solutions can overstate the number of objects they represent. A sharp upper bound can hide a failure of equidistribution. This volume follows both distinctions from short intervals to quadratic twists.
+\end{minipage}
+\vfill
+\rrule
+
+\noindent{\color{ink}\sffamily\bfseries Aditya Bhattad\hfill 27 December 2026}\par
+\smallskip
+\noindent{\color{quiet}\sffamily Primary research by 6.3 Astra\quad / \quad Lean formalization and editing by Codex}
+
+\end{titlepage}
+\chapter*{What this volume establishes}
+\markboth{Reader's guide}{}
+\addcontentsline{toc}{chapter}{What this volume establishes}
+The first problem was to control the number of points on a modular hyperbola inside a small box. The later problems force three separate questions.
+\begin{enumerate}
+\item \textbf{Can many inputs yield one value?} Polynomial paths detect possible concentrations. When the input is a progression, the path can move inside the kernel of the digit map. The relevant test then uses the ranks of whole spaces of directions.
+\item \textbf{Do the counts have the right mean on a short window?} The upper bound for one residue does not control the sum of the errors. Quadratic pair correlation leads to a separate argument about products, shapes and rational approximation.
+\item \textbf{Do two parameters describe the same object?} Twists, specializations and small points require counting equivalence classes. Here the decisive issues are repeated ramification, positive-dimensional coincidences and the finite symmetries left after removing them.
+\end{enumerate}
+
+\callout{How to read the claims}{A statement marked (V) assumes the fixed-variety height inequality of Chapter~\ref{bc:chapter}. Each \emph{Input} records a premise or a proposed result. The subsequent arguments identify which implications have Lean proofs and what each one needs. In several geometric applications the construction of the fixed models and their compatibility with the heights are separate hypotheses. A claim without (V) can still have other inputs.}
+
+We begin with \emph{Box congruences and reciprocal moments}, abbreviated BC. The account below follows its extensions in eight chapters. Names in \src{typewriter} identify sources or Lean declarations. Named results link to the corresponding lines of Lean code. Most new declarations have prefix \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox.lean}{\src{BeyondBox}}. The
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments}{companion repository}
+contains the proofs, a dependency guide and the numerical checks. The appendix identifies earlier drafts for attribution.
+\par\medskip
+\noindent\textbf{Three routes through the proofs.}
+\begin{itemize}
+\item \mbox{\leanref{BeyondBox/Avoid/Counterexample}{59}{Pairs.Correlation.Cantor.rsz}} constructs the fourth-correlation counterexample without an external estimate.
+\item \mbox{\leanref{BeyondBox/Limit/Truelsen}{67}{Pairs.Limit.Restricted.truelsen}} proves the signed-residue asymptotic from two analytic estimates.
+\item \mbox{\leanref{BeyondBox/PlaneEstimate/Main}{24}{PlaneEstimate.area}} proves the plane bound from the height, additive and geometric inputs of Chapter~\ref{sp:chapter}.
+\end{itemize}
+\noindent The \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/main/beyond-box-congruences/guide}{proof guide}
+links each route to its hypotheses and source files.
+\par\medskip
+
+\noindent\textbf{Contributions.} Aditya Bhattad directed the project. The principal research was carried out by 6.3 Astra. OpenAI Codex (GPT-6) developed the Lean proofs, checked computations and edited this edition. The human contributor reports understanding parts of the work. The arguments have not received a full independent human review.
+
+\clearpage
+\section*{Principal results and hypotheses}
+\noindent The table summarizes the principal claims in this volume. The chapters give the precise ranges and what remains outside them.
+\smallskip
+
+\noindent{\small\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\dimexpr\linewidth-3pt\relax}{@{}L{31mm}XL{28mm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Extent of the result in this volume} & \textbf{Basis}\\
+\midrule
+Modular hyperbolas & Every fixed number of interval factors, all moduli and unit targets. Reciprocal moments have additional conductor restrictions for different lists. & BC, (V), fixed models\\
+Projected products & Critical size $p^{1/\nu}$ for $\nu$ factors of bounded doubling. Invertible mixed products and translated circles at their equal-size thresholds. & (V), determinant comparison\\
+Sparse equations & Degree-sensitive estimates on common grids, with a separate area bound for path-free plane curves. & (V), geometric comparison\\
+
+Quadratic pairs & Poissonian pairs for $\mu(\alpha)<3$, including moving arcs. A fourth-correlation counterexample distinguishes higher statistics. & Analytic estimates, no (V)\\
+
+Restricted divisors & Thin logarithmic windows, metric laws and reductions for individual exceptional multipliers. The wider Conjecture 1.2 of Truelsen remains open here. & Mixed, specified per result\\
+Caps and bands & Sharp cap and unit-band bounds in three dimensions with a uniform estimate for curves. & (V), curve input\\
+Field counting & Distinct full-group specializations for fixed regular Galois covers with source genus $\ge2$. Bounds for new points and improved lower bounds for icosahedral fields. & (V) plus specific counting inputs\\
+Quadratic twists & Two independent small points with exponents $1/3$ and $1/4$ for different curves. General fixed-rank formula with local and geometric data. & (V), fixed height cap\\
+
+One small point & A split-cubic lower bound tests the logarithm in a precise preprint version. The asymptotics have distinct short- and long-range inputs. & Salberger, local counting\\
+
+\bottomrule
+\end{tabularx}}
+\par\medskip
+\noindent\textbf{A reading route.} Chapters~\ref{bc:chapter}--\ref{sp:chapter} develop the geometric method. Chapter~\ref{pa:chapter} starts an independent analytic argument. Chapter~\ref{an:chapter} compares ways of averaging. Chapters~\ref{fi:chapter}--\ref{tw:chapter} study how many different objects survive. Chapter~\ref{fw:chapter} sets out the next tests.
+\clearpage
+\tableofcontents
+\mainmatter
+
+\chapter{What the box theorem actually controls}
+\label{bc:chapter}
+\markboth{The box comparison}{}
+Let $I_i$ be intervals of consecutive integers of lengths $H_i\ge1$,
+$B=\prod_{i=1}^n I_i$, $M=\prod_i H_i$, $q\ge2$. A basic target is
+\[
+   R_B(\lambda)=\#\{x\in B:x_1\cdots x_n\equiv\lambda\pmod q\}.
+\]
+A model with independent, uniform residues suggests $M/q$. A singleton box can contain a solution even when $M/q$ is tiny. Thus $1+M/q$ is a sensible scale for a uniform upper bound, allowing small powers and unit densities. It gives no corresponding asymptotic at a specified residue.
+
+\section{The height input and its quantifiers}
+Throughout, (V) means the following single hypothesis. On a \emph{fixed} smooth projective geometrically integral $Y/\Q$, let $D$ be a reduced simple normal crossings divisor, $A$ ample and $\eta>0$ rational. Off $D$ and a proper closed subset, assume for rational points $y$ that
+\begin{equation}\label{bc:V}
+ h_{K_Y+D}(y)\le N_D^{(1)}(y)+\eta h_A(y)+O(1).
+ \tag{V}
+\end{equation}
+Heights are absolute logarithmic heights. A prime outside a fixed finite set contributes $\log p$ once when the point meets the boundary on reduction, regardless of the order of contact or the number of components met. The exceptional set and the constant may depend on all fixed data. The same convention applies when $D$ is empty.
+
+Fix the desired loss, the number of copies and the model. Bound the auxiliary height on that model. Choose $\eta$ in terms of that bound. Only then choose tuples from a growing collection of solutions, leaving room to avoid a fixed closed set. Allowing $Y$ to depend on the counting prime and then dropping the dependence of the exceptional set on $Y$ would change the hypothesis.
+
+\paragraph{How the height theorem enters.}
+We use the degree-one specialization of the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean}{bounded-degree theorem of OpenAI}.
+\href{https://math.mit.edu/~drew/vojta/}{Sutherland's verification record}
+identifies the upstream statement, proof and toolchain. BC takes the upstream
+statement as a hypothesis and proves the fixed-pair specialization,
+including the change of heights and omitted primes. We reuse that
+specialization. The choice of each pair, the metrics and the comparison
+with the local counting problem must still be justified in each application.
+
+\section{Two forms of the comparison}
+A finite down-set $\Lambda\subset\Z_{\ge0}^n$ contains all the unit vectors and every vector coordinatewise below one of its elements. Put
+\[
+ U(H)=\max_{\nu\in\Lambda}\prod_iH_i^{\nu_i},\qquad
+ d_*=\max_\Lambda|\nu|_1,\qquad C_*=1+|\Lambda|d_*.
+\]
+Suppose that at each $p^a\parallel q$ we impose a system of polynomial congruences modulo $p^a$ with support in $\Lambda$. A site is a simultaneous solution. A path through its reduction is a polynomial tuple $u(T)$ over $\F_p$ starting there, satisfying the reduced equations identically. Degrees are measured by the largest coordinate degree. Vanishing as functions on the finite field is insufficient.
+
+\begin{sourceclaim}[BC, Theorem 1.1]\label{bc:path}
+Under (V), take $0<\eps\le1$ and $K=\lceil192n^3 C_*/\eps\rceil$. The number of sites with no nonconstant path of degree at most $K$ at any $p\mid q$ satisfies
+\[
+    N_K\ll_{\Lambda,\eps}M^\eps
+    \min_{\substack{1\le L_i\le H_i\\U(L)\le q}}
+                       \prod_i H_i/L_i .
+\]
+\end{sourceclaim}
+The essential theorem is the case $U(H)\le q$. Indeed intervals of target length $L_i$ may be cut at $\lfloor L_i\rfloor$, costing $O_n(\prod H_i/L_i)$ boxes. Translation preserves the down-set. The criterion is sufficient. Both $x=y$ and $x+y=2$ support paths everywhere, but have $H$ and one solutions on $[1,H]^2$ when $p>2H$.
+
+\begin{corollary}[Separate factors]\label{bc:separate}
+Given Input~\ref{bc:path}, monic $P_i$ of fixed positive degree $d_i$ and a unit $\lambda$ satisfy
+\[
+ \#\{x\in B:\prod_iP_i(x_i)=\lambda\bmod q\}
+ \ll_{\boldsymbol d,\eps} M^\eps\left(1+\frac{\prod_iH_i^{d_i}}q\right).
+\]
+\end{corollary}
+\begin{proof}
+Use $0\le\nu_i\le d_i$. On a path each factor of the product belongs to the unit group of $\F_p[T]$, hence is constant. A monic polynomial composed with a nonconstant polynomial has positive degree, even in inseparable characteristic. Thus every site passes. If $U=\prod H_i^{d_i}>q$, choose $L_i=H_i^{\log q/\log U}$. The cost is $M^{1-\log q/\log U}\le U/q$. When $U\le q$ no cutting is necessary.
+\end{proof}
+This derives the modular hyperbola estimate by taking $P_i=X_i$. For four sides of length $\lfloor q^{1/4}\rfloor$ the bound is $q^{o(1)}$ uniformly in translations and unit targets. For the zero target even one zero coordinate can leave a whole face free.
+
+For $t\bmod q$ put $\operatorname{cond}_q(t)=q/(q,t)$, its additive order. For a polynomial $G$ of multidegree bounded by $(d_i)$ define
+\[
+ G_J=\left[\prod_{j\in J}X_j^{d_j}\right]G,\qquad
+ U_J=\prod_{j\in J}H_j^{d_j}.
+\]
+The coefficient retains the variables outside $J$.
+\begin{sourceclaim}[BC, Theorem 1.3]\label{bc:lead}
+Assume (V). For fixed $C$ the sites $G(x)=0\bmod q$ satisfying
+$\operatorname{cond}_q(G_J(x))\ge U_J/C$ for every nonempty $J$
+number $O_{\boldsymbol d,C,\eps}(M^\eps)$.
+\end{sourceclaim}
+For a unit product the partial coefficients are units. For a reciprocal sum $\sum c_i/x_i=t$ on units, clearing denominators gives
+\[
+ G=\sum_i c_i\prod_{h\ne i}X_h-t\prod_hX_h,\qquad
+ G_J(x)=-\left(\prod_{h\notin J}x_h\right)\sum_{j\in J} c_j/x_j .
+\]
+Indeed precisely the summands indexed outside $J$ supply the top monomial, and the original equation eliminates $t$. A subsum may lose many digits of precision even when the full sum retains them.
+
+\section{Why use many copies of the same problem?}
+Here is the structure of the non-elementary inputs in BC, Sections 2--5. The difficult point is to obtain one simultaneous comparison while the box, translations and coefficients vary.
+\begin{enumerate}
+\item \textbf{Choose a support.} In a hypothetical sequence of power-sized counterexamples, use bounded-degree interpolation to pass to a family with minimal surviving dimension $d_0$. The fibres still supply sufficiently many independent evaluations after discarding lower-dimensional subsets. Extra equations on this support may be more informative than the original congruence.
+\item \textbf{Cluster a tuple.} Take $r$ sites over the same parameter and require that they coincide at an auxiliary prime of size about $M^\sigma$. Taking $\sigma$ small leaves enough choices for the tensor evaluation lemma of BC. In the smooth part of the relative $r$-fold product the diagonal has codimension $d_0(r-1)$.
+\item \textbf{Apply (V) on a modification.} Blowing up a smooth centre of codimension $c$ adds $(c-1)E$ to the canonical class, where $E$ is the exceptional divisor. Locally this follows by differentiating $x_i=x_1u_i$ for $2\le i\le c$. The wedge of differentials acquires $x_1^{c-1}$. The height of $E$ detects the common reduction. After accounting for the boundary as in BC (5.7), the resulting upper bound has the form
+\[
+ h_{K_Y+D}(y)\le
+       [1-(d_0(r-1)-1)\sigma]\log M+O_r(1).
+\]
+The coefficient decreases with $r$. The remaining shared parameter costs in that argument stay bounded on the $\log M$ scale independently of $r$.
+\item \textbf{Obtain an incompatible lower bound.} BC, Theorem 3.1, asks that the convex hull of a list of divisor classes meet the pseudoeffective cone. A separating moving curve would make all degrees negative at once. Reduction to positive characteristic and Frobenius enlarge the spaces of maps on the test curve. Clustered interpolation gives an identity or excessive contact in a deformation. The local path or leading-coefficient test prevents this. Recovery of the heights on the selected tuple then contradicts the preceding upper bound.
+\end{enumerate}
+Individual comparisons would let the test curve change with the constraint. The common tuple and common curve are decisive. In the next chapters the constraints range over rational direction spaces.
+
+\section{Reciprocal moments and conductor cycles}
+Put $e_q(t)=\exp(2\pi i t/q)$. For coefficients $c_j$, weights $w_j$ on $I_j$ supported on units, and $m_j=\operatorname{cond}_q(c_j)$, define
+\begin{align*}
+ S_j(u)&=\sum_{x\in I_j}^* w_j(x)e_q(uc_j/x),\quad
+ W=\prod_j\|w_j\|_2^2,\\
+ \mathcal M&=q^{-1}\sum_{u\bmod q}\prod_j |S_j(u)|^2,\quad
+ \Delta=\max_{J\subseteq[n]}\frac{\prod_{j\in J}H_j}
+                                     {\operatorname{lcm}_{j\in J}m_j}.
+\end{align*}
+The empty ratio equals one. Orthogonality makes $\mathcal M$ the sum of squared weighted masses of fibres of $\sum c_j/x_j$. Changing a sign and conjugating the corresponding weights preserves $\mathcal M$.
+
+\begin{lemma}[Necessity of subset tests]
+For indicator weights on sets of $h_j$ units in the intervals, $\mathcal M/W\ge\prod_{j\in J}h_j/\operatorname{lcm}_{j\in J}m_j$ for every $J$, when $W>0$.
+\end{lemma}
+\begin{proof}
+Fix all entries outside $J$ equal on the two sides of the collision, giving $\prod_{j\notin J}h_j$ choices. The remaining sums lie in the subgroup of order $\operatorname{lcm}_{j\in J}m_j$. Cauchy--Schwarz gives at least $(\prod_{j\in J}h_j)^2$ divided by this order in collisions. Divide by $W$.
+\end{proof}
+Thus even at $M=q$ one may need a large factor. Take $q=p^{6h}$, all lengths $p^{2h}$ and $m_1=m_2=p^{2h}$, $m_3=q$. The pair forces a loss of order $p^{2h}$ for full unit supports.
+
+\begin{lemma}[Optimal cutting at a prime power]
+If $q$ is a prime power, the minimum of $\prod H_i/L_i$ under $1\le L_i\le H_i$ and $\prod_{j\in J}L_j\le\operatorname{lcm}_{j\in J}m_j$ for all nonempty $J$ is $\Delta$.
+\end{lemma}
+\begin{proof}
+Order the $m_i$ increasingly. Each subset has the order of its last entry. The prefix constraint ending there is at least as strong. Set $V_0=1$, $V_i=\min(m_i,V_{i-1}H_i)$ and $L_i=V_i/V_{i-1}$. Monotonicity gives feasibility. Expanding the recurrence shows that $M/V_n$ is the maximum of one and the prefix ratios, which equals $\Delta$. Every feasible cutting costs at least each subset ratio.
+\end{proof}
+
+BC, Lemma 7.1, partitions each list into boundedly many classes and chooses signs so that every subsum retains the maximum order up to a bounded factor at the prime power. On each tile Input~\ref{bc:lead} bounds the signed fibre size by $O(M^\eps)$. Restoring all tiles multiplies this by $O(\Delta)$. Cauchy--Schwarz on each fibre and summation over its target leave exactly $W$ on the right, up to the bounded cost of the partitions. This explains the proposed bound
+\begin{equation}\label{bc:moment}
+                 \mathcal M\ll_{\eps,n}M^\eps\Delta W .
+\end{equation}
+At multiple primes a common sign may fail. For example $1+6$ and $1-6$ have orders five and seven modulo $35$, though both entries have order $35$. Reassembling labels from different places is the extra problem.
+
+\capline{Reach of the composite-modulus argument}
+Under (V), BC, Theorem 1.4 and Sections 8--13, give \eqref{bc:moment} in the following cases.
+\begin{itemize}
+\item Prime powers, cube-free moduli and forests. The graph joins list $j$ to $p$ when $v_p(m_j)\ge3$, omitting primes without a repeated exponent at level at least three.
+\item Two lists with arbitrary lengths and conductors, or any fixed number of repeats of the same weighted interval with unit frequency. The latter gives $\sum_{u\bmod q}|S(u)|^{2k}\ll H^\eps(q+H^k)\|w\|_2^{2k}$.
+\item For three lists, the sign and width cases of BC, Section 11, including two equal lengths when all conductors equal $q$. The three-edge theorem treats
+\[
+ (m_1,m_2,m_3)=(p^a s^c,p^a r^b,r^b s^c),
+ \qquad a,b,c\in\{3,4\}
+\]
+for distinct primes and independent lengths.
+\end{itemize}
+The three-edge proof matches residues on six copies, so incompatible local orientations can be compared within a collision. At exponent five, BC, Proposition 13.1, treats specified collisions with at least two deeper cancellations. Proposition 13.2 gives an obstruction to the single-period argument for depth one. It is a counterexample to that proof strategy. The full inequality remains a target.
+
+The analogous prime-field estimate of BC, Theorem 6.1, treats rational functions regular at infinity after removing poles on the input. Subtract each value at infinity. On a polynomial path through a fibre, evaluation at the parameter infinity kills the moving inputs. Subtraction at zero then forces a zero subsum. Separating such subsums is the basis of the extension to structured sets in Chapter~\ref{pr:chapter}.
+
+\section{Two transfers to translated divisor problems}
+The early \src{Projected_Boxes} draft gave a concrete application with a coprimality condition. In $I,J\subset[1,q]$ of lengths $X,Y$ with $XY\ge q^{3/2}$, count $xy\equiv a\bmod q$, $(a,q)=1$, with $(x,y)=1$. Corollary~\ref{bc:separate} and the completed Kloosterman estimate used there give
+\[
+ \frac{6XY}{\pi^2q}\prod_{p\mid q}(1+1/p)^{-1}
+              +O_\eps((XY)^{1/2}q^{-1/4+\eps}).
+\]
+Indeed M\"obius inversion puts $x=du,y=dv$ with $(d,q)=1$. For $d\le T=\sqrt{XY}q^{-3/4}$ completion gives $\varphi(q)XY/(q^2d^2)$ with error $q^{1/2+o(1)}$ per term. Extending the main term costs $O(XY/(qT))$ and gives the Euler product. For $T<d\le\sqrt q$, the two-variable box bound sums to $q^{o(1)}(\sqrt q+XY/(qT))$. For $d\asymp D\ge\sqrt q$ subdivide into $O(\sqrt q)$ pieces of length $O(D/\sqrt q)$. The weighted volume for $d^2uv\equiv a$ is now $O((D/\sqrt q)^2(q/D)^2)=O(q)$ in each piece. Summing dyadically proves the error since $T\sqrt q=XY/(qT)$.
+
+The restriction to standard representatives matters. Give each offset pair $(i,j)$ a distinct prime $\ell_{ij}\nmid q$ and choose shifts divisible by $q$ congruent to $-i,-j$ respectively modulo that prime. The Chinese remainder theorem preserves every modular solution and makes every integer pair nonprimitive.
+
+A more ambitious transfer in the same draft assumes an additional centered estimate. Subtract $U_q(I)U_q(J)/\varphi(q)$ from the unit-target count, where $U_q$ counts units. Suppose the $2r$-th absolute moment over independent uniform translations is $\ll q^\eps(XY/q)^r$ for $XY\ge q$, $X,Y\le q$. With the box bound the proposed transfer gives, uniformly for $2\le q\le N$ and units $a$,
+\[
+ \left|\sum_{\substack{n\le N\\n\equiv a\bmod q}}\tau(n)
+       -\frac1{\varphi(q)}\sum_{\substack{n\le N\\(n,q)=1}}\tau(n)\right|
+ \ll N^\eps q^{1/(2r+2)}\sqrt{N/q}.
+\]
+Here $\tau$ is the divisor function. The centered moment is an open input in this implication. Chapter~\ref{an:chapter} records what the subsequent averaging work supplies.
+
+\input{sections/divisortransfer}
+
+\chapter{From intervals to overlapping linear measurements}
+\label{pr:chapter}
+\markboth{Overlapping measurements}{}
+\section{The first example the path test misses}
+For an odd prime $p$, write a proper progression as the image of an integer box under an affine map into $\F_p$, injective on that box. The number of digits is the rank. Start with
+\[
+           (ax+by+c)(z+d)=\lambda,\quad ab\lambda\ne0,
+ \qquad X=Y=\lfloor p^{1/4}\rfloor,\quad Z=\lfloor\sqrt p\rfloor .
+\]
+The volume is at most $p$. Through every solution passes
+$(x+bT,y-aT,z)$. The input moves and the measurement does not.
+Applying the original short-box theorem to these three coordinates certifies nothing. In \src{Projected_Boxes} a second independent equation on the surface allowed a reduction to curves, leaving a genuinely two-dimensional supporting variety. Asking for a short integral parametrization of that surface would impose an unwarranted regularity condition.
+
+Instead let $0<\xi<1/8$ and cut at widths $p^{1/4-\xi},p^{1/4-\xi},p^{1/2-2\xi}$, rounded down. There are $O(p^{4\xi})$ pieces. For a primitive integer direction $(u,v)$ the first block has an upper degree estimate, up to a bounded additive error, of
+\[
+ -\log\max(|u|/X',|v|/Y')-
+        (1/2-\xi)\log p\,\1_{au+bv\ne0\bmod p}.
+\]
+When the residue vanishes, properness puts the maximum at least at one. Otherwise the first term is at most $\log(X'Y')$, below the second charge. The determinant in dimension two has the same bound $\log(X'Y')-(1/2-\xi)\log p$. The next argument works without any special choice of two digits.
+
+\input{sections/projected-boxes}
+
+\section{An arithmetic lemma in every rank}
+Let $h_i\ge1$ be integer widths, $S_h=\operatorname{diag}(h_i^{-1})$ and $a$ an $m$ by $n$ matrix over $\F_p$. For a rational subspace $U\subset\Q^n$ use the saturated lattice $L_U=U\cap\Z^n$. Define
+\[
+ c_h(U)=\operatorname{covol}(S_h L_U),\quad
+ r_a(U)=\dim_{\F_p}a(L_U\bmod p),\quad
+ D_t(U)=-\log c_h(U)-t r_a(U)\log p.
+\]
+Covolume uses Euclidean measure in the real span, with value one for the zero lattice. Saturation is essential. Choosing $p$ times a basis could erase every residue direction.
+
+\begin{lemma}\label{pr:flat}
+For the multiset $S$ of images of the box under $x\mapsto ax+b$, put
+\[
+ \Phi_t(S)=\max_{L\ {\rm affine\ over}\ \F_p} p^{-t\dim L}|S\cap L|
+\]
+with multiplicity. For all rational $U$ and $t\ge0$,
+\[
+              \exp D_t(U)\le C_n\Phi_t(S).
+\]
+\end{lemma}
+\begin{proof}
+In the real span of $S_hL_U$ take a Euclidean ball of radius $1/4$. Some translate contains at least its volume divided by $c_h(U)$ lattice points, by integration over a fundamental domain. Subtract one of those points. After scaling back the resulting $k$ different integer vectors lie in $L_U$, with $k\gg_n1/c_h(U)$. In each coordinate their range is at most $h_i/2$. Its integer span is at most $h_i-1$, also when $h_i=1$. Translate the vectors together into the original box. Their images belong to a translate of $a(L_U\bmod p)$ of dimension $r_a(U)$. The definition of $\Phi_t$ now gives the assertion.
+\end{proof}
+
+For a proper scalar projection of volume $V$, $\Phi_t=\max(1,Vp^{-t})$. There is a second useful proof in this case. If the rank is zero, a lattice vector with all coordinates of size strictly less than the widths contradicts properness. A packing bound gives $c_h(U)\gg_n1$. For rank one, a nonzero integral maximal minor of a lattice basis gives $c_h(U)\ge1/V$ by Cauchy--Binet. Hence $\log V\le t\log p$ controls all spaces. Lemma~\ref{pr:flat} also treats non-injective projections and dependent rows in a single inequality.
+
+\begin{lemma}[A converse at bounded rank]\label{pr:converse}
+For the same multiset and $0\le t\le1$,
+$\Phi_t(S)\ll_n\max_U\exp D_t(U)$, uniformly in the matrix and widths.
+\end{lemma}
+\begin{proof}
+One must account for finite-index lattices. Fix an affine flat with direction $L$ of dimension $s$ and some preimage $x_0$ in the box. Let $U$ be the rational span of differences of all those preimages from $x_0$. Inside $L_U$ take the sublattice $\Gamma$ of vectors whose image belongs to $L$. Its index is
+$p^{r_a(U)-\dim(a(L_U\bmod p)\cap L)}\ge p^{(r_a(U)-s)_+}$.
+The scaled lattice $S_h\Gamma$ has $\dim U$ independent vectors of length at most $\sqrt n$ among the differences. Thus it has a fundamental region of bounded radius, for instance its Voronoi cell, since even the sublattice generated by those independent vectors has bounded covering radius. The translates of that region centred at the differences fit inside a ball of bounded radius, with disjoint interiors. Therefore the number of preimages is
+$\ll_n c_h(U)^{-1}p^{-(r_a(U)-s)_+}$.
+For $0\le t\le1$ multiplication by $p^{-ts}$ proves the claim.
+\end{proof}
+
+The maximum exists. The zero space gives one after exponentiating, and $c_h(U)\le1$ leaves only finitely many possible primitive integer wedges of a basis. Taken together the two lemmas give a translation between a local count on affine flats and simultaneous inequalities on every determinant. The index in the second proof is needed because reductions of independent integer vectors can coincide.
+
+\section{A product of any fixed number of progressions}
+\begin{sourceclaim}[\src{Progression_Fibres}, Theorem 1]\label{pr:prod}
+Assume (V). If $A_i\subseteq\F_p$ are nonempty sets of bounded doubling, $|A_i+A_i|\le K_0|A_i|$, and $M=\prod_{i=1}^{\nu}|A_i|$, then for $\lambda\ne0$
+\[
+       \#\{(x_i)\in\prod A_i:\prod x_i=\lambda\}
+                 \ll_{\nu,K_0,\eps} M^\eps(1+M/p).
+\]
+\end{sourceclaim}
+The geometric step in the draft rules out a positive power of sites when every block has bounded maximal $D_{\theta_i}$, with contact fractions in the strict admissible range. A deformation with maximal pole orders $g_i$ in its digit blocks has a leading direction. In the balanced two-block test the faster block accounts for $\max(g_1,g_2)/(g_1+g_2)\ge1/2$. This beats $1/2-\xi$ uniformly at the contacts, including after treating an identically invisible leading term. The common-curve argument in Sections 8--12 of that draft converts this excess into a positive degree for some space of directions. The arithmetic lemmas explain why the resulting inequality is impossible on each proper tile. To pass to the endpoint, a bound $O_{\xi,\eta}(p^\eta)$ on the earlier tiles costs $O(p^{4\xi+\eta})$, with $4\xi+\eta$ arbitrarily small. A separate argument is needed for $p$ unbounded by powers of the box volume.
+
+A proper progression of rank $d$ has doubling at most $2^d$ by covering its doubled digit box by translates. The same covering works for its image with repetitions when counting distinct elements. In the opposite direction the finite-group Freiman theorem used in the draft puts a bounded-doubling set inside a coset progression with bounded rank and comparable cardinality. In a prime field the nontrivial subgroup case is the full field.
+
+\begin{corollary}[The sharp uniform exponent and energy]
+Assuming Input~\ref{pr:prod}, the critical common size exponent for a subpower product bound in fixed rank is $1/\nu$. For $A$ of size $N$ and bounded doubling,
+\[
+ E_\times(A):=\#\{ab=cd:a,b,c,d\in A\}
+       \ll N^\eps(N^2+N^4/p),\qquad
+ |AA|\gg N^{-\eps}\min(N^2,p).
+\]
+\end{corollary}
+\begin{proof}
+At sizes at most $p^{1/\nu}$ the product estimate applies with $M\le p$. For any larger exponent below one take nonzero intervals of that size. Averaging over $\lambda\ne0$ gives some fibre with at least $M/(p-1)$ inputs. For energy, the zero fibre contributes at most $4N^2$. Bound the sum of squares over nonzero fibres by their maximum times $N^2$. Finally $N^4\le |AA|E_\times(A)$.
+\end{proof}
+Section 14 of the progression draft uses this energy estimate in a Burgess amplification with a complete rational-function character sum. It obtains power cancellation $\ll Np^{-\omega}$ for nonprincipal characters on proper progressions of fixed rank and size $N\ge p^{1/4+\delta}$, with $\omega>0$ depending on rank and $\delta$. That application needs the translation structure of the progression.
+
+\input{sections/arithmetic-chart}
+
+\input{sections/progression-shift}
+
+\section{Reciprocal sums on small-doubling sets}
+For $A\subseteq\F_p^\times$ of size $N$ and bounded doubling, \src{Reciprocal_Progressions} proposes, under (V) and the projected comparison, that
+\begin{equation}\label{pr:rec}
+ \sum_{u\bmod p}\left|\sum_{x\in A} w_x e_p(u/x)\right|^{2k}
+             \ll_{k,K_0,\eps} N^\eps(p+N^k)\|w\|_2^{2k}.
+\end{equation}
+At $k=2$, the fibre $1/x+1/y=t\ne0$ reduces to $(x-1/t)(y-1/t)=1/t^2$. A third summand produces $xy+yz+zx-txyz=0$. The comparison in the addendum separates orders of Taylor monomials by perturbing the local weight, with additional interpolation to absorb the error. This is how partial coefficients are tested after projection.
+
+There is also a useful direct implication of the sparse comparison in the next chapter. If $N^k\le p$, a tuple with no vanishing nonempty reciprocal subsum admits no polynomial motion on its fixed fibre. Each moving denominator would tend to infinity in the parameter and hence force the moving subsum to vanish. To treat weights without removing exceptional tuples by counting them individually, use the following elementary partition.
+\begin{lemma}\label{pr:sign}
+For $p>k$, the nonzero residues can be partitioned into $O_k(1)$ sets such that no sum of at most $k$ members of a set, with repetitions allowed, vanishes.
+\end{lemma}
+\begin{proof}
+For each rational $m/s$ with $1\le s\le k$, $0\le m\le s$, classify $a$ by the side on which $\{a/p\}$ lies. Equality cannot occur because $p>k$. A zero sum of $s$ entries would force their average to equal $m/s$, which is impossible when they are on the same strict side.
+\end{proof}
+Apply the partition to $1/x$ and use $|\sum_{\ell=1}^L z_\ell|^{2k}\le L^{2k-1}\sum|z_\ell|^{2k}$. For each piece the maximum fibre size times $\|w\|_2^{2k}$ bounds the normalized moment. For $N^k>p$ the scalar weights $\theta_i=1/k$ in Input~\ref{sp:sparse} give a fibre cost $N^k/p$. This recovers \eqref{pr:rec} in both ranges since any restricted fibre is bounded by the count of all admissible sites on the original grid. The small primes cost only a fixed constant.
+
+The bilinear consequence in Section 7 of the addendum, for sets $A,B$ of sizes $N,H\ge p^\delta$, bounded doubling, $c\ne0$, and integers $r\delta,s\delta\ge1$, is
+\[
+ \left|\sum_{x\in A,y\in B}\alpha_x\beta_y e_p(c/(xy))\right|
+ \le p^{-1/(2rs)+o(1)}\sqrt{NH}\|\alpha\|_2\|\beta\|_2 .
+\]
+Two applications of H\"older produce distributions of reciprocal sums. Their squared norms follow from \eqref{pr:rec}, and the matrix $(e_p(cuv))_{u,v}$ has norm $\sqrt p$. No pointwise cancellation for arbitrary weights follows for a single inverse sum.
+
+\section{Simultaneous rank for mixed products}
+Let $f$ be squarefree monic of degree $d$ over $\F_p$. In the algebra $\F_p[T]/(f)$ write
+\[
+ \operatorname{Nm}_f(z)=
+        \prod_{f(\alpha)=0}\left(\sum_{j=0}^{d-1}z_j\alpha^j\right).
+\]
+The roots are taken over an algebraic closure. Evaluation there is invertible by the Vandermonde determinant. A polynomial motion with nonzero constant norm has constant evaluations at all roots, hence is constant. The argument works for a split algebra and for a field.
+
+\begin{sourceclaim}[\src{Mixed_Norms}, Theorems 1 and 2]
+Under (V), for bounded-doubling $S\subset\F_p^d$ or a multiset projection of a fixed-rank digit box, the nonzero norm fibre has size
+$\ll |S|^\eps\Phi_{1/d}(S)$.
+\end{sourceclaim}
+The proof uses a simultaneous vanishing condition on the leading vector, followed by the rank of the entire evaluation map. To see the difference, if two rows coincide on a direction space, their individual ranks can both equal one while their joint rank is one. Charging twice for the same congruence would artificially exclude that space.
+
+\begin{proposition}[Computing the flat factor]
+If $S$ is an invertible affine image of $\prod_{i=1}^d A_i$, $|A_i|=N_i$, then
+\[
+              \Phi_t(S)=\prod_i\max(1,N_i p^{-t}).
+\]
+\end{proposition}
+\begin{proof}
+Pull back the flat. An $s$-dimensional affine flat projects injectively onto some $s$ coordinate positions by a nonsingular minor. Its intersection has at most the product of those $s$ cardinalities. The maximizing product is attained by freeing the coordinates with $N_i>p^t$ and fixing the others to elements of their sets.
+\end{proof}
+For the split case this gives the nonzero fibre bound
+$V^\eps\prod_i\max(1,N_i/p^{1/d})$ up to a constant, $V=\prod N_i$. For $d=2$ use $f=T^2+1$. When $p$ is odd, the translated circle $(x-u)^2+(y-v)^2=t\ne0$ on two sets of size $N$ has at most $O(N^\eps(1+N^2/p))$ points. At $\sqrt p$ the conditional answer is $p^{o(1)}$. At $t=0$ a split circle contains entire lines. For unequal sizes the product of maxima is generally larger than $\max(1,V/p)$.
+
+The sparse-matrix version permits $d$ rows on $k$ variables with full column rank. For row supports $J_i$, Section 16 of \src{Mixed_Norms} replaces the common $1/d$ by weights satisfying $\sum_i\max_{j\in J_i}\theta_j\le1$, taking the empty maximum as zero. This follows also by expanding the product and bounding the weight of each monomial. If the rank assumption is dropped, $(x+y)^2=1$ on $A\times(1-A)$ has at least $|A|$ solutions. If squarefreeness is dropped, $f=T^2$ gives the norm $z_0^2$, constant on whole lines.
+
+\input{sections/partition}
+
+\chapter{Sparse equations and the geometry of exceptions}
+\label{sp:chapter}
+\markboth{Sparse equations}{}
+\section{A common statement for measured blocks}
+Use independent blocks $z_j\in\F_p^{m_j}$, $1\le j\le b$, and a finite down-set $\Lambda$ containing the unit vectors. A monomial in the defining equations has vector $\nu\in\Lambda$ of total degrees within these blocks. Let
+\[
+                \Theta=\{\theta\ge0:\nu\cdot\theta\le1
+                                  \text{ for every }\nu\in\Lambda\}.
+\]
+In this chapter a path is geometric, over $\overline{\F}_p$. It moves at least one measured coordinate and satisfies all equations identically. This definition discards motion confined to the kernel of a digit map.
+
+\begin{sourceclaim}[\src{Sparse_Varieties}, Theorem 2]\label{sp:sparse}
+Assume (V). Each $S_j$ is a nonempty bounded-doubling set, or one uses multiset affine images of independent digit boxes as in the draft. Put $M=\prod|S_j|$, with multiplicity. For every $\eps>0$ there is a fixed $K$ such that the number of solutions admitting no nonconstant path of degree at most $K$ through them is
+\begin{equation}\label{sp:comp}
+                  \ll M^\eps\min_{\theta\in\Theta}
+                               \prod_{j=1}^b\Phi_{\theta_j}(S_j).
+\end{equation}
+The dimensions, support, rank bounds, doubling constants and $\eps$ are fixed. The coefficients may vary with the prime.
+\end{sourceclaim}
+For scalar sets of sizes $N_j$, substitute $\theta_j=\log_p N_j$ if all monomial sizes $\prod N_j^{\nu_j}$ are at most $p$. Each factor is then one. For a single vector block of total degree $d$, take $\theta=1/d$. On a nonzero norm fibre the path test always passes. For separate projected products the only maximal monomial is $(1,\ldots,1)$, and the optimum of the scalar problem is $\max(1,M/p)$. Indeed allocate one unit of total weight up to the individual caps $\log_p N_j$, stopping once all caps are met. These specializations explain why the sparse formulation subsumes earlier separate constructions.
+
+\subsection{The argument that has to be uniform}
+The geometric proof in Sections 3--18 of the sparse draft has four distinct tasks. It first deals with a strict budget $\nu\cdot\theta\le1-\rho$ and bounded maximal degrees $D_{\theta_j}$. For a putative $p^\alpha$ sites and $n$ total digits, it takes $\beta=\alpha/(4n)$, $\sigma=\beta/(2n)$. One keeps a least-dimensional bounded-degree support of dimension $e$ with $p^{\beta e}$ sites. A new hypersurface of bounded degree cutting that support contains only $O(p^{\beta(e-1)})$ sites, by minimality and bounded decomposition. Clustering at an auxiliary prime of order $p^\sigma$ costs at most $O(p^{n\sigma})$, leaving a power to spare.
+
+Second, parameters assembled on a fixed variety support the diagonal comparison of Chapter~\ref{bc:chapter}. At the counting prime all output conditions are imposed on the same directions. The determinant of a restriction counts their rank exactly once. Third, a passage from the height functional to a curve must preserve the degree inequalities for every subspace. Restriction, slope control and deformations in the cited proof are substantive inputs here. The final local argument forces excessive contact to give a short geometric path. Fourth, partition and transfer arguments remove the strict budget and replace $p^\eta$ by $M^\eps$. If $p$ grows faster than any power of $M$, the former alone is insufficient. The counting prime, auxiliary clustering prime and characteristic used for the deformation play different roles.
+
+\input{sections/normalized}
+
+\input{sections/joint}
+
+\input{sections/slope}
+
+\input{sections/contact}
+
+\input{sections/support-models}
+
+\section{Cubics and a sharp bound for curves}
+A geometrically integral affine curve admits a nonconstant polynomial path exactly when its smooth projective normalization is rational with one point over infinity, geometrically. For necessity extend the path to a surjection from $\PP^1$ onto the normalization and use L\"uroth's theorem. Only the pole of the parameter can map above infinity. Conversely, in this situation the affine coordinates are polynomials $P_j(t)$ in a parameter with its sole pole there. The pullback of the hyperplane at infinity on the normalization has degree $d$, the degree of the curve. The maximum coordinate degree is therefore $d$.
+
+This classification alone would leave the whole graph $y=x^3$ untreated. A sum of several copies supplies a second equation, in which most tuples cannot move. The essential fact is independent of the height hypothesis.
+
+\input{sections/jacobian}
+
+\begin{proposition}[Curve bound from the sparse comparison]
+Suppose a geometrically integral curve is defined set-theoretically by equations with $\prod_j N_j^{\nu_j}\le p$ for every monomial. Let $A_j$ be bounded-doubling scalar sets of sizes $N_j$ and $M=\prod N_j$. Assuming Input~\ref{sp:sparse}, its grid count is
+\[
+        \ll M^\eps\begin{cases}
+        1&\text{if there is no geometric polynomial path},\\
+        \min_{j:e_j>0}N_j^{1/e_j}&\text{otherwise},
+        \end{cases}
+\]
+where $e_j=\deg P_j$ in the polynomial parametrization.
+\end{proposition}
+\begin{proof}
+Only the second case requires work. Remove the bounded number of singular points, lift each remaining point uniquely to a normalization parameter, and call the resulting number $R$. Choose a coordinate of degree $e=e_j>0$. Degree one is immediate. For $e\ge2$, count $e$-tuples by the sum of that coordinate. The fixed-fold sumset has size $O(N_j)$ by the bounded-doubling sumset estimate. In the system of $e$ copies with one fixed sum, each new monomial is linear. The original weights from each copy are still feasible. Thus tuples without a short path contribute $\ll N_j M^{e\eps}$ in total.
+
+A nonconstant motion lifts in each moving copy to a polynomial on the normalization of bounded degree, by the one-place description and multiplication of degrees. Constant copies retain their parameters. Lemma~\ref{sp:jac} and the elementary polynomial grid bound give $O(R^{e-1})$ exceptional tuples \emph{over all sums}, since the sum is already determined by the tuple. Hence $R^e\ll N_jM^{e\eps}+R^{e-1}$. Absorb the last term for large $R$.
+\end{proof}
+
+For an absolutely irreducible plane cubic on two sets of common size $N$ with $N^3\le p$ this yields $N^{1/3+\eps}$ in the worst case. The graph $y=x^3$ on $[1,N]^2$ gives at least $\lfloor N^{1/3}\rfloor$ points. A smooth projective cubic has genus one. The affine cubic $x^2y=1$ has two places at infinity. Both consequently receive the stronger $O(N^\eps)$ estimate.
+
+There is a useful extension when the observed coordinates are linear measurements with multiplicity. Put $\Psi=\min_{\theta\in\Theta}\prod\Phi_{\theta_j}(S_j)$ and $S=\prod S_j$. If $P$ parametrizes the curve, write $e_\ell=\deg(\ell\circ P)$ for a linear functional $\ell$ on the measured space. Corollary 12 of the sparse draft gives the weighted count
+\[
+              W\ll M^\eps\Psi\min_{e_\ell>0}|\ell(S)|^{1/e_\ell}
+\]
+with distinct values in $\ell(S)$. To see the extra factor, the point flats bound each point mass by $\Psi$. In the proof above the exceptional tuples now cost $O(\Psi W^{e-1})$ by the weighted polynomial grid bound. If $S_0$ is the support, its largest $\ell$-fibre has size at least $|S_0|/|\ell(S)|$. Translate this fibre by representatives of distinct values of $\ell$ on the $e$-fold sumset. The translates are disjoint in $(e+1)S_0$, which has size $O(|S_0|)$ by bounded doubling. Hence there are $O(|\ell(S)|)$ sums, giving the claim.
+
+\section{Higher dimension and two different improvements}
+For geometrically integral $X\subset\mathbb A^m$ of dimension $h\ge1$ and degree $d$, Theorem 10 of \src{Sparse_Varieties} gives under (V), for $|A|=N$, $|A+A|\ll N$, $N^d\ll p$,
+\begin{equation}\label{sp:grid}
+       |X(\F_p)\cap A^m|\ll N^{h-1+1/d+\eps}.
+\end{equation}
+One can omit $1/d$ when the geometric support of the boundary at infinity is not a single linear space. The use of a common set matters. Bounded-coefficient changes of variables send each coordinate to a fixed sum or difference of $A$, of size $O(N)$. Sections 22--23 project to a hypersurface while preserving the degree, choose plane sections and bound the exceptional slices. For unrelated inputs the same changes could destroy the size control. The cylinder $x_2=x_1^d$ with $h-1$ free coordinates on the interval grid proves the general exponent necessary.
+
+\input{sections/smooth}
+
+\input{sections/sparse-applications}
+
+\section{Plane curves, contact and expansion}
+
+The draft \src{Expansion_Threshold} isolated $y^3-z^3=1$ on two proper rank-two progressions at size $\sqrt p$. This exceeds the preceding $p^{1/3}$ degree threshold. The subsequent \src{Projected_Curves} proposes for every geometrically integral path-free plane curve of bounded degree
+\begin{equation}\label{sp:area}
+   \#(C(\F_p)\cap(A\times B))\ll (XY)^\eps(1+XY/p)
+\end{equation}
+for independent bounded-doubling sets of sizes $X,Y$. Here is the change in the proof. Two infinitesimal variations in the two projected coordinates give a determinant with weight the sum of the two coordinate weights. Vanishing of that determinant is converted into a polynomial pair of degrees $e_1,e_2$ with excessive contact
+\[
+                  G(P_1(U),P_2(U))\equiv0\bmod U^{e_1+e_2+1}.
+\]
+There are only boundedly many such starting points on a path-free curve for fixed degrees by the draft's finite test. The critical review step is the passage from the determinant to that bounded osculation. It uses a limiting valuation and a descent to one polynomial parameter in Sections 9--16. Formal rank loss by itself would be insufficient.
+
+\input{sections/osculation}
+
+\input{sections/jets}
+
+\input{sections/series}
+
+\input{sections/discs}
+
+\input{sections/curve-valuation}
+
+\input{sections/fibre-family}
+
+\input{sections/plane-deformation}
+
+\input{sections/plane-global}
+
+\input{sections/plane-estimate}
+
+Three expansion consequences use this plane estimate.
+
+\begin{enumerate}
+\item For bounded-doubling inputs of equal size, the plane draft uses \eqref{sp:area} and a classification of exceptional slices to obtain $|F(A_1,\ldots,A_m)|\gg N^{-\eps}\min(N^2,p)$ outside polynomials in a single affine linear form over the algebraic closure.
+\item Under \eqref{sp:area}, \src{One_Structured_Input} gives $O(N^{1/2+\eps})$ points on any integral nonlinear plane curve in two structured inputs of size $N\le\sqrt p$, with geometric integrality understood. For a surface in three variables of bounded degree at least two it gives $O(N^{3/2+\eps})$ for two such sets and an arbitrary third, subject to the geometric integrality and exception $F=H(aX+bY,Z)$ of Proposition 4 there. The exception can be removed when the last set also has bounded doubling.
+\item For one structured input $A$ and arbitrary $B$ of size $N$, the proposed energy reduction asks for
+\[
+ E_\times(D,W)\ll N^\eps(N^2+N^4/p),\qquad
+ D=(A-A)\setminus\{0\},\quad |W|\le N,\ W\subset\F_p^\times .
+\]
+Here $E_\times(D,W)$ counts $dw=d'w'$. With \eqref{sp:area} this would suffice outside $F=Q(X+R(Y))$ for polynomials depending on $X$. The special balanced progression $i+\tau j$, $\tau^2=-1$ in $\F_p$, has a separate argument under finite-order Hecke GRH over $\Q(i)$. The general mixed estimate is left open in this branch.
+\end{enumerate}
+The last distinction is elementary but instructive. Choosing $W=D^{-1}$ can give a large fibre at one whenever the sizes permit. The correct mixed question asks for the sum of squares of fibre sizes.
+
+\input{sections/expansion-reduction}
+
+\input{sections/structured-energy}
+
+\input{sections/goodprime}
+
+\input{sections/transfer}
+
+\chapter[Quadratic differences and gaps]{Quadratic differences, from mean spacing to the smallest gap}
+\label{pa:chapter}
+\begingroup
+
+A residue class with few points can still belong to a short block whose
+total is far from its mean. Even a sharp modular hyperbola upper bound
+leaves this possibility open. The pair problem suggests a way around
+it. Keep the product fixed, redistribute the prime factors between the
+two coordinates, and test how much this changes the shape of the box.
+One can count directly in a very long rectangle. A sufficiently accurate
+comparison with that rectangle determines the leading constant in a
+square as well.
+
+This chapter reconstructs the arguments and conclusions of the drafts.
+The central proof is the revised version in
+\src{Quadratic_Pair_Correlation_Revised}. Its arithmetic inputs are
+unconditional. The two-factor estimate from the box paper enters some
+later results on exceptional multipliers. Neither the primary
+Heath-Brown argument nor the construction for higher correlations
+requires hypothesis (V), GRH, or the box theorem.
+
+\section{What a rational product asymptotic would settle}
+
+Write $\|x\|$ for distance to the nearest integer. For irrational
+$\alpha$ let $\mu(\alpha)$ be the supremum of the $\kappa$ for which
+$|\alpha-a/q|<q^{-\kappa}$ infinitely often in reduced fractions.
+For an arc $I$ in $\R/\Z$ count pairs once, in the orientation
+\[
+ C_N(\alpha,I)=\#\{1\le m<n\le N:
+             \alpha(n^2-m^2)\bmod 1\in I\}.
+\]
+There are $\binom N2$ trials. A uniform law on arcs of length $c/N$
+therefore predicts $cN/2+o(N)$.
+
+\begin{theorem}[Rational product estimate of the revised draft]
+\label{pa:rp}
+Fix $0<\delta<1/2$, $c>0$ and a bounded Jordan measurable
+$D\subset[0,\infty)^2$. For $(a,q)=1$ and
+$N^{1+\delta}\le q\le N^{2-\delta}$ put
+$B(w)=\mathbf{1}_{I}(aw/q\bmod1)$. Uniformly in these fractions and
+in arcs $I$ of length $c/N$, the estimate is
+\begin{equation}\label{pa:rpformula}
+ \mathcal M_N(D):=\frac1N\!
+ \sum_{\substack{u,v\ge1\\(u/N,v/N)\in D}} B(uv)
+     =c\,\operatorname{area}(D)+o(1).
+\end{equation}
+\end{theorem}
+
+Taking $D=(0,b]\times(0,1]$ and $I=[-s/N,s/N]$ counts the restricted
+divisor sum over residues $|r|\le sq/N$ with $auv\equiv r\pmod q$.
+Its value is $(2sb+o(1))N$. This includes Truelsen's Conjecture 2.2
+(arXiv 0908.4389), dropping the rational type restriction. For each fixed
+$0<\lambda<1$ the exponents $3/(2+\lambda)$ and
+$3(1+\lambda)/(2+\lambda)$ lie strictly inside $(1,2)$.
+Conjecture 1.2 allows shorter blocks and remains a separate problem.
+
+The margins have arithmetic content. Take $a=1$, the unit square,
+and a centered arc of length $c/N$ with $0<c<1$. For $q=N$ prime
+the count is exactly $2N-1$ from the last row and column. At $q=N^2$
+the small products $uv\le cN/2$ alone give $\gg_c N\log N$ pairs.
+
+\begin{corollary}[Heath-Brown's pair problem]\label{pa:hb}
+For every irrational $\alpha$ with $\mu(\alpha)<3$ and every fixed $c>0$,
+uniformly over arcs of length $c/N$,
+\[
+ N^{-1} C_N(\alpha,I)=c/2+o(1).
+\]
+In particular the limit for $\|\alpha(n^2-m^2)\|\le s/N$ is $s$ after
+division by $N$. Heath-Brown's Conjecture 1 (2010, arXiv 0904.0714)
+assumes irrationality exponent two.
+\end{corollary}
+\begin{proof}
+Take $\mu(\alpha)<\kappa<3$ and choose $\eta>0$ small enough that
+$(2-\eta)/(\kappa-1)>1+2\eta$. Each
+$\beta\in\{\alpha,2\alpha,4\alpha\}$ has the same exponent, since
+multiplication and division by a fixed integer cost only constant
+factors in the approximation inequalities. Dirichlet approximation gives
+a reduced $a/q$ with
+\[
+ q\le N^{2-\eta},\qquad
+ q^{-\kappa}\ll |\beta-a/q|\ll q^{-1}N^{-2+\eta}.
+\]
+Thus $q\gg N^{(2-\eta)/(\kappa-1)}$, and the phase error on
+products $O(N^2)$ is $O(N^{-1-\eta})$. For fixed $0<\xi<c$,
+arcs with the same center and lengths $(c\pm\xi)/N$ sandwich the
+count for large $N$. Apply \eqref{pa:rpformula} and send $\xi$ to zero.
+
+Now $u=n-m$, $v=n+m$ identify our pairs with the lattice points in
+$0<u<v$, $u+v\le2N$ of equal parity. The normalized triangle has
+area one. Its parity indicator is
+\[
+ 1-\mathbf{1}_{2\mid u}-\mathbf{1}_{2\mid v}
+           +2\mathbf{1}_{2\mid u}\mathbf{1}_{2\mid v}.
+\]
+Divide each even coordinate by two in the corresponding term.
+The four area contributions sum to $1-1/2-1/2+2/4=1/2$, giving the claim.
+\end{proof}
+
+\section{Why the shape of the box can change}
+
+Here is a reconstruction of the proof of Theorem~\ref{pa:rp}, with
+the principal estimates from the revised draft stated explicitly.
+Write $L=\log N$, $J=\log L$ and $\beta=a/q$. Integrating a test $f$
+against $\mathcal M_N$ means summing $B(uv)f(u/N,v/N)/N$.
+
+\input{sections/rows}
+
+\subsection{From pairs to products, and back to all divisors}
+
+\input{sections/statistics}
+
+The following comparison is the reason that one can use this last
+estimate without knowing where the complementary factors lie.
+For $S_T(x,y)=(Tx,y/T)$ and $f(x,y)=F(\log x)G(xy)$ the second factor
+is unchanged. Write $b=\log T$ and define
+\begin{align*}
+ \nu_m&=2^{-\omega(m)}\sum_{d\mid m}\delta_{\log d-\frac12\log m},
+ \\
+ Z(m)&=\sup_z\left|\int\big(F(z+y+b)-F(z+y)\big)\,d\nu_m(y)\right|.
+\end{align*}
+Here $F$ is smooth with compact support, $G$ continuous with compact
+support in $(0,\infty)$, and $\omega$ counts distinct primes.
+For each $e\mid r$ the divisors $u=ed$ select the shift
+$z=\log(e/N)+\frac12\log m$. Once the product is retained, every
+factorization is included, with the two test functions imposing their
+own supports. The normalized absolute discrepancy is consequently
+\begin{equation}\label{pa:cost}
+ \ll o(1)+L^{-1+2h+6h\log2}
+             \sum_m\frac{2^{\omega(m)}}m Z(m),
+\end{equation}
+where the sum has the stated bin and squarefreeness restrictions.
+A bound at one preassigned shift would not suffice.
+
+\subsection{Lemma 6 and the sixteenth moment}
+
+Write $S_j=\sum_{p\text{ in bin }j}1/p=hJ+O(1)$. Draw $n_j$ primes
+independently in each bin, with replacement and probabilities $1/(pS_j)$.
+Use one convolution factor $(\delta_{-\log p/2}+\delta_{\log p/2})/2$
+per draw, defining $Z$ by the same supremum. At a fixed count vector,
+the sum in \eqref{pa:cost} equals
+\[
+ \prod_j\frac{(2S_j)^{n_j}}{n_j!}\,
+   \mathbb E[Z\mathbf{1}_{\{\text{no repetition}\}}].
+\]
+This follows by counting orderings. Positivity allows the indicator
+to be dropped, and the prefactors sum to at most
+$\exp(2\sum_j S_j)\ll L^2$. No independence assumption about the
+selected integers entered the argument.
+
+\input{sections/finitefourier}
+
+The exponent on $L$ in the comparison term of \eqref{pa:cost} is
+\[
+-1+2h+6h\log2+2-1.008=-0.007384\ldots .
+\]
+
+\input{sections/dilation}
+
+\input{sections/quadratic}
+
+\section{Two boundaries of the pair theorem}
+
+\subsection{The arithmetic criterion at exponent three}
+
+\input{sections/criterion}
+
+\input{sections/drift}
+
+\input{sections/examples}
+
+\input{sections/thin}
+
+\input{sections/targets}
+
+\input{sections/rsz}
+
+\input{sections/metric}
+
+\input{sections/centers}
+
+\input{sections/selberg-arc}
+
+\input{sections/dyadic-max}
+
+\input{sections/moving-dimension}
+
+\input{sections/moving-obstruction}
+
+\input{sections/hooley}
+
+\paragraph{Putting the bounds together.}
+For the two lists, \leanref{BeyondBox/Centers/Rates}{44}{Pairs.Centers.almost_all_centers},
+\leanref{BeyondBox/Centers/Uniform}{35}{Pairs.Centers.uniform_centers} and \leanref{BeyondBox/Centers/Dimension}{36}{Pairs.Centers.centers_dimension}
+give the rates and the dimension bound in Theorem~\ref{thm:moving-targets}.
+For the converse use \leanref{BeyondBox/MovingObstruction/Main}{48}{MovingObstruction.centers_converse} and
+\leanref{BeyondBox/MovingObstruction/Reduced}{61}{MovingObstruction.exponent_eq_reduced}. At $\mu=2$ and $t=11/10$
+we obtain dimension at most $2/11$ and absolute error
+$O(N^{9/20+\eps})$ at almost every center by
+\leanref{BeyondBox/Centers/Eleven}{46}{Pairs.Centers.eleven_tenths_centers}. The every-center upper
+estimate is \leanref{BeyondBox/Hooley/Main}{164}{Hooley.upper}. Neither argument decides whether zero
+can be exceptional for an individual coefficient at this scale.
+
+\subsection{Prescribing zero and the common frequency}
+
+\src{Shared_Frequency} puts $P=q^{1/31}$, $H=P^{20+o(1)}$,
+$K=P^{9+o(1)}$, $\lambda=H^2/q=P^{9+o(1)}$. For a unit $a$ put
+\begin{align*}
+ A(a;y)&=\frac1R\sum_{r=1}^R
+   \#\{u\in I,\ y<v\le y+L:auv\equiv r\pmod q\},\\
+ V_z(a)&=\sup_{I,L,R}\mathbb E_{y\bmod q}
+                |A(a;y)-|I|L/q|^2,
+\end{align*}
+where $I$ is an interval inside $(z,z+H]$, $1\le L\le H$ and
+$K/2\le R\le K$. The supremum is outside the expectation.
+In the class $(u,q)=g$ write $u=gw$, $r=gj$, $Q=q/g$. Then
+$v\equiv j\bar a\bar w\pmod Q$. After Fourier expansion in the second
+translation, the two copies in the square have the same frequency.
+This equality survives even for different targets $j,j'$. Estimating
+the two copies separately discards that restriction.
+
+A discrepancy $s\lambda$ with $0<s\le1$ persists for order $sH$
+neighboring translations by lengthening the interval for an excess,
+shortening it for a deficit. The mean changes by at most $s\lambda/8$
+if the change is $\lfloor sH/8\rfloor$. Allowing doubled windows,
+the variance cost for $sH\ge16$ is $\gg s^3(H/q)\lambda^2$.
+The threshold for a fixed relative error is thus $P^{7+o(1)}$.
+
+For every modulus, the draft gets $\sum_a V_z(a)\ll P^{31+o(1)}$
+over units unconditionally for each fixed window. The same total
+order holds for maximal absolute signed blocks restricted by a lower
+bound on $|j-j'|$ and an upper bound on $(j,j')$. This needs a
+separate proof because a subsum of a positive square can have either
+sign. For any subset $\mathcal A$ of units the stronger bound is
+\[
+ \sum_{a\in\mathcal A} V_z(a)\ll
+ P^{o(1)}\left(|\mathcal A|+P^{31/2}\sqrt{|\mathcal A|}\right).
+\]
+It uses Dirichlet GRH when $z=0$, and also the two-factor box
+estimate for general $z$. Indeed for translated $w$ the frequency
+calculation needs to count $w v\equiv t$ with $v$ in a short signed
+interval and $t$ a unit. At the origin ordinary integer divisor
+bounds suffice. This is the precise reentry of the box theory.
+
+For $0<\theta<3/2$ the stronger estimate excludes at most
+$P^{17+2\theta+o(1)}$ units above $P^{7-\theta}$ in a fixed window.
+Covering the first translations by $P^{11+o(1)}$ doubled windows and
+using persistence gives discrepancy $\ll\lambda P^{-\theta/3+o(1)}$
+uniformly in both translations off $P^{28+2\theta+o(1)}$ units under
+both hypotheses. A given irrational could repeatedly select exceptional
+units. An unconditional construction instead chooses digits $1$ to
+$32$ to pass finite rational tests. It yields a computable member and
+a family of dimension at least $1-\log_2(17/16)>0.91$ satisfying
+\[
+ C_N(\alpha,[-sN^{-11/10},sN^{-11/10}])
+ =sN^{9/10}+O_{\alpha,s}(N^{9/10-1/500})\qquad(s>0).
+\]
+
+The draft supplies a diagnostic for further work. For large prime $q$
+and any unit $a$, take the full square and $R=K$ at the integer parts
+of the indicated powers. Positive row weights $w_u=1\pm\delta b_u$
+with opposite signs of $b$ on adjacent pairs, $0<\delta\le1/2$, can
+satisfy $\max_I|\sum_{u\in I}(w_u-1)|\le2\delta$ while the variance
+about their exact mean is $\gg\delta^2P^9$. Even $\delta=P^{-1}$
+reaches the critical scale. Thus an estimate for arbitrary weights
+with small interval discrepancy cannot by itself settle the universal
+claim. A useful next step is to exploit the exact interval sum before
+taking absolute values in the common-frequency expression, or to show
+that successive convergents cannot keep selecting the exceptional
+multipliers at the required scales. The universal $11/10$ theorem
+and Truelsen's wider Conjecture 1.2 remain open here.
+
+\input{sections/common-frequency}
+
+\input{sections/digit-path}
+
+\input{sections/adjacent-weights}
+
+\section{Extreme gaps and simultaneous factorizations}
+
+\input{sections/pell-gaps}
+
+\input{sections/double-pell}
+
+\input{sections/billiard-table}
+
+\input{sections/billiard-law}
+
+An upper bound for the probability of missing every good fraction across a block of scales would address the remaining upper-envelope problem. The positive-measure second moment alone supplies no such bound.
+
+\endgroup
+\chapter{From concentration bounds to local laws}
+\label{an:chapter}
+\begingroup
+\newcommand{\anE}{\mathbb E}
+\newcommand{\anP}{\mathcal P}
+\newcommand{\anU}{\mathcal U}
+\newcommand{\anD}{\mathcal D}
+\newcommand{\anS}{\mathfrak S}
+
+A box bound answers a question about a maximum. For an asymptotic one
+also needs to know how much the count can fall below its mean. The
+distinction is visible even for one product $uv$. Orthogonality converts
+a moment of the count into an incidence problem, where another box
+bound can help. Applying absolute values too early can lose precisely
+the cancellation needed at a specified centre.
+
+We follow this distinction through three choices of what to average.
+We first vary the equations, then translate the inputs, and finally
+vary the multiplier. The last part of the chapter looks at a different
+way of obtaining local information. We keep almost all of a
+factorization fixed and quantify the freedom in its remaining prime
+factors. The arguments concerning random products and uniform
+approximation have no height hypothesis. Throughout, theorems attributed
+to individual manuscripts retain their stated inputs. The short
+deductions given here can be read independently of their longer proofs.
+
+\section{Varying the equations}
+
+For fixed integers $1\le k_1<\cdots<k_t$ put $K=\sum_j k_j$ and
+$F_m(x)=(\sum_{i=1}^m x_i^{k_j})_{j=1}^t$. Write $e_p(u)=e^{2\pi i u/p}$.
+The point of retaining the degrees separately is already visible in
+the first nontrivial transition.
+
+\begin{theorem}[Weighted mean value]\label{an:moment}
+Assume (V), the comparison results of \src{Sparse_Varieties}, and
+the geometric input of Davidson and Wooley used in
+\src{Modular_Mean_Values}. If $A\subseteq\F_p$, $|A|=N\ge1$,
+$|A+A|\le C_0N$ and $w$ is any complex weight on $A$, then
+\[
+ \frac1{p^t}\sum_{\xi\in\F_p^t}
+ \left|\sum_{x\in A}w_x e_p\left(\sum_j \xi_j x^{k_j}\right)\right|^{2K}
+ \ll_{\eps,C_0,\mathbf k} N^\eps \|w\|_2^{2K}
+       \prod_j\max\{1,N^{k_j}/p\}.
+\]
+The norm uses counting measure. For the $2s$-th moment with $s\ge K$,
+replace $\|w\|_2^{2K}$ by $N^{s-K}\|w\|_2^{2s}$.
+\end{theorem}
+
+\begin{proof}[Sharpness and the higher moments]
+Take the first $N$ positive integers reduced modulo $p$ and unit weights.
+The power sums $F_s$ take at most
+$O_{s,\mathbf k}(\prod_j\min\{p,N^{k_j}\})$ values, by first computing
+each sum in the integers. Orthogonality counts ordered pairs of tuples
+with identical image. Cauchy--Schwarz bounds this from below by
+\[
+  \gg_{s,\mathbf k} N^{2s-K}\prod_j\max\{1,N^{k_j}/p\}.
+\]
+For the upper bound beyond $K$, bound each extra copy of the inner
+sum by $\sqrt N\|w\|_2$. This also proves that the powers in the
+higher moment estimate are necessary in general.
+\end{proof}
+
+For degrees $1,2,3$ and $N\asymp\sqrt p$ the twelfth moment thus
+costs a factor $p^{1/2}$, entirely from the cubic. The mechanism
+in the manuscript is to choose an auxiliary affine congruence on
+the sites and apply the resulting height saving with a different
+order of contact for each equation. At $N=p^\alpha$ the cost in units
+of $\log p$ becomes $\sum_j(k_j\alpha-1)_+$. This intermediate comparison
+applies away from bounded-degree polynomial paths. At $m=K$, adjunction
+on the projective power-sum fibre with its hyperplane at infinity
+gives trivial log canonical class. The log canonical singularity
+input lets a top form pull back to a resolution with only simple
+boundary poles. A covering family of polynomial paths would then
+give, after transverse slicing, a nonzero form whose restriction
+as a section along a general parameter line belongs to
+$\mathcal O_{\PP^1}(-1)$. This excludes a dense path locus. Exceptional
+tuples still have to be counted, including those carrying most of
+the weight. The following deduction explains how the uniform cutoffs
+enter the weighted argument.
+
+\paragraph{Counting the exceptional tuples.}
+For every nonempty set $I$ of indices choose a nonzero polynomial
+$B_I$ of bounded degree vanishing on all subtuples admitting a path
+of degree up to the common cutoff in the corresponding fibre.
+Set $B_\varnothing=1$. In descending order of size construct
+$D_I$ by multiplying $B_I$ by one nonzero coefficient of
+$D_{I\cup\{j\}}$ in the variable $x_j$ for every $j\notin I$.
+All $D_I$ are nonzero polynomials and $D_\varnothing$ is constant.
+Assign each tuple to a maximal $I$ for which $D_I(x_I)\ne0$,
+breaking ties consistently. Put $J=I^c$. Each fixed $x_I$ admits
+$O(1)$ completions in this class, because each omitted coordinate
+must annul a nonzero univariate polynomial. Conversely, fixing
+$x_J$ and the value of $F_K$ gives at most
+$B\ll N^\eps\prod_j\max(1,N^{k_j}/p)$ choices of $x_I$ by the
+path-free comparison. Writing $W_I=\prod_{i\in I}|w_{x_i}|$,
+Cauchy--Schwarz over $x_J$ and then on the fibre in $x_I$ bounds
+the squared contribution at a value $\nu$ by
+\[
+ \|w\|_2^{2|J|}\, B
+       \sum_{\substack{x\text{ assigned to } I\\F_K(x)=\nu}} W_I^2.
+\]
+After summing in $\nu$ the completion bound gives
+$O(B\|w\|_2^{2K})$. There are boundedly many classes. This proves
+the critical moment from the two geometric inputs by orthogonality.
+
+The tenth moment for degrees $1,2,3$ at $N\asymp\sqrt p$ is a
+useful next test. The sixth moment of the quadratic subsystem
+bounds the sixth moment of the full system by twisting the weights
+by a fixed cubic phase and averaging. H\"older interpolation with
+the twelfth moment then costs $N^{2/3+\eps}$ over $\|w\|_2^{10}$.
+The interval lower bound permits $N^\eps$. Closing this gap calls
+for an estimate below the critical number of summands.
+
+\paragraph{Exact equations.}
+In a characteristic-zero integral domain, sum
+$\prod_{i=1}^s w_{x_i}\overline{w_{y_i}}$ over $x,y\in A^s$ with
+$F_s(x)=F_s(y)$. The conditional upper bound is
+\[
+   \ll N^\eps\max\{1,N^{s-K}\}\|w\|_2^{2s}
+\]
+for fixed $s$, degrees and doubling bound. Indeed the finite
+specialization theorem of Vu, Wood and Wood, \emph{Mapping incidences},
+allows passage to an arbitrarily large prime field preserving nonzero
+differences in $A$, in $A+A$, and in all corresponding power-sum
+coordinates. Choose $p>N^{k_t}$ and transport the weights unchanged.
+Orthogonality gives the desired sum exactly. For $s<K$ use monotonicity
+of the frequency norms on a probability space. For example degrees
+$1,3,7$ give $O(N^{11+\eps})$ solutions on twenty-two variables for
+unit weights, regardless of gaps in the progression. Removing the
+doubling condition would require control of the sites beyond the
+progression model.
+
+\input{sections/moment-geometry}
+
+\input{sections/power-jets}
+
+\input{sections/modular-moment}
+
+\section{Translating the inputs}
+
+Fix $q\ge2$, a unit $a$ modulo $q$ and $1\le H,K\le q$. Here $K$ now
+counts target residues. Write $I_H(x)=x+\{1,\ldots,H\}$ and
+\[
+ A_H(x,y)=\frac1K\sum_{r=1}^K
+ \#\{(u,v)\in I_H(x)\times I_H(y): auv\equiv r\ (q)\},
+\quad D_H=A_H-\lambda,\quad\lambda=H^2/q .
+\]
+Translation averages use independent uniform residues. For composite
+$q$, centring deserves some care. Put
+$b_q(r)=\sum_{g\mid(q,r)}\varphi(q/g)/(q/g)$. There are
+$\varphi(q/g)$ choices of $u$ with $(u,q)=g$ and then $g$ choices of $v$
+if $g\mid r$, zero otherwise. Thus the complete count is $q b_q(r)$.
+Each pair is seen by $H^2$ shifts, so
+\[
+ \anE A_H=\frac{\lambda}K\sum_{r\le K}b_q(r)
+          =\lambda+O(\lambda\tau(q)/K).
+\]
+The last equality follows by replacing $\lfloor K/g\rfloor$ by $K/g$
+and using $\sum_{g\mid q}\varphi(q/g)=q$.
+
+The single-residue argument in \src{Modular_Mean_Values} is
+separate. For a unit target and odd $q$, a sixth central moment
+$\ll q^{-\eta}\lambda^4$ for some $\eta>0$ uniformly near
+$H=q^{2/3}$ would imply the mean-spacing pair law for every
+coefficient of irrationality exponent two. That moment remains an
+open sufficient condition. The prime redistribution proof of the
+mean-spacing law bypasses it.
+
+Write (BH) for the two-factor box bound for a unit target modulo
+\emph{every} $m$, with interval lengths $U,V\le m$ and arbitrary
+translations, namely $O_\eps(m^\eps(1+UV/m))$. This is the particular
+consequence of the conditional box paper used here.
+\src{Averaged_Hyperbola_Moments} gives the following estimates for
+$\anE|D_H|^2$, up to $q^{o(1)}$. The last column is its upper exponent
+at $H=q^{7/11+o(1)}$, $K=q^{3/10+o(1)}$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Inputs & Bound & Exponent\\
+\midrule
+All $q$, unconditional &
+ $H^2/(qK)+H^{10/3}/q^2+H^4/(q^2K^2)$ & $4/33$\\
+Prime $q>K$, unconditional &
+ $H^2/(qK)+H^4/q^{5/2}$ & $1/22$\\
+All $q$, (BH) &
+ $H^2/(qK)+H^3/q^2+H^4/(q^2K^2)$ & $-3/110$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the last estimate bounds the proportion of translates
+with $|D_H|\ge c\lambda$ by $q^{-63/110+o(1)}$ for fixed $c>0$,
+since $\lambda=q^{3/11+o(1)}$.
+
+\paragraph{How a box reappears.}
+Write $e_Q$ as above for any modulus. Reducing the additive characters
+to their conductors $Q\mid q$, $Q>1$, produces coefficients
+\[
+ C_Q(n)=\sum_{b\bmod Q}^{*} F_Q(b)e_Q(-\bar a n\bar b),\qquad
+ F_Q(b)=K^{-1}\sum_{r=1}^K e_Q(-rb)
+\]
+at products $n=hk$ of translation frequencies. Here the star selects
+units and bars on residues denote inverses. Indeed the complete
+sum of $e_Q(abu v-hu-kv)$ over $u,v$ equals
+$Qe_Q(-\bar a\bar b hk)$ by summing over $v$. A second completion,
+now of $|C_Q(n)|^2$ against $e_Q(tn)$, forces
+$\bar b-\overline{b'}\equiv at\bmod Q$.
+
+\begin{lemma}[The modulus in the second completion]\label{an:lift}
+For $t\ne0\bmod Q$ put $g=(t,Q)$. Choose a unit $d\bmod Qg$
+with $gd\equiv at\bmod Q$ and let $w=d^{-1}\bmod Qg$. On pairs
+of units $b,b'$ the last condition is equivalent to
+\[
+              (w-gb)(w+gb')\equiv w^2\pmod{Qg}.
+\]
+\end{lemma}
+\begin{proof}
+The prescribed value of $d$ is a unit modulo $Q/g$ and may be made
+a unit at the other prime factors of $Q$ by the Chinese remainder
+theorem. Expand the product and divide the congruence by $g$,
+obtaining $w(b'-b)\equiv gbb'\bmod Q$. Multiplication by $d$
+and division by $bb'$ recover the inverse difference. Each of
+the two changes of variable is injective from residues modulo $Q$
+to residues modulo $Qg$.
+\end{proof}
+
+This explains the need for the composite-modulus version of (BH)
+even at a single conductor. In its absence the manuscript uses the
+Weil--Estermann estimate. The weights $F_Q$ localize $b,b'$ on
+dyadic intervals, while a nonzero integer $hk$ has subpolynomially
+many factorizations. The axes require a separate Ramanujan sum.
+
+\subsection{The cost of an individual centre}
+
+Write $\|x\|$ for distance to the nearest integer. The statistic is
+\[
+ T_\sigma(N,s;\alpha)=\#\{1\le i<j\le N:
+            \|\alpha(j^2-i^2)\|\le sN^{-\sigma}\},\qquad s>0 .
+\]
+For an irrational of irrationality exponent two, consecutive
+convergent denominators satisfy $q_{i+1}=q_i^{1+o(1)}$. One can
+choose $q=N^{1/b+o(1)}$ so that replacing $\alpha$ by $a/q$
+costs $O(N^2/q^2)=o(N^{-\sigma})$ whenever
+$1/2<b\le 2/(2+\sigma)$, taking $q$ just beyond the threshold
+by a growing subpower factor at equality. Factoring $j^2-i^2$ gives
+a triangle $0<u<v$, $u+v\le 2N$ with $u\equiv v\bmod 2$.
+Its area is $N^2$, the parity density is $1/2$, and there are two
+signs of the target. This accounts for the proposed main term
+$sN^{2-\sigma}$.
+
+For $0<\sigma<2$, take $H=q^{b+o(1)}$, $K=q^{1-\sigma b+o(1)}$.
+Either of the following estimates uniformly along such sequences
+would suffice for the main term via the translation argument.
+\begin{align*}
+ \anE_{x,y}|D_H|^4 &= o((H/q)^2\lambda^4),\\
+ \sup_x\anE_y|D_H|^2 &= o((H/q)\lambda^2).
+\end{align*}
+Indeed if $|D_H|\ge c\lambda$ at one square, enlarge its side by
+$\lfloor cH/10\rfloor$ for an excess or shrink by this amount for
+a deficit, reducing $c$ to at most one. Every containing or contained
+square of this new side retains discrepancy at least $c\lambda/2$
+in absolute value by positivity. This gives $\gg_c H^2$ translates,
+or $\gg_c H$ along the row with first endpoint unchanged. Either
+moment estimate contradicts this. Tiling the triangle by squares
+of fixed small relative side and treating parity by inclusion and
+exclusion gives the stated transfer. In the latter step the
+coefficients of the unrestricted, singly even and doubly even
+products are $1,-1,-1,2$, with area factors $1,1/2,1/2,1/4$.
+
+At $\sigma=11/10$ the row bound from (BH) is
+$q^{o(1)}(\lambda+\lambda^2/K)$. From $b=7/11$ to $20/31$ its
+exponent is $2b-1$, whereas the sufficient threshold is $5b-3$.
+The gap decreases from $1/11$ to $2/31$. At the latter endpoint
+one can see what a further estimate must exploit. For $g\mid q$,
+$g\le K$, set $Q=q/g$, $M=\lfloor K/g\rfloor$ and
+\[
+ S_g(t)=\sum_{\substack{gw\in I_H(x)\\(w,Q)=1}}
+            e_Q(-t\overline{aw}),\qquad I_Q(k)=\sum_{v=1}^H e_Q(kv).
+\]
+Subtracting the row mean for this stratum, Parseval gives its
+squared norm exactly as
+\[
+ \frac{1}{K^2Q^2}\sum_{k\ne0\bmod Q}|I_Q(k)|^2
+                         \left|\sum_{r\le M} S_g(kr)\right|^2 .
+\]
+Cauchy--Schwarz in $r$ loses a factor $M$ over the diagonal.
+The manuscript isolates the remaining signed sum for small
+$\eta>0$, $d_0=2/31+\eta$, with $g\le q^{d_0}$,
+$|r-r'|>Mq^{-d_0}$, $(r,r')<q^{d_0}$ and dyadic frequency scales
+between $q^{7/31-\eta}$ and $q^{13/31+\eta}/g$. Cancellation for
+these distinct dilates remains an open input.
+
+\input{sections/hyper-completion}
+
+\input{sections/hyper-translate}
+
+\input{sections/hyper-transfer}
+
+\section{Varying the multiplier}
+
+For intervals $I,J,L$ inside $[1,M],[1,N],[1,K]$, respectively,
+let $F_q(a;I,J,L)$ count triples with $auv\equiv r\bmod q$. Use
+the lengths as arguments for the three full initial intervals.
+Set $D=MNK/q$ and $X=2+q+M+N+K$. \href{https://arxiv.org/pdf/0908.4389}{Truelsen's Conjecture 1.2} asks for
+$F_q(a;M,N,K)\sim D$ for \emph{all} units, uniformly when
+\[
+             M\asymp N,\qquad q\le N^{2-\delta},\qquad K\ge N^\eta
+                    \quad(\delta,\eta>0\text{ fixed}).
+\]
+The direct estimates of \src{Exceptional_Multipliers} use the
+average $\overline F$ over units. They give unconditionally
+\begin{align*}
+ \overline F &= |I||J||L|/q+
+ O\left(X^{o(1)}\frac{MN+(M+N+1)K}{q}\right),\\
+ \anE_a|F_q-\overline F|^2 &\ll X^{o(1)}(D+K^2).
+\end{align*}
+The second bound comes from completing two sums with the same
+character. Under Dirichlet GRH one may put the maximum over all
+three intervals inside the expectation and use $X^{o(1)}D$ on
+the right. For $K\le N^4$ in the conjectural range this gives
+at most $N^{o(1)}q^2/(MNK)$ exceptional units at tolerance $D/\log N$,
+by Chebyshev. For larger $K$ the full initial count follows by
+counting complete periods in $r$.
+
+At $M,N=q^{20/31+o(1)}$ and $K=q^{9/31+o(1)}$ even the unconditional
+variance is $q^{18/31+o(1)}$ or smaller. Here $D=q^{18/31+o(1)}$.
+At most $q^{13/31+o(1)}$ units fail simultaneous control at tolerance
+$D/\log q$ around the volume prediction. To see this, use a grid of
+$\lceil(\log q)^3\rceil$ equal parts on each axis with integer
+rounding. Chebyshev and a union bound over the grid rectangles
+cost $q^{1-18/31+o(1)}$ exceptions at tolerance $D/(2\log q)$.
+Inclusion between inner and outer rectangles costs
+$O(D/(\log q)^3)$ in predicted volume, and the bias is negligible.
+This is an absolute tolerance measured against the full box.
+
+\subsection{A signed test equivalent to the full conjecture}
+
+Define $S_M(\chi)=\sum_{n\le M}\chi(n)$ and
+\[
+ \anP_q(a;M,N,K)=\frac1{D\varphi(q)}
+ \sum_{\substack{\chi\bmod q\\\operatorname{cond}(\chi)=q}}
+         \chi(a)S_M(\chi)S_N(\chi)\overline{S_K(\chi)} .
+\]
+This expression is real by conjugation. Its sign carries information
+that the variance loses. For example, if $F_f^{(q)}$ denotes the
+count modulo $f$ with $uvr$ coprime to $q$, then
+\[
+   D\varphi(q)\anP_q=\sum_{f\mid q}\mu(q/f)\varphi(f)F_f^{(q)} .
+\]
+Indeed orthogonality modulo $f$ sums exactly the characters of
+conductor dividing $f$ lifted to $q$. M\"obius inversion selects
+conductor $q$. This identity explains the utility of restricting
+the prime factors of nearby denominators.
+
+Here is one exact version of the reduction in
+\src{Exceptional_Multipliers}. Fix $0<b<1/20$, $C\ge1$,
+$0<e<1/10$ and $0<c<e/(2C)$. Take
+\[
+ N/C\le M\le CN,\quad q\le N^{2-2b},\quad K\ge N^{10b},
+       \quad q/K>N^{1-b/2},\quad (a,q)=1 .
+\]
+Set $U=N^{2-b}$, $L=cKN^{-b}$, $S=LU/q$. For each sign
+$\sigma=\pm1$ use the family $\mathcal G_\sigma$ of solutions of
+\begin{gather*}
+ U<Q\le 2U,\qquad 0<-\sigma(aQ-Aq)\le L,\qquad
+ (Q,q)=(A,Q)=1,\\
+                 P^-(Q)\ge S^{1/4},
+ \qquad R_Q=\lfloor(1+\sigma e)KQ/q\rfloor ,
+\end{gather*}
+where $P^-$ denotes the least prime factor. A planar lattice estimate
+and a lower-bound sieve supply $\gg S/\log N$ denominators.
+The full conjecture is equivalent to the uniform test
+\[
+ \frac1{|\mathcal G_\sigma|}\sum_{(A,Q)\in\mathcal G_\sigma}
+                \anP_Q(A;M,N,R_Q)=o(1)
+\]
+for all these fixed parameters and both signs. Even an upper
+bound $o(1)$ for $\sigma$ times the average suffices. The forward
+direction uses inversion and the bounded number of divisors of
+$Q$. In the reverse direction a discrepancy of fixed sign persists
+at nearby fractions with a slightly adjusted cutoff. If the primitive
+average is small, the discrepancy must survive at a proper divisor.
+Removing a prime of size at least $S^{1/4}$ decreases the ratio
+of modulus to target length by a power, allowing descent. The
+equivalence leaves the signed test unproved.
+
+\paragraph{An obstruction specific to $11/10$.}
+A failure of $T_{11/10}\sim sN^{9/10}$ at an irrational of
+exponent two would force simultaneous biases. Put $P=N^{1/20}$.
+For appropriate successive convergents $a_i/q_i$, $i=0,1$, with
+$q_i=P^{31+o(1)}$, form
+\[
+ (A,Q)=m(a_0,q_0)+n(a_1,q_1),\qquad P^{8.9}<m,n\le2P^{8.9}.
+\]
+Along a subsequence there would be $\gg P^{17.8}/\log P$ distinct
+squarefree $Q=P^{39.9+o(1)}$ with at most three prime factors, each
+at least $P^{7.48}$, for which
+\[
+ \sigma\anP_Q(jA;\lfloor xN\rfloor,\lfloor yN\rfloor,
+                    \lfloor sQP^{-22}\rfloor)\ge c_1>0
+\]
+with common $x,y>0$, sign $\sigma$, $j\in\{\pm1,\pm2,\pm4\}$
+and $c_1$. The number of moduli alone can mislead. For any integer
+pair $(w,k)$ there are unique integers $X,Y$ with
+$(w,k)=X(q_0,a_0)+Y(q_1,a_1)$, by unimodularity. Expansion gives
+\[
+        Aw-Qk=(a_1q_0-a_0q_1)(nX-mY).
+\]
+Thus a single product $w$ can contribute systematically across
+the family. A useful next estimate would separate such shared
+contributions before applying a large sieve to the remainder.
+
+\paragraph{Selected coefficients.}
+The construction in \src{Exceptional_Multipliers} is unconditional.
+For any computable nondecreasing unbounded sequence of positive
+integer bounds $B_n$ it gives a set of Hausdorff dimension one,
+including a computable member, with partial quotients $a_n\le B_n$
+and irrationality exponent two. For each fixed $\delta,\eta>0$
+there are $\gamma,\nu>0$ such that the full initial count in
+Truelsen's range is $D(1+O(N^{-\nu}))$ whenever
+$\|t\alpha-a/q\|\le q^{-2+\gamma}$, for every fixed nonzero integer
+$t$. The same set satisfies, for every fixed $0<\sigma<2$ and $s>0$,
+\[
+       T_\sigma(N,s;\alpha)=sN^{2-\sigma}
+                  +O_{\alpha,\sigma,s}(N^{2-\sigma-\nu_\sigma})
+                  \qquad(\nu_\sigma>0).
+\]
+Restricting to $0<\sigma\le5/4$ allows just the four digits
+$1,2,3,4$, with dimension at least $0.78$ and a computable member.
+The selection avoids bad rational approximations at successive
+scales. A prescribed coefficient need not be selected. Both the
+universal $11/10$ assertion and the unrestricted Truelsen asymptotic
+remain open in this argument.
+
+\input{sections/multiplier-moment}
+
+\input{sections/signed-test}
+
+\input{sections/sparse-sieve}
+
+\input{sections/approx-path}
+
+\section{Spheres, exceptional curves and restriction}
+
+Here the same distinction between a maximum and an average yields
+a positive transfer. A uniform count in a slab suffices for an
+operator norm by summing an absolutely convergent kernel.
+\src{Spherical_Caps} and \src{Spherical_Bands} use (V) with empty
+boundary in their direct height comparisons, together with a uniform
+curve estimate. Their first route to that estimate invokes the
+conditional short-box theorem, and they describe an alternative
+via Barreto and Price. Retain the curve estimate as an explicit input.
+
+For a fixed positive definite rational ternary quadratic form $Q$,
+let $b(c)$ be the least denominator of $c\in\Q^3$, and set
+$b(c)=\infty$ otherwise. The proposed conditional cap theorem is
+\[
+ \#\{x\in\Z^3:Q(x-c)=R^2,\ |x-z|\le r\}
+     \ll_{Q,\eps}(1+r)^\eps\left(1+\frac{r^2}{b(c)R}\right).
+\]
+This includes the Bourgain--Rudnick bound. In the projective
+variety of $t$ equal norms the anticanonical coefficient is $t+2$,
+and the discrepancy of blowing up the smooth diagonal is $2t-3$.
+Their ratio tends to $1/2$. A Cartesian power of the sites forces
+a bounded-degree curve when the tuples lie in the exceptional locus.
+This last step matters even at the critical radius. If $M$ is a product
+of $j$ distinct primes $1\bmod4$ and $R=\sqrt{M^2+M}$, then
+$(u,v,M)$ with $u^2+v^2=M$ is within $\sqrt R$ of the north pole,
+since $(R-M)^2<R-M$. The sum-of-two-squares formula gives $4\cdot2^j$
+such sites. A constant bound fails.
+Via Maffucci's implication, the cap estimate also gives
+$\operatorname{Var}(Z_m/\sqrt m)\ll m^{-1/4+\eps}$ for the nodal
+intersections of his arithmetic random wave with a fixed straight
+segment on the three-torus when $m\not\equiv0,4,7\bmod 8$.
+
+For the origin-centred form, restricting to $x\equiv a\bmod m$
+and writing $x=a+my$ gives denominator $m/u$ with
+$u=(m,a_1,a_2,a_3)$. The count becomes
+$\ll(1+r/m)^\eps(1+ur^2/(m^2R))$. This gain for primitive classes
+comes directly from tracking the centre.
+
+For $\mathcal E_d(R)=\{n\in\Z^d:|n|=R\}$, the conditional one-band
+case of Zhang and Zhu's conjecture takes the form
+\[
+ \sup_{|v|=1,a\in\R}\#\{n\in\mathcal E_d(R):|v\cdot n-a|\le H\}
+       \ll_{d,\eps}(1+H)R^{d-3+\eps}\quad(d\ge3,\ R\ge2).
+\]
+On the two-sphere, a chordal cap of radius $r$ about $Rv$ satisfies
+$0\le R-v\cdot n\le r^2/(2R)$. An equatorial strip, by comparison,
+can extend around the entire sphere. The band argument varies the
+normal as an extra projective parameter and controls tangencies
+by a logarithmic differential. It also permits homogeneous degree
+$b$ polynomials in three variables, with coefficients in a fixed
+compact family whose restrictions to the unit sphere are Morse.
+A window $|P(n)-a|\le HR^{b-1}$ then contains $O((1+H)R^\eps)$ sites.
+
+\begin{corollary}[Straight segments]\label{an:line}
+Under the one-band estimate the toral eigenfunction
+$u(y)=\sum_{n\in\mathcal E_d(R)}c_n e^{2\pi i n\cdot y}$ satisfies
+\[
+  \left(\int_0^1|u(y_0+sv)|^2\,ds\right)^{1/2}
+            \ll_{d,\eps} R^{(d-3)/2+\eps}\|u\|_{L^2(\R^d/\Z^d)}
+\]
+uniformly in position and unit direction.
+\end{corollary}
+\begin{proof}
+Majorize the interval indicator by a nonnegative smooth function
+of compact support. On expanding the integral, the matrix entries
+are bounded in modulus by $C(1+|v\cdot(n-m)|)^{-2}$ by twice
+integrating by parts. For fixed $n$ each unit interval of the
+projection contains $O(R^{d-3+\eps})$ possible $m$. Summing over
+the intervals gives this same bound for absolute row and column
+sums. The Schur test and Parseval give the claim.
+\end{proof}
+
+This yields the straight-segment prediction of Huang and Zhang.
+On a fixed smooth regular curve in dimension three the same reasoning
+on arcs of length $R^{-1/2}$ gives $R^{1/4+\eps}$, with the loss
+coming from summing the squared norms over $O(\sqrt R)$ arcs.
+For two transverse unit bands in dimension four the manuscript
+reduces the count to bounded-degree surfaces after subdivision.
+A coordinate three-plane already leaves a whole two-sphere. The
+next comparison has to retain both band constraints on this surface.
+A polynomial path in a surface can cover only a curve, so the
+argument excluding paths that fill a residual curve stops here.
+
+\input{sections/sphere-caps}
+
+\input{sections/sphere-bands}
+
+\input{sections/sphere-restriction}
+
+\section{How much of a factorization can be kept?}
+
+\subsection{A localized Titchmarsh theorem}
+
+Let $k\ge1$ and the nonzero integer $s$ be fixed. Take integers
+$q\in[Q,2Q)$, $Q\ge1$, set $X=Q\prod_i M_i$, $L=\log X$, and assume
+\[
+ 0<\alpha_i\le1/2,\qquad \log M_i\ge L^{\alpha_i},\qquad
+ I_i\subset[M_i,2M_i],\qquad H_i=|I_i|\ge M_i L^{-D}
+\]
+with fixed $D$. Use real lengths and write $V=\prod_i H_i$,
+$S=\sum_i\alpha_i$, $\mathcal I=\prod_i I_i$. The external analytic
+input to \src{Localised_Titchmarsh} is the marked prime product
+estimate attributed there to Hughes, \emph{Two-point Chowla and
+multiplicative functions at shifted primes}, Theorems 12 and 36.
+The argument also develops ideas attributed to Pouly for one quotient
+and for balanced boxes. The conclusion below is relative to that
+analytic estimate and uses neither (V) nor GRH.
+
+\begin{theorem}[Labelled factors]\label{an:titch}
+With this input, for rectangular $\mathcal J$ and integer tuples,
+\[
+ \sum_q\sup_{\mathcal J\subseteq\mathcal I}
+ \left|\sum_{\mathbf a\in\mathcal J}\Lambda(q\textstyle\prod_i a_i+s)
+         -\anS(q)\operatorname{vol}(\mathcal J)\right|
+       \ll QV L^{-S+\eps},
+\]
+where $\anS(q)=0$ for $(q,s)>1$ and otherwise
+\[
+ \anS(q)=
+ \prod_{p\mid q}\frac p{p-1}
+ \prod_{p\mid s}(1-1/p)^{k-1}
+ \prod_{p\nmid qs}\frac{1-p^{-1}(1-1/p)^{k-1}}{1-1/p}.
+\]
+One can replace $\Lambda$ by the logarithmically weighted prime indicator.
+\end{theorem}
+
+For $p\nmid qs$ precisely $(p-1)^{k-1}$ tuples modulo $p$ give
+a zero, since every coordinate is a unit and the last one is forced.
+For $p\mid s$, $p\nmid q$ all coordinates must be units to avoid a
+zero. For $p\mid q$, $p\nmid s$ there is no zero. Dividing each
+surviving proportion by $1-1/p$ gives the displayed product.
+For $Q=1$, $k=3$, $s=1$, $I_i=(Y,2Y]$ this gives
+$\anS(1)Y^3+O(Y^3(\log Y)^{-3/2+\eps})$ by choosing
+$\alpha_i=1/2$. The supremum allows boxes depending on $q$,
+but the error is relative to the outer volume.
+
+\paragraph{A stronger observation.}
+For $n=q\prod_i a_i$ compare the measure with mass $\Lambda(n+s)$
+to that with mass
+\[
+ W(n)=\mathbf 1_{(n,s)=1}
+ \prod_{p\mid ns}\frac p{p-1}\prod_{p\nmid ns}
+                       \left(1-\frac1{(p-1)^2}\right).
+\]
+Choose $0\le\rho<\min_i\alpha_i$ and sufficiently small $\eta>0$.
+Keep bands $2^j<\log p\le2^{j+1}$ wholly within
+$(L^{\rho+\eta},L^{\alpha_i-2\eta}]$ for coordinate $i$,
+split by $j\bmod4$. Let $J_{ir}$ count the bands in each list.
+Search the lists in fixed order until one has $K$ occupied bands,
+for a sufficiently large fixed $K$. In the first $K$ of those bands
+suppress one uniformly chosen distinct prime divisor each, removing
+one copy. Retain the band labels, the quotient, all other coordinates,
+$q$ and a fine interval label for the changed coordinate.
+On failure reveal everything.
+
+Provided some $q$ is coprime to $s$, the manuscript obtains total
+variation distance between the normalized records
+\[
+ (1+O(L^{-\eta/4}))\,
+ \prod_{i,r}\left(2^{-J_{ir}}\sum_{d=0}^{K-1}\binom{J_{ir}}d\right).
+\]
+This leading term is specific to what the record reveals. Matching
+common mass changes at most one coordinate on success, by replacing
+$K$ primes in the same bands. With an appropriate partition its
+relative change is $O(L^{-D'})$ for any prescribed fixed $D'>0$.
+All the Liouville signs $(-1)^{\Omega(a_i)}$ survive because exactly
+$K$ prime factors have been removed on each side.
+
+The resulting joint law includes every valuation at $p\le\exp(L^\rho)$.
+Start with independent geometric exponents of masses $(1-1/p)p^{-e}$
+in the $k$ coordinates, tilt each prime's vector by the local factor
+of $W$, and normalize. Distinct primes remain independent in this
+model. The signs have the independent uniform law, independent of
+these valuations. The summed absolute error over atoms, with the
+same outer sum and subbox supremum as in Theorem~\ref{an:titch},
+is $O(QV L^{-S+k\rho+\eps})$. Rare atoms need not have small
+relative error. This distinction matters for a future version that
+prescribes several large prime factors individually.
+
+\input{sections/sift-tuples}
+
+\input{sections/marked-comparison}
+
+\input{sections/local-titchmarsh}
+
+\input{sections/tuple-budgets}
+
+\input{sections/marked-threshold}
+
+\input{sections/local-assembly}
+
+\subsection{A density threshold for random products}
+
+In \src{Random_Products} a prime allocated to one of two factors
+suggests a binary digit. The abstract model allows arbitrary finite
+digits and does not use arithmetic estimates. Let $Y_i>0$ be
+independent and identically distributed with absolutely continuous
+law, $\anE|\log Y_1|<\infty$, $\chi=-\anE\log Y_1>0$, and
+$P_i=\prod_{j\le i}Y_j$, $P_0=1$. Independently choose digits from
+a set $\anD\subset\R$ of size $M\ge2$ with joint law $\nu$. Consider
+either series
+\[
+     \sum_{i\ge1} d_i P_{i-1},\qquad
+     \sum_{i\ge1} d_i(P_{i-1}-P_i).
+\]
+The draft obtains a H\"older continuous density conditional on almost
+every environment if every prefix of length $k$ has probability at
+most $Ce^{-hk}$ with $h>\chi$. A positive value of this continuous
+density gives an interval in the support. For two independent
+constructions satisfying the prefix bounds with $h_i>0$, the condition
+$h_1/\chi_1+h_2/\chi_2>1$ gives the same density conclusion for
+$X_1+tX_2$ almost surely \emph{simultaneously} for all real $t\ne0$.
+
+\begin{proposition}[The boundary of the interval criterion]
+Subject to the positive density theorem above, the full digit image
+contains a nondegenerate interval almost surely exactly when
+$\log M>\chi$. Otherwise it has measure zero. For independent identically
+distributed digits of largest atom $p_*$ the threshold for a bounded
+density is $-\log p_*>\chi$.
+\end{proposition}
+\begin{proof}
+For sufficiency take uniform digits or the stipulated product law.
+For necessity take $s=\log M$ or $s=-\log p_*$, respectively, with
+$s\le\chi$. Stop at the first $k$ for which $\log P_k+sk\le-A$.
+This time is almost surely finite by the strong law for negative
+drift, and by oscillation of a nondegenerate centred integrable
+random walk at zero drift. Each length-$k$ cylinder lies in a
+translate of an interval of length $P_kD_k$, where $D_k$ is the
+diameter of the full tail image starting afresh. It is finite almost
+surely by exponential decay, with a fixed distribution at the stopping
+time by independence. The full image has measure at most
+$M^kP_kD_k\le e^{-A}D_k$ in the first case. In the second, density
+bounded by $B$ would force $p_*^k\le BP_kD_k$, hence $D_k\ge e^A/B$.
+Let $A$ tend to infinity in probability and then take a countable
+union over integer $B$.
+\end{proof}
+
+This addresses \href{https://arxiv.org/pdf/math/0502200\#page=20}{Question 1 of Peres, Simon and Solomyak} on the interval threshold. In the binary example of Arratia with
+$Y=U^{1/\theta}$ and $U$ uniform on $(0,1)$ one needs
+$\theta>1/\log 2$. The positive theorem allows substantial dependence
+among digits. The following part of the proof explains why a prefix
+condition suffices.
+
+\begin{lemma}[Nested constraints]\label{an:nested}
+Place $m$ independent samples from the digit law in rows. Write
+$U_j$ for column $j$ and let $V_j=U_j$ or $V_j=U_j-U_{j-1}$ with
+$U_0=0$. For nested spaces $H_1\subseteq\cdots\subseteq H_n$
+in $\R^m$ and omitted positions $E\subseteq[1,n]$,
+\[
+ \Pr\{V_j\in H_j\text{ for }j\notin E\}
+ \le C^m M^{m|E|}\exp\left(-h\sum_{j=1}^n\operatorname{codim}H_j\right),
+\]
+where the event uses $1\le j\le n$ and $C\ge1$.
+\end{lemma}
+\begin{proof}
+Order the rows so that the first $\dim H_j$ coordinate functionals
+form a basis of $H_j^*$ for every $j$. Independence persists under
+enlargement, so extend the basis successively. For row $i$, positions
+with $\dim H_j<i$ form a prefix of length $T_i$. Once the earlier
+rows are fixed, at a constrained position the column entry of $V_j$
+is determined. In the difference model the previous digit then fixes
+the new digit. At most $M^{|E|}$ prefixes are feasible. Independence
+between rows bounds the successive conditional costs by
+$CM^{|E|}e^{-hT_i}$. Sum $T_i$ by columns to conclude.
+\end{proof}
+
+\input{sections/digit-matrix}
+
+\input{sections/random-oscillation}
+
+\input{sections/product-density}
+
+\subsection{From the random model back to divisors}
+
+Take $n$ uniformly up to $X$, $L=\log X$, $r\ge2$ a fixed integer.
+Use the centered empirical law
+\[
+ \mu_n=\frac1{\tau(n^r)}\sum_{d\mid n^r}
+                   \delta_{(\log d-(r/2)\log n)/L}.
+\]
+Let $V$ be the decreasing rearrangement of
+$(1-U_i)\prod_{j<i}U_j$ for independent uniforms on $(0,1)$,
+so $V$ has the Poisson--Dirichlet law of parameter one. Conditional
+on $V$, let $f_V$ denote the density of $\sum_i D_i V_i$, with
+independent uniform digits in $\{-r/2,1-r/2,\ldots,r/2\}$.
+These weights come from successive differences of products and
+$\chi=1$. Thus $M=r+1$ supplies a positive margin $\log M-1$.
+
+The unconditional local theorem in \src{Divisor_Local_Law} supplies
+its own proof of regularity. Couple the sorted logarithms of the
+prime factors of $n$, with multiplicity and divided by $L$, to $V$
+at $\ell^1$ distance tending to zero in probability. Such couplings
+are supplied by the prime-factor approximation of Haddad and
+Koukoulopoulos. For every such coupling and fixed
+$0\le\delta<\log(r+1)-1$, $w=L^{-1-\delta}$, the conclusion is
+\[
+ \sup_{x\in\R}\left|\frac{\mu_n((x,x+w])}{w}-f_V(x)\right|
+                    \longrightarrow 0\quad\text{in probability}.
+\]
+The supremum and the shrinking width require more than weak convergence.
+An intermediate set of primes of exponent one controls dyadic Fourier
+bands up to $L^{b_0}$, $1+\delta<b_0<\log M$. In the Poisson model
+the weights are $Te^{-s}$ at rate-one points $s$. In a high even
+moment, columns with small scalar product against the frequency vector
+span nested spaces as the tolerance increases. Codimension $c$ costs
+a factor at most $M^{-c}$ per uniform column by coordinate projection.
+For small $c$ an antichain estimate on ordered digit choices supplies
+a further alternative of order $m^{-1/2}$ for $m$ rows. These two
+bounds pay for the volume of admissible frequencies. After the sieve
+transfer the unused factors convolve with a probability measure,
+which can only decrease the supremum norm of a smoothed band.
+
+For the Erd\H os--Hooley maximum
+$\Delta(m)=\sup_u\#\{d\mid m:u<\log d\le u+1\}$, taking the supremum
+at $\delta=0$ gives $L\Delta(n^r)/\tau(n^r)\to\|f_V\|_\infty$ in law.
+At $r=2$ set $h=L^{-\delta}$. Then
+\[
+ \frac{L}{h\tau(n^2)}
+ \#\{a<b:(a,b)=1,\ ab\mid n,\ \log(b/a)\le h\}
+             \ \longrightarrow\ f_V(0)\quad\text{in law}.
+\]
+Indeed reducing $d/n=b/a$ for $d\mid n^2$ gives $a\mid n$, $b\mid n$
+by comparing prime exponents, hence $ab\mid n$. Conversely
+$d=nb/a$ divides $n^2$ under these conditions. The draft proves
+$f_V(0)>0$ almost surely separately. The endpoint
+$\delta=\log(r+1)-1$ has no spare exponent for the band argument.
+At $r=1$ even $\delta=0$ is outside its range.
+
+\input{sections/divisor-poisson}
+
+\input{sections/divisor-profile}
+
+\input{sections/divisor-boundary}
+
+\section{Uniform approximation with restricted prime factors}
+
+A final application of multiplicative structure in
+\src{Uniform_Littlewood} has a different quantifier. For a prime set
+$S$ define
+\[
+ |n|_S=\prod_{p\in S}p^{-v_p(n)},\qquad
+ U_S(Q,x,\gamma)=Q\min_{1\le n\le Q}|n|_S\|nx-\gamma\|.
+\]
+The height $Q$ is outside the minimum. A positive homogeneous limsup
+here does not imply a positive infimum of $n|n|_S\|nx\|$.
+The manuscript makes the following unconditional distinctions.
+
+\begin{enumerate}
+\item For one prime $p$, the set where
+$\limsup_Q U_{\{p\}}(Q,x,0)>0$ is absolute winning. Along any prescribed
+$Q_{j+1}\ge Q_j^{1+\eps}$ tending to infinity one may even require
+a positive liminf on that sequence. Writing $n=p^e m$, $(m,p)=1$,
+the forbidden interval about $a/n$ has radius $\delta/(Qm)$.
+For $M\le m<RM$, two distinct centres are separated by at least
+$1/(RQM)$ since their difference has denominator dividing
+$p^{\max(e,e')}mm'\le QRM$. This enables a single deletion at the
+corresponding scale of the absolute game.
+\item For finite $S$ of size $s\ge2$, almost every $x$ satisfies
+\[
+ \sup_\gamma U_S(Q,x,\gamma)
+       \ll_S(\log\log Q/\log Q)^{s-1}.
+\]
+For $0<c\le1$ the set where the limsup of this supremum is at
+least $c$ has dimension at most $1-b_S c^{1/(s-1)}$, $b_S>0$.
+The proof uses blocks of prime exponents to bound the probability
+of missing an interval. In every nonempty open interval a set of
+dimension one also has
+$U_S(Q_j,x,0)\gg_S((\log Q_j)^{s-1}\log\log Q_j)^{-1}$
+eventually along $Q_j=2^{3^j}$. These statements have different
+quantifiers.
+\item For positive lower relative density among the primes,
+$U_S(Q,x,0)\to0$ for every real $x$, uniformly over shifts when
+$x$ is irrational. For thinner sets, if $\|kx\|\gg_x k^{-\tau}$
+with $\tau\ge1$ and there are $K>0$ integers in $[X/2,X]$ supported
+on $S$, the deterministic estimate is
+$\sup_\gamma U_S(X^2,x,\gamma)\ll_{x,\eps}
+K^{-1}X^{1-1/(2\tau)+\eps}$. It uses products of two available
+integers and separation of the frequencies in blocks of length
+$X^{1/\tau}$.
+\end{enumerate}
+
+For finite $S$ of size $s\ge2$ the metric upper bound already uses
+only supported integers. Under this restriction the power of
+$\log Q$ is sharp. Summing one prime's geometric progression first
+shows $\sum_{n\le Q,\ n\ {\rm supported}} n\ll_S Q(\log Q)^{s-1}$.
+To hit every target at cost $t$ the intervals of radii $tn/Q$
+around $nx$ must have total length at least one. Thus
+$t\gg_S(\log Q)^{1-s}$. The homogeneous question for every $x$
+when $S=\{2,3\}$ is still open here. A step toward it would be
+a deterministic bound on the largest gap with
+only logarithmically many available prime products. The finite-type
+bound needs a power of $X$ many products, and the metric estimate
+allows exceptional coefficients.
+
+\input{sections/uniform-littlewood}
+
+\input{sections/power-probability}
+
+\endgroup
+
+\chapter{From small radicals to distinct fields}
+\label{fi:chapter}
+\begingroup
+\newcommand{\findx}{\operatorname{ind}}
+\newcommand{\frad}{\operatorname{rad}}
+\newcommand{\fdisc}{\operatorname{Disc}}
+\newcommand{\fpgl}{\operatorname{PGL}}
+\newcommand{\fvol}{\operatorname{vol}}
+\newcommand{\ford}{\operatorname{ord}}
+
+A family can produce many rational parameters and very few fields.
+The decisive question is which part of the local data survives a
+change of parameter. For a quadratic twist it is the square class.
+For a cover it is the ramification of the fibre algebra. For the
+icosahedral construction at the end of this chapter one deliberately
+inserts factors which disappear from that ramification.
+
+We present the five manuscripts as conditional arguments under (V).
+The statements with explicit savings below record the strengths
+claimed in those manuscripts. The proofs given here isolate the common
+comparisons, with the uniform sieves and exponential sum estimates
+identified where they enter. All fields are over $\Q$ unless specified,
+and discriminant bounds use absolute values. At the heart of the
+connection with \emph{Box congruences} is a choice between two ways
+to use a prime. Forcing a tuple to agree modulo a prime adds height
+on a blowup. Sharing a ramified prime across a tuple saves on the
+right of (V), which charges that prime just once.
+
+\section{A uniform count for small radicals}
+Write $\frad(u)=\prod_{p\mid u}p$ for $u\ne0$. We use two versions
+of an argument $v$ of multiplicative height $H(v)$.
+For $j=1$ take $v=x\in\Z$, $H(v)=\max(1,|x|)$ and $F=f$ a separable
+integral polynomial of degree $n$. For $j=2$ take a primitive pair
+$v=(a,b)$ up to common sign, $H(v)=\max(|a|,|b|)$ and $F$ a separable
+integral binary form of degree $n$. In either case take $n\ge3$ and
+discard zeros. Set
+\[
+ W(v)=\frac{H(v)^n}{\frad(F(v))}.
+\]
+A small value of $|F(v)|$ near a real root and a large repeated
+prime factor both increase $W$. This is why the same estimate controls
+a real cusp and a sieve remainder.
+
+\begin{lemma}[The comparison on the line]\label{fi:tail}
+Under (V), $W(v)\ll_{F,\eps}H(v)^{j+\eps}$. For $H\ge2$ and $Y\ge1$,
+\[
+ \#\{v:H\le H(v)<2H,\ W(v)\ge Y\}
+       \ll_{F,\eps}H^\eps(1+H^j/Y).
+\]
+\end{lemma}
+\begin{proof}
+Let $D_0$ be the reduced root divisor, adding infinity in the integral
+case. The degree of $K_{\PP^1}+D_0$ is $n-j$. The truncated count is
+at most $\log\frad(F(v))+O(1)$ since integral arguments avoid infinity
+at finite primes. Apply (V) on the line and absorb its finite exceptional
+set to get the pointwise estimate.
+
+On $(\PP^1)^s$ put the coordinate copies of $D_0$ into the boundary.
+Blow up the points where the small diagonal meets that boundary and
+include the exceptional divisors. At each centre the log canonical
+coefficient changes by $(s-1)+1-s=0$. In coordinates $z_i$ vanishing
+at the common root, the strict diagonal has $z_i/z_1=1$ for $i>1$,
+so meets only the new component and does so transversely. Now blow
+up the strict diagonal, keeping its exceptional divisor $E$ out of
+the boundary. The log canonical divisor gains $(s-2)E$ since this
+centre has codimension $s-1$.
+
+On a fixed dense open the height of any chosen ample bundle upstairs
+is $O_s(\log H)$ by the rational inverse. The boundary primes are
+among the primes of the individual values, up to a fixed finite set.
+For tuples from the set in the lemma, (V) therefore gives
+\[
+ (s-2)h_E\le s(j\log H-\log Y)+s\eta\log H+O_{s,\eta}(1).
+\]
+Take $\eta=\eps/8$. Among primes of size
+$H^{\eps/2}\max(1,H^j/Y)$ one can choose a good prime $p$ at which
+at least half the arguments avoid the boundary. Indeed each value
+excludes $O_{F,\eps}(1)$ primes in this range. If the asserted bound
+failed along a sequence, some residue of $\PP^1(\F_p)$ would contain
+an unbounded number of these arguments. Its Cartesian power meets the
+required open, since a fixed nonzero polynomial of bounded degree
+in each variable cannot vanish on an arbitrarily large grid.
+There $h_E\ge\log p-O_s(1)$ by reduction into the centre away from
+the first blowup. This contradicts the inequality for fixed large
+$s$, using $\log\max(1,H^j/Y)\le j\log H$. All varieties were fixed
+before the prime was chosen.
+\end{proof}
+
+\input{sections/radical-bound}
+
+\section{Granville's two counts and quadratic points}
+For separable $f\in\Z[x]$ of degree $d$ let $N_j(X)$ count nonzero
+signed squarefree $D$, $|D|\le X$, for which $Dy^2=f(x)$ has a
+solution with $y\ne0$. Use integral coordinates for $j=1$ and rational
+coordinates for $j=2$.
+
+\begin{theorem}[Conditional result of \src{Granville_Twists}]
+Under (V) the two proposed asymptotics are
+\begin{align*}
+ N_1(X)&=c_1 X^{1/d}+O_f(X^{1/d-\beta_1}) &&(d\ge3),\\
+ N_2(X)&=c_2 X^{1/(g+1)}+O_f(X^{1/(g+1)-\beta_2})
+                &&(d\ge5,\quad g=\lfloor(d-1)/2\rfloor),
+\end{align*}
+with positive constants and savings. Each twist has weight one.
+\end{theorem}
+
+Use $n=d$ for integral arguments. For rational arguments set
+$n=2g+2$ and $F(a,b)=b^nf(a/b)$, including the simple factor $b$
+when $d$ is odd. In both cases write $F(v)=Dq^2$ with $q>0$.
+Since $\frad(F(v))\le |D|q$ and $|F(v)|\ll H(v)^n$,
+\[
+ W(v)\gg\max\{q,H(v)^{n/2}X^{-1/2}\}.
+\]
+Put $T=X^{1/n}$. As $n>2j$, Lemma~\ref{fi:tail} first forces
+$H(v)\ll T^{O_f(1)}$. Above $T^{1+\delta}$ the dyadic population
+is bounded, up to $H^\eps$, by $1+T^{n/2}H^{j-n/2}$.
+Below that cutoff the tail $q>T^\alpha$ costs at most
+$T^{j(1+\delta)-\alpha+o(1)}$ for small $\alpha>j\delta$.
+Both errors save a power of $T$.
+
+For fixed $q$ the real scale is $Tq^{2/n}$. Write $F_*$ for the leading
+term in one variable or the whole binary form. Let $A_p(h)$ be the
+Haar probability on $\Z_p^j$ that $p^{2h}\mid F$ and, for $j=2$,
+the vector is primitive at $p$. Put $e_1=1$, $e_2=2$. The expression
+for the constant is
+\[
+ c_j=\frac{\fvol\{z\in\R^j:0<|F_*(z)|\le1\}}{e_j |G_j|}
+       \sum_{q\ge1} q^{2j/n}
+       \prod_p\big(A_p(v_p(q))-A_p(v_p(q)+1)\big).
+\]
+Here $G_1$ consists of the maps $x\mapsto\pm x+b$, $b\in\Z$,
+preserving $f$, and $G_2$ consists of the elements of
+$\fpgl_2(\Q)$ carrying $F$ to a rational square multiple of itself.
+The real area uses the full plane, and $A_p(0)=1-p^{-2}$ in the
+binary case. These conventions avoid dividing twice for either sign
+or primitivity. Simple root lifting gives $A_p(h)\ll_F p^{-2h}$
+at good primes for $h\ge1$. The fixed bad primes satisfy the same
+bound with adjusted constants by separability. The summand is
+$O_{F,\eps}(q^{2j/n-2+\eps})$, explaining the strict threshold $n>2j$.
+The manuscript uses truncated M\"obius inversion and lattice counts
+in residue classes to realize this absolutely convergent expression.
+
+\subsection*{Why division by the symmetry group suffices}
+Count full orbits first, then select a small representative if one
+exists. A height cutoff need not be invariant under $G_j$. For
+integers, different orbits representing one twist give pairs on
+$(q')^2 f(x)=q^2 f(x')$. Off lines the uniform Bombieri--Pila
+estimate costs $O_f(P^{1/2+\eps})$ per pair $q,q'$, with
+$P=T^{1+\delta}$. A line with two integral points gives a rational
+affine map permuting the roots, hence of finite order. Its slope is
+$\pm1$ and comparison of leading terms forces $q=q'$. The intercept
+is integral, so the line contributes only within an orbit.
+
+For rational arguments lift the pair to the double cover
+$z^2=F(v)F(v')$ of $\PP^1\times\PP^1$. The crossings have local
+equation $z^2=uv$ and the resolution is crepant. Its canonical class
+is the pullback of $\mathcal O(n/2-2,n/2-2)$, big for $n\ge6$.
+By (V) with empty boundary the rational points lie in a fixed proper
+closed set. Indeed a multiple of the canonical class dominates an
+ample class away from an effective divisor, giving bounded height
+there off the exception. On a remaining curve a constant projection
+fixes a twist of genus at least two. A projection of degree $h\ge2$
+costs $O(P^{2/h})$ on a rational normalization, a polylogarithm in
+genus one, and $O(1)$ in higher genus. If both degrees are one the
+curve is a graph. Its lift makes $F(\gamma v)/F(v)$ a square in the
+function field. Every unmatched root would have odd order, so the
+quotient is a constant square. These are exactly the graphs of $G_2$.
+
+\subsection*{From twists to fields}
+For a smooth projective geometrically integral $C/\Q$ of genus $g\ge2$,
+count quadratic fields of discriminant at most $X$ in which $C$ has
+a point generating the field. The draft gives a positive main term
+$c_C X^{1/(g+1)}$ with power saving if there is a degree-two map
+over $\Q$ to $\PP^1$. Otherwise it gives $O_C((1+\log X)^{A_C})$.
+The Abel map on $\operatorname{Sym}^2 C$ explains the split.
+At polynomial point height the possible rational divisor classes
+number only a polylogarithm by the Mordell--Weil lattice. A fibre
+containing more than one effective divisor gives a pencil, necessarily
+the degree-two pencil. Its contribution uses the preceding twist
+count with the local test at two distinguishing $D$ from $4D$ as
+field discriminant. In particular, for each $m=13,16,18$ the
+genus-two curve $X_1(m)$ gives $c_m X^{1/3}$ with a power saving
+for quadratic fields admitting an elliptic curve with a point of
+exact order $m$. These are three separate counts.
+
+\input{sections/granville-count}
+
+\input{sections/granville-twists}
+
+\section{New points of arbitrary fixed degree}
+The natural object for \src{New_Points} is a closed point, which
+retains more information than its field. Fix $n\ge2$ and a transitive
+$G\le S_n$. Write $M_G(X)$ for the number of degree-$n$ closed
+points on $C$ as above with residue discriminant at most $X$ and
+permutation group on the embeddings conjugate into $G$. Define
+\[
+ \findx(\sigma)=n-\#\{\text{cycles of }\sigma\},\qquad
+ b(G)=\max_{\sigma\ne1,\ \sigma\in G}
+           \frac{1-1/\ford(\sigma)}{\findx(\sigma)}.
+\]
+Fixed points count as cycles. In particular $b(S_n)=1/2$ and
+$b(A_3)=1/3$. Always $b(G)<1/\min_{\sigma\ne1}\findx(\sigma)$.
+
+\begin{theorem}[Conditional bounds for new points]\label{fi:points}
+Under (V) the draft obtains $M_G(X)\ll_{C,n,\eps}X^{b(G)+\eps}$
+and gives the stronger exponent
+$b(G)n(n+1)/(n(n+1)+1)+\eps$ by a canonical pencil.
+With the uniform projective counting estimate of Barreto and Price
+(Theorem 3.1 and Corollary 1.4 in the version used by the draft)
+it gives $b(G)n/(n+g-1)+\eps$. This last input is itself proposed
+under an empty-boundary consequence of (V).
+\end{theorem}
+
+A point gives a rational orbit on $C^n/G$ away from diagonals.
+Ordering its conjugates is a finite \'etale torsor there. The crucial
+accounting takes place on products of these spaces, where several
+torsors can ramify on the same component. On a smooth model let $e_i$
+be the inertia order of the product torsor at a boundary component
+$D_i$, and put $\Delta=\sum_i(1-1/e_i)D_i$. The canonical class of
+the normalization pulls back $K+\Delta$ in codimension one.
+
+\begin{lemma}[The local comparison]
+At a good tame prime meeting a single component of inertia order $e>1$
+to order $u$, the excess of the truncated charge over $u/e$ is at most
+$b(G)$ times the sum of the discriminant exponents at the sites.
+\end{lemma}
+\begin{proof}
+For inertia generator $\sigma$ the specialized generator is
+$\sigma^u=(\tau_i)_i$. Its order $\ell=e/\gcd(e,u)$ is the least
+common multiple of the orders $\ell_i$ of the $\tau_i$. Hence
+\[
+ 1-\frac{u}{e}
+ \le 1-\frac1\ell
+ \le 1-\prod_i\ell_i^{-1}
+ \le \sum_i(1-\ell_i^{-1})
+ \le b(G)\sum_i\findx(\tau_i).
+\]
+The last sum of indices is the sum of tame discriminant exponents.
+\end{proof}
+
+To justify single-component contact for bounded depth, blow up pairs
+of boundary branches. Orders $(u,v)$ become
+$(u-w,v-w,w)$ with $w=\min(u,v)$ and zeros deleted. Total contact
+decreases at every affected crossing. After $M$ rounds processing all
+pairs present at the start of each round, any section of original
+depth at most $M$ meets at most one component. Deeper primes cost at
+most $1/M$ times the \emph{original} boundary height. Thus the height
+constant used to choose $M$ is independent of the later resolution.
+Subtracting the local $u/e$ charges from (V) with reduced ramified
+boundary now bounds $h_{K+\Delta}$ by $b(G)\sum_i\log|\fdisc K_i|$
+plus an arbitrarily small multiple of the initial height and $O(1)$.
+
+\subsection*{Keeping the positive height}
+A first comparison with independent coordinate projections to $C$
+puts points at polynomial height. On a populated height interval write
+$h_{\mathcal L}=(\alpha+o(1))\log X$ for the descent of the exterior
+product of $K_C$ and let the population be $X^{\gamma+o(1)}$.
+The support selection and transverse hyperplane argument of
+\src{New_Points} give, for support dimension $r\ge1$,
+\[
+                       \gamma+\frac{r}{n}\alpha\le b(G).
+\]
+Indeed $r$ independent coordinates per site each have height
+$h_{\mathcal L}/n+O(1)$ by conjugacy. On $s$ sites the condition of
+lying on one transverse hyperplane has codimension $s$. Its blowup
+adds $(s-1)\log p$ at a common auxiliary prime, with $\log p$ as
+close to $\gamma\log X$ from below as needed. The parameter of the
+support and the hyperplane cost $O(\log X)$ once for the product.
+The technical selection lemma finds points spanning the required
+bounded-degree tests in the fibre. Interpolation in lifts of the
+hyperplane coefficients and then in the sites avoids the fixed
+exceptional set. Dividing by $s\log X$ gives the inequality in the
+limit. The order matters here. The support family is chosen before
+$s$, the model before the prime.
+
+A base-point-free canonical pencil induces a finite map to
+$\operatorname{Sym}^n\PP^1=\PP^n$ with hyperplane pullback $\mathcal L$.
+Thus $\gamma\le(n+1)\alpha$, proving the elementary improvement.
+For the sharper bound the Abel map has only polylogarithmically many
+rational images. On a positive-dimensional complete linear system
+$\mathcal L$ has degree $2g-2$ on lines, by intersecting members
+with a canonical divisor. The stated projective estimate on the
+intersections with the support gives $\gamma\le(r+1)\alpha/(2g-2)$.
+Eliminating $\alpha$ gives
+\[
+ \gamma\le \frac{b(G)n(r+1)}{n(r+1)+r(2g-2)}
+           \le\frac{b(G)n}{n+g-1}.
+\]
+
+For all degree-$n$ fields and separately for $S_n$ fields, division
+by the Bhargava--Shankar--Wang lower bound
+$\gg X^{1/2+1/(n-1)}$ for $n\ge3$ gives proportion
+$O(X^{-1/(n-1)+\eps})$ with a new point. For $n=2$ the analogous
+bound is $O(X^{-1/2+\eps})$. This addresses the all-fields question
+of Khawaja and Siksek over $\Q$ under (V). For prescribed groups or
+local conditions a lower bound exceeding $X^{b(G)}$ by a fixed power
+is sufficient and must be supplied separately.
+
+\input{sections/new-discriminant}
+
+\input{sections/moving-supports}
+
+\input{sections/new-points}
+
+\section{Specialization fields and the K\"onig--Legrand question}
+Fix a finite map $\varphi:C\to\PP^1$ of degree $m\ge2$ over $\Q$
+with $g(C)=g\ge2$. For an unbranched rational parameter $t$ let
+$A_t$ be its \'etale fibre algebra. Denote by $S_\varphi(X)$ the
+number of distinct isomorphism classes of fields $A_t$ with absolute
+discriminant at most $X$. Thus disconnected fibres are excluded.
+The result includes non-Galois covers.
+
+Let $F=\prod_i F_i$ be the reduced branch form with primitive
+irreducible integral factors, one for each orbit. Write $r=\deg F$,
+let $\tau_i$ generate geometric inertia on the $m$ sheets, and put
+\[
+ a_i=\findx(\tau_i),\qquad
+ \Delta_\varphi=\prod_i F_i^{a_i},\qquad
+ B=\deg\Delta_\varphi=2m+2g-2 .
+\]
+The last equality is Riemann--Hurwitz. Write $\Gamma_\varphi$ for
+the group of rational projective base transformations admitting a
+lift to a rational automorphism of the cover. Count each base map once.
+For a primitive local vector $v$ let $d_p(v)$ be the discriminant
+exponent of the local fibre algebra, computed in its maximal order.
+
+\begin{theorem}[Conditional asymptotic of \src{Specialization_Fields}]
+Put $\sigma=(1-2m/B)/2000$. Under (V) the draft gives
+\begin{align*}
+ S_\varphi(X)&=c_\varphi X^{2/B}+O_\varphi(X^{(2-\sigma)/B}),\\
+ c_\varphi&=\frac{\fvol\{z\in\R^2:0<|\Delta_\varphi(z)|\le1\}}
+                    {2|\Gamma_\varphi|}\prod_p I_p,\\
+ I_p&=\int_{\Z_p^2\setminus p\Z_p^2}
+       p^{2(v_p\Delta_\varphi(v)-d_p(v))/B}\,dv .
+\end{align*}
+Haar measure gives the full square mass one. Branch zeros of measure
+zero can be omitted. The constant is finite and positive. Except for
+$O_\varphi(X^{(2-\sigma)/B})$ fields every fibre of the map from
+parameters to fields is one free $\Gamma_\varphi$-orbit.
+\end{theorem}
+
+\subsection*{Why the exponent is integrable}
+At a good prime with $v_p F_i(v)=k>0$, the cycle lengths $e$ of
+$\tau_i$ give
+\[
+ d_p=\sum_e(e-\gcd(e,k)),\qquad 0\le ka_i-d_p\le m(k-1).
+\]
+For each cycle the difference is $(k-1)(e-1)+\gcd(e,k)-1$,
+between zero and $e(k-1)$. Thus for $K=|F|/\frad(F)$ the total
+correction $|\Delta_\varphi(v)|/|\fdisc A_t|$ is $O_\varphi(K^m)$.
+The finitely many bad primes cost at most a fixed additional factor
+by $a_i<m$ and integrality. Also
+$|F|^m/|\Delta_\varphi|\ll H^{rm-B}$.
+Consequently
+\[
+ |\fdisc A_t|\gg H^B/W^m,\qquad W=H^r/\frad(F).
+\]
+For $T=X^{1/B}$ this forces $W\gg(H/T)^{B/m}$. The strict inequality
+$B/m>2$ makes the dyadic height tail summable by
+Lemma~\ref{fi:tail}. It also makes the local moment converge, since
+at good primes depth $k\ge2$ costs $O(p^{-k})$ and contributes weight
+at most $p^{2m(k-1)/B}$. The real cusps are integrable since
+$2a_i/B<1$. At $g=1$ the first strict inequality disappears.
+
+The draft keeps $H\le P=T^{1+1/500}$ and $K\le L=T^{1/100}$.
+For a trial $K=k$ one tests the valuations at the primes of $k$
+and at bad primes, then sieves out further squares by M\"obius
+inversion up to $L$. The real region includes the exact discriminant
+correction at the tested primes. A convenient feature is that the
+real region for fixed $k$ is independent of the sieving divisor,
+so cancellation of incomplete choices of $k$ is exact when $K\le L$.
+The local precision and lattice discrepancy estimates in the draft
+give the product above. Quantitative Hilbert irreducibility removes
+disconnected fibres.
+
+\subsection*{How the reduced branch form detects equal fields}
+For two covers of equal degree and genus first suppose their reduced
+forms $F_1,F_2$ have the same degree $r$. Two retained parameters giving
+isomorphic fields satisfy $F_1(v)/F_2(w)=a/b$ in lowest terms with
+$|a|,b\ll L^2$. Indeed every good prime of exponent one in either
+value ramifies and must occur in the other. For an exponent $h\ge2$
+use $h\le2(h-1)$. There are $O(L^4)$ ratios. Each produces a surface
+\[
+                   b F_1(U,V)-a F_2(W,Z)=0\quad\text{in }\PP^3 .
+\]
+It is smooth because simultaneous vanishing of both derivatives of a
+separable binary form forces its coordinate block to be zero. This step
+would fail for a general discriminant form with repeated factors.
+Heath-Brown's uniform bound off lines gives
+$O_{r,\eps}(P^{4/3+16/(9r)+\eps})$ per ratio. Even at $r=3$ the
+resulting exponent of $T$ before the $\eps$ loss is
+$4/100+(501/500)(52/27)<2$.
+
+An admissible line must project with full rank onto each coordinate
+block. A single rank-one block would force a power of a linear form
+in the other block, while two rank-one blocks with independent linear
+coordinates force both forms to vanish. Thus lines yield graphs matching
+the branch sets. Only finitely many base maps match these sets as
+$r\ge3$. On such a graph the scheme of fibre isomorphisms is finite
+\'etale over the common open. A degree-one component extends to an
+isomorphism of covers by normalization. The other components give
+$O(P)$ parameters by the curve estimate used for twists. This last
+test distinguishes genuine symmetries from accidental agreement of
+branch loci.
+
+If branch degrees differ, after discarding small heights and large
+$W$ the reduced values have sizes $T^{r_i+O(\delta)}$ with suitably
+small losses, incompatible with the ratio bound. Thus inequivalent
+covers of equal degree and genus have a power-saving intersection.
+In a finite union of fixed degree, sum the constants over equivalence
+classes of least genus. Higher genera have strictly smaller exponents.
+
+\begin{proposition}[Uniform repetition from a common set of primes]
+Under (V), for fixed $\varphi$ only $O_\varphi(1)$ unbranched rational
+parameters have any prescribed product $R$ of ramified good primes.
+\end{proposition}
+\begin{proof}
+At an unramified contact of depth $k$, every cycle length divides
+$k$. Hence $k(1-a_i/m)\ge1$ by summing the lengths. For $s$ parameters
+with the same $R$, the count for the union of their branch boundaries
+is therefore at most
+\[
+ \log R+(r-B/m)\sum_{\nu=1}^s\log H(t_\nu)+O_s(1).
+\]
+On the product the log canonical degree per coordinate is $r-2$.
+With $c=(B/m-2)/2>0$, (V) yields
+$c\sum_\nu\log H(t_\nu)\le\log R+O_s(1)$ off a fixed proper subset.
+Yet $R\ll H(t_\nu)^r$ for every $\nu$. Choose $cs>r$. For large
+$R$ the entire Cartesian power must be exceptional, and interpolation
+bounds the size of the original set. For bounded $R$, local
+discriminant exponents are bounded in fixed degree and the height
+cutoff applies.
+\end{proof}
+
+Thus discarded parameters have boundedly many partners. For every
+fixed positive integer $j$ the sum of the $j$th powers of field
+multiplicities has leading coefficient $|\Gamma_\varphi|^j c_\varphi$
+with the same power saving.
+
+\subsection*{The explicit $S_3$ test}
+Consider
+\[
+ y^2=(x^2+x+1)^3+x^2(x+1)^2,\qquad t=y/(x(x+1)).
+\]
+The substitutions $x\mapsto-1/(x+1)$ and $x\mapsto1/x$ preserve
+$t^2-1$ and lift with $t$ fixed. They generate the six deck maps.
+The two branch values $\pm1$ have order three and
+$\pm\sqrt{31}/2$ have order two. Their regular indices total
+$2\cdot4+2\cdot3=14$. Only the two base maps $t\mapsto\pm t$ lift.
+For the full $S_3$ splitting fields of
+$z^3-(t^2-1)z-(t^2-1)$ the draft reports
+\[
+ c_*X^{1/7}+O(X^{1/7-1/196000}),\qquad
+ c_*\simeq22.14908224417917 .
+\]
+The numerical value is from its local computation including wild
+primes. The generic multiplicity is two despite the six deck maps.
+
+\input{sections/branch-factors}
+
+\input{sections/field-parameters}
+
+\input{sections/specialization-fields}
+
+\input{sections/symmetric-cover}
+
+\section{Supplying the denominator}
+For a regular $G$-cover put $m=|G|$ and let $N_G(X)$ count all
+$G$-Galois fields by their own discriminants. K\"onig and Legrand's
+density question concerns $S_\varphi(X)/N_G(X)$. The numerator
+exponent $1/(m+g-1)$ is less than $1/m$. Thus a lower bound of
+order $X^{1/m}$ already suffices. The weak Malle lower prediction
+would more than suffice since every nonidentity regular index is
+less than $m$.
+
+The specialization draft invokes Alberts for groups with a nontrivial
+abelian normal subgroup, including all nontrivial solvable groups.
+For $S_n$ the squarefree-discriminant construction of Bhargava,
+Shankar and Wang has transposition inertia outside fixed primes.
+A degree-$n$ discriminant bound $Y$ yields a closure discriminant
+bound $O_n(Y^{m/2})$, giving denominator exponent
+$(1+2/(n-1))/m$ for $n\ge3$. A second realization of genus
+$2\le g'<g$ also suffices by the asymptotic itself.
+
+The distinct constructions in \src{Icosahedral_Fields} give the
+following extensions under (V).
+\begin{itemize}
+\item If $A_5^r\simeq A\lhd G$, $r\ge1$, and a $G/A$-extension $M$
+is fixed, the draft obtains
+$N_G(X)\gg_{G,M}X^{10/(9m)}(\log X)^{b-1}$ with that quotient,
+where $b$ counts the orbits on the simple factors. The construction
+uses prescribed signs over stabilizer fields to handle outer actions.
+A regular realization supplies a quotient by specialization.
+\item For $G=\prod_{i=1}^{l}G_i$ with $l\ge2$ nontrivial factors,
+independent specializations give proportion $O_\varphi((\log X)^{1-l})$,
+with a power saving if a factor quotient has smaller normalized
+genus $(g_i-1)/|G_i|$ than $(g-1)/m$.
+\item For $S_n^\Omega\rtimes J$ with $n\ge2$, $J$ permuting a nonempty
+finite set $\Omega$ and a fixed $J$-extension, the denominator
+$\gg X^{1/m}$ is obtained independently of (V).
+\end{itemize}
+These results leave a denominator problem for general simple groups.
+
+\input{sections/icosahedron}
+
+\input{sections/weighted-diagonal}
+
+\input{sections/quotient-lift}
+
+\input{sections/field-products}
+
+\section{Prescribing a square to reduce discriminants}
+In the Hashimoto--Tsunogai quintic family
+\begin{align*}
+ f_{u,v}(x)={}&x^5+ux^4-(6u+10)x^3+vx^2\\
+ &+(-u^2+12u+25-3v)x+u^3+24u^2+27u-24+9v
+\end{align*}
+write $\fdisc_x f=F(u,v)^2$ with leading $v$-term $-27v^3$ in $F$.
+Take $(u,v)=(U/D,V/D^3)$ and $R=D^9F(u,v)$, with $D,U,V$ on
+scales $H,H,H^3$. Work near $(D/H,U/H,V/H^3)=(1,0,2)$, where
+the roots are real. The fixed local tests at two and three give
+elements of orders five and three in a subgroup of $A_5$, forcing
+the full group. At good primes the construction avoids singular
+contacts and imposes
+\[
+              -R=nq^2,\qquad (n,q)=1,\qquad n,q\ \text{squarefree}.
+\]
+A simple branch value corresponds to two simple critical points.
+An odd contact gives a double transposition, while the prescribed
+depth two at $p\mid q$ gives trivial inertia. The denominator primes
+are separately checked in the local model. Thus the splitting field
+$E$ and quintic subfield $L$ have
+$|\fdisc E|=n^{30}$ and $|\fdisc L|=n^2$.
+
+For a numerical check, the example $(D,U,V)=(7,19,-13193)$ has
+$-R=11^2 n$ with $n=31\cdot2585830103$. Multiplying a root by seven
+gives an integral generator with polynomial discriminant
+$(7\cdot11^2 n)^2$. The integral basis in \src{Square_Divisors}
+has trace determinant $n^2$. Thus the prime eleven contributes to
+the index of the order generated by this element and disappears from
+the field discriminant.
+
+The squarefree construction of \src{Icosahedral_Fields} gives
+$\gg Y^{5/9}$ distinct $1<n\le Y$ for either class $1,3\bmod4$.
+The refinement in \src{Square_Divisors} prescribes $q\asymp H^\kappa$.
+There are about $H^\kappa$ choices up to logarithmic losses, each
+costing a fraction $H^{-2\kappa}$ of the $H^5$ triples. If repetitions
+are bounded, this gives exponent $b=(5-\kappa)/(9-2\kappa)$ for $n$.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$\kappa$ & $b$ & $b/30$ & Meaning\\
+\midrule
+$0$ & $5/9$ & $1/54$ & Squarefree construction\\
+$3/2$ & $7/12$ & $7/360$ & Complete periods in $V$\\
+$25/16$ & $55/94$ & $11/564$ & Analytic limit from below\\
+$2$ & $3/5$ & $1/50$ & Repetition argument alone\\
+$4$ & $1$ & $1/30$ & Open Malle target\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The two independent limits}
+Once $q^2>H^3$, counting full periods in $V$ loses the main term.
+The draft factors $q$ into three primes. Two arithmetic differencing
+steps and a two-dimensional stationary phase estimate give a saving
+of $1/8$ up to arbitrarily small losses in the short coordinates.
+They need $2\kappa-3<1/8$, hence $\kappa<25/16$. Three auxiliary
+congruences control unwanted large square factors within this sparse
+set. A squarefree sieve in the original full box alone would not
+give the required relative error.
+
+For repetition consider $X_0=\PP(1,1,3)$ and the curve $\mathcal D$
+cut out by $R$. Off the vertex and singular boundary points the draft
+exhibits two weighted tangent vectors of component weights $(3,3,5)$
+whose determinant with the Euler vector is $-1944R$ in its transformed
+coordinates. At a smooth boundary point the logarithmic tangent basis
+is $z\partial_z,\partial_y$ for boundary equation $z=0$. Its ordinary
+determinant removes the simple zero, giving
+$\Omega^1_{X_0}(\log\mathcal D)\simeq\mathcal O(2)^{\oplus2}$
+on that open.
+
+On a resolved support of dimension $e\ge s$ in $X_0^s$, wedge $e$
+independent pullbacks. Their log canonical height is at least
+$2e\log H-O(1)$ away from a proper subset. This uses local avoidance
+of the omitted locus to bound the height of any poles there.
+For tuples with common $n$, (V) charges at most
+\[
+           \log n+\sum_{i=1}^s\log q_i+O(1)
+                    \le (9+s\kappa)\log H+O(1).
+\]
+Choose $(2-\kappa)s>10$. Descending on the exceptional subvarieties
+leaves a fixed union of dimension less than $s$. Projecting separately
+to the $u$ and $v$ coordinates gives two proper closed subsets of
+affine $s$-space. Grid interpolation bounds the number of possible
+values of each coordinate, hence the number of triples since
+$D>0$ and $(D,U)=1$. This explains the second threshold $\kappa<2$.
+
+\subsection*{Consequences and next tests}
+The resulting proposed lower bounds under (V) are
+$X^{11/564-\eps}$ for $N_{A_5}(X)$ and $X^{55/188-\eps}$ for
+distinct totally real quintic discriminants with this closure group,
+up to positive constant factors. For each sign there are
+$\gg_\eps X^{55/94-\eps}$ quadratic fields admitting an everywhere
+unramified $A_5$-extension with group $A_5\times C_2$ over $\Q$.
+Indeed take $k=\Q(\sqrt n)$ for $n\equiv1\bmod4$ or
+$\Q(\sqrt{-n})$ for $n\equiv3\bmod4$. Simplicity gives disjointness.
+At common ramified primes tame inertia in the compositum is cyclic
+inside $C_2\times C_2$, hence has order two and maps isomorphically
+to the quadratic inertia. Total reality handles infinity.
+
+\begin{corollary}[Combining the two constructions]
+Let $\beta=55/94$. Assume (V) and the stated controlled-square lower
+bound. For each sign and each fixed $0<c<\beta$ there are at least
+$X^{\beta-c-o(1)}$ quadratic fields of that sign and absolute
+discriminant at most $X$ with at least $c\log X/\log\log X$
+independent everywhere unramified $A_5$-extensions.
+\end{corollary}
+\begin{proof}
+Apply the independence argument of \src{Icosahedral_Fields}, which
+uses $5/9$ there, with the improved supply of $n$. Distinct
+$A_5$-Galois fields are jointly linearly disjoint since a simple
+nonabelian quotient of a direct product of copies of $A_5$ factors
+through one copy. Put $h=\lceil c\log X/\log\log X\rceil$ and choose
+$h-1$ fields with $n_i\le h^{1/\beta+o(1)}$ by inverting the lower
+bound. Write $P=\frad(\prod_i n_i)$, so $P\le X^{c/\beta+o(1)}$.
+Vary one more field with $n\le X/(4P)$, avoiding the previous choices.
+Take $k=\Q(\sqrt{\pm\frad(Pn)})$. The product group has no quadratic
+quotient, and the same cyclic inertia argument gives an unramified
+extension with group $A_5^h$ over $k$. Each $k$ allows at most
+$2^{\#\{p:p\mid P\}}=X^{o(1)}$ choices of squarefree $n$, since only
+the primes of $P$ can vary. This yields the claimed exponent.
+\end{proof}
+
+The next theoretical gains have distinct tests. For larger groups
+one needs families with controllable inertia and enough independent
+local choices to exceed the specialization exponent. For new points
+one needs uniform counts on the linear systems occurring in Abel
+fibres. For the icosahedral lower bound the concrete target at
+$\kappa=4$ is $H^{1+o(1)}$ triples producing nearly as many distinct
+$n$ of size $H$. Even ideal cancellation in the present Fourier
+calculation would leave the term $\sum_i\log q_i$ too large. A useful
+first test for a new comparison would be a subpower bound on average
+repetition past $\kappa=2$, allowing exceptional large fibres. The
+stronger rational icosahedral count does not by itself transfer to
+the prescribed-sign families over stabilizer fields.
+
+\input{sections/square-algebra}
+
+\input{sections/cubic-fourier}
+
+\input{sections/cubic-weights}
+
+\input{sections/cubic-rows}
+
+\input{sections/cubic-hessian}
+
+\input{sections/square-tail}
+
+\input{sections/square-sieve}
+
+\input{sections/square-assembly}
+
+\input{sections/cubic-surface}
+
+\input{sections/field-consequences}
+
+\endgroup
+\chapter{Small points on quadratic twists}
+\label{tw:chapter}
+\markboth{Small points on twists}{}
+The final branch combines two different counting problems. For several independent points the common twist cuts the possible configurations down to curves. For one point the remaining parameter space is already a line. An abundance of square divisors changes the main term.
+
+\section{Two height thresholds}
+Fix a separable $f(x)=x^3+Ax+B$ over $\Z$. Set
+\[
+ E:y^2=f(x),\quad E_d:dy^2=f(x),\quad
+ G(a,b)=a^3+Aab^2+Bb^3,\quad Q(a,b)=bG(a,b).
+\]
+Use rational points and $\widehat h(P)=\tfrac12 h(x(P))+O_E(1)$, with absolute logarithmic projective height. The uniformity in $d$ follows by using the isomorphism to the fixed curve over $\Q(\sqrt d)$ preserving $x$. For $x=a/b$ primitive, $b>0$, the identity $b^4 f(a/b)=Q(a,b)$ says that the signed squarefree part of $Q$ determines the twist, away from its zeros.
+
+For $r\ge2$, $R_r(X,c)$ counts squarefree $0<|d|\le X$ with $r$ rational points independent modulo torsion and of maximum canonical height at most $c\log X$. Its positive version requires $d>0$. The one-point function $N_\alpha(X)$ counts positive squarefree $d\le X$ with some point satisfying $0<\widehat h(P)\le(1/8+\alpha)\log d$. The moving threshold here uses $d$ itself.
+
+\section{Why two points can force a family of curves}
+Let $x_i,y_i$ come from independent points. Each pair with the first point gives a rational point on the same surface
+\[
+                    z_i^2=f(x_1)f(x_i),\qquad z_i=d y_1y_i .
+\]
+The resolution of the double cover of $\PP^1\times\PP^1$ branched over four vertical and four horizontal fibres is a Kummer K3 surface. The branch crossings are ordinary double points with crepant resolution. The double-cover canonical class is the pullback of $(-2,-2)+(2,2)=0$.
+
+Section 3 of \src{Small_Twists} uses the small-count-on-an-open-set argument of McKinnon, with (V) and the geometric inputs specified there. For each $\xi>0$, outside finitely many curves and points one gets $O(X^\xi)$ relevant pairs, since the heights on the fixed resolution are polynomial in $X$. The first coordinate determines the twist. Thus a pair lying in the open accounts for at most this many twists, regardless of the number of choices for the other points. This is a useful instance where counting objects is easier than counting their presentations.
+
+For the rest, discard components with a constant projection and take fibre products of the retained curves over the first coordinate. Nonconstant projections of projective curves are finite, so the surviving supports are again curves. Normalizations of positive genus contribute polylogarithmically many rational parameters of polynomial height by Mordell--Weil in genus one and Faltings in larger genus. For a rational component with rational parameter $t$, adjoining $w^2=f(x_1(t))$ gives maps
+\[
+                     (x_1,w),\qquad (x_i,z_i/w)\quad(i\ge2)
+\]
+to $E$. This double cover is geometrically connected since otherwise a rational curve would map nontrivially to $E$. Removing squares gives a model $H_F:w^2=F$ with $F$ separable binary of degree $2g+2$. Each map is odd under the involution $\iota$. Any integral relation among the induced Jacobian homomorphisms makes the corresponding combination of maps constant, hence 2-torsion by oddness. This contradicts independence at the original specialization.
+
+\input{sections/twist-kummer}
+
+\section{The proposed exponent in arbitrary fixed rank}
+For such an $H_F$ let $\phi_i:H_F\to E$ be $r$ odd $\Q$-maps with independent induced homomorphisms. Set $m=\max_i\deg\phi_i$. For the positive count require that $F$ have a positive real value. Define the empty maximum to be zero and set
+\begin{equation}\label{tw:exp}
+        b_r(E,c)=\max_{F,(\phi_i)}
+                   \min\left\{\frac1{g+1},\,\frac{4c}{m}\right\}.
+\end{equation}
+The maximum ranges over models with $g\ge2$. A positive lower bound on this minimum leaves only finitely many integer pairs $(g,m)$, so a positive supremum is attained.
+\begin{sourceclaim}[\src{Small_Twists}, Theorem 2]\label{tw:rank}
+Under (V), for fixed $r\ge2,c>0$, writing $\beta=b_r(E,c)$, the proposed law is
+\[
+  R_r(X,c)=aX^\beta+O(X^{\beta-\delta})\quad(\beta>0),
+  \qquad R_r(X,c)\ll_\eps X^\eps\quad(\beta=0),
+\]
+where $a,\delta>0$ in the first case. The sign convention must be fixed in forming both sides.
+\end{sourceclaim}
+The formula has a simple source. A primitive binary argument of size $H$ gives values of order $H^{2g+2}$ away from directions near real roots. There are order $H^2$ arguments. The descended $x$-map of $\phi_i$ has degree $\deg\phi_i$ on the parameter line by comparing the two degree-two maps. Thus $\widehat h(P_i)=\tfrac12\deg(\phi_i)\log H+O(1)$. The two cutoffs suggest $H\le X^{1/(2g+2)}$ and $H\ll X^{2c/m}$, giving \eqref{tw:exp}.
+
+An asymptotic needs more than these estimates. The small-radical tail of Chapter~\ref{fi:chapter} bounds large square factors and real cusps. The draft uses local height functions on the compact parameter spaces when several degree-$m$ maps bind at once. An $O(1)$ error in a logarithmic height could otherwise change the leading constant. For coincidences of two binary forms of degrees $n,n'\ge6$, the double cover
+$z^2=F(v)F'(v')$ has canonical class pulled back from
+$(n/2-2,n'/2-2)$ after resolution. It is big. Under (V) the rational points therefore lie in a fixed proper closed set. A residual rational curve whose projection to either parameter line has degree at least two gives $O(P)$ pairs of parameters of height at most $P$, by height functoriality. Degree one on both sides gives a projective change of parameter. Its graph can contribute at leading order only when the square classes match identically. This accounts for the finite stabilizers, with the height tests united over their translates before division.
+
+\begin{proposition}[Two restrictions on the exponent]
+In \eqref{tw:exp} one has $g\ge r$, $m\ge2$, and, for $f$ irreducible, $2g+2\ge3r$. In particular
+\[
+     b_r(E,c)\le\min\{2c,1/(r+1)\},\quad
+     b_r(E,c)\le1/\lceil3r/2\rceil\quad(f\text{ irreducible}).
+\]
+\end{proposition}
+\begin{proof}
+The independent homomorphisms give an $E^r$ quotient up to isogeny by complete reducibility and $\operatorname{End}_{\Q}(E)=\Z$. Dimension gives the first assertion, and degree one would give an isomorphism to a genus-one curve. When $f$ is irreducible choose a Galois element acting as a three-cycle on the cubic roots. Its characteristic polynomial on the Jacobian's 2-torsion contains $(T^2+T+1)^r$ by reducing the characteristic polynomial on the 2-adic Tate module. This avoids assuming that an isogeny splits on 2-torsion. For a hyperelliptic curve the 2-torsion is the space of even subsets of its branch points modulo complements. The full permutation representation thus adds two trivial factors. A cycle of length $k$ contributes $T^k-1$, with multiplicity of $T^2+T+1$ equal to zero for $3\nmid k$ and to $2^{v_2(k)}\le k/3$ otherwise. Summing gives $r\le(2g+2)/3$.
+\end{proof}
+
+\section{Two contrasting curves and a third independent point}
+For $E:y^2=x^3-x$ take
+\[
+    w^2=6(t^2-8)(t^2-2)(t^2+4),\qquad
+    \phi_1=\left(\frac{t^2-2}{6},\frac{w}{36}\right),\quad
+    \phi_2=\left(\frac{16/t^2-2}{6},\frac{8w}{36t^3}\right).
+\]
+Substitution verifies the maps. Their differential pullbacks are $12t\,dt/w$ and $-24\,dt/w$, hence independent. Both have degree two. The sextic has positive directions. This attains $b_2=\min(2c,1/3)$.
+
+For $E:y^2=x^3-x+1$, the conic $x^2+xz+z^2=1$ forces $f(x)=f(z)$. With $D=t^2+t+1$, $z=-(2t+1)/D$, $x=1+tz$, one obtains
+\[
+ D^4 f(x)=(t^2+t+1)(t^6+5t^5+11t^4+7t^3+t^2+t+1).
+\]
+The separable octic gives two degree-two maps independent because $dx/dz$ is nonconstant. Excluding genus two is an additional step. Section 7 of the twist draft checks absolute irreducibility of $E[p]$ at each prime using the rational isogeny list, traces at $3,5,19$ and the $S_3$ action at two. The span of the Galois action then fills the matrix ring on each Tate module. A rational finite subgroup of $E^2$ must arise from a submodule in the multiplicity factor. The resulting quotient is again $E^2$ by an integral matrix isogeny. A rational principal polarization on it corresponds to a positive definite integral unimodular binary form, equivalent to the identity. A product polarization cannot be the Jacobian polarization of a smooth genus-two curve. With this exclusion the proposed exponent is $\min(2c,1/4)$.
+
+For a third point the construction attributed to Long in the draft uses $f_0=x(x-120)(x+8)$ and
+\[
+ D_0(t)=-2(3t^2+1)(5t^2+3)(4t^2-t+1)(4t^2+t+1).
+\]
+The three maps in Section 7 have degrees $4,8,4$ and pull back the invariant differential to the independent multiples $5t^2+1,2(t^2+1),2t$ of $dt/w$. Thus the signed version attains $1/4$ for $c\ge1/2$. The displayed form is negative on the real line. A sign change of the curve gives the positive version described there.
+
+\callout{Scope of the general law}{The formula is for every fixed $r$ with a height restriction. Existence of a supplying cover for every pair $(E,r)$ is a separate problem. An estimate for twists of unrestricted Mordell--Weil rank does not follow.}
+
+\input{sections/twist-parameters}
+
+\input{sections/rank-strata}
+
+\input{sections/rank-slack}
+
+\input{sections/rank-grid}
+
+\input{sections/twist-rank}
+
+\input{sections/rank-assembly}
+
+\section{The disputed one-point logarithm}
+Let $\lambda$ count the rational irreducible factors of $f$ and $\ell=\lambda+1$ those of $Q=bG$. Write $j$ for the number of linear factors of $Q$. Page 3 of J. Petit's \href{https://arxiv.org/pdf/2004.02500v3}{arXiv:2004.02500v3} defines the exponent using the cubic and states this exponent in Conjecture 1 and Theorem 1. Our comparison is with that exact version. This is separate from questions about a typical generator. In a primitive pair $\gcd(b,G(a,b))=1$, so the square part of the denominator can vary independently of the square part of the cubic.
+
+\begin{sourceclaim}[Proposed correction in \src{Small_Twists}]
+Put $u_+=\max(u,0)$. The draft proposes
+\[
+ N_\alpha(X)\sim K_E P_E(4\alpha)\sqrt X(\log X)^\ell,\qquad
+ P_E(L)=\frac{L^\ell-(4j/3)(3L/4-1/8)_+^\ell}{\ell!},
+\]
+with $K_E>0$ given by the local densities there. Its stated ranges are $0<\alpha\le1/88$ without (V), and $0<\alpha\le1/8$ under (V). Monotonicity would rule out the cubic power $\lambda$ for every fixed $\alpha>0$. Under (V) the upper bound for all fixed $\alpha$ is $O(X^{1/2+\eps})$.
+\end{sourceclaim}
+
+One diagnostic is the volume used in the argument discussed in Section 8 of the twist draft. With $u,v>0$, $Z=vG(t,u^2v)$, put $t=\sqrt{u}\,x$, $v=u^{-3/2}z$. Then
+\[
+            Z=zG(x,z),\qquad dt\,dv\,du=dx\,dz\,du/u .
+\]
+On a fixed positive-area compact set with $z>0$ and $1/4<zG(x,z)<1/2$, the quantities $|t|/Z^{1/4+2\alpha}$, $u^2v/Z^{1/4+2\alpha}$ and $u/(C_0^{1/2}Z^{4\alpha})$ all tend uniformly to zero with $u$. Extending this region down to $u=0$ gives an infinite volume. A defect in a volume computation by itself would not disprove an asymptotic. The following direct count provides a stronger test.
+
+\input{sections/twist-directions}
+
+\input{sections/twist-root-bounds}
+
+\input{sections/twist-planar}
+
+\input{sections/twist-euler}
+
+\input{sections/twist-census}
+
+\input{sections/twist-frames}
+
+\input{sections/twist-projection}
+
+\input{sections/twist-long}
+
+\input{sections/twist-minimum}
+
+\input{sections/twist-extended}
+
+\input{sections/twist-asymptotic}
+
+\section{An independent lower-bound test on a split cubic}
+We give a variant of the short argument in the appendix of \src{Small_Twists}. A finite sieve followed by an elementary tail estimate suffices here because all four factors are linear. The only substantial counting input below is Salberger's uniform bound for smooth surfaces.
+\begin{proposition}\label{tw:four}
+For $E:y^2=x^3-x$ and every fixed $\alpha>0$,
+\[
+                       N_\alpha(X)\gg_\alpha\sqrt X(\log X)^4 .
+\]
+\end{proposition}
+\begin{proof}
+Write $Q=ab(a-b)(a+b)$. Choose a fixed rectangle $\Omega$ within $a>b>0$ where $1/2<Q<1$. Put $\tau=\min(\alpha,1/500)$, $M=X^\tau$, $H_m=X^{1/4}m^{1/2}$. For each odd squarefree $m\le M$ take integer vectors in $H_m\Omega$ satisfying
+\[
+      v_p(Q)=2\ (p\mid m),\qquad v_p(Q)\le1\ (p\nmid m).
+\]
+Every such vector is primitive because a prime dividing both coordinates has fourth power dividing $Q$. It gives $d=Q/m^2\in(X/2,X)$ squarefree and the point $(a/b,m/b^2)$ on $E_d$. The height is
+$\tfrac12\log H_m+O(1)\le(1/8+\tau/4)\log X+O(1)$, positive and below the required bound for large $X$.
+
+For $p\mid m$ the four lines are distinct modulo the odd prime $p$, meeting only at the origin. Exactly one factor must have valuation two, with the other coordinate in a unimodular system a unit. The density is
+$\delta_p=4(1-1/p)^2/p^2$, determined modulo $p^3$. Put $\delta_m=\prod_{p\mid m}\delta_p$. At $p\nmid m$ the density of $p^2\mid Q$ is at most $5/p^2$ for odd $p$, by the four individual factors and the origin. The allowed density at two is positive, for example $a$ odd and $b\equiv2\bmod4$.
+
+Fix a large constant $L$. Impose all conditions at primes dividing $m$ and at primes $p\le L$ by residue classes of modulus $W=m^3\prod_{p\le L,p\nmid m}p^2\ll_L m^3$. Their combined density $\delta$ satisfies $\delta\ge c_0\delta_m$ with an absolute $c_0>0$ by convergence of the product over odd primes. Writing $H=H_m$, the first count is
+\[
+          \operatorname{area}(\Omega)H^2\delta+O(HW+W^2).
+\]
+For $p>L$, $p\nmid m$, $p\le C\sqrt H$, impose the additional bad condition modulo $p^2$. There are at most $5W^2p^2$ joint classes modulo $Wp^2$. Rectangle counting bounds the discarded number by
+\[
+         5\operatorname{area}(\Omega)H^2\delta/p^2
+                           + O(HW+W^2p^2)
+\]
+per prime. Choose $C$ so that for larger $p$ no nonzero linear factor can be divisible by $p^2$. Any remaining bad prime then divides both coordinates, costing $O(\sum_{p>C\sqrt H}(H/p)^2)=O(H^{3/2})$ in total, since both coordinates are positive and $O(H)$. Choose $L$ so the sum of the main losses is below half. All errors together are $O_L(m^6 H^{3/2})$, uniformly $o(H^2\delta_m)$ since $\delta_m\ge m^{-2}$ and $m^8 H^{-1/2}\le X^{8/500-1/8}$. The surviving vector count for this $m$ is $\gg H^2\delta_m$.
+
+Summing gives at least a constant times
+\[
+   \sqrt X\sum_{\substack{m\le M\\m\ {\rm odd,\ squarefree}}}
+                         \prod_{p\mid m}\frac{4(1-1/p)^2}{p}.
+\]
+Restrict the Euler product to $3\le p\le M^{1/10}$. By Mertens' theorem its size is $\asymp(\log M)^4$. Under the normalized product weights the mean of $\log m$ is $(4/10)\log M+O(1)$ by the prime harmonic sum weighted by $\log p$. Markov's inequality leaves at least half the mass with $m\le M$.
+
+Finally put $P=X^{1/4}M^{1/2}$. A pair giving the same twist lies on the surface
+\[
+             m'^2 Q(a,b)=m^2 Q(a',b')\quad\text{in }\PP^3 .
+\]
+It is smooth since a separable binary quartic has no simultaneous gradient zero away from the origin. The concatenated vectors are primitive and have positive coordinates, so passing to projective points loses no count for fixed $m,m'$. By \href{https://doi.org/10.1112/plms.12508}{Salberger, Theorem 0.5}, summed over $m,m'$ the off-line count is $O(M^2 P^{3/2}\log^4(2P))=o(\sqrt X)$.
+
+A geometric line meeting $Q(a,b)Q(a',b')\ne0$ projects with full rank onto both pairs of coordinates. A rank-one projection would give a fourth power on one side, forcing the other projection to have rank one with the same linear parameter, contrary to the dimension of the line's underlying vector space. Thus each line identifies projective directions by a transformation permuting the four roots. There are at most $24$ such transformations, independently of $m,m'$. Each positive primitive direction determines the vector and its exact square part. Delete both endpoints of every off-line collision. Each surviving twist has at most $24$ vectors, giving the result.
+\end{proof}
+
+\noindent This argument is independent of the leading constant and the
+comparison using (V). At $\alpha=1/240$ the split cubic has three
+rational factors. A finite equivalent with power three for this
+positive-height count is incompatible with Proposition~\ref{tw:four}.
+The comparison is specifically with \href{https://arxiv.org/pdf/2004.02500v3#page=3}{Petit,
+arXiv version 3, Theorem 1}. To compare with a minimum over nontorsion
+points, one uses the standard characterization of torsion by vanishing
+canonical height. The identification of the count, the sieve for exact
+square parts and the uniformity in the off-line bound warrant independent
+review.
+
+\input{sections/twist-log-test}
+
+\section{Where the one-point argument runs out}
+When $Q(a,b)\asymp H^4$, $d\asymp X$ and $Q=dm^2$, the square part is $m\asymp H^2/\sqrt X$. A primitive projective root modulo $m^2$ determines a lattice of determinant $m^2$. Its area prediction for a box of scale $H$ is
+\[
+                         H^2/m^2\asymp X/H^2 .
+\]
+It falls below one at $H>\sqrt X$, the height transition $\alpha=1/8$. Summing a separate error of one for each lattice is then unaffordable. With the additional inputs below, the construction under (V) gives new qualifying twists of order at least $\sqrt X(\log X)^{\lambda+1}$ between any fixed $1/8\le\alpha_1<\alpha_2\le0.1252$. The coefficient cannot simply be held constant past the transition. A full corrected equivalent for $\alpha>1/8$ remains open here.
+
+\input{sections/cross-base}
+
+\input{sections/cross-scale}
+
+\input{sections/cross-boxes}
+
+\input{sections/cross-moduli}
+
+\input{sections/cross-distribution}
+
+\input{sections/cross-small}
+
+\input{sections/cross-prime}
+
+\input{sections/cross-census}
+
+\input{sections/cross-large}
+
+\input{sections/cross-exceptional}
+
+\input{sections/cross-output}
+
+\input{sections/twist-crossing}
+
+\chapter{Where more theory would pay off}
+\label{fw:chapter}
+\markboth{Research priorities}{}
+\section{A choice of next problem}
+\callout{First research priority}{Develop an average over sparse projective root lattices with exact square part. Start with the split quartic $ab(a-b)(a+b)$ immediately above $H=\sqrt X$. It has a known contribution from that range in the conditional draft, explicit local factors, and an independent multiplicity test. If successful, try the same comparison on the weighted icosahedral family.}
+This choice reflects three criteria. The estimate should be testable on a family already computed, the missing step should have a specified scale, and a successful proof should address more than one conjecture. The field and twist problems meet all three. Progress on signed interval errors would have a large payoff too, but even a sharp count on every individual small box has the wrong logical form to settle it.
+
+\section{Sparse lattices with the square part kept exact}
+For a first experiment fix $0<\zeta<1/2500$ and take dyadic
+$H=X^{1/2+\zeta}$, $m\asymp H^2/\sqrt X$. Work in a compact archimedean sector on which $Q(v)\asymp H^4>0$ and impose
+\[
+        v=(a,b)\ {\rm primitive},\quad Q(v)=m^2d,\quad
+        d\ {\rm squarefree},\quad X/2<d\le X .
+\]
+Here $m/H\asymp X^\zeta$ and the area per projective root lattice is $\asymp X^{-2\zeta}$. Restrict first to odd $m$, separate the four linear factors and prescribe disjoint odd prime supports. Count with smooth weights in each of the four square parts, away from the edges of the logarithmic region. The first target is an asymptotic for a \emph{sum} of the root-lattice counts with error smaller than the sum of their local-volume predictions. Insisting on a relative error on each lattice would be impossible since a positive integer cannot approach a positive mean tending to zero.
+
+The exactness condition is essential. Replacing it by divisibility marks all divisors of a square part, changing the predicted logarithms. A proof must either bound the tail uniformly after M\"obius inversion or impose exact valuations at the outset. The positive result in the short strip of Chapter~\ref{tw:chapter} supplies a check on the size of the answer. Once the sector estimate is available one still has to restore cusps, transition faces, nonprimitive vectors and multiples of smaller points.
+
+\subsection{Two distinct estimates suffice for a field count}
+The comparison can be organized with an elementary lemma. It shows why it can be wasteful to demand pointwise bounds on every exceptional field.
+\begin{lemma}[Counting after removing symmetries]\label{fw:orbits}
+Let a finite group $\Gamma$ act on a finite parameter set $T$ preserving a map $\pi:T\to\mathcal O$. Let $B$ count elements with nontrivial stabilizer. Let $C$ count ordered pairs of \emph{distinct orbits} having the same image. Then
+\[
+ \left|\,|\pi(T)|-\frac{|T|}{|\Gamma|}\right|\le B+C/2 .
+\]
+If $J=|T/\Gamma|$, one also has $|\pi(T)|\ge J^2/(J+C)$ when $T$ is nonempty.
+\end{lemma}
+\begin{proof}
+Exceptional orbits change the free orbit quotient by at most $B$. With $k_o$ the number of orbits over $o$, one has
+$J-|\pi(T)|=\sum_{k_o>0}(k_o-1)\le\sum_o k_o(k_o-1)/2=C/2$.
+Cauchy--Schwarz gives the second assertion.
+\end{proof}
+In a specialization asymptotic, small $B$ and $C=o(J)$ recover the leading coefficient. For a lower bound of the right power, $C\le J^{1+o(1)}$ suffices. Even this can be weakened by deleting a small set of high-multiplicity images while retaining $J^{1-o(1)}$ orbits. This distinction suggests using weighted pair counts over square divisors before trying to control the largest individual fibre.
+
+\subsection{A numerical target for icosahedral fields}
+In the notation of Chapter~\ref{fi:chapter}, set $q\asymp H^\kappa$ and write $-R=nq^2$. The three tests below separate the arithmetic and geometric losses.
+\begin{enumerate}
+\item \textbf{A first gain.} At $\kappa=8/5$, the missing short-coordinate saving is $2\kappa-3=1/5$ in place of $1/8$. Test the count on three balanced prime factors of $q$, keeping the local nonsingularity and squarefree remainder conditions. If the predicted exponent survives all sieves and repetitions, then $b=17/29$ and $b/30=17/870$. This is a proposed benchmark.
+\item \textbf{The independent geometric limit.} As $\kappa$ approaches two the present repetition argument needs increasingly many copies. Its strict margin vanishes at two. The diagnostic is an average off-symmetry collision bound of the strength in Lemma~\ref{fw:orbits} when $\kappa$ first exceeds two. Sharper Fourier estimates by themselves do not supply it.
+\item \textbf{The distant target.} At $\kappa=4$ the formal count is $H^{1+o(1)}$ and $n$ is of size $H$. Enough distinct $n$ would yield the regular $A_5$ lower exponent $1/30$. This extrapolation requires new estimates on both sides of the preceding divide.
+\end{enumerate}
+A complementary programme would construct other regular covers with simple inertia, then test the ratio between the supply of fields and the fixed-cover specialization exponent $1/(|G|+g-1)$. A count for a single cover gives only the numerator of a density problem.
+
+\section{Signed errors for the universal thin window}
+The sharpest outstanding analytic target in this volume is the centered pair count at exponent $11/10$ for \emph{every} coefficient of irrationality exponent two. The moment theorem, the metric result and the dimension-one set of selected coefficients all allow exceptional coefficients. Even a very good variance over multipliers need not exclude the single multiplier selected by a given convergent.
+
+A useful quantitative test follows by separating a coherent mean from its energy. Write $z_i$ for the normalized primitive-character discrepancies indexed by a family of $L$ nearby fractions. Then
+\[
+       \left|\frac1L\sum_i z_i\right|^2=
+       \frac1{L^2}\sum_i|z_i|^2+
+       \frac1{L^2}\sum_{i\ne j}z_i\overline{z_j}.
+\]
+The last sum is real. Once the first term is $o(1)$ an upper bound $o(L^2)$ on the unnormalized second sum suffices. The identity is elementary. The difficult part is to make it useful while retaining the sharp cutoff on the target and the primitive conductor condition of Chapter~\ref{an:chapter}. Replacing every term by its absolute value can lose precisely this cancellation.
+
+\input{sections/frontiers}
+
+The first computation should classify common contributions with
+$Aw-Qk=\pm(nX-mY)$ in the convergent basis of Chapter~\ref{an:chapter}. A single product $w$ can be selected by many neighbouring fractions. Isolate these terms before applying a large-sieve or dispersion estimate. A second test should compare a smoothed target with the original indicator by a bound on both boundary intervals of the requisite strength. A proof for product-shaped weights alone would leave that last step unresolved.
+
+\section{The next genuinely local comparison}
+BC has a concrete stress test. Take three comparable odd primes $p,r,s\asymp P$, conductor triple
+\[
+                 (p^5s^5,p^5r^5,r^5s^5)
+\]
+and lengths near $P^{5-1/12}$. At conflicting depth-one cancellations BC, Proposition 13.2, shows that every single-cancellation reading can miss the desired period scale by a power of $P$. This is unusually valuable negative evidence. Test any new determinant criterion on the explicit configuration there before attempting a general proof.
+
+The natural object to measure is the lattice of \emph{all six} entries in a collision, with the three local congruences imposed together. At each prime record the successive images of a saturated direction lattice at the relevant powers, including the change in rank under reduction. A valid comparison should specialize to Lemmas~\ref{pr:flat} and \ref{pr:converse} at one level, combine compatible signs on forests, and bound the weighted sum over collisions when no sign works globally. A test that only reselects a single period fails the last benchmark. The desired bound is still \eqref{bc:moment}, without a new power loss.
+
+\section{Three further tests of transferability}
+\begin{description}[style=unboxed,leftmargin=1.4em,labelwidth=0pt]
+\item[Hyperelliptic sources.] For a given $E$ and $r=3,4$, determine the smallest genus and map degrees of an odd independent tuple. For an irreducible cubic, start at $2g+2\ge3r$ with $g\ge r$. Determine whether the branch permutation module and the principal polarization allow the extremal isogeny factor. A positive result would turn a geometric maximum into an explicit twist count. A negative result would improve the upper exponent.
+
+\item[Prime factors and divisor laws.] At the critical power
+$\delta=\log(r+1)-1$, a single atom rules out the proposed
+uniform approximation. The same obstruction survives multiplying
+the width by any fixed power of $\log\log X$, as shown in
+Chapter~\ref{an:chapter}. What happens at a width adapted to the
+actual divisor count, or with a larger deterministic correction?
+The averaged Titchmarsh problem also requires prime distribution.
+
+\item[Moving varieties.] In the cap and band arguments isolate the weakest uniform curve bound that still excludes accumulation on the exceptional locus. Compare the short-box route with the independent height-counting route on the same degenerating conics. An explicit uniform dependence on degree here would also clarify what can be varied in the projected-curve comparison.
+\end{description}
+
+\section{What the dependencies separate}
+The sharp cutoff, recombination of divisors and dilation argument in
+Chapter~\ref{pa:chapter} use analytic estimates independent of the
+geometric comparison of Chapter~\ref{pr:chapter}. The split-cubic test in
+Proposition~\ref{tw:four} is also independent of the proposed higher-rank
+equivalent. In contrast, branches using a fixed model need its construction
+and local comparisons before the conditional count can be applied. An
+exponent obtained from the formal implication alone does not establish that
+such a model exists.
+
+\section*{How to tell whether a new comparison is stronger}
+\noindent A proposed improvement should change a conclusion on at least one of these explicit tests. The second column describes an actual limitation of a proof in this volume. The last column specifies what success would look like.
+\par\medskip
+\noindent{\small\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\dimexpr\linewidth-3pt\relax}{@{}L{31mm}XX@{}}
+\toprule
+\textbf{Test} & \textbf{Current limitation} & \textbf{Useful outcome}\\
+\midrule
+Three conductor edges & Depth patterns $(1,1,1)$ and $(1,1,2)$ at exponent five can evade a single period. & A bound for all six entries with no power loss on either pattern.\\
+A fixed irrational & Variance in the multiplier allows an exceptional sequence of convergents. & Cancellation in the signed primitive average with the unweighted interval retained.\\
+Weighted quintic family & The analytic count reaches $\kappa<25/16$ and repetition control uses $\kappa<2$. & Demonstrate the sieve at $8/5$, then treat repetition separately at two.\\
+One-point twists & The expected occupancy becomes smaller than one beyond $H=\sqrt X$. & An equivalent in a fixed sector with $H=X^{1/2+\zeta}$ and exact square part.\\
+Higher-rank twists & The maximum defining $b_r$ may be empty. & Construct an extremal family for a new $(E,r)$ or exclude one candidate genus.\\
+\bottomrule
+\end{tabularx}}
+\par\medskip
+\noindent The common lesson is to keep the variable that the final assertion quantifies over. The modulus, arc centre, square part and symmetry orbit each disappear in a tempting weaker formulation. Restoring one of them after averaging is a separate theorem.
+
+\appendix
+\chapter{Guide to the original manuscripts}\label{ap:guide}
+\markboth{Manuscript guide}{}
+
+The following short names identify the drafts from which the statements
+were drawn. The numbers after the titles refer to their original page
+counts. These names record provenance. Earlier formulations can differ
+from the results proved in this edition.
+
+\capline{Reading the status labels}
+\noindent\textbf{Height input} includes (V) and the additional arguments specified in the text. \textbf{No (V)} indicates a draft with no dependence on that height assumption. \textbf{External input} signals a named analytic estimate that requires verification. \textbf{Mixed} separates results with different assumptions. A \textbf{pilot}, \textbf{partial} result or \textbf{reduction} identifies a target or a conditional route. The earlier version and internal review are part of the history of one argument.
+
+\section*{A\quad Boxes, projections and sparse equations}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A01}\enspace\src{Box_Congruences}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 55 pp.}\par
+\vspace{1pt}{\small\raggedright The foundational text. Short boxes, partial leading coefficients, signed lists, conductor cycles and the fifth-power obstruction.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A02}\enspace\src{Projected_Boxes}\hfill{\footnotesize\sffamily\color{quiet}Pilot\enspace / \enspace 7 pp.}\par
+\vspace{1pt}{\small\raggedright A second equation cuts the rank-two surface down to curves. The supporting surface motivated the next argument.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A03}\enspace\src{Progression_Fibres}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 15 pp.}\par
+\vspace{1pt}{\small\raggedright Arbitrary fixed ranks and bounded doubling. Sharp product scale, energy and a short character-sum application.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A04}\enspace\src{Reciprocal_Progressions}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 7 pp.}\par
+\vspace{1pt}{\small\raggedright A projected partial-coefficient test, all fixed weighted moments and bilinear reciprocal cancellation.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A05}\enspace\src{Mixed_Norms}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 19 pp.}\par
+\vspace{1pt}{\small\raggedright Translated circles, norms from squarefree algebras, invertible mixed products and a sparse-matrix refinement.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A06}\enspace\src{Sparse_Varieties}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 28 pp.}\par
+\vspace{1pt}{\small\raggedright A common comparison for blocks, cubics, higher degrees, exceptional paths and common grids.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A07}\enspace\src{Expansion_Threshold}\hfill{\footnotesize\sffamily\color{quiet}Pilot\enspace / \enspace 10 pp.}\par
+\vspace{1pt}{\small\raggedright The cubic at the square-root scale. A reduction motivating the stronger plane estimate.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A08}\enspace\src{Projected_Curves}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 31 pp.}\par
+\vspace{1pt}{\small\raggedright Area bound for path-free plane curves. Independent review of the descent to bounded contact is important.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily A09}\enspace\src{One_Structured_Input}\hfill{\footnotesize\sffamily\color{quiet}Partial\enspace / \enspace 7 pp.}\par
+\vspace{1pt}{\small\raggedright Mixed energy reduction and a Gaussian special case under Hecke GRH. The unrestricted estimate is open here.\par}\end{minipage}
+\clearpage
+\section*{B\quad Quadratic pairs, correlations and gaps}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B01}\enspace\src{Quadratic_Pair_Correlation}\hfill{\footnotesize\sffamily\color{quiet}Earlier draft\enspace / \enspace 13 pp.}\par
+\vspace{1pt}{\small\raggedright Original pair-correlation argument. Use the revision and audit for the operative version.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B02}\enspace\src{Pair_Correlation_Audit}\hfill{\footnotesize\sffamily\color{quiet}Review\enspace / \enspace 5 pp.}\par
+\vspace{1pt}{\small\raggedright Internal review of the shape comparison, Lemma 6, recombination, error terms and order of limits.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B03}\enspace\src{Quadratic_Pair_Correlation_Revised}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 15 pp.}\par
+\vspace{1pt}{\small\raggedright The main analytic paper. Rational product estimates and moving-arc pair correlation below irrationality exponent three.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B04}\enspace\src{Quadratic_Endpoint}\hfill{\footnotesize\sffamily\color{quiet}Reduction\enspace / \enspace 6 pp.}\par
+\vspace{1pt}{\small\raggedright Continued-fraction criterion using the rational product estimate. Necessity is separate.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B05}\enspace\src{Thinner_Quadratic_Windows}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 13 pp.}\par
+\vspace{1pt}{\small\raggedright Logarithmic thinning and consecutive targets. Does not establish arbitrary power thinning.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B06}\enspace\src{Quadratic_Correlations}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 6 pp.}\par
+\vspace{1pt}{\small\raggedright A fourth-order failure construction compatible with Poissonian pairs on a set of dimension three quarters.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B07}\enspace\src{Quadratic_Scale_Spectrum}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 8 pp.}\par
+\vspace{1pt}{\small\raggedright Metric shrinking scales and Hausdorff dimensions of failure sets.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B08}\enspace\src{Quadratic_Targets}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 7 pp.}\par
+\vspace{1pt}{\small\raggedright A fixed irrational and almost every target. A prescribed center requires more.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B09}\enspace\src{Pell_Minimal_Gaps}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 5 pp.}\par
+\vspace{1pt}{\small\raggedright Quadratic irrational minimum spacings, multiplicities and a norm-two construction for billiards.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily B10}\enspace\src{Billiard_Gap_Law}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 7 pp.}\par
+\vspace{1pt}{\small\raggedright A metric convergence and divergence criterion for the smallest rectangular billiard gap.\par}\end{minipage}
+\clearpage
+\section*{C\quad Mean values, local laws and exceptional sets}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C01}\enspace\src{Modular_Mean_Values}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 12 pp.}\par
+\vspace{1pt}{\small\raggedright Modular power sums with separate degree thresholds and a conditional sharp weighted mean value.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C02}\enspace\src{Averaged_Hyperbola_Moments}\hfill{\footnotesize\sffamily\color{quiet}Mixed\enspace / \enspace 12 pp.}\par
+\vspace{1pt}{\small\raggedright Translated-box variance, unconditional and conditional estimates, and a fourth-moment criterion.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C03}\enspace\src{Shared_Frequency}\hfill{\footnotesize\sffamily\color{quiet}Mixed\enspace / \enspace 11 pp.}\par
+\vspace{1pt}{\small\raggedright One-translation variance and the effect of changing the target weight. Some estimates also require GRH.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C04}\enspace\src{Exceptional_Multipliers}\hfill{\footnotesize\sffamily\color{quiet}Partial\enspace / \enspace 14 pp.}\par
+\vspace{1pt}{\small\raggedright Primitive-character reduction, selected coefficients and the common signed bias required for failure at scale 11/10.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C05}\enspace\src{Spherical_Caps}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 6 pp.}\par
+\vspace{1pt}{\small\raggedright The proposed cap bound, including rational centers. Requires control of exceptional curves.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C06}\enspace\src{Spherical_Bands}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 8 pp.}\par
+\vspace{1pt}{\small\raggedright Unit slabs, the one-band estimate and restriction to straight geodesics with a curve input.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C07}\enspace\src{Localised_Titchmarsh}\hfill{\footnotesize\sffamily\color{quiet}External input\enspace / \enspace 10 pp.}\par
+\vspace{1pt}{\small\raggedright Marked factors in short intervals at shifted primes. The marked prime estimate is a named analytic input.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C08}\enspace\src{Random_Products}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 6 pp.}\par
+\vspace{1pt}{\small\raggedright Conditional densities for random series. The regularity threshold depends on the largest prefix mass.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C09}\enspace\src{Divisor_Local_Law}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 5 pp.}\par
+\vspace{1pt}{\small\raggedright Uniform local laws in probability for divisors of powers and close divisor ratios.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily C10}\enspace\src{Uniform_Littlewood}\hfill{\footnotesize\sffamily\color{quiet}No (V)\enspace / \enspace 5 pp.}\par
+\vspace{1pt}{\small\raggedright One prime versus several primes for the uniform mixed minimum, with distinct metric and game conclusions.\par}\end{minipage}
+\clearpage
+\section*{D\quad Fields, square divisors and quadratic twists}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D01}\enspace\src{Granville_Twists}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 9 pp.}\par
+\vspace{1pt}{\small\raggedright Integral and rational squarefree twist counts, including the finite symmetry factor.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D02}\enspace\src{New_Points}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 11 pp.}\par
+\vspace{1pt}{\small\raggedright New points of fixed degree and prescribed permutation groups. The strongest bound has an additional projective input.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D03}\enspace\src{Specialization_Fields}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 14 pp.}\par
+\vspace{1pt}{\small\raggedright Distinct fields from covers of source genus at least two, including the explicit regular S3 cover.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D04}\enspace\src{Icosahedral_Fields}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 14 pp.}\par
+\vspace{1pt}{\small\raggedright The first icosahedral supply bound, density applications and independent unramified extensions.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D05}\enspace\src{Square_Divisors}\hfill{\footnotesize\sffamily\color{quiet}Height input\enspace / \enspace 11 pp.}\par
+\vspace{1pt}{\small\raggedright Controlled square factors improve the regular A5 lower exponent from 1/54 to 11/564 up to epsilon.\par}\end{minipage}
+\par\medskip\noindent\begin{minipage}{\linewidth}
+{\color{sea}\bfseries\sffamily D06}\enspace\src{Small_Twists}\hfill{\footnotesize\sffamily\color{quiet}Mixed\enspace / \enspace 22 pp.}\par
+\vspace{1pt}{\small\raggedright Higher-rank exponents, two contrasting curves, a rank-three example and a proposed correction for one point.\par}\end{minipage}
+
+\clearpage
+\section*{Computation and source notes}
+
+\noindent We reran the six programs below. The repository includes their source and output. Finite checks distinguish examples and catch normalization errors. They cannot verify a uniform asymptotic or an application of (V).
+
+\capline{The analytic arguments}
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/Pair_Correlation_Checks.py}{\mbox{\src{Pair_Correlation_Checks.py}}} checks finite inequalities and identities used by the revised pair proof. These include a rational test of the sign-rank margin. \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/Titchmarsh_Check.cpp}{\mbox{\src{Titchmarsh_Check.cpp}}} computes a truncated Euler product, box counts and residue classes. The classes were requested with the option \texttt{-{}-classes}.
+
+\capline{Fields and twists}
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/S3_Constant.py}{\mbox{\src{S3_Constant.py}}} uses ball arithmetic to enclose the distinct-field coefficient at $22.14908224417917$ with radius below $9\cdot10^{-15}$. \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/Icosahedral_Checks.py}{\mbox{\src{Icosahedral_Checks.py}}} and \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/Square_Checks.py}{\mbox{\src{Square_Checks.py}}} test polynomial identities, local examples and exponent arithmetic. \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/main/beyond-box-congruences/checks/Small_Twists_Checks.py}{\mbox{\src{Small_Twists_Checks.py}}} checks explicit maps, the Frobenius tests and local weights. The programs use Python 3, SymPy, python-flint and a C++17 compiler as indicated in their headers.
+
+Two finite numerical enclosures for the $S_3$ coefficient
+enter the Lean estimate as explicit premises. The proof in Lean verifies
+how the enclosures and the analytic tail yield the stated error.
+
+\capline{External references for the additional arguments}
+
+The proof sections give references near their applications. Four further references clarify the versions used in the text.
+
+\begin{enumerate}
+\item B. Green and I. Z. Ruzsa, \href{https://arxiv.org/abs/math/0505198}{\emph{Freiman's theorem in an arbitrary abelian group}}, Theorem 1.1. This supplies the structured progression covering step.
+\item D. McKinnon, \href{https://arxiv.org/abs/1011.5825}{\emph{Vojta's conjecture implies the Batyrev--Manin conjecture for K3 surfaces}}, especially Corollary 4.3. The twist manuscript specifies the form of the reduction it uses.
+\item J. Petit, \href{https://arxiv.org/abs/2004.02500v3}{\emph{On the number of quadratic twists with a rational point of almost minimal height}}, version 3, p.~3 and pp.~16--19. The comparison in Chapter~\ref{tw:chapter} concerns that text.
+\item P. Salberger, \href{https://doi.org/10.1112/plms.12508}{\emph{Counting rational points on projective varieties}}, Proceedings of the London Mathematical Society 126 (2023), 1092--1133, Theorem 0.5. The estimate on the complement of the lines is the one used in Proposition~\ref{tw:four}.
+\end{enumerate}
+
+\end{document}

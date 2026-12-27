@@ -1,0 +1,117 @@
+\subsection*{The two Euler products for cubic profiles}
+
+We now evaluate the weights for the one-point count. The local notation comes from the density and profile
+formulas of \emph{Small Twists}. Lean names in this section have prefix
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/TwistEuler}{\src{BeyondBox.TwistEuler}}.
+
+Write $\ell$ for the number of irreducible factors of the binary
+quartic $Q=bG(a,b)$, including the denominator factor. Let $S$ contain
+the exceptional primes. For good $p$ write $r_i(p)$ for the number of
+roots of factor $i$ and assume $\sum_i r_i(p)\leq4$. Write $R_p(h)$
+for the total number of projective roots at modulus $p^{2h}$, $h>0$.
+It equals $\sum_i r_i(p)$ at a good prime. At an exceptional prime
+the elementary inputs of \leanref{BeyondBox/TwistEuler/LocalData}{26}{Bounds} are
+\[
+ R_p(1)<p(p+1),\qquad R_p(h+1)\leq p^2R_p(h),\qquad
+ \sup_{h\geq1} R_p(h)<\infty .
+\]
+A profile assigns a positive prime power $p^h$ to one factor at each
+of finitely many good primes and records an unsplit power at each
+active exceptional prime. Each prime power is used in full. The
+modulus and the good labels recover the profile uniquely by
+\leanref{BeyondBox/TwistEuler/Assignment}{20}{exists_profile} and \leanref{BeyondBox/TwistEuler/Assignment}{50}{uniqueness_of_m_and_good_indices}.
+Labels with zero mass are harmless. The finite region selector
+\leanref{BeyondBox/TwistEuler/Selection}{62}{select} uses $m\leq \exp((\delta+L)\log X)$ on a simplex of
+radius $L$ with $m_0\leq X^\delta$.
+
+Set
+\[
+ A_p(0)=1-p^{-2},\quad A_p(h)=(1-p^{-1})p^{-2h}R_p(h)
+ \quad(h>0),\qquad z_p=A_p(0)-A_p(1).
+\]
+The weight $a$ uses $z_p$ at inactive primes, and
+$p^h(A_p(h)-A_p(h+1))$ at active primes, splitting the good terms
+by replacing the total count by $r_i(p)$. The weight $b_*$ uses $1$
+at inactive primes and $p^{-h}R_p(h)$ at active primes with the same
+splitting.
+
+\begin{proposition}
+For either weight $w$, real $\nu<1$ and $s_i>0$,
+\[
+ \sum_q w(q)m_0(q)^\nu\prod_i m_i(q)^{-s_i}
+   =B_{w,\nu}(\mathbf s)\prod_i\zeta_{K_i}(1+s_i).
+\]
+Here $K_i$ is the root field, with $\Q$ for a linear factor. The
+regular factor has a continuous extension to $\mathbf0$ with strictly
+positive value. Consequently the profile constant is
+$B_{w,0}(\mathbf0)\prod_i\operatorname{Res}_{s=1}\zeta_{K_i}(s)>0$.
+\end{proposition}
+
+\begin{proof}
+The exceptional bound at $h=1$ makes $z_p>0$. For good $p$, putting
+$u=1/p\leq1/2$ gives
+\[
+ z_p=(1-u)(1+u-u^2\textstyle\sum_i r_i(p))\geq1/4,\qquad
+ |z_p-1|\leq5u^2 .
+\]
+Hence $U=\prod_p z_p>0$ by absolute log convergence
+(\leanref{BeyondBox/TwistEuler/LocalData}{85}{Bounds.initial_pos}). For $a$, extract $U$ and divide each
+active coefficient by $z_p$. For $b_*$ take $U=1$ and leave the
+coefficients unchanged. At an exceptional prime the lift bound makes
+the difference nonnegative and the tilted coefficients are bounded by
+a constant depending on $p$ times $p^{-(1-\nu)h}$. Thus the local sum
+$G_p$ converges and is positive by \leanref{BeyondBox/TwistEuler/Bad}{64}{Bounds.badTerm_summable}.
+
+At a good prime put $x_i=p^{-1}\exp(-\max(s_i,0)\log p)$, which
+extends the expression continuously to all real arguments. Then
+\[
+ G_p=1+\theta_p\sum_i r_i(p)\frac{x_i}{1-x_i},\qquad
+ \theta_p=\frac{(1-u)(1-u^2)}{z_p}\quad\text{for }a,\qquad
+ \theta_p=1\quad\text{for }b_* .
+\]
+We have $0\leq\theta_p\leq4$ and $|\theta_p-1|\leq12u$. The inner sum
+is at most $8u$ and differs from $\sum_i r_i(p)x_i$ by at most
+$8u^2$. The inequality $|\log(1+y)-y|\leq2y^2$ for $y\geq-1/2$
+now gives an error at most $2152u^2$ between $\log G_p$ and
+$\sum_i r_i(p)x_i$ (\leanref{BeyondBox/TwistEuler/Good}{81}{Bounds.good_log_error}).
+
+Let $d_{ipj}$ be the residue degrees above $p$ in $K_i$, listed
+with one entry per prime ideal. Four slots suffice and unused slots
+contribute $1$. The literature inputs in \leanref{BeyondBox/TwistEuler/Dedekind}{29}{Dedekind} are the usual
+Euler product with factors $(1-x_i^{d_{ipj}})^{-1}$ for positive
+degrees, and the equality between the number of degree-one entries
+and $r_i(p)$ at good $p$. The latter follows from Dedekind--Kummer
+away from the discriminant. For each positive degree $d$,
+\[
+ |\log(1-x_i^d)+\mathbf{1}_{d=1}x_i|\leq4u^2 .
+\]
+This follows from the same logarithm inequality and $x_i^d\leq u^2$
+for $d\geq2$. The linear terms therefore cancel in
+\[
+ \Delta_p=\log G_p+\sum_{i,j:\ d_{ipj}>0}\log(1-x_i^{d_{ipj}}).
+\]
+The bound $|\Delta_p|\leq(2152+16\ell)u^2$ at good primes and the
+finite exceptional set give uniform convergence. Consequently
+$B_{w,\nu}=U\exp(\sum_p\Delta_p)$ is continuous and positive
+(\leanref{BeyondBox/TwistEuler/Correction}{84}{PoleData.continuous_regular}, \leanref{BeyondBox/TwistEuler/Correction}{89}{PoleData.regular_pos}).
+
+To recover the original sum, take a finite set of primes and a finite
+set of local choices including the inactive choice. Finite
+distributivity identifies the sum over this rectangle with the product
+of the corresponding local sums. Every finite collection of profiles
+lies in a rectangle. Nonnegativity bounds each finite subsum by the
+limiting product. Conversely, exhausting the local choices first gives
+every finite product as a lower bound on the total sum. This proves
+\leanref{BeyondBox/TwistEuler/Products}{72}{euler_sum}. Assignments at nonprimes and forbidden exceptional
+labels have zero coefficient, so removing them leaves the sum unchanged.
+The factorization follows from \leanref{BeyondBox/TwistEuler/Series}{64}{Bounds.series_of_product} and
+\leanref{BeyondBox/TwistEuler/Global}{43}{PoleData.product}. Mathlib's class number formula supplies the
+positive simple pole limit via \leanref{BeyondBox/TwistEuler/Dedekind}{39}{pole_limit}. Taking $\nu=0$ and
+$\nu=1/2$ gives the two laws required by \leanref{BeyondBox/TwistEuler/Main}{68}{profiles}.
+\end{proof}
+
+For the two standard field inputs see A.~V.~Sutherland, MIT 18.785
+(2021), \emph{Lecture 6}, Theorem 6.14,
+\url{https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf},
+and \emph{Lecture 19}, the Dedekind zeta Euler product,
+\url{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf}.

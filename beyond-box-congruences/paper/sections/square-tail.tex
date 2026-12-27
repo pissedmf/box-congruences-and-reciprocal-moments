@@ -1,0 +1,205 @@
+\subsection{Three auxiliary congruences for the prescribed square}
+
+The sieve must remove exceptions on the scale of
+$H^{5-\kappa}/(\log H)^3$ after summing the prescribed moduli.
+An unrestricted $o(H^5)$ error alone would allow a term as large as
+$H^{5-\kappa}$ for $\kappa>0$. Its ratio to the required scale is $(\log H)^3$. See \leanref{BeyondBox/SquareTail/Scale}{105}{BeyondBox.SquareTail.full_box_not_enough}.
+
+\begin{proposition}
+Fix $0<\kappa<2$, $\delta,\sigma>0$ and $C\geq1$.
+Take a finite family of pairs $(q,x)$, with $x=(D,U,V)$ integral,
+\[
+ |D|,|U|\leq CH,\qquad |V|\leq CH^3,\qquad
+ 0<|DR|\leq CH^{10},\qquad C^{-1}H^\kappa\leq q\leq CH^\kappa .
+\]
+Suppose $q$ is a product of three distinct primes at least $H^\sigma$,
+$q^2\mid R$ and $(q,DJ)=1$. Require on every pair a prime $p>H^\delta$
+satisfying one of the tests
+\[
+ p\mid q,\ p^3\mid R \qquad\text{or}\qquad
+ p\nmid q,\ (p^2\mid R\ \text{or}\ p^2\mid D)
+\]
+or dividing both $R,DJ$ or both $D,U$.
+Assume the truncated height inequality and the fixed resolution and
+height data described below on a domain containing the triples.
+Set
+\[
+ \gamma=\max(\kappa,3-\kappa),\qquad
+ t=\min\left(1,\frac{4-\kappa-\gamma}{30},\frac{\delta}{126}\right).
+\]
+Then $t>0$ and the number of pairs is at most
+$(11/\sigma)^3H^{5-\kappa-t}$ for sufficiently large $H$.
+The same estimate applies on either side of the complete-period
+threshold $\kappa=3/2$. See \leanref{BeyondBox/SquareTail/Main}{116}{BeyondBox.SquareTail.large_explicit}.
+\end{proposition}
+
+\begin{proof}
+The arithmetic tests and bounds are recorded in
+\leanref{BeyondBox/SquareTail/Conditions}{44}{BeyondBox.SquareTail.Conditions}.
+We may first erase the choice of $q$.
+Indeed $|DR|\leq H^{11}$ once $H\geq C$, so at most $11/\sigma$
+prime factors of $DR$ can be at least $H^\sigma$.
+For fixed $D,U,q$, the simple-root calculation gives at most three
+classes in $V$ modulo the square of each prime in $q$.
+The three residues determine the class modulo $q^2$ by coprimality.
+The integer quotient on division of $V$ by $q^2$ has absolute value
+at most $\lceil C^3 H^{\gamma-\kappa}\rceil$ since
+$H^3\leq H^{\gamma-\kappa}(H^\kappa)^2$.
+Summing over $q$ bounds every long fibre of the projected set by
+$27(2C^3+3)CH^\gamma$. In particular $\gamma=\kappa$ when
+$\kappa\geq3/2$ and $\gamma=3-\kappa$ below that point.
+See \leanref{BeyondBox/SquareTail/Fibres}{99}{BeyondBox.SquareTail.fixed_fibre} and
+\leanref{BeyondBox/SquareTail/Multiplicity}{59}{BeyondBox.SquareTail.restore}.
+
+\paragraph{Local loss.}
+The geometric data use the compactification $\PP(1,1,3,1)$ with
+boundary $ZDR=0$. To see the class, in the chart $D\ne0$ write
+$z=Z/D$, $u=U/D$, $v=V/D^3$. The affine volume form in the original
+coordinates has order $-6$ at $z=0$.
+The three boundary degrees sum to $11$, giving logarithmic degree $5$.
+Resolve the boundary and principalize the ideals of $(R,DJ)$ and
+$(D,U)$, preserving the smooth open needed at the prescribed primes
+and the limiting archimedean box. In the quintic application the domain
+keeps $D/H$ and $|R|/H^9$ bounded away from zero and imposes
+$D,R$ units at the finitely many excluded primes of the first
+resolution. Thus the hyperplane height on the integral chart is
+$\log H+O(1)$. The cubic discriminant in $V$ is generically nonzero,
+and the leading coefficient is constant and nonzero. Hence $DR$
+is reduced over $\Q$, and $(R,DJ)$ has no divisorial part.
+At a good prime dividing $DR$, let $l_E$ be the contacts of the lift,
+$m_E$ the orders of $DR$ and $A_E$ one plus the Jacobian orders.
+The input records $\operatorname{ord}_p(DR)=\sum_E m_E l_E$ and
+the signed correction $\sum_E(A_E-m_E)l_E\log p$ to the height.
+The data require $A_E\geq1$, with $m_E=1$ and zero order of the
+product of the two centre ideals when $A_E=1$.
+
+Put $w_p=\sum_E A_E l_E$. If some divisor with $A_E\geq2$
+is met then $w_p\geq2$. Otherwise $w_p=\operatorname{ord}_p(DR)$.
+In particular a square costs at least one unit beyond the truncated
+count. Positive order of the product of centre ideals forces a
+contact with $A_E\geq2$ by principalization.
+At a prime dividing $q$ the resolution preserves the smooth chart,
+so $w_p\geq\operatorname{ord}_p R$. The only possible extra test
+there is cubic divisibility. Thus even if the witnessing prime $p_0$
+divides $q$, we have
+\[
+ w_p\geq 1+\mathbf1_{p\mid q}+\mathbf1_{p=p_0}\qquad(p\mid DR).
+\]
+This is \leanref{BeyondBox/SquareTail/Local}{123}{BeyondBox.SquareTail.local_weight}. Summing with
+$\log p$ and using the factorization of $|DR|$ and squarefreeness
+of $q$ gives
+\[
+ \sum_{p\mid DR}\log p-5\log H-
+ \sum_{p\mid DR}(w_p-\operatorname{ord}_p(DR))\log p
+ \leq(5-\kappa-\delta)\log H+2\log C .
+\]
+See \leanref{BeyondBox/SquareTail/Local}{189}{BeyondBox.SquareTail.allowance}.
+
+\paragraph{The fixed product.}
+Use $s=r+2$ copies and principalize the three ideals of equality
+of an individual coordinate across all slots. Keep the reduced
+inverse boundary. The relative logarithmic divisor is effective
+over the boundary by the logarithmic determinant calculation of
+the Box Congruences library. In the interior suppose an equality
+ideal has order $a>0$. Choose $r+1$ independent differences among
+the local coordinates. Write each as $t_0^{m_i}u_i$ at the divisor
+with parameter $t_0$, unit $u_i$ and $m_i\geq a$.
+Extract these factors from the Jacobian rows. The remaining matrix
+has regular part plus a matrix of rank at most one divided by $t_0$,
+since the polar terms are multiples of $\mathrm{d}t_0/t_0$.
+Consequently the Jacobian order is at least
+$\sum_i m_i-1\geq(r+1)a-1\geq ra$.
+See \leanref{BeyondBox/SquareTail/Wedge}{66}{BeyondBox.SquareTail.Wedge.clear_one}
+and \leanref{BeyondBox/SquareTail/Wedge}{112}{BeyondBox.SquareTail.Reading.charge}.
+
+The fixed geometric inputs in \leanref{BeyondBox/SquareTail/Compare}{39}{BeyondBox.SquareTail.Model}
+give a presentation of a smooth projective pair, a rational inverse
+chart on a principal open after any proper closed exclusion, the local
+readings just described, and metric comparisons.
+In particular each contact of the product outside the finite omissions
+comes from a slot. A congruence across slots off the boundary at a
+good prime forces contact with a component of positive equality-ideal
+order. Effective-divisor heights, adjusted by bounded constants,
+dominate their good finite contributions. The logarithmic canonical
+height is bounded below by the sum of the corrected slot heights
+and the relative height up to a constant. The ample height is
+$O_s(\log H)$. These geometric and metric identifications are external
+to the formal implication.
+The underlying resolution results are Koll\'ar,
+\emph{Resolution of singularities, Seattle lecture},
+Theorems 26--27, \url{https://arxiv.org/abs/math/0508332},
+and Bierstone, Da Silva, Milman and Vera Pacheco,
+\emph{Desingularization by blowings-up avoiding simple normal crossings},
+Theorem 1.4, \url{https://arxiv.org/abs/1206.5316}.
+For local heights see Matsuzawa, \emph{Height functions associated with
+closed subschemes}, Theorem 4.33, \url{https://arxiv.org/abs/2008.08153}.
+
+For distinct auxiliary primes $p_1,p_2,p_3$ imposing equality of
+$D,U,V$ respectively, the contributions add to at least
+$r\sum_i\log p_i$.
+Specialize the truncated inequality with rational coefficient small
+enough to cost at most $(\delta/4)\log H$.
+The resulting fixed nonzero polynomial in $3s$ variables specifies
+an open on which
+\[
+ r\sum_i\log p_i\leq
+ (s(5-\kappa-\delta)+\delta/4)\log H+O_s(1).
+\]
+The specialization and addition of the local contributions appear in
+\leanref{BeyondBox/SquareTail/Compare}{94}{BeyondBox.SquareTail.compare_product}. The rational-point
+fixed-pair inequality suffices. The wrapper
+\leanref{BeyondBox/SquareTail/Main}{159}{BeyondBox.SquareTail.large_upstream} uses the existing reduction
+from the bounded-degree version to compatible fixed pairs.
+
+\paragraph{Selecting a tuple.}
+The chosen $t$ satisfies $t\leq1$, $30t\leq4-\kappa-\gamma$
+and $63t<\delta$.
+Write $T=H^t$. Suppose the projected family has at least
+$H^{5-\kappa-t}$ leaves. View it as a tree in order $D,U,V$.
+For large $H$ its three branching bounds are $X,X,Y$, where
+$X=HT$ and $Y=H^\gamma T$.
+Bin the last branching counts between successive powers of $T$,
+retaining the bin with most leaves. Do this again at the middle
+level. The number of bins is bounded independently of $H$ and is
+eventually at most $T$. The second selection retains whole last
+fibres. For the resulting $A$ leaves and branching caps $a,b,c$,
+\[
+ H^{5-\kappa-t}\leq AT^2,\qquad
+ A\leq abc\leq AT^2,\qquad a,b\leq X,\quad c\leq Y .
+\]
+The constraint on $30t$ gives
+$H^{5-\kappa-t}\geq T^{27}XY$, hence $a,b,c\geq T^{25}$.
+This is \leanref{BeyondBox/SquareTail/Regular}{86}{BeyondBox.SquareTail.regularize} followed by
+\leanref{BeyondBox/SquareTail/Mass}{22}{BeyondBox.SquareTail.Regular.large_levels}.
+
+At a level of cap $m$, take primes between $m/T^{20}$ and
+$16m/T^{20}$. The elementary Chebyshev estimate of the existing
+library supplies at least $m/T^{22}$ primes even after removing
+the two earlier choices. For any leaf, a nonzero sibling difference
+and the boundary value each have at most $T$ such prime divisors
+since their absolute logarithms are $O(\log H)$. If $P$ primes
+are available, the sibling counts summed over primes are at most
+$P+mT$, including the leaf itself.
+At least half the primes avoid $DR$ and have sibling count at most
+$T^{25}$. Averaging over the currently retained leaves selects a
+prime preserving at least half of them. Use the original tree for
+all sibling counts. The three selections leave at least $A/8$ leaves.
+See \leanref{BeyondBox/SquareTail/Selection}{84}{BeyondBox.SquareTail.select_primes}.
+
+Pigeonhole by the three residues. Some joint cell has size at least
+$T^{58}/32768$ by the prime upper bounds and $abc\leq AT^2$.
+All its branching counts are at most $W=T^{25}$.
+For the fixed polynomial degree $d$, pruning prefixes with at most
+$d$ surviving children removes at most $3dW^2$ leaves. Thus a
+subtree with more than $d$ children at every level survives.
+Peel off the leading coefficients in order $V,U,D$ in each slot,
+then specialize in reverse order. A nonzero leading coefficient
+allows at most $d$ forbidden choices. This gives a tuple in the
+fixed principal open by \leanref{BeyondBox/SquareTail/Tree}{179}{BeyondBox.SquareTail.escape}.
+The prime lower bounds give
+$\sum_i\log p_i\geq (5-\kappa-63t)\log H$.
+Choosing $r$ large makes
+$r(5-\kappa-63t)> (r+2)(5-\kappa-\delta)+\delta/4$,
+contradicting the product comparison for large $H$.
+Restoring $q$ proves the claimed bound.
+\end{proof}

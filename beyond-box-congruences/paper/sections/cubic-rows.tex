@@ -1,0 +1,33 @@
+\paragraph{The row model in the zero-frequency term.}
+For $p>81$ and $p\equiv2\bmod15$, discard the at most
+$16+16^2$ exceptional rows furnished by the translated-line argument.
+For any subset $S$ of the four slots in a remaining row $D$, put
+$d_i=D+b_i$. Since $d_i\ne0$, the substitution $v\mapsto v/d_i^3$
+identifies local root choices with roots of
+$F((U+c_i)/d_i,Y)$. Their branch intercepts form a set $E$ of at most
+sixteen elements, all outside $\F_p$. Off $E$ the cubic discriminants
+are nonzero. The simultaneous transitivity result applies to the
+generic fibres of these very equations.
+
+The standard completion theorem used here follows by taking the
+finite \'etale product of the simple-root covers off $E$.
+Over the geometric generic point transitivity means the finite
+\'etale algebra is a field. Hence the cover is geometrically
+integral, and passing to the nonsingular projective model preserves
+the open fibres. See the Stacks Project, Lemma 58.2.2,
+\url{https://stacks.math.columbia.edu/tag/04JI}, and Theorem 53.2.6,
+\url{https://stacks.math.columbia.edu/tag/0BXX}.
+
+The degree is $n=3^{|S|}\le81<p$. In the tame Riemann--Hurwitz
+formula each geometric branch value contributes $n$ minus its fibre
+cardinality, so $2g+2n\le 2+17n$. See the Stacks Project,
+Section 53.12, \url{https://stacks.math.columbia.edu/tag/0C1B}.
+Only the fibre over infinity can contribute deleted rational points.
+It has at most $n$ of them. The finite fibres count exactly the
+products of local root counts, including multiplicity one for each
+choice. The Hasse--Weil inequality for the projective model gives
+the required input to the centered estimate. See B.~Poonen,
+\emph{Rational Points on Varieties}, Corollary 7.2.1,
+\url{https://math.mit.edu/~poonen/papers/Qpoints.pdf}.
+The common bound $1377$ for genus, deleted points and exceptional
+rows is recorded in \leanref{BeyondBox/CubicRows/Main}{21}{BeyondBox.CubicRows.rows}.

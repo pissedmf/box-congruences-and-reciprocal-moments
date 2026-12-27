@@ -1,0 +1,103 @@
+\begin{proposition}[From strict projected boxes to the plane area bound]
+Fix a total degree bound. Suppose that for fixed ranks, positive
+rational weights $\theta_0+\theta_1<1$ and each $\alpha>0$, the
+following estimate holds for some fixed $l$ and $C$. In two proper
+projected boxes of volumes at most $p^{\theta_i}$, at most $Cp^\alpha$
+sites lie on the equation, have nonzero gradient, and admit no
+exceptional osculation with both degree caps at most $l$.
+Here the equation may be any polynomial of the given degree and the
+same hypothesis is available for every degree bound.
+Then, using the proper coset-progression theorem, the number of sites
+on an irreducible, Frobenius-stable, geometrically path-free component
+in two bounded-doubling sets of sizes $X,Y$ is
+\[
+  O_\eps\bigl((XY)^\eps(1+XY/p)\bigr).
+\]
+The implied constant also depends on the doubling and degree bounds.
+\end{proposition}
+
+\begin{proof}
+Use the window $\{0,1\}^2$ for the weight allocation. The actual
+equation need not be multilinear. The strict estimate replaces the
+usual degree condition for the normalized prime comparison.
+
+To check this comparison, consider one block of digit rank $n$ and
+weight $0<t\le1$. For the normalized grids the determinant inequalities
+and the converse lattice lemma give $\Phi_t\le B_n$ with a fixed
+$B_n$. Consequently every point fibre has size at most $B_n$, and
+the whole volume is at most $B_np^t$. Choose an integer $q>2B_n$ and
+replace each side $h_i$ by $g_i=\lceil h_i/q\rceil$. At most $q^n$
+translates cover the original grid. If two different shortened digits
+$x,y$ have equal images, the $q+1$ distinct digits
+\[
+  jx+(q-j)y,\qquad 0\le j\le q,
+\]
+lie in the original grid and have equal images. This contradicts the
+point-fibre bound. If some $g_i\ge2$, then
+$h_i>q(g_i-1)\ge qg_i/2$. Thus the shortened volume is at most $p^t$.
+This also holds when every side is one.
+Applying the strict estimate on both shortened boxes gives the
+normalized comparison with a constant depending only on the fixed
+ranks and the strict data. See
+\leanref{BeyondBox/PlaneEstimate/Proper}{56}{BeyondBox.PlaneEstimate.proper_cover} and
+\leanref{BeyondBox/PlaneEstimate/Normalized}{21}{BeyondBox.PlaneEstimate.normalize}.
+
+Use a universal polynomial with one parameter for each coefficient
+and variables for both output coordinates. At level $l$, take as
+witness a gradient entry times a product, one factor for every pair
+of caps $\kappa_i\le l$ with positive sum. The factor is selected from
+the integral tests of \leanref{BeyondBox/Osculation/Tests}{69}{BeyondBox.Osculation.criterion}. The
+existence of a nonzero witness is exactly smoothness together with
+the absence of all these exceptional pairs. This equivalence holds over
+the prime field with the path test interpreted over its algebraic
+closure. See \leanref{BeyondBox/PlaneEstimate/Tests}{43}{BeyondBox.PlaneEstimate.pass_iff}.
+
+The rational net now gives the strict estimates required by the
+general comparison. The arithmetic replacement exponent is independent
+of $l$, by \leanref{BeyondBox/ArithmeticChart/Lift}{109}{BeyondBox.ArithmeticChart.measured_grid}.
+Hence the finite net and prime replacement give a fixed cutoff with
+loss $(XY)^\eps$, including when $p$ is larger than any prescribed
+power of the volume. Only the selected site witnesses have to survive
+the prime change. In particular, no preservation of geometric
+irreducibility or global path-freeness at the new prime is needed.
+The coset cover and the scalar minimum for $\{0,1\}^2$ give the factor
+$\max(1,XY/p)$ for these regular sites.
+
+It remains to reach this regular locus from the original geometric
+component. Write the equation as a bivariate polynomial $F$ of separate
+degrees at most $d$. Since $F$ divides its Frobenius transform,
+comparison of outer degrees shows that the quotient is a polynomial in
+the inner variable. Comparison of the outer leading coefficients in the
+same way shows that the quotient is a scalar. Divide $F$ by the leading
+coefficient of its outer leading coefficient. The resulting polynomial
+is fixed by Frobenius, hence defined over the prime field, of total
+degree at most $2d$. This operation preserves the path-free condition.
+
+A vanishing outer degree gives no sites, since vanishing on an entire
+row would give a path. Otherwise for $p>d$ the outer derivative is
+nonzero of smaller outer degree. Irreducibility makes the resultant
+with this derivative nonzero. Its degree is at most $2d^2$, and each
+row contributes at most $d$ sites. The sites at which the outer
+derivative vanishes therefore cost at most $2d^3$. At the remaining
+sites, a nonconstant osculating pair cannot make the equation vanish
+identically, by path-freeness. The uniform finite-origin lemma
+\leanref{BeyondBox/Osculation/Bound}{60}{BeyondBox.Osculation.bound} bounds these exceptional sites
+independently of $p$ for all sufficiently large primes. The remaining
+small primes cost at most $p^2$ each. These losses are absorbed by the
+constant. This proves \leanref{BeyondBox/PlaneEstimate/Estimate}{91}{BeyondBox.PlaneEstimate.plane_input}, with
+the hypotheses of \leanref{BeyondBox/ExpansionReduction/Main}{82}{BeyondBox.ExpansionReduction.expansion_of_plane}.
+\end{proof}
+
+\begin{remark}
+The joint result \leanref{BeyondBox/PlaneEstimate/Main}{24}{BeyondBox.PlaneEstimate.area} uses
+\leanref{BeyondBox/PlaneDeformation/Main}{59}{BeyondBox.PlaneDeformation.strict} and
+\leanref{BeyondBox/PlaneGlobal/Main}{22}{BeyondBox.PlaneGlobal.exclude}. It retains the fixed-pair
+height inequalities, the geometric data for compactification,
+resolution and deformation, the flat specialization and component
+inputs, and the projective resultant input.
+The additive input is the proper coset-progression conclusion of
+Green and Ruzsa,
+\href{https://arxiv.org/abs/math/0505198}{\emph{Freiman's theorem in an arbitrary abelian group}},
+Theorem~1.1. The subgroup and digit-rank conversion is
+\leanref{BeyondBox/ArithmeticChart/Freiman}{33}{BeyondBox.ArithmeticChart.progressions}.
+\end{remark}

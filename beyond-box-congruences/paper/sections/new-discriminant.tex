@@ -1,0 +1,329 @@
+\subsection*{New points on curves. Discriminants and heights}
+
+Let $G$ act on $n$ letters and write $\operatorname{ind}(\tau)$ for
+$n$ minus the number of cycles of $\tau$, with fixed points counted.
+Take any $b\geq 0$ with
+\[
+ 1-\frac1{\operatorname{ord}(\tau)}
+     \leq b\,\operatorname{ind}(\tau)\qquad(\tau\in G).
+\]
+We use the rational truncated inequality on the fixed pairs in the
+geometric presentations. It gives an upper bound for $h_{K_Y+B}$ by
+$N_B^{(1)}+\eta h_A+O(1)$ off a proper closed set, for each positive
+rational $\eta$. The class of pairs and the inequality are explicit
+hypotheses. The specialization from the upstream statement is
+\leanref{BeyondBox/NewDiscriminant/Main}{28}{BeyondBox.NewDiscriminant.rational}.
+
+\begin{lemma}[Separating shallow contacts]
+Suppose that pair blowups have the ordinary coordinate charts for a
+strict normal crossings boundary. For any $M$ there is one finite
+schedule such that every section of initial total contact at most $M$
+meets at most one final component at a good prime.
+\end{lemma}
+\begin{proof}
+Use a fresh label for each exceptional divisor. Empty loci can be
+included with order zero. In a round, visit every pair of distinct
+old labels. Blowing up a pair of orders $u,v$ replaces them by
+$u-a,v-a,a$ with $a=\min(u,v)$. Total contact drops by $a$.
+If the total is unchanged throughout the round then every old order
+is unchanged and every visited pair had zero minimum to begin with.
+Moreover a crossing at the end requires a crossing at the start,
+since a step outside a crossing changes no old order and adds a zero.
+A crossing surviving $M$ rounds therefore costs at least $M$ in
+addition to its positive final mass. This proves the claim.
+\leanref{BeyondBox/NewDiscriminant/Contact}{151}{BeyondBox.NewDiscriminant.Contact.separate}
+\end{proof}
+
+\begin{proposition}[Uniform tuple comparison]
+In the boundary and local chart data of
+\leanref{BeyondBox/NewDiscriminant/Comparison}{42}{BeyondBox.NewDiscriminant.Model}, let $\pi$ be the ordering
+cover with $s$ sites, let $B$ be its reduced branch divisor and set
+$\Delta=\sum_i(1-1/e_i)D_i$. Here $e_i$ are the ramification indices
+along the boundary. For each $\rho>0$ there is a fixed model and
+generic open on which
+\[
+ h_{K_Y+\Delta}(y)\leq
+ b\sum_{j=1}^s\log|\operatorname{Disc}K_j|+\rho h(x)+O(1).
+\]
+\end{proposition}
+\begin{proof}
+At a good prime of shallow contact, suppose the lift meets $B$.
+There is then a single component, of order of contact $u>0$, with
+geometric inertia generator $\sigma\in G^s$ of order $e$.
+In the split tame chart write the section value as $c\varpi^u$,
+where $\varpi$ is a uniformizer and $c$ is a unit. For the root order
+$m$ prime to the residue characteristic, a root of $X^m-c$ in the
+algebraically closed residue field is simple. Hensel's lemma therefore
+gives a unit root $a$. Eisenstein and Gauss give irreducibility of
+$X^m-\varpi$ over the fraction field. Write $t$ for the adjoined root.
+A root-of-unity automorphism sends $t$ to $\xi t$ and fixes $a$.
+Consequently it sends $at^u$ to $\xi^u at^u$. Cancellation identifies
+the ratio on the specialized root with $\xi^u$. Applying the given
+homomorphism on the sheets gives $\tau=\sigma^u$.
+\leanref{BeyondBox/NewDiscriminant/Kummer}{30}{BeyondBox.NewDiscriminant.Kummer.unit_root}
+\leanref{BeyondBox/NewDiscriminant/Kummer}{55}{BeyondBox.NewDiscriminant.Kummer.uniformizer}
+\leanref{BeyondBox/NewDiscriminant/Kummer}{104}{BeyondBox.NewDiscriminant.Kummer.section_action}
+\leanref{BeyondBox/NewDiscriminant/Kummer}{121}{BeyondBox.NewDiscriminant.Kummer.chart}
+Label the geometric embeddings at a prime $\mathfrak q$ over $p$
+by their residue embeddings. The local inputs say these labels are
+surjective, have inertia orbits as fibres and that the different
+has order $e'-1$ at $\mathfrak q$, with $e'$ the ramification index.
+Thus there are $f$ cycles over this prime, with $f$ the residue
+degree. In counting cycles we assign a moved letter its unique
+nontrivial cycle factor and each fixed letter its own singleton.
+These two kinds of names count exactly the labels.
+\leanref{BeyondBox/NewDiscriminant/Cycles}{67}{BeyondBox.NewDiscriminant.Cycles.count}
+Indeed, the norm of a prime $\mathfrak q$ above $p$ is $p^f$,
+and the norms of the other primes are coprime to $p$. Multiplicativity
+gives the sum of $f$ times the local exponents of the different.
+Its norm is the absolute discriminant, while $\sum_{\mathfrak q}fe'$
+is the degree and $\sum_{\mathfrak q}f$ is the number of cycles. Thus
+$\operatorname{ord}_p(\operatorname{Disc}K_j)=\operatorname{ind}(\tau_j)$.
+\leanref{BeyondBox/NewDiscriminant/Cycles}{111}{BeyondBox.NewDiscriminant.Different.Labelling.value}
+\leanref{BeyondBox/NewDiscriminant/Cycles}{126}{BeyondBox.NewDiscriminant.Kummer.numberFieldChart}
+\leanref{BeyondBox/NewDiscriminant/Inertia}{160}{BeyondBox.NewDiscriminant.RootChart.power}
+
+The order of $\tau$ is $e/\gcd(e,u)$ and is the least common
+multiple of its component orders.
+\leanref{BeyondBox/NewDiscriminant/Main}{165}{BeyondBox.NewDiscriminant.specialized_order}
+Put $L=\prod_j\operatorname{ord}(\tau_j)$. Since $\sigma^{uL}=1$,
+we have $e\leq uL$. Repeated use of
+$1-ab\leq(1-a)+(1-b)$ for $a,b\in[0,1]$ gives
+\[
+ 1-u/e\leq 1-1/L
+ \leq \sum_j(1-1/\operatorname{ord}(\tau_j))
+ \leq b\sum_j\operatorname{ind}(\tau_j).
+\]
+\leanref{BeyondBox/NewDiscriminant/Inertia}{88}{BeyondBox.NewDiscriminant.IndexBound.local_charge}
+
+For deep contact, $m_p>M$, charge the prime to $(m_p/M)\log p$ on
+the original model. For shallow contact, the term $(u/e)\log p$
+is the local height of $B-\Delta$. Partial sums of the heights of
+these two effective divisors are bounded by their total heights plus
+constants. Summing the remaining local exponents uses ordinary
+factorization of the absolute discriminants. Bad primes in the
+truncated count cost a fixed sum of logarithms. This gives
+\[
+ N_B^{(1)}(y)\leq h_{B-\Delta}(y)
+      +b\sum_j\log|\operatorname{Disc}K_j|
+      +M^{-1}h_{D_0}(y_0)+O_M(1).
+\]
+\leanref{BeyondBox/NewDiscriminant/Comparison}{147}{BeyondBox.NewDiscriminant.Model.count_bound}
+First choose $M$ with $C_0/M\leq\rho/2$ using the original
+$h_{D_0}\leq C_0h+O(1)$. Next choose the final model, and only then
+choose $\eta$ with $\eta C_M<\rho/2$ for its ample comparison
+$h_A\leq C_M h+O_M(1)$. Subtraction of $h_{B-\Delta}$ from the
+truncated inequality finishes the proof.
+\leanref{BeyondBox/NewDiscriminant/Main}{34}{BeyondBox.NewDiscriminant.discriminant_comparison}
+\leanref{BeyondBox/NewDiscriminant/Main}{60}{BeyondBox.NewDiscriminant.Residues.comparison}
+\end{proof}
+
+\begin{lemma}[Extending ordering maps]
+Let $f:U'\to Y$ be the quasi-compact quasi-separated morphism from the
+ordered cover of the open chart to its compactification. Suppose all
+site maps $g_j:Y\to W$ lift on $U'$ through a finite map $X\to W$.
+Then the lifts extend uniquely to the relative normalization of $Y$
+in $U'$. On a smooth chart over $Y$ where the pullback of $f$ is
+finite \'etale, the normalized cover is \'etale.
+\end{lemma}
+\begin{proof}
+Each lift gives a factorization of $f$ through
+$Y\times_{W,g_j}X$, integral over $Y$. Apply the universal property
+of relative normalization and compose with the projection to $X$.
+All sites use the same normalization. On the smooth chart formation
+of the normalization commutes with base change. There the cover is
+already integral as a morphism, so the normalization leaves it unchanged.
+\leanref{BeyondBox/NewDiscriminant/Normalization}{56}{BeyondBox.NewDiscriminant.Ordering.extend_tuple}
+\leanref{BeyondBox/NewDiscriminant/Normalization}{78}{BeyondBox.NewDiscriminant.Ordering.etale}
+\end{proof}
+
+\begin{lemma}[Canonical comparison on the cover]
+Suppose the normal component is supplied with the coordinate,
+differential and absolute-height data of
+\leanref{BeyondBox/NewDiscriminant/Cover}{190}{BeyondBox.NewDiscriminant.Cover}. Let $k$ be the relative
+transcendence degree of the function field over the parameter and
+dual variables. If all site heights $h_{\mathcal L}$ are at least $L$,
+and the centre has codimension $m+1$, then
+\[
+ m h_E+\frac{k}{n}L
+ \leq h_{K_Y+\Delta}+(d+1)h_t+(N+1)h_w+O(1).
+\]
+Here $h_t,h_w$ are the heights on the target projective spaces of
+dimensions $d,N$. Missing projective factors contribute zero.
+\end{lemma}
+\begin{proof}
+The coordinate functions on the ordered sites generate a subfield
+over which the full function field is algebraic. Choose a
+transcendence basis from these functions and index it by $k$ elements.
+This simultaneous choice suffices because the same lower bound
+holds at every site.
+\leanref{BeyondBox/NewDiscriminant/Cover}{42}{BeyondBox.NewDiscriminant.Projections.select}
+The height of each chosen curve coordinate is at least $L/n-O(1)$,
+by summing the bounded differences between its canonical height
+and those of its conjugates and using the descent identity.
+
+At a prime upstairs with ramification index $e$, write $c$ for
+the downstairs canonical coefficient and $b'=1_{e>1}$. The
+logarithmic pullback has coefficient $e(c+b')$. The adjustment
+for $B-\Delta$ is $b'$. Their difference is $ec+e-1$, the upstairs
+canonical coefficient by the tame different formula. This calculation
+only uses orders in codimension one.
+\leanref{BeyondBox/NewDiscriminant/Cover}{85}{BeyondBox.NewDiscriminant.Ramification.canonical}
+
+Let $V=\PP^d\times(\PP^N)^\vee\times C^k$. At each prime above
+the centre's exceptional divisor, the map to $V$ factors locally
+through the ordinary blowup on the ordered smooth chart. In the
+normal coordinates of this chart the blowup sends
+$(u,v_1,\ldots,v_m)$ to $(u,uv_1,\ldots,uv_m)$, with determinant $u^m$.
+The remaining regular factor may vanish. Away from the exceptional
+locus the determinant is regular. Reading the orders of these
+factors gives
+\[
+ K_T-f^*K_V-m\pi^*E\geq 0 .
+\]
+\leanref{BeyondBox/NewDiscriminant/Cover}{106}{BeyondBox.NewDiscriminant.Differential.effective}
+On an integral component finite over $Y$, the image of a proper
+closed support is closed and proper. In fact the generic point
+specializes to every point of this component, while a finite fibre
+is discrete. Thus no other point lies over the image of the generic
+point. Avoid that closed image downstairs.
+\leanref{BeyondBox/NewDiscriminant/Normalization}{104}{BeyondBox.NewDiscriminant.Ordering.avoid}
+Apply additivity, $K_{\PP^j}\sim -(j+1)H$, and the effective divisor
+lower bound off the support. The height argument uses only the
+$\Q$-Cartier combinations in this computation.
+\leanref{BeyondBox/NewDiscriminant/Cover}{215}{BeyondBox.NewDiscriminant.Cover.lower}
+\end{proof}
+
+\begin{lemma}[Ordering classes]
+Let a closed point have residue field $K$ of degree $n>0$ and
+suppose the action on its embeddings is contained in a conjugate
+of $G$. Given the equivariant identification of its geometric fibre
+with the embeddings of $K$, it gives a Galois-stable $G$-orbit of
+distinct tuples. With an equivariant quotient map whose fibres
+on distinct tuples are the $G$-orbits, the admissible closed points
+inject into rational points of the quotient.
+\end{lemma}
+\begin{proof}
+Separability gives $n$ embeddings into the algebraic closure.
+The action on them is transitive by extension of embeddings to
+automorphisms of the algebraic closure. Hence a uniform bound for
+the variation of curve heights under these automorphisms gives the
+required bound on the pairwise differences of conjugate heights.
+\leanref{BeyondBox/NewDiscriminant/Orbits}{126}{BeyondBox.NewDiscriminant.Residues.transitive}
+\leanref{BeyondBox/NewDiscriminant/Main}{99}{BeyondBox.NewDiscriminant.Fibres.heights}
+Label the embeddings and choose $\theta$ so that the permutations of these
+labels satisfy $\theta^{-1}\sigma\theta\in G$. Relabel by $\theta$.
+Galois conjugation of the resulting tuple thus amounts to an
+allowed permutation. The same holds throughout its $G$-orbit.
+An equality of two such orbits gives a common tuple. Any entry
+determines its closed point, since the geometric fibres of distinct
+closed points are disjoint.
+\leanref{BeyondBox/NewDiscriminant/Orbits}{188}{BeyondBox.NewDiscriminant.Fibres.injection}
+
+The quotient image is Galois fixed. A geometric point of a scheme
+$W$ over an algebraic closure is a pair consisting of a point of $W$
+and an embedding of its residue field into that closure. Fixedness
+forces each value of the embedding into $\Q$ by infinite Galois
+theory, giving a rational point.
+\leanref{BeyondBox/NewDiscriminant/Descent}{50}{BeyondBox.NewDiscriminant.Descent.rational}
+Conversely a rational image of an ordering is fixed. Equivariance
+and separation of orbits show that every conjugate tuple arises
+by a permutation in $G$. Since the letters are distinct, the
+permutation is unique. Thus the corresponding action is contained
+in a conjugate of $G$. The preceding disjointness argument gives
+the injection.
+\leanref{BeyondBox/NewDiscriminant/Descent}{167}{BeyondBox.NewDiscriminant.OrderingQuotient.represents_iff}
+\leanref{BeyondBox/NewDiscriminant/Descent}{160}{BeyondBox.NewDiscriminant.OrderingQuotient.injection}
+The field discriminants in this construction are nonzero and
+invariant under isomorphism by the Mathlib number field results.
+\leanref{BeyondBox/NewDiscriminant/Orbits}{45}{BeyondBox.NewDiscriminant.Residues.equal}
+\end{proof}
+
+\begin{corollary}[Uniform cutoff]
+Given the indicated presentations on the fixed integral supports and
+the dimension descent data, $h_{\mathcal L}(x)\leq
+C(1+\log|\operatorname{Disc}K|)$ uniformly.
+\end{corollary}
+\begin{proof}
+On a support of dimension $r>0$ apply the comparison with one site,
+$k=r$, no exceptional contribution, and no projective cost.
+The embedding height satisfies $h\leq q h_{\mathcal L}+O(1)$.
+Choose $\rho$ with $\rho q<r/n$ and absorb the height error into
+the positive coefficient on the left. This bounds
+$h_{\mathcal L}/(1+\log|\operatorname{Disc}K|)$ on a generic open.
+Use the supplied finite covers by smaller supports on the
+complement, or on the full rational locus of any support not
+geometrically integral. In dimension zero the inputs are finite.
+Strong induction bounds the ratio over all supports and permissible
+orderings, using a separate generic estimate on each support.
+\leanref{BeyondBox/NewDiscriminant/Single}{44}{BeyondBox.NewDiscriminant.Strata.bound}
+\leanref{BeyondBox/NewDiscriminant/Main}{148}{BeyondBox.NewDiscriminant.OrderingQuotient.height}
+\end{proof}
+
+\begin{proposition}[Fixed product length]
+Assume the presentations for a moving support of dimension $r$ and its
+$s$-fold product, $s\geq2$. Suppose $\alpha\log X\leq h_{\mathcal L}$
+and $|\operatorname{Disc}K|\leq X$ at every retained site,
+$h_t\leq C_1\log X+O(1)$, and suppose the transverse spanning
+conclusion holds for every fixed test degree and prime cutoff, in
+$X^\lambda\leq p\leq X^\mu$. Then eventually
+\[
+ \left((s-1)\lambda+\frac{sr}{n}\alpha\right)\log X
+ \leq \left(B_s+1+(d+1)C_1+(N+1)\mu\right)\log X+O_s(1),
+\]
+where $B_s=sb$.
+\end{proposition}
+\begin{proof}
+There is one equation at each site. Its nonzero derivative in its own
+fibre direction gives a surjective joint differential by varying the
+sites independently, even for equal sites.
+\leanref{BeyondBox/NewDiscriminant/Choice}{119}{BeyondBox.NewDiscriminant.incidence_surjective}
+The cutoff and the fixed parameter height estimate bound the Segre
+height by $C_s\log X+O_s(1)$ on lifts with $h_w\leq\mu\log X+O(1)$.
+The coefficient $C_s$ is independent of the additive constant for the
+lifts. Choose $\rho C_s<1$, fix the model and the exceptional open,
+then fix the degree $D$ of its separating equation.
+
+Use the spanning conclusion with this degree. Interpolation on the
+coefficient grid and successive replacement of the sites give a tuple
+inside the open, with every coefficient of its integral lift bounded
+by $p(D+1)$ and with all reductions transverse. The projective height
+therefore costs at most $\log p+\log(D+1)$.
+\leanref{BeyondBox/NewDiscriminant/Choice}{80}{BeyondBox.NewDiscriminant.Family.choose}
+Each integral incidence equation vanishes modulo $p$. The pullback
+generators of the centre ideal and the effective metric give
+$h_E\geq\log p-O_s(1)$.
+\leanref{BeyondBox/NewDiscriminant/Choice}{161}{BeyondBox.NewDiscriminant.Family.Blowup.exceptional}
+Combine the upper comparison and the canonical lower bound at this same
+lift with $m=s-1$, $k=sr$ and $L=\alpha\log X$.
+\leanref{BeyondBox/NewDiscriminant/Product}{191}{BeyondBox.NewDiscriminant.Product.bound}
+\end{proof}
+
+\begin{remark}[Geometric inputs]
+The implications above use supplied smooth models, spreading and
+split tame chart data, the local different and inertia orbit readings,
+maps into the ordering quotient, identification of the chosen
+normalization, differential chart readings on the normal component,
+the absolute height rules, the equivariant quotient with its orbit
+fibres, the fixed-support presentations and dimension descent, and separating polynomials
+on the family. Producing
+these data for a given curve and its torsors is a separate formal
+obligation. The transverse spanning hypothesis is passed to the product
+argument separately.
+
+See the Stacks Project on
+\href{https://stacks.math.columbia.edu/tag/035I}{relative normalization},
+\href{https://stacks.math.columbia.edu/tag/03GP}{integral maps},
+\href{https://stacks.math.columbia.edu/tag/03GV}{smooth base change},
+\href{https://stacks.math.columbia.edu/tag/0BRM}{Abhyankar's lemma},
+\href{https://stacks.math.columbia.edu/tag/0BMB}{purity of the branch locus}
+and \href{https://stacks.math.columbia.edu/tag/0FUT}{blowups of smooth
+centres}. For the different and its norm see A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf}
+{The different and the discriminant}, Theorems 12.17 and 12.27.
+For height comparisons see Y.~Matsuzawa,
+\href{https://arxiv.org/abs/2008.08153}{Height functions associated
+with closed subschemes}, Theorem 4.33, and J.~H.~Silverman,
+\href{https://arxiv.org/abs/math/0407415}{Generalized greatest common
+divisors, divisibility sequences, and Vojta's conjecture for blowups}.
+\end{remark}

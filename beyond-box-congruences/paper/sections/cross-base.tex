@@ -1,0 +1,14 @@
+\subsection*{Finite rows for the crossing argument}
+
+Write $H=t^{1000}$. For each triple $(j,q,\theta)$ a row is a pair
+of natural numbers $(a,u)$ with $KH\le a<2KH$ and $W\le u<2W$.
+The denominator is $ju^2$. With auxiliary divisors $r,v$ and
+modulus parameter $n$, the simultaneous tests are
+\[
+ r\mid a,\qquad vP\mid u,\qquad a\equiv1\pmod P,\qquad
+ a\equiv \theta j u^2\pmod {n^2}.
+\]
+The two upper endpoints give finite enclosing ranges by taking floors.
+Filtering those ranges by the displayed tests and the original half-open
+intervals therefore counts exactly the required rows.
+\leanref{BeyondBox/CrossBase/Main}{83}{BeyondBox.CrossBase.mem_rows}

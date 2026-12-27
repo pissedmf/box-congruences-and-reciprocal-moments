@@ -1,0 +1,241 @@
+\subsection{Primitive parameters on a fixed double cover}
+
+Let $F$ be a separable integral binary form of even degree $n\ge 6$.
+We count primitive vectors $v$ of both signs, excluding $F(v)=0$.
+Write $F(v)=d(v)t(v)^2$ with $d(v)$ signed and squarefree and $t(v)>0$.
+A positive count imposes $F(v)>0$ in every real region.
+For a family of tuples of odd maps let $N(X)$ count vectors with
+$|d(v)|\le X$ for which all the points of some \emph{one} tuple
+pass the height and independence conditions.
+This is the vector count used before dividing by cover symmetries
+in the chapter on small points on quadratic twists. For $n=2g+2$,
+the exponent $2/n=1/(g+1)$ comes from the size of the form.
+For a family of tuples transported to this cover, group those with the
+same value of $\beta=\min(2/n,4c/m)$, where $m$ is the largest
+degree in a tuple. A group with a strictly slack tuple at $\beta=2/n$
+can use that tuple alone for the lower bound. In all other groups
+the maximal degree is common.
+
+\begin{proposition}[Conditional parameter law]
+Write $T=X^{\beta/2}$ with $\beta>0$ as above. Suppose the box and large-height
+estimates of the radical argument hold, and suppose the local and
+ordinary lattice data described below hold for each sufficiently small
+positive resolution exponent. Then
+\[
+ N(X)=\mathfrak C X^\beta+O(X^{\beta-\eta}),\qquad
+ \mathfrak C=\sum_{t\ge 1}\int_{\mathcal U_t}
+               \operatorname{vol}(\Omega_t(u))\,d\mu(u),\qquad
+ \eta>0 .
+\]
+Here $\mu$ is the restriction of the original product Haar probability
+to locally primitive pairs. The set $\mathcal U_t$ prescribes
+$\lfloor v_p(F(u_p))/2\rfloor=v_p(t)$ at every prime.
+The constant is positive given a common positive-area sector and
+positive total primitive mass.
+The formal hypotheses are in \leanref{BeyondBox/TwistParameters/Data}{124}{BeyondBox.TwistParameters.ParameterData}.
+The conclusion with the specified coefficient is
+\leanref{BeyondBox/TwistParameters/Law}{35}{BeyondBox.TwistParameters.ParameterData.asymptotic}.
+\end{proposition}
+
+\begin{proof}
+Put $L=X^\delta$ and $P=T L^{1/4}$. At each resolution take a finite
+box of height at most $P$ and two tests for each candidate square
+part $s$. Require that the tests at $s=t(v)$ bracket membership,
+up to a fixed finite exceptional set, with all accepted parameters
+of height at most $P$ present in the box. Write $g(s,t)$ for the integral
+over $\mathcal U_t$ of the area of a bracket for $s$, in coordinates
+scaled by $T$. Put $\sigma_t=\mu(\mathcal U_t)$ and let $I_t$ be the
+corresponding exact integral for $t$. The quantitative inputs are
+\[
+ \sigma_t\ll t^{-31/16},\quad
+ |g(s,t)|+|I_t|\ll \sigma_t t^{3/4}\quad(s\mid t),\qquad
+ |g(t,t)-I_t|\ll \sigma_t t^{3/4}L^{-\theta}\quad(t\le L)
+\]
+for a fixed $0<\theta\le 1/16$. The integral $I_t$ is bounded below
+by a positive constant times $\sigma_t$ in the asserted positive case.
+
+First remove primitivity from one sector in an admissible residue class
+modulo $q$. Let $A$ denote its physical area divided by $q^2$.
+For the additional requirement $d\mid\gcd(v)$ with $1\le d\le P$,
+the ordinary lattice input is a discrepancy $O(1+P/d)$ from
+$\mathbf 1_{(d,q)=1} A/d^2$. Indeed an incompatible class contributes
+zero, and a compatible class is one translate modulo $qd$.
+For bounded semialgebraic families this ordinary input follows from
+F.~Barroero and M.~Widmer,
+\href{https://arxiv.org/abs/1210.5943}{\emph{Counting lattice points and
+o-minimal structures}}, Theorem~1.3, applied after translation with
+first minimum $qd$. The two projection lengths are $O(P)$.
+Exclude the origin. Insert the M\"obius sum over the content, add the
+discrepancies by the harmonic bound, and extend the area series using
+$\sum_{d>N}d^{-2}\le 1/N$ by telescoping.
+The primitive discrepancy is at most
+$CP(4+2\log P)$ when $C$ bounds both the ordinary discrepancy constant
+and $|A|/P^2$. See \leanref{BeyondBox/TwistParameters/Primitive}{109}{BeyondBox.TwistParameters.Tile.Regular.error}.
+
+For a function $f(s)$ of the candidate define
+\[
+ K_L(t,f)=\sum_{\substack{1\le s,k\le L\\ sk\mid t}}\mu_{\rm M}(k) f(s),
+\]
+where $\mu_{\rm M}$ is the arithmetic M\"obius function.
+When $t\le L$, the inner sum over $k\mid t/s$ vanishes unless $s=t$.
+For all $t>0$, $|K_L(t,f)|\le \tau(t)^2\max_{s\mid t}|f(s)|$ since
+both indices divide $t$. These assertions are
+\leanref{BeyondBox/TwistParameters/Sieve}{70}{BeyondBox.TwistParameters.kernel_exact} and
+\leanref{BeyondBox/TwistParameters/Sieve}{49}{BeyondBox.TwistParameters.kernel_bound}.
+Apply the kernel to each of the two bracket indicators separately.
+Within the box assume $t(v)\le X^A$ for fixed $A>0$. The earlier
+\leanref{BoxMoments/Pairing/Orient}{80}{BoxMoments.Pairing.divisor_subpower} gives
+$\tau(t(v))^2+1\ll X^{\delta/8}$. Use the radical box estimate
+with $\epsilon=\delta/(8(\beta/2+\delta/4))$ to bound the number
+of $t(v)>L$ by $O(X^{\delta/8}(1+P^2/L))$.
+Thus the total replacement error for either bracket is
+$O(X^{\beta-\delta/4})$ if $\delta\le\beta$.
+This use of the exact bracket counts avoids comparing signed sums
+term by term. See \leanref{BeyondBox/TwistParameters/Truncation}{72}{BeyondBox.TwistParameters.SquareBound.truncate}.
+
+For each $s,k\le L$ use the ordinary classes for $(sk)^2\mid F(v)$.
+Assume at most $CL^\kappa$ classes including sector labels and
+the disintegration of their primitive area terms as
+$X^\beta\sum_{sk\mid t} g(s,t)$. The two sieve indices and the crude
+bound $P\log(2P)\ll P^{3/2}$ cost
+\[
+ O(L^{2+\kappa}P^{3/2}) =
+ O\bigl(X^{3\beta/4+\delta(\kappa+19/8)}\bigr).
+\]
+We may take $\delta(\kappa+3)\le\beta/4$.
+At finite $L$ exchange summation with the exact local strata. For
+$t>L$ charge the loss using $1\le t^{1/16}L^{-\theta}$, and for
+$t\le L$ use the diagonal bound. In both cases,
+\[
+ |K_L(t,g(\cdot,t))-I_t|
+  \ll L^{-\theta}(\tau(t)^2+1)\sigma_t t^{3/4+1/16}.
+\]
+The majorant without $L^{-\theta}$ is $O(t^{-17/16})$ by
+$\tau(t)\ll t^{1/32}$. This proves the local error bound and absolute
+convergence, including the dependence of the real region on local data.
+See \leanref{BeyondBox/TwistParameters/Local}{140}{BeyondBox.TwistParameters.Approx.error}.
+A finite box exception costs $O(1)$. For accepted vectors above $P$,
+take the separate saving $\eta_0>0$ in the large-height estimate.
+The two brackets now squeeze the desired count with
+$\eta=\min(\eta_0,\delta\theta)$.
+\end{proof}
+
+\paragraph{Specialization and the local inputs.}
+Each odd map of degree $m_i$ descends on the $x$-line to a morphism
+of the same degree. The functorial and canonical height inputs are
+J.~H.~Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The
+Arithmetic of Elliptic Curves}}, second edition, VIII.5.6, VIII.9.1
+and VIII.9.3. The isomorphism over the quadratic extension fixes $x$.
+Thus $2\widehat h(P_i)=m_i\log H(v)+O(1)$, also for the pair sums
+with their own degrees. Polarization gives a matrix equal to a
+fixed degree matrix times $\log H(v)$ plus bounded entries.
+The degree form comes from the squared norm of the pulled-back
+invariant differential on the complex curve, by integration and the
+degree identity. The rational Gram matrix is nonsingular since an
+integer null vector would give a constant integral combination of
+the maps. After division by $\log H(v)$ the determinant therefore
+tends to a nonzero limit. Any torsion relation is in its kernel, so
+all sufficiently large specializations are independent. The formal
+linear algebra in \leanref{BeyondBox/TwistParameters/Specialization}{47}{BeyondBox.TwistParameters.specialize} takes
+nonsingularity, bounded entries and the vanishing of torsion pairings
+as inputs.
+
+For the fixed form, dehomogenize in the two primitive charts. After
+removing fixed contents the number of roots modulo $p^e$ is bounded
+uniformly in $e$ at the finitely many exceptional primes. One may use
+the Nagell--Ore bound reviewed by C.~L.~Stewart,
+\href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/1361991000.pdf}{\emph{On
+the number of solutions of polynomial congruences}}, p.~271.
+Removing a content of valuation $a$ costs at most $p^a$ residue
+lifts. At the remaining primes simple roots lift uniquely. Consequently
+$\rho(h)=\mu\{u:h^2\mid F(u)\}\ll B^{\omega(h)}h^{-2}$
+for fixed $B$. The finite-prime factors are absorbed by
+\leanref{BoxMoments/Arithmetic/Subpower}{44}{BoxMoments.omega_subpower}. The zero sets have measure zero,
+and the sum of the masses at $h=p$ converges. Thus the exact strata
+partition the primitive locus up to null sets and have total mass
+$\prod_p(1-p^{-2})$. Absolute convergence permits inversion
+$\sigma_s=\sum_{k\ge 1}\mu_{\rm M}(k)\rho(sk)$.
+
+\paragraph{Slack heights.}
+If $4c/m>2/n$ for one tuple of maximal degree $m$, take $\beta=2/n$.
+For small $\delta$ all its height tests follow from
+$m(\beta/2+\delta/4)<2c$ and the bounded height error in the box.
+The omitted large vectors are covered by the large-height estimate
+with $T=X^{1/n}$. For candidate $s$ use $0<|F(v)|\le Xs^2$.
+The full scaled area is $V_Fs^{4/n}$, with $V_F$ the area for $s=1$.
+On circles of large radius $r$, simplicity of the real projective
+roots bounds the allowed angular length by $O(r^{-n})$. Integration
+against $r\,dr$ gives a tail $O(U^{2-n})$ at $U\ge1$.
+Writing $z=t^{2/n}/L^{1/4}$, the loss from the box cutoff is at most
+a constant times
+\[
+  t^{4/n}\min(1,z^{n-2})\le t^{4/n} z^{1/4}
+        \le t^{3/4} L^{-1/16}.
+\]
+Hence $\mathfrak C=V_F\sum_{s\ge1}s^{4/n}\sigma_s$.
+The corresponding formal count is
+\leanref{BeyondBox/TwistParameters/SlackFamily}{88}{BeyondBox.TwistParameters.SlackFamily.asymptotic}.
+
+\paragraph{Binding heights.}
+Now all tuples have the same maximal degree $m$, with
+$\beta=4c/m\le 2/n$. Let $D$ be a quartic pair inducing duplication on
+the $x$-line. Homogeneous coordinates for the initial maps and $D$
+have good reduction outside a fixed finite set of primes $S$.
+At a place $w$, write $A_k$ for the log norm of the $k$th iterate
+on these coordinates. Telescoping $A_{k+1}=4A_k+\ell_k$ gives
+$G_w=A_0+\sum_{k\ge0}4^{-k-1}\ell_k$.
+On the unit spheres the defect function and the duplication map in
+the chordal metric are Lipschitz, by compactness of normalized charts
+and absence of common zeros. For two inputs at distance $d$ the
+defect difference is $O(\min(1,a^kd))$ with fixed $a\ge1$.
+Choose $0<\theta\le1$ with $a^\theta<4$. The bound by
+$a^{k\theta}d^\theta$ gives a convergent geometric series of
+H\"older bounds. The argument is uniform across the finite family. The convergence,
+H\"older estimate and assembly over finitely many places are
+\leanref{BeyondBox/TwistParameters/Potential}{48}{BeyondBox.TwistParameters.Green.limit},
+\leanref{BeyondBox/TwistParameters/Green}{47}{BeyondBox.TwistParameters.Green.holder} and
+\leanref{BeyondBox/TwistParameters/Places}{25}{BeyondBox.TwistParameters.Green.canonical}.
+Good finite places contribute zero on primitive pairs.
+The height formula and homogeneity therefore give, for $v/T=r\omega$,
+\[
+  2\widehat h(P_{ji})=m_{ji}(\log T+\log r)+G_{ji}(\omega,u),
+  \qquad G_{ji}=G_{ji,\infty}+\sum_{p\in S}G_{ji,p}.
+\]
+Bounded $G$ and a maximal degree test force $r$ bounded. Smaller
+degrees then pass automatically for large $X$. At least one whole
+tuple must pass. The joint condition becomes
+\[
+  r\le R(\omega,u)=
+  \max_j\min_{i:m_{ji}=m}\exp(-G_{ji}(\omega,u)/m).
+\]
+The radius has uniform positive lower and finite upper bounds and
+inherits the H\"older estimate. Use it together with the sign
+restriction. At $\beta=2/n$ impose $|F(r\omega)|\le s^2$.
+For $\beta<2/n$, $T^n=o(X)$ makes that test automatic in the disk.
+
+Subdivide into $O(L)$ sectors and residues modulo
+$M=\prod_{p\in S}p^{\lceil\log_p L\rceil}\ll_S L^{|S|}$.
+Sample each nonempty cell and bracket its radius by margins
+$O(L^{-\theta})$, clipping the lower radius at zero. The additional
+radial cutoff can only decrease the absolute change of radii.
+The area integrand is half the squared clipped radius. Its uniform
+error is $O(L^{-\theta})$ on the circle and hence
+$O(\sigma_t L^{-\theta})$ after integration on the exact stratum.
+One common small sector with $0<|F|\le1$ gives the required lower
+bound whenever the prescribed sign is attainable. A single
+divisibility test now has modulus $M(sk)^2$ and hence at most
+$O(L^{9+2|S|})$ sector and residue pairs. Within a cell the real
+region has bounded semialgebraic complexity. The binding theorem is
+\leanref{BeyondBox/TwistParameters/Model}{108}{BeyondBox.TwistParameters.Binding.Model.asymptotic}.
+The two cases give the same interface for counting after a change of
+labels, with arbitrary changes on a fixed finite set allowed in
+\leanref{BeyondBox/TwistParameters/Reduction}{52}{BeyondBox.TwistParameters.Reduction.transport}.
+
+\begin{remark}
+The formal parameter law uses the radical estimates through explicit
+box and large-height hypotheses. It also needs the realization of
+the arithmetic, local measure and ordinary lattice inputs for the
+chosen cover. The geometric arguments here explain those inputs.
+The Lean reduction alone does not supply the algebraic curve,
+its Green functions or its product Haar model.
+\end{remark}

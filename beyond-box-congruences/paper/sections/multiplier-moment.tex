@@ -1,0 +1,377 @@
+\subsection{Varying the multiplier}
+
+Write $U_q=(\Z/q\Z)^\times$. For a unit $a$ and finite integer intervals
+$I,J,L$, let $F_q(a,I,J,L)$ count triples satisfying $auv\equiv r\bmod q$.
+A number in place of an interval denotes $[1,M]\cap\Z$ with that endpoint.
+Set $D_q=MNK/q$ and $E_q=F_q(a,M,N,K)/D_q-1$. For initial intervals put
+\[
+ P_q(a)=\frac{1}{D_q\varphi(q)}
+ \sum_{\substack{\chi\bmod q\\ \operatorname{cond}\chi=q}}
+ \chi(a)S_M(\chi)S_N(\chi)\overline{S_K(\chi)},\qquad
+ S_I(\chi)=\sum_{u\in I}\chi(u).
+\]
+The exact projection proved below makes this quantity real.
+Throughout, a finite cost $T$ at height $B$ majorizes $1$, the divisor
+function and $H(n)=4\log(1+n)$ for $n\le B$. For $B=X^d$ and fixed
+$d,k,C$, the cost can be chosen so that $CT^k\le X^\eps$ for every sufficiently
+large $X$, for any fixed $\eps>0$.
+\leanref{BeyondBox/MultiplierMoment/Subpower}{83}{BeyondBox.MultiplierMoment.eventually_cost}
+
+\begin{proposition}
+Suppose $1<q\le MN$, $K\ge1$, and each prime divisor of $q$ is at least
+$z>1$. With a cost at height $MN$ one has
+\[
+ \left|P_q(a)-\sum_{f\mid q}\mu(q/f)E_f(a)\right|
+ \le \frac{8T^4}{z}.
+\]
+Thus for $M\asymp N$ the error is bounded by $N^\eps/z$ for all large
+$N$, uniformly in $K$.
+\end{proposition}
+\begin{proof}
+Let $F_f^{(q)}$ denote the count modulo $f$ restricted to $(uvr,q)=1$ in this
+proof. The parent modulus in this restriction is essential. Lifting from
+$f$ to $q$ bijects characters modulo $f$ with the characters modulo $q$
+whose conductors divide $f$. On a triple of units the values agree under
+lifting, while all other triples give zero at the parent level.
+Orthogonality therefore gives the sum $\varphi(f)F_f^{(q)}$ over these
+characters. Inverting on divisors gives the exact identity
+\[
+ D_q\varphi(q)P_q(a)=\sum_{f\mid q}\mu(q/f)\varphi(f)F_f^{(q)}.
+\]
+\leanref{BeyondBox/MultiplierMoment/Arithmetic}{112}{BeyondBox.MultiplierMoment.exact_projection}
+\leanref{BeyondBox/MultiplierMoment/Normalized}{39}{BeyondBox.MultiplierMoment.normalized_projection}
+
+For fixed $r$, all the positive products lie in one class modulo $f$.
+Each occurs at most $T$ times, giving $F_f\le 2TD_f$. A bad prime
+$p\mid q$ dividing $r$ costs at most $2TD_f/p$ solutions. When
+$p\mid uv$ and $p\mid f$ this case already covers the triple.
+Otherwise the conditions on $uv$ specify a single residue class modulo
+$pf$. Since $pf\mid q$, the same bound $2TD_f/p$ applies after summing
+over $r$. Summing over the primes gives $0\le F_f-F_f^{(q)}\le 4T^2D_f/z$.
+\leanref{BeyondBox/MultiplierMoment/Removal}{152}{BeyondBox.MultiplierMoment.exclusion}
+
+For each $n\mid q$ use $\sum_{d\mid n}\varphi(d)=n$. Each proper divisor
+is at most $n/z$, giving $1-\varphi(n)/n\le T/z$. Also
+$n/\varphi(n)\le T$ since $\varphi(d)\mid\varphi(n)$ for $d\mid n$.
+Consequently the ratio of the unit densities at $f$ and $q$ differs from
+$1$ by at most $2T^2/z$. Replacing $\varphi(f)F_f^{(q)}/(D_q\varphi(q))$
+by $F_f/D_f$ now costs at most $8T^3/z$. There are at most $T$
+divisors, and the constant terms vanish by the M\"obius sum for $q>1$.
+\leanref{BeyondBox/MultiplierMoment/Removal}{237}{BeyondBox.MultiplierMoment.separation}
+\leanref{BeyondBox/MultiplierMoment/Removal}{258}{BeyondBox.MultiplierMoment.mobBound}
+\end{proof}
+
+\begin{proposition}
+For initial intervals, $M\asymp N$, $q\ge1$ bounded by a fixed power of
+$N$, and any positive $K$, one has
+\[
+ |F_q(a,M,N,K)-D_q|\ll_\eps N^\eps (N+K+N^2/q).
+\]
+\end{proposition}
+\begin{proof}
+We give the harmonic summation used in the formalization. For
+$R(w)=|\sum_{v\le N} e(awv/q)|$, multiplication by $a$ permutes
+the nonzero residues. The geometric progression bound yields
+$\sum_{1\le j<q} R(j)\le qH(q)$. Expand the congruence by additive
+characters, separating the constant term. The two ends of the geometric
+bound for the $K$-sum give frequencies $h$ and $q-h$ with respective
+weights $\min(K,q/h)$ and $\min(K,q/(q-h))$. Reversing the second
+frequency and combining $w=hu$ costs at most $T$ representations
+when $T$ controls divisors through $qM$. The remaining weight on $w$
+is bounded by $\min(K,qM/w)$. The initial incomplete period costs
+$KqH(q)$. On the subsequent periods $w=tq+j$ with $t\ge1$ and
+$0\le j<q$, use $M/t$ and include $R(0)=N$. This proves
+\[
+ |qF_q-KMN|\le 2T\{KqH(q)+MH(M)(N+qH(q))\}.
+\]
+The estimate follows after division by $q$. The relative version used
+in the descent has been specialized to $q\le MN$.
+\leanref{BeyondBox/MultiplierMoment/Endpoint}{216}{BeyondBox.MultiplierMoment.harmonic_end}
+\leanref{BeyondBox/MultiplierMoment/Endpoint}{236}{BeyondBox.MultiplierMoment.endBound}
+\end{proof}
+
+
+\begin{theorem}
+Write $X=2+q+M+N+K$, and let $I,J,L$ be integer subintervals of the
+three initial intervals with these lengths. Write $\bar F$ for the
+average over $a\in U_q$. Uniformly,
+\begin{align*}
+ \bigl|\bar F-|I||J||L|/q\bigr|
+ &\ll_\eps X^\eps\{MN+(M+N+1)K\}/q,\\
+ \frac{1}{\varphi(q)}\sum_{a\in U_q}|F_q(a,I,J,L)-\bar F|^2
+ &\ll_\eps X^\eps(D_q+K^2).
+\end{align*}
+\end{theorem}
+\begin{proof}
+For an integer $d>0$, write $I/d=\{u\in\Z:du\in I\}$. With $r$ fixed,
+put $d=(r,q)$, $Q=q/d$. The congruence forces $d\mid uv$. We insert
+\[
+ 1=\sum_{j\mid d}\sum_{b\mid d/j}
+   \mu(b){\bf1}_{jb\mid u}{\bf1}_{d/j\mid v}.
+\]
+Indeed the inner inversion forces $(u,d)=j$ and then $(d/j)\mid v$.
+After writing $u=jb x$, $v=(d/j)y$, the reduced congruence is
+$abxy\equiv r/d\bmod Q$. The right side is a unit. This choice of
+inversion leaves the same modulus on all three reduced variables.
+\leanref{BeyondBox/MultiplierMoment/Partitions}{104}{BeyondBox.MultiplierMoment.single_pieces}
+
+For the mean, a term has density zero when $(b,Q)>1$. Otherwise it
+is the product of the two unit counts on $I/(jb),J/(d/j)$ divided
+by $\varphi(Q)$. To see this, expand by characters modulo $Q$ and
+average their lifts over $U_q$. Only the principal character survives.
+For $cQ\mid q$, compare the number of units modulo $Q$ on $I/c$
+with $|I|/q$ times its value on $[1,q]/c$. Inclusion-exclusion gives
+a difference of at most $\tau(Q)$ since each $(ce)$-progression for
+$e\mid Q$ has rounding error at most one. Bounding the other factor
+in each product by its interval length gives total error at most
+$T^4(M+N)d/q$ at $r$.
+\leanref{BeyondBox/MultiplierMoment/Intervals}{148}{BeyondBox.MultiplierMoment.unitMass_period}
+\leanref{BeyondBox/MultiplierMoment/Principal}{137}{BeyondBox.MultiplierMoment.avgSingle_error}
+
+On the complete square $[1,q]^2$ the count at $r$ is
+$\sum_{u\le q,\ (q,u)\mid r}(q,u)$ for every unit $a$.
+Summing this over $r\in L$ yields $q|L|+O(qT)$ since the rounding
+errors cost at most $\sum_{u\le q}(q,u)\le q\tau(q)$.
+Also $\sum_{r\in L}(r,q)\le K\tau(q)$. Combining with the
+complete-period comparison proves the first estimate.
+\leanref{BeyondBox/MultiplierMoment/Bias}{93}{BeyondBox.MultiplierMoment.bias_initial_windows}
+
+For the second estimate use a cost at height $X^4$. First take a
+primitive character $\chi$ of conductor $f>1$. Write
+$W_A(i)=\sum_{u\in A}e(iu/f)$ and $h_i=\min(i,f-i)$ for $0<i<f$.
+The Gauss sum of $\overline\chi$ has modulus $\sqrt f$ and
+multiplication by it changes $S_A(\chi)$ into
+$\sum_{0<i<f}\overline{\chi(i)}W_A(i)$. Complete both long sums
+this way. For $A,B$ integer intervals and any subset $C$ of $[1,K]$,
+the completed expression has the form
+\[
+ \sum_{0<i,j<f,\ r\in C}\overline{\chi(ijr)}W_A(i)W_B(j).
+\]
+All three factors now have the same character orientation.
+\leanref{BeyondBox/MultiplierMoment/Completion}{79}{BeyondBox.MultiplierMoment.complete_pair}
+
+One can sum the frequencies directly. Give each triple weight
+$w=1+h_i h_jr/f$. For a fixed positive product $m=h_i h_jr$
+there are at most $4\tau(m)^2$ triples, allowing both signs at
+each frequency. In a given residue class of $ijr$ the product $m$
+lies in at most two residue classes. In each such class the sum
+of $(1+m/f)^{-1}$ up to $X^4$ is at most $T$, by grouping according
+to $\lfloor m/f\rfloor$. Thus the sum of $w^{-1}$ on each fibre
+is at most $8T^3$. Orthogonality after enlargement to all characters
+and weighted Cauchy--Schwarz bound the mean square by
+$8T^3\sum w|W_A(i)W_B(j)|^2$. Here the normalization is $\varphi(f)$.
+\leanref{BeyondBox/MultiplierMoment/Spikes}{160}{BeyondBox.MultiplierMoment.product_row}
+\leanref{BeyondBox/MultiplierMoment/Collision}{72}{BeyondBox.MultiplierMoment.compressed_moment}
+
+The bounds $|W_A(i)|\le\min(|A|,2f/h_i)$ give
+$\sum |W_A(i)|^2\le 2f|A|T$ and
+$\sum h_i|W_A(i)|^2\le4f^2T$. Using these twice and removing $f^2$
+from double completion gives
+\[
+ \sum_{\chi\bmod f}^{*}
+ |S_A(\chi)S_B(\chi)\overline{S_C(\chi)}|^2
+ \le 128T^5\varphi(f)(|A||B|K+fK^2).
+\]
+\leanref{BeyondBox/MultiplierMoment/Completion}{166}{BeyondBox.MultiplierMoment.dual}
+
+Group nonprincipal characters at level $Q$ by conductor $f\mid Q$.
+For a primitive $\psi$ at $f$, a lifted sum is
+$\sum_{e\mid Q}\mu(e)\psi(e)S_{A/e}(\psi)$.
+Cauchy--Schwarz in each sum, the three divisor sums, and the
+conductor sum cost at most $T^7$ in total. This gives the preceding
+estimate with $128T^{12}Q$ and $QK^2$ in place of
+$128T^5\varphi(f)$ and $fK^2$.
+\leanref{BeyondBox/MultiplierMoment/Lifting}{147}{BeyondBox.MultiplierMoment.imprimitive}
+
+For each $d,j,b$, sum over all $r$ with $(r,q)=d$. The three reduced
+intervals lie in initial windows with endpoints at most $M/j$,
+$N/(d/j)$ and $K/d$. The characters automatically restrict $r/d$
+to units modulo $Q$. After removing the principal term,
+orthogonality in $a\in U_q$ divides the last second moment by
+$\varphi(Q)^2$. Use $Q/\varphi(Q)\le T$, then Cauchy--Schwarz
+in the three divisor sums at cost at most $T^6$. Centering at the
+exact mean minimizes the resulting square sum. The finite loss is
+at most $512T^{20}$, which gives the claimed uniform estimate.
+\leanref{BeyondBox/MultiplierMoment/Layers}{115}{BeyondBox.MultiplierMoment.level_variance}
+\leanref{BeyondBox/MultiplierMoment/Variance}{124}{BeyondBox.MultiplierMoment.variance}
+\leanref{BeyondBox/MultiplierMoment/Direct}{23}{BeyondBox.MultiplierMoment.direct_bounds}
+\end{proof}
+
+\begin{corollary}
+If $M,N=q^{20/31+o(1)}$ and $K=q^{9/31+o(1)}$, at most
+$q^{13/31+o(1)}$ units violate
+$\bigl|F_q(a,I,J,L)-|I||J||L|/q\bigr|\le D_q/\log q$
+for some subintervals in the three windows.
+\end{corollary}
+\begin{proof}
+Use a grid with $H=\lceil56\log q\rceil$, spacing
+$\lfloor M/H\rfloor+1$ along the first axis, capped at $M$, and
+the analogous choices on the other axes. The bias at every grid
+prefix is at most $D_q/(2H)$ for large $q$. Apply Chebyshev at
+$D_q/(2H)$ about the mean on these prefixes and take a union bound.
+The number of exceptions is at most
+$q^{1+o(1)}(D_q+K^2)/D_q^2=q^{13/31+o(1)}$.
+Monotonicity between successive prefixes costs at most $6D_q/H$
+in volume, giving absolute error $7D_q/H$ throughout the prefixes.
+Inclusion-exclusion costs a factor eight for arbitrary subintervals.
+\leanref{BeyondBox/MultiplierMoment/Grid}{98}{BeyondBox.MultiplierMoment.grid_transfer}
+\leanref{BeyondBox/MultiplierMoment/Balanced}{144}{BeyondBox.MultiplierMoment.balanced_exceptions}
+\end{proof}
+
+\paragraph{Analytic input for the maximal estimate.}
+The extra hypothesis in Lean is the following twisted initial-sum
+estimate for every $\eps>0$ and all sufficiently large $X$,
+\[
+ \left|\sum_{1\le n\le W}\chi(n)e(t\log n)\right|^2
+ \le W X^\eps,\qquad
+ W,f\le X,\quad |t|\le X^9,\quad \chi\bmod f,\quad\chi\ne1.
+\]
+Here $e(x)=\exp(2\pi i x)$.
+\leanref{BeyondBox/MultiplierMoment/Twist}{24}{BeyondBox.MultiplierMoment.TwistInput}
+
+We explain the standard analytic implication outside the Lean proof.
+Dirichlet GRH allows an analytic logarithm of $L(s,\chi)$ for
+$\Re s>1/2$, agreeing with the Euler series to the right of $1$.
+Omitted Euler factors do not vanish there. For fixed $0<\rho<1/4$,
+partial summation and period cancellation bound
+$|L(s,\chi)|\ll f(3+|y|)$ on the disc about $2+iy$ with radius
+$3/2-\rho/4$. Borel--Carath\'eodory bounds $|\log L|$
+by $O_\rho(\log(f(3+|y|)))$ at radius $3/2-\rho/2$.
+At radius $1/2$ the bound is absolute. Three circles at radius
+$3/2-\rho$ therefore gives a fixed power less than one of this
+logarithm. See K. Ramachandra,
+\href{https://mathweb.tifr.res.in/Documents/Publications/Lectures/tifr85.pdf}
+{Lectures on the Mean-Value and Omega-Theorems for the Riemann Zeta-Function},
+Theorems 1.5.2 and 1.6.1.
+Exponentiating and using the Euler series further right gives
+$|L(\sigma+iy,\chi)|\ll_{\rho,\xi}(f(3+|y|))^\xi$
+for $\sigma\ge1/2+\rho$, any $\xi>0$.
+
+For $W\ge2$ apply the
+\href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}
+{truncated Perron formula, T. Tao, 254A Notes 2, Proposition 12},
+at height $X^{12}$ to $L(s-2\pi it,\chi)$. Its coefficients
+have modulus at most one. Shifting from $1+1/\log W$ to
+$1/2+\rho$ crosses no pole. The horizontal integrals cost
+$O_{\rho,\xi}(WX^{13\xi-12})$, the new vertical integral costs
+$O_{\rho,\xi}(W^{1/2+\rho}X^{13\xi}\log X)$, and the truncation
+error is $O(\log^2(2W))$. Taking $\rho,\xi$ sufficiently small
+gives the stated input. The cases $W=0,1$ are immediate.
+
+\begin{lemma}
+Assume the twisted initial-sum estimate. For any disjoint family
+of integer intervals $I_j$ in $[1,W]$ one has
+$\sum_j|S_{I_j}(\chi)|^2\ll_\eps W X^\eps$
+for every nonprincipal character modulo $f\le X$ and $W\le X$.
+\end{lemma}
+\begin{proof}
+The formal proof uses a finite Fourier argument. For a complex
+path $g$ on a discrete interval put $R(z)=|z|z$. Then
+\[
+ |u-v|^2\le4|R(u)-R(v)|,\qquad
+ |R(u)-R(v)|\le(|u|+|v|)|u-v|.
+\]
+Indeed the reverse triangle inequality bounds
+$\big||u|-|v|\big||v|$ by $|R(u)-R(v)|$. This gives
+$|u||u-v|\le2|R(u)-R(v)|$ and the symmetric estimate.
+Telescope $R(g)$ on the chosen disjoint intervals and apply
+Cauchy--Schwarz to the second inequality. The sum of squared
+increments of $g$ is at most
+\[
+ 4\left(\sum_n (|g(n)|+|g(n-1)|)^2\right)^{1/2}
+  \left(\sum_n |g(n)-g(n-1)|^2\right)^{1/2}.
+\]
+\leanref{BeyondBox/MultiplierMoment/Variation}{112}{BeyondBox.MultiplierMoment.variation_band}
+
+On the mesh $0\le j<U$ consider
+$b_j=\sum_{0\le k<U}v_ke(kj/U)$ with $|v_k|\le B$.
+For $R\le\min(k,U-k)<2R$, $R=2^t$, take a discrete
+antiderivative by dividing $v_k$ by $e(k/U)-1$.
+There are at most $4R$ such frequencies, the new coefficients
+have modulus at most $BU/R$, and Parseval bounds the two
+square sums above by $16U^3B^2/R$ and $4URB^2$.
+The resulting variation is $O(U^2B^2)$ per shell. The constant
+frequency satisfies this directly. Cauchy--Schwarz over the shells
+gives $O((1+\log U)^2U^2B^2)$ for arbitrary disjoint sums of $b_j$.
+\leanref{BeyondBox/MultiplierMoment/Oscillation}{131}{BeyondBox.MultiplierMoment.signal_bound}
+
+Set $U=X^9$, $\theta_n=1/4+(\log n)/(8X)$ and
+$\delta=1/(16X^2)$. The angles are ordered, separated by at
+least $2\delta$, and stay at least $\delta$ from either end of
+the unit interval. Replace the mass $\chi(n)$ at $\theta_n$ by
+the mesh distribution with weights
+\[
+ K_n(j)=U^{-2}\left|\sum_{\ell<U} e(\ell(j/U-\theta_n))\right|^2
+ \qquad(0\le j<U).
+\]
+Parseval gives total mass one. At distance at least $\delta$
+from $\theta_n$ the geometric sum bound gives
+$K_n(j)\le (\delta U)^{-2}$. For each nonempty $I$ take all
+mesh points in $[\theta_{\min I}-\delta,\theta_{\max I}+\delta)$.
+These mesh intervals remain disjoint. The sum of the interpolated
+signal on each differs from $S_I(\chi)$ by at most
+$W\delta^{-2}/U\le1$ when $X\ge4$.
+\leanref{BeyondBox/MultiplierMoment/Nodes}{90}{BeyondBox.MultiplierMoment.log_nodes}
+\leanref{BeyondBox/MultiplierMoment/MeshVariation}{57}{BeyondBox.MultiplierMoment.feed_error}
+
+Expand the square in $K_n$. For frequency $k$, the coefficient
+of $U^2\sum_n\chi(n)K_n(j)$ is the sum over $0\le m<U$ of
+\[
+ \sum_{n\le W}\chi(n)e((m-\ell)\theta_n),
+ \qquad\ell=(m+k)\bmod U.
+\]
+The inner twist parameter has modulus at most $U/(8X)$.
+Thus each coefficient is bounded by $U\sqrt{WX^\eps}$.
+Apply the mesh estimate and divide by $U^4$. The approximation
+errors cost $O(W)$ since there are at most $W$ nonempty intervals.
+Absorb the logarithms by beginning with a smaller exponent.
+\leanref{BeyondBox/MultiplierMoment/Fejer}{112}{BeyondBox.MultiplierMoment.feed_expand}
+\leanref{BeyondBox/MultiplierMoment/Twist}{73}{BeyondBox.MultiplierMoment.twist_variation}
+\end{proof}
+
+\begin{corollary}
+Under the same twisted estimate,
+\[
+ \frac{1}{\varphi(q)}\sum_{a\in U_q}
+   \max_{I,J,L}|F_q(a,I,J,L)-\bar F(I,J,L)|^2
+ \ll_\eps X^\eps D_q.
+\]
+For $M\asymp N$, $q\le N^2$, $N^\eta\le K\le N^4$, $\eta>0$ fixed,
+at most $N^\eps q^2/(MNK)$ units violate simultaneous control
+at absolute tolerance $D_q/\log N$ for all sufficiently large $N$.
+\end{corollary}
+\begin{proof}
+At fixed dyadic levels take all triples from the three disjoint
+block families. After rescaling, the three families remain disjoint.
+For each nonprincipal character the variation lemma bounds the sum
+of the threefold energies by $X^{o(1)}MNK/d^2$. Orthogonality
+divides the bound by $\varphi(q/d)$, and the remaining divisor sums
+cost at most a subpower. Every prefix is a disjoint union of at most
+one block per level. Cauchy--Schwarz in all three coordinates and
+subtraction of prefixes give the maximal estimate. Its Lean
+formulation permits arbitrary choices of the intervals depending
+on the multiplier, equivalent to a maximum on these finite windows.
+\leanref{BeyondBox/MultiplierMoment/Bands}{58}{BeyondBox.MultiplierMoment.disjoint_second}
+\leanref{BeyondBox/MultiplierMoment/Maximal}{47}{BeyondBox.MultiplierMoment.variation_maximal}
+
+The bias is at most $D_q/(2\log N)$ for large $N$. Chebyshev gives
+the stated exceptional count. For $K>N^4$ the unweighted count
+of representatives in $L$ for each product has error at most one.
+Consequently the discrepancy is at most $MN\le D_q/\log N$ without
+any analytic assumption.
+\leanref{BeyondBox/MultiplierMoment/Exceptional}{88}{BeyondBox.MultiplierMoment.exceptional_units}
+\leanref{BeyondBox/MultiplierMoment/Large}{34}{BeyondBox.MultiplierMoment.no_large_exceptions}
+\end{proof}
+
+\paragraph{References.}
+The character arguments use the Mathlib developments on
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DirichletCharacter/Basic.html}{conductors and lifting},
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DirichletCharacter/Orthogonality.html}{character orthogonality}
+and \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Moebius.html}{M\"obius inversion}.
+Double completion uses the verified
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DirichletCharacter/GaussSum.html}{primitive Gauss sum identity}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/Nonvanishing.html}{absolute value of the Gauss sum}.
+The additive expansion and geometric progression bounds are the existing
+\leanref{BeyondBox/Targets/Expansion}{54}{BeyondBox.Pairs.Targets.expansion} and
+\leanref{BeyondBox/Targets/Geometric}{53}{BeyondBox.Pairs.Targets.geometric}.

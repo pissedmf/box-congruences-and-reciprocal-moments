@@ -1,0 +1,187 @@
+\subsection*{A prescribed quotient with an alternating kernel}
+
+The denominator estimate uses a signed action over each stabilizer field.
+
+Let \(\pi\colon G\to J\) be a surjection of finite groups with
+kernel identified with \(A_5^I\), where \(I\) is finite and nonempty.
+Fix a Galois extension \(M/\Q\) with an identification of its group
+with \(J\). Write \(q\) for restriction from
+\(\Gamma=\operatorname{Gal}(\overline{\Q}/\Q)\) to \(J\).
+Put \(m=|G|\) and let \(b\) count the orbits on \(I\) under conjugation.
+Write \(N_{G,M}\) for the number of Galois subfields \(E\) of
+\(\overline{\Q}\) with absolute discriminant at most \(X\) that admit
+a marking \(\theta\colon\operatorname{Gal}(E/\Q)\simeq G\) satisfying
+\(\pi\theta\,\mathrm{res}_E=q\). Such fields contain \(M\).
+Each is counted once, since isomorphic normal subfields coincide.
+The proof uses Hermite finiteness and the closed subgroup correspondence
+from Mathlib.
+
+\begin{sourceclaim}
+For each orbit let \(o\) be a representative, \(H_o\) its stabilizer
+in \(\Gamma\), and \(K_o=\overline{\Q}^{H_o}\).
+The weighted boxes of the preceding argument are required for \(K_o\),
+with all conjugates of a good output \(R_o\) of size comparable with
+\(H^9\). The output is a fixed nonzero multiple of the weighted twisted
+branch form. At exceptional places its ideal valuations are fixed.
+Elsewhere the sieve orders must equal its actual multiplicities.
+At order zero, the reductions of the five roots in a suitable
+local chart are distinct. At order one outside the singularity
+screen each residue class contains at most two roots, and two
+distinct roots have difference of valuation \(1/2\) in the
+base normalization. Inertia preserves reduction, and nonzero
+inertia-fixed elements have integral valuation. At the two split
+tests for an orbit, for \(n=3,5\), all five roots reduce distinctly.
+The distinguished reductions lie in the degree \(n\) residue field
+extension and are not all rational over the residue field. At every
+other coordinate they are all rational over that field.
+The Frobenius and inertia elements must correspond, up to conjugacy,
+to the chosen absolute places.
+
+These are local conditions on individual quintics. The construction
+of the required open sets, including the monodromy calculation for
+the quintic over the test residue fields, remains an input. For the
+finite-field Chebotarev step with bounded genus see M.~Kosters,
+\emph{A short proof of a Chebotarev density theorem for function
+fields}, Corollary~1.3, \url{https://arxiv.org/abs/1404.6345}.
+The arithmetic comparison uses cyclic tame inertia, the tame different
+formula and bounded discriminant exponents at the finitely many
+exceptional primes in fixed degree. See J.-P.~Serre, \emph{Local
+Fields}, Chapters III and IV, \url{https://doi.org/10.1007/978-1-4757-5673-9}.
+The separate Lean inputs are
+\leanref{BeyondBox/QuotientLift/IdealData}{55}{BeyondBox.QuotientLift.Places},
+\leanref{BeyondBox/QuotientLift/Residues}{33}{BeyondBox.QuotientLift.Places.Residues},
+\leanref{BeyondBox/QuotientLift/TwistedBox}{30}{BeyondBox.QuotientLift.Problem.TwistedBox} and
+\leanref{BeyondBox/QuotientLift/Ramification}{26}{BeyondBox.QuotientLift.Ramification}.
+\end{sourceclaim}
+
+\begin{proposition}
+Under the indicated arithmetic and box hypotheses and the truncated
+height inequality,
+\[
+ N_G(X)\ge N_{G,M}(X)\gg
+ X^{10/(9m)}(\log X)^{b-1}.
+\]
+\end{proposition}
+\begin{proof}
+For each of the five letters \(i\), let \(V_i\) consist of the identity
+and the double transpositions fixing \(i\). These are distinct Sylow
+two-subgroups, and conjugation permutes them in the natural way.
+Sylow conjugacy exhausts the possibilities. Thus an automorphism
+\(a\) of \(A_5\) induces a permutation \(\sigma\) of the letters.
+Applying \(a\) to \(x V_i x^{-1}=V_{xi}\) gives
+\(\sigma(xi)=a(x)\sigma(i)\). Hence \(a\) is conjugation by the
+unique \(\sigma\). A surjection \(A_5^I\to A_5\) restricts nontrivially
+to some factor. There it is an isomorphism by simplicity, and each
+other factor maps into the trivial centre. Apply this observation to
+every output of a product automorphism and to its inverse. The factors
+are permuted and each change of letters belongs to \(S_5\).
+
+Consequently conjugation by \(g\in G\) gives a permutation
+\(i\mapsto\pi(g)i\) and letter maps \(p(g,i)\) satisfying
+\[
+ p(gh,i)=p(g,\pi(h)i)p(h,i).
+\]
+Multiplication on the right by any kernel element independently
+multiplies these maps by even permutations. Their signs
+\(\chi(\pi(g),i)\) descend to \(J\), and every system of the correct
+signs over a fixed element of \(J\) comes from a unique \(g\).
+At a distinguished coordinate the sign is a character of \(H_o\).
+For the trivial character take \(\alpha=1\). Otherwise choose \(s\)
+of negative sign and \(a\) fixed by the character kernel with
+\(sa\ne a\), using the closed subgroup correspondence. Then
+\(\alpha=a-sa\) transforms by the character, lies in \(M\), and has
+square in \(K_o\).
+
+Put \(d=\alpha^2\) and \((x,y)=(U/D,V/D^3)\) for a weighted
+triple. Write \(F_d\) for the descended branch polynomial with the
+factor four clearing the denominators. The weighted branch output
+is proportional to \(D^9 F_d(x,y)\). The descended monic quintic
+has discriminant
+\[
+ d\left(\frac{F_d(x,y)}{4d^5}\right)^2.
+\]
+A nonzero output gives five distinct roots in the chosen algebraic
+closure. Number them once. The coefficients are fixed by \(H_o\),
+so this group permutes the roots. The action is continuous because
+each root lies in a finite extension and the intersection of the five
+open fixing subgroups is open. The alternating product of pairwise
+differences transforms by the permutation sign. Its square is the
+displayed discriminant, hence the sign is the action on \(\alpha\).
+The sieve leaves only order zero and the indicated order-one
+contacts. Inertia acts trivially when reductions are distinct, and
+its square acts trivially for fibres of size at most two. In the
+second case inertia moves a root, since otherwise it would fix the
+difference of valuation \(1/2\). At a split test, iterating
+Frobenius \(n\) times raises each reduction to the power \(p^n\).
+Injectivity on the roots proves that the \(n\)-th power is trivial.
+The distinguished action itself is nontrivial and thus has order
+\(n\), since \(n\) is prime. The other coordinates are fixed.
+
+Choose transporters \(t_i\in\Gamma\) taking \(o\) to \(i\), with
+\(t_o=1\), and letter permutations \(c_i\) of signs
+\(\chi(q(t_i),o)\), with \(c_o=1\). For the chosen root action
+\(\rho_o\) set
+\[
+ p_s(i)=c_{si}\rho_o(t_{si}^{-1}s t_i)c_i^{-1}.
+\]
+The intermediate transporters cancel in products. The sign identity
+for \(\chi\) gives precisely \(\chi(q(s),i)\). The unique preimages
+define a continuous lift, since there are finitely many coordinates
+and the kernels contain identity neighbourhoods. Restriction at \(o\)
+recovers \(\rho_o\). In the image of \(\ker q\), the subgroup supported
+on the distinguished coordinate contains elements of orders three and
+five by the split tests. It is all of \(A_5\) by the degree-five
+subgroup criterion. Conjugation gives the entire kernel independently
+in every factor, so the lift is onto.
+
+For an orbit of degree \(k=[K_o:\Q]\), the weighted value estimate
+gives \(\gg H^{5k}\) distinct generators. Generators of the same ideal
+differ by an algebraic integer whose conjugates are uniformly bounded.
+Only finitely many such integers occur, uniformly in \(H\).
+Consequently there are \(\gg H^{5k}\) ideals of norm
+\(\asymp H^{9k}\). The marked lift recovers each ideal by restriction
+and the local multiplicities. Surjections with a common kernel differ
+by an automorphism of \(G\). Thus a field contributes at most
+\(|\operatorname{Aut}(G)|\) tuples, uniformly across the scales.
+
+At a good prime the inertia image is cyclic and has trivial projection
+to \(J\). Its square is trivial in each coordinate, so when ramified
+its order is two and its discriminant exponent is \(m/2\). A nontrivial
+coordinate forces the prime to divide the corresponding norm.
+Bounding the remaining exponents by fixed constants gives
+\[
+ |\operatorname{Disc}E|\ll
+ \left(\prod_o |\operatorname{N}_{K_o/\Q}R_o|\right)^{m/2}.
+\]
+Set \(H_o^{[K_o:\Q]}=B_0^{a_o}\) for a sufficiently large fixed
+\(B_0>1\), taking disjoint norm intervals at successive scales.
+With all \(a_o\) above a fixed threshold and sum \(L\), there are
+\(\gg L^{b-1}\) scale choices, each yielding \(\gg B_0^{5L}\)
+tuples. Choosing \(B_0^L\) within a bounded factor below a sufficiently
+small multiple of \(X^{2/(9m)}\) proves the assertion.
+\end{proof}
+\leanref{BeyondBox/QuotientLift/Automorphisms}{96}{BeyondBox.QuotientLift.Five.conjugate_bijective}
+\leanref{BeyondBox/QuotientLift/Extension}{68}{BeyondBox.QuotientLift.Factors.coordinates}
+\leanref{BeyondBox/QuotientLift/Coordinates}{85}{BeyondBox.QuotientLift.Coordinates.pullback}
+\leanref{BeyondBox/QuotientLift/Problem}{79}{BeyondBox.QuotientLift.Problem.quadratic}
+\leanref{BeyondBox/QuotientLift/OrbitDegree}{55}{BeyondBox.QuotientLift.Coordinates.Chart.degree}
+\leanref{BeyondBox/Icosahedron/TwistCharacter}{75}{BeyondBox.Icosahedron.twist_character}
+\leanref{BeyondBox/QuotientLift/Twisted}{32}{BeyondBox.QuotientLift.SignClass.root_action}
+\leanref{BeyondBox/QuotientLift/Residues}{50}{BeyondBox.QuotientLift.Places.Residues.localData}
+\leanref{BeyondBox/QuotientLift/Local}{57}{BeyondBox.QuotientLift.Places.LocalData.rootTests}
+\leanref{BeyondBox/QuotientLift/Full}{112}{BeyondBox.QuotientLift.Coordinates.Chart.Roots.surjective}
+\leanref{BeyondBox/QuotientLift/Assembly}{112}{BeyondBox.QuotientLift.Families.disc_le}
+\leanref{BeyondBox/QuotientLift/TwistedBox}{74}{BeyondBox.QuotientLift.Problem.twisted_lower}
+
+\leanref{BeyondBox/QuotientLift/Main}{25}{BeyondBox.QuotientLift.prescribed_sign}
+
+\begin{remark}
+For the quotient \(J=G/A\) use
+\leanref{BeyondBox/QuotientLift/Problem}{93}{BeyondBox.QuotientLift.Problem.of_normal}. A full specialization
+of a regular cover gives the requisite quotient by restriction to
+the fixed field of the composite kernel, as in
+\leanref{BeyondBox/QuotientLift/Denominator}{29}{BeyondBox.QuotientLift.Problem.of_full}. The existence of the
+full point is the external Hilbert irreducibility input.
+See F.~Legrand, \emph{Specialization results and ramification
+conditions}, Section 3.1.2, \url{https://arxiv.org/abs/1310.2189}.
+\end{remark}

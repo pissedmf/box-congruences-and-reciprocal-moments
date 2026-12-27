@@ -1,0 +1,175 @@
+\subsection{Thresholds for random product series}
+
+Let $D$ be a finite alphabet with distinct real values $v(d)$ and
+$M=|D|\geq 2$. Let $Y_i$ be independent with a common absolutely
+continuous law on $(0,\infty)$, with integrable logarithm and
+$\chi=-\mathbb E\log Y_i>0$. Write $P_0=1$ and $P_j=Y_1\cdots Y_j$.
+For a probability $\nu$ on digit paths define $\mu_P$ as its image under
+\[
+ d\longmapsto\sum_{j\geq 0}v(d_j)w_j,\qquad
+ w_j=P_j\quad\hbox{or}\quad w_j=P_j-P_{j+1}.
+\]
+The strong law makes $\sum_j|P_j|$ finite almost surely. In particular,
+the series converges uniformly on the compact digit space. Both the
+image and the support of $\mu_P$ are compact. Write $[w]$ for a cylinder
+and suppose
+\[
+ \nu([w])\leq C\exp(-hk)\qquad(w\in D^k,\ C\geq1).
+\]
+The interval problem for product weights was raised by Y.~Peres,
+K.~Simon and B.~Solomyak in Section~7 of
+\emph{Absolute continuity for random iterated function systems with
+overlaps}, \url{https://arxiv.org/abs/math/0502200}.
+
+\begin{theorem}
+If $h>\chi$, almost surely $\mu_P$ has a globally H\"older continuous
+density and its support contains a nondegenerate closed interval.
+For two independent systems with $h_i>0$ and
+$h_1/\chi_1+h_2/\chi_2>1$, the corresponding assertion holds for the
+law of $X_1+tX_2$ simultaneously for every $t\neq0$, with a common
+positive exponent. In particular the sum of the first support and $t$
+times the second support contains an interval.
+\end{theorem}
+\begin{proof}
+Use the conditional block estimates with
+$A_R=\{\xi:R\leq|\xi|\leq 2R\}$ and
+\[
+ G(\boldsymbol\xi)=
+ \left|\mathbb E\left[\prod_{j=1}^m\widehat\mu_P(\xi_j)
+ \,\middle|\,\text{block products}\right]\right|.
+\]
+For $p\geq1$ with $ph>\chi$ they give
+$\int_{A_R^m} G^p\leq R^{-12p}$ for all large $m$ and then all large
+real $R$, with an onset depending on the block products. Select an even
+$m>0$. In the single system take $p=1$. In the double system choose
+$\delta$ strictly between $\max(0,1-h_2/\chi_2)$ and
+$\min(1,h_1/\chi_1)$. Take $p=1/\delta$, $q=1/(1-\delta)$ and a common
+$m$ for these two estimates. The kernels may depend on this choice of
+$m$. The product of the mixing measures with the product kernel gives
+the required joint environment law.
+
+Write $F_R(x,t)$ for the inverse Fourier integral over $A_R$ for the
+law under consideration. By symmetry it is real. Expanding the even
+moment, Fubini and independence give
+\[
+ \mathbb E\bigl[|F_R(x,t)|^m \mid \text{block products}\bigr]
+ \leq \int_{A_R^m}G_1(\boldsymbol\xi)G_2(t\boldsymbol\xi)\,d\boldsymbol\xi .
+\]
+For one system omit $G_2$. For $1/A\leq |t|\leq A$, changing variables
+in the $q$-power integral gives exactly the factor $|t|^{-m}$
+and replaces $R$ by $|t|R$. Its value is at most one for all
+sufficiently large $R$ uniformly in this range. H\"older's inequality
+therefore bounds the moment by $R^{-8}$ in both cases.
+\leanref{BeyondBox/ProductDensity/Endpoint}{64}{BeyondBox.ProductDensity.joint_moments}
+
+For $R=2^n$ use separate meshes with spacing at most $R^{-3}$ on
+the direction range and on $[-B,B]$. Choose their representatives in
+the prescribed sets, using a singleton for the unused direction in one
+system. At most $(2A+1)(2B+1)R^6$ pairs suffice. Markov's inequality at
+the level $R^{-1/m}$ costs at most $R^{-7}$ per pair. Summability over
+$n$ and conditional Borel--Cantelli give eventual success on every mesh.
+The event uses only countable unions and intersections, so it passes to
+the mixture. Since the second support is compact, the band increment is
+bounded by $L R^2(|x-y|+|t-u|)$ with $L$ finite for almost every sampled
+pair. Mesh interpolation costs at most $2L/R$. Intersecting over the
+integers $A,B$ now gives the required simultaneous decay without any
+uncountable intersection of exceptional sets.
+\leanref{BeyondBox/ProductDensity/Conditional}{77}{BeyondBox.ProductDensity.uniform_decay}
+
+Adding the integral over $[-1,1]$ gives a locally uniformly convergent
+dyadic series. To identify its real part $f$, test the truncations
+against a smooth compactly supported $\phi$. Fubini transfers the
+cutoff to $\widehat\mu\,\mathcal F^{-1}\phi$. Its absolute value
+has an integrable majorant since the transform of a Schwartz function
+is Schwartz. Removing the cutoff, applying Fubini again and using
+Fourier inversion gives $\int\phi\,d\mu$. Approximate compact interval
+indicators by smooth cutoffs supported on shrinking enlargements.
+It follows that $\mu([a,b])=\int_a^b f$ for every $a\leq b$.
+Continuity implies $f\geq0$, and these masses determine the measure.
+Consequently $f$ vanishes outside the support and is positive on some
+nonempty open interval.
+
+For $\sigma=1/m$, increments at distance $s<1$ are bounded locally by
+a constant times $\min(2^{-\sigma n},4^n s)$ in the $n$th band.
+The two geometric sums split at $2^n$ comparable with
+$s^{-1/(2+\sigma)}$ give exponent $1/(2m+1)$, including the endpoint.
+The bound globalizes by clipping both arguments to a compact interval
+containing the support in its interior. In the double system the sum of
+the supports is compact and carries the full image law.
+\leanref{BeyondBox/ProductDensity/Tests}{109}{BeyondBox.ProductDensity.truncation_tests}
+\leanref{BeyondBox/ProductDensity/Interpolation}{75}{BeyondBox.ProductDensity.holder_tsum}
+\leanref{BeyondBox/ProductDensity/Main}{32}{BeyondBox.ProductDensity.density}
+\leanref{BeyondBox/ProductDensity/Main}{79}{BeyondBox.ProductDensity.sums}
+\end{proof}
+
+\begin{lemma}
+Let $T$ preserve a probability measure and let $X\geq0$ be finite
+and measurable. Suppose $Y$ is integrable, $\mathbb E Y\leq0$,
+$\Pr(Y=0)=0$, $Y$ is independent of $X\circ T$ and
+$X\leq e^Y(X\circ T)$ almost surely. Then $X=0$ almost surely.
+\end{lemma}
+\begin{proof}
+First consider a finite measurable $g$ with
+$g-g\circ T\leq Z$, where $Z$ is integrable and $\mathbb E Z\leq0$.
+Clip both values to $[-n,n]$ and call their difference $d_n$.
+Then $\mathbb E d_n=0$ and $d_n\leq |Z|$. Thus
+$\max(d_n,Z-1)$ has nonnegative mean and absolute value at most
+$|Z|+1$. Its limit has nonnegative mean and is at most $Z$, hence
+equals $Z$ almost surely. This forces $g-g\circ T=Z$ almost surely.
+
+The event $X>0$ is invariant modulo null sets by the inequality and
+measure preservation. For each rational $a$, take
+$g=\min(a,\log X)$, with $\log0=0$ at the origin, and
+\[
+ Z=Y\,{\bf1}_{\{X\circ T>0,\ \log(X\circ T)<a\}} .
+\]
+Independence implies $\mathbb E Z\leq0$. The inequality for $g$ holds
+by the cap and the recursion, hence equality holds for all these caps
+on one full-measure set. On $X>0$ a rational cap above both logarithms
+gives $\log X-\log(X\circ T)=Y$. If the logarithms differ, a rational
+cap strictly between them contradicts equality. Thus $Y=0$ on $X>0$
+modulo null sets, proving the lemma.
+\leanref{BeyondBox/ProductDensity/Balance}{116}{BeyondBox.ProductDensity.stationary_zero}
+\end{proof}
+
+\begin{corollary}
+The full projected image contains an interval almost surely exactly
+when $\log M>\chi$. Otherwise it is null almost surely. For iid digits
+with largest atom $p_*$, a bounded density exists almost surely exactly
+when $-\log p_*>\chi$.
+\end{corollary}
+\begin{proof}
+Uniform or given iid digits yield the positive assertions. For $s\leq\chi$
+put $U_k=\sum_{j\geq k}|P_j|$ and $X=\inf_k e^{sk}U_k$.
+The shift of the iid multipliers gives
+$X\leq e^{s+\log Y_1} X\circ T$ by dropping the initial candidate.
+The preceding lemma applies since the shifted infimum is independent of
+$Y_1$ and absolute continuity excludes the exceptional atom. Thus $X=0$,
+including at equality.
+
+Write $B=\sum_{d\in D}|v(d)|$. Each length-$k$ cylinder projects into an
+interval of length at most $4B U_k$ in either model. At $s=\log M$ the
+sum of these lengths is at most $4B e^{sk}U_k$. Taking the infimum
+proves nullity. At $s=-\log p_*$ the heaviest cylinder has mass $e^{-sk}$.
+A density bounded essentially by $L$ would give $1\leq4BL e^{sk}U_k$ for
+every $k$, an impossibility.
+\leanref{BeyondBox/ProductDensity/Infimum}{51}{BeyondBox.ProductDensity.ae_envelope_zero}
+\leanref{BeyondBox/ProductDensity/Main}{38}{BeyondBox.ProductDensity.full_threshold}
+\leanref{BeyondBox/ProductDensity/Main}{46}{BeyondBox.ProductDensity.iid_threshold}
+\end{proof}
+
+\begin{corollary}
+For $Y_i=Z_i^{1/\theta}$ with independent uniform $Z_i$ on $(0,1)$
+and $\theta>0$, the binary threshold is $\theta>1/\log 2$. This also
+applies to the sums of the product points without the initial unit weight.
+\end{corollary}
+\begin{proof}
+The law is absolutely continuous because the inverse power is differentiable
+on $(0,\infty)$. Integration of $\log z$ gives $\chi=1/\theta$.
+For the binary alphabet the full-image criterion therefore reads
+$\log 2>1/\theta$. Removing the initial unit term gives a fresh series
+scaled by $Y_1>0$. The density becomes $x\mapsto f(x/Y_1)/Y_1$, preserving
+the H\"older exponent, and null images remain null under dilation.
+\leanref{BeyondBox/ProductDensity/Main}{56}{BeyondBox.ProductDensity.binary_threshold}
+\leanref{BeyondBox/ProductDensity/Main}{68}{BeyondBox.ProductDensity.poisson_points}
+\end{proof}

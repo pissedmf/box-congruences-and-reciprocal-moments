@@ -1,0 +1,188 @@
+\subsection{The curve and common-grid consequences of sparse comparison}
+
+We work geometrically over $k=\overline{\F}_p$. The height hypothesis
+enters through the measured comparison. The geometric inputs on the
+normalization, the singularities, projections and general sections are
+recorded explicitly below.
+
+\begin{lemma}
+A geometric integral affine curve admits a moving polynomial path if
+and only if its normalization is rational with a single place over
+infinity. In a primitive polynomial parametrization the largest
+coordinate degree is the degree of the curve.
+\end{lemma}
+\begin{proof}
+Suppose $f=(f_i)\in k[T]^m$ is a moving path. Its image is dense,
+since one coordinate takes every value and every proper hypersurface
+section is finite. Apply polynomial L\"uroth to $k(f_i:i)$ to obtain a
+nonconstant polynomial $r$ and polynomials $P_i$ with
+$f_i=P_i(r)$ and $k(f_i:i)=k(r)$. Express $r=A(f)/B(f)$ by clearing
+field operations, with $B(f)\ne0$. Surjectivity of $r$ gives
+$A(P(t))=tB(P(t))$. Thus $P$ has a rational inverse. The ring $k[T]$
+is integral over $k[P_i:i]$, since any nonconstant coordinate gives
+a monic equation for $T$ after scaling. Lying over shows that every
+affine point has a parameter, including the singular points.
+
+For any moving path $g$ the same rational inverse is defined over
+$k(T)$ by density. For each $i$, clear the denominators of the
+identity $P_i(A/B)=x_i$ on the curve and evaluate on $g$.
+Consequently $P_i(A(g)/B(g))=g_i$. Taking a nonconstant $P_i$
+shows that $A(g)/B(g)$ has no finite pole, so is a polynomial. This
+also bounds its degree by the maximum coordinate degree of $g$.
+
+The nonsingular projective model of this function field is
+$\PP^1$. Its affine coordinates have poles only at the parameter's
+infinity. Conversely, on a rational normalization put the unique
+place at infinity there. Each reduced denominator has no root over
+$k$ and is constant. Pullback of a general affine hyperplane has
+degree $d$, while every linear combination has pole order at most
+$d$. Thus every $\deg P_i\le d$ and at least one equals $d$. The
+formal statements use rational charts with a rational inverse, and
+use the normalization invariants and the hyperplane degree formula
+as geometric inputs. See \leanref{BeyondBox/SparseApplications/OnePlace}{65}{BeyondBox.SparseApplications.Geometric.rational_iff},
+\leanref{BeyondBox/SparseApplications/Lift}{56}{BeyondBox.SparseApplications.Geometric.Resolution.lift},
+\leanref{BeyondBox/SparseApplications/Onto}{86}{BeyondBox.SparseApplications.Geometric.onto} and
+\leanref{BeyondBox/SparseApplications/Curve}{77}{BeyondBox.SparseApplications.CurveData.hyperplane}.
+For the identification with projective models see the Stacks
+Project, \emph{Curves and function fields},
+\url{https://stacks.math.columbia.edu/tag/0BXX}.
+\end{proof}
+
+\begin{proposition}
+Write $M$ for the input mass and
+$\Psi=\min_{\theta\in\Theta}\prod_j\Phi_{\theta_j}(S_j)$.
+For a positive-degree linear observation $e=\deg(\ell\circ P)$
+the curve count with multiplicity is
+\[
+ W\ll M^\eps\Psi\,|\ell(S)|^{1/e}.
+\]
+\end{proposition}
+\begin{proof}
+The point flat in each block bounds the mass at every measured point
+by the product of its flat factors. This remains true with repeated
+digit images. Delete singular points at a cost $O(\Psi)$ by the
+bounded singularity count. The parameter of each remaining point
+is unique. For a constant motion keep that parameter, and for a
+moving one apply the polynomial lift above.
+
+For each of $e$ copies keep the original support in that copy and
+repeat the original weights. The additional relation
+$\sum_s\sum_i\ell_i x_{si}=y$ only uses constants and coordinate
+axes. It follows that the comparison on these copied blocks costs
+$O((M^\eps\Psi)^e)$ at each fixed sum for tuples through which
+the lifted parameters do not move. Indeed a motion downstairs
+would lift to a nonconstant motion on the fixed sum level of
+$\ell\circ P$. Digit words are retained as labels throughout.
+
+For the distinct support $S_0$, a largest fibre of $\ell$ has size
+at least $|S_0|/|\ell(S_0)|$. Its translates by representatives for
+distinct values on $eS_0$ are disjoint in $(e+1)S_0$. Bounded
+doubling thus gives $O(|\ell(S_0)|)$ sums. The exceptional parameter
+tuples lie on the bounded-degree hypersurface of the polynomial
+sum lemma. The weighted polynomial grid bound costs
+$O(\Psi W^{e-1})$ over all sums, since each parameter fixes one
+output. Absorption proves the result. For the finitely many smaller
+characteristics, count all output points and apply the point-mass
+bound. All constants are chosen before the prime, and the finite
+range $1\le e\le d$ permits taking the best observation.
+See \leanref{BeyondBox/SparseApplications/Weighted}{71}{BeyondBox.SparseApplications.Weighted.sets} and
+\leanref{BeyondBox/SparseApplications/Digits}{25}{BeyondBox.SparseApplications.Weighted.digits}.
+
+On independent scalar sets choose weights $\log_p N_j$. The
+per-monomial condition makes them feasible and every flat factor
+equals one. Only finitely many down-sets occur inside the fixed
+degree simplex, giving uniform constants even for varying supports.
+The path-free case uses a single comparison. In particular plane
+cubics on equal sides give $N^{1/3+\eps}$, with $N^\eps$ for
+smooth projective cubics by genus one, and also for $x^2y=1$
+because $f^2g=1$ forces both polynomials to be constant.
+See \leanref{BeyondBox/SparseApplications/Windows}{48}{BeyondBox.SparseApplications.sparse_curve} and
+\leanref{BeyondBox/SparseApplications/Cubics}{36}{BeyondBox.SparseApplications.cubics}. For the plane genus
+formula see the Stacks Project, \emph{Plane curves},
+\url{https://stacks.math.columbia.edu/tag/0BYA}.
+\end{proof}
+
+\begin{proposition}
+Suppose $X$ is geometrically integral of dimension $h\ge1$ and
+degree $d$. On a common bounded-doubling set $A$ of size $N$ with
+$N^d\ll p$, the comparison gives
+\[
+ |X(\F_p)\cap A^m|\ll N^{h-1+\lambda+\eps},
+ \qquad \lambda=1/d.
+\]
+One may take $\lambda=0$ if the support at infinity is not a
+single linear subspace.
+\end{proposition}
+\begin{proof}
+Choose $h$ bounded linear forms successively on the boundary. Each
+proper section has at most $d$ components by B\'ezout. Pick one point
+per component and avoid its annihilating hyperplane. The product of
+the corresponding linear tests is nonzero and has degree at most
+$d$. A grid of $d+1$ coefficients in each variable therefore suffices
+when $p>d$. Each proper cut lowers dimension, so no point survives
+all $h$ rows.
+
+With the homogenizing coordinate these rows define a finite map to
+$\PP^h$, since the hyperplane pullback is ample. Its degree is $d$
+and $p>d$ ensures separability. In the geometric generic fibre
+avoid the nonzero pairwise differences to choose one extra row.
+If the boundary is nonlinear its span has projective dimension at
+least $h$. On that span the initial rows have rank $h$ by finiteness.
+Also avoid a nonzero vector in their common kernel on the span.
+At most $d^2+1$ linear tests suffice. This projection is finite and
+birational onto a degree $d$ hypersurface. Its geometric fibres have
+size at most $d$ and in the nonlinear case its boundary still spans
+the target hyperplane at infinity.
+
+Write $(u,v,s)=Uy$ with $h-1$ slice coordinates $s$. General
+sections are geometrically integral by Bertini and transversality.
+For the irreducibility assertion see the Stacks Project,
+\emph{Bertini theorems},
+\url{https://stacks.math.columbia.edu/tag/0G4C}.
+The projective multiplication maps detecting reducible ternary forms
+are proper. Their images are closed, so the fixed-degree tests can
+be chosen over $\Z$. Substitute the adjugate formula for the section
+and retain a test $H(U,s)$ nonzero generically. A nonzero coefficient
+in $s$ is a polynomial test in $U$. Multiply by the determinant and
+leading-coefficient tests. When the boundary is nonlinear add the
+test excluding pure powers on the line at infinity. A general line
+misses the singular set of the reduced boundary and meets its smooth
+locus transversely in at least two points. Thus this last test is
+nonzero generically. Bounded polynomial avoidance selects one
+matrix for all slices.
+
+The geometric facts about the generic fibre, degree, span and open
+tests enter the Lean statements through
+\leanref{BeyondBox/SparseApplications/Higher}{35}{BeyondBox.SparseApplications.Projection.Projective} and
+\leanref{BeyondBox/SparseApplications/Charts}{36}{BeyondBox.SparseApplications.Projection.Birational}.
+The row choices, extraction of the coefficient, multiplicity,
+control of the alphabet and counts on both kinds of slices are
+deduced from these inputs. In particular every exceptional slice
+still has a nonzero leading $u^d$ term on every vertical line.
+With $h\ge2$ there are $O(N^{h-2})$ exceptional slices and each
+costs $O(N)$. For $h=1$ the nonzero slice test is constant.
+Ordinary slices use the curve bound, and two places at infinity
+exclude polynomial parametrizations. The two bounded changes carry
+each coordinate into a fixed sumset enlarged by zero, of size
+$O(N)$ and bounded doubling. Shortening the comparison lengths
+absorbs the constant in $N^d\ll p$. Small primes contribute a
+bounded amount. See
+\leanref{BeyondBox/SparseApplications/Application}{24}{BeyondBox.SparseApplications.Projection.from_height}.
+\end{proof}
+
+On $[1,N]$, the graph $y=x^d$ with $h-1$ free coordinates contributes
+at least $N^{h-1}\lfloor N^{1/d}\rfloor$ points. The equation is
+prime after every field extension because it is monic linear in $y$.
+Taking $N=t^d$ and primes exceeding $N^d$ excludes every smaller
+uniform spatial exponent. See
+\leanref{BeyondBox/SparseApplications/Sharp}{46}{BeyondBox.SparseApplications.Cylinder.sharp}.
+
+The smoothness assertion uses no comparison. Apply the complementary
+minor obstruction and the bounded critical-value elimination of
+\leanref{BeyondBox/Smooth/Exceptional}{50}{BeyondBox.Smooth.exceptional} to every selection of $h$
+coordinates. Pull each resulting equation back to the ambient space.
+Their common zero set on the variety contains all short paths'
+origins. Every $h$-coordinate projection of this set has a polynomial
+relation, so it has dimension below $h$. It is proper since some
+$h$ coordinates of the original variety are algebraically independent.
+See \leanref{BeyondBox/SparseApplications/Smooth}{63}{BeyondBox.SparseApplications.smooth}.

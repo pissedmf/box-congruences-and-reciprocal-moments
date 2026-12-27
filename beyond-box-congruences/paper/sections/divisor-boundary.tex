@@ -1,0 +1,49 @@
+\subsection*{The critical window and logarithmic corrections}
+
+\begin{proposition}
+Let $r\geq 2$, $L=\log X$, $\lambda=\log L$ and $h=\log(r+1)$.
+For every fixed $A\in\R$ take $w=L^{-h}\lambda^A$.
+Assuming the classical Erd\H os--Kac theorem, for every $K>0$,
+\[
+ \liminf_{X\to\infty}\PP\left\{\sup_x
+      \frac{\mu_n((x,x+w])}{w}>K\right\}\geq \frac12 .
+\]
+Thus the normalized suprema fail to be tight even after these
+corrections. The case $A=0$ is the exact critical exponent.
+\end{proposition}
+
+\begin{proof}
+Let $\omega(n)$ count distinct prime divisors and $\Omega(n)$ count
+them with multiplicity. Each local factor $1+rk$ with $k\geq 1$
+lies between $r+1$ and $(r+1)^k$. Hence
+\[
+ h\omega(n)\leq\log\tau(n^r)\leq h\Omega(n).
+\]
+The probability that some $d>B$ satisfies $d^2\mid n$ is at most
+$\sum_{d>B}d^{-2}\leq 1/B$ for positive integers $B$. Otherwise
+$n=d^2a$ with $a$ squarefree and $d\leq B$, so
+$\Omega(n)-\omega(n)\leq 2\Omega(d)$ is bounded in terms of $B$.
+The classical normal law for $\omega(n)$ therefore gives the same
+standard normal limit for
+$(\log\tau(n^r)-h\lambda)/(h\sqrt\lambda)$.
+
+The event $w\tau(n^r)<1/K$ corresponds to a threshold
+$(-\log K-A\log\lambda)/(h\sqrt\lambda)$ tending to zero, so its
+probability tends to $1/2$. A window ending at the atom for $d=1$
+has normalized mass at least $1/(w\tau(n^r))$. This proves the
+claim. The continuous compactly supported profile in C09 has an
+almost surely finite supremum, so uniform approximation in
+probability is impossible.
+\end{proof}
+
+\leanref{BeyondBox/DivisorBoundary/Fluctuation}{50}{BeyondBox.DivisorBoundary.tau_gaussian}
+\leanref{BeyondBox/DivisorBoundary/Main}{54}{BeyondBox.DivisorBoundary.large_peak}
+\leanref{BeyondBox/DivisorBoundary/Main}{88}{BeyondBox.DivisorBoundary.no_corrected_law}
+
+The named input is the distinct-prime specialization on page 738 of
+P. Erd\H os and M. Kac, \emph{The Gaussian law of errors in the theory
+of additive number theoretic functions}, Amer. J. Math. 62 (1940),
+738--742, \url{https://www.renyi.hu/~p_erdos/1940-12.pdf}.
+At a standard normal threshold $z$ their parameter is $z/\sqrt{2}$. Whether a larger deterministic correction or
+a width adapted to the actual divisor count can restore a local
+approximation remains a separate question.

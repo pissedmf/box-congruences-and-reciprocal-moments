@@ -1,0 +1,58 @@
+\subsection*{The same weights in the Fourier calculation and the sieve}
+
+\begin{lemma}
+Let $\rho>0$ be the radius supplied by the real-root calculation and
+$r=\min(\rho,1)$. Under the finite-field hypotheses on the translated
+rows and gradient fibres, the uniform congruence estimate for the
+prescribed-square sieve holds with main coefficient $r^3$ throughout
+$3/2<\kappa<25/16$.
+\end{lemma}
+
+\begin{proof}
+Use $T(t)=\max(0,1-|t|/r)$ and
+\[
+ W_H(D,U,V)=T(D/H-1)T(U/H)T(V/H^3-2).
+\]
+Every factor belongs to $[0,1]$, so clipping the weight leaves it
+unchanged. A nonzero term belongs to the certified open box, even
+when $r=\rho$. On this support the remaining tests are exactly
+$q^2\mid R$ and $\gcd(q,|DJ|)=1$, since a common prime divisor
+of $q$ and $|DJ|$ is precisely an excluded prime.
+Thus the finite rectangular sums in the Fourier calculation count
+exactly the weighted samples in each sieve class.
+
+For clarity, the vertical Fourier expansion here is finite. Put
+$N=q^2$, $L=H^3/m$ and let $u(z)$ be the sum of the vertical
+progression weights $g(y)$ for $y\equiv z\bmod N$. Write
+$e_N(t)=\exp(2\pi i t/N)$. Orthogonality gives
+\[
+ \frac{N}{L}u(z)=\sum_{k\bmod N} b_k e_N(zk),\qquad
+ b_k=\frac1L\sum_{t\bmod N}u(t)e_N(-tk).
+\]
+Choose one signed representative of each nonzero residue with
+absolute value $j\le N/2$, resolving the possible midpoint once.
+Set all unused coefficients to zero. For the second backward
+difference $\Delta^2$, the weight bounds give $\sum |u|\le ML$
+and $L\sum|\Delta^2 u|\le M$. Hence
+$|b_k|\le M$ and $|b_k|(jL/N)^2\le M$, since
+$|e_N(-k)-1|\ge j/N$. Thus $|b_k|(1+jL/N)^2\le4M$.
+The signed partial sums stabilize once their length reaches $N$,
+and the constant coefficient equals $\sum_y g(y)/L$.
+This proves the exact vertical input in
+\leanref{BeyondBox/SquareAssembly/Spectrum}{57}{BeyondBox.SquareAssembly.Spectrum.line}.
+
+Choose $0<\ell<\min(1/100,(25/8-2\kappa)/5)$.
+The rectangular estimates for these three tents now give the
+uniform estimate for every $m\le H^\ell$ coprime to $q$, with the
+same $r$ and $r^3$ for every height and class. For $5/4<\kappa<3/2$
+one may instead take $0<\ell<1/100$ with $2\ell\le3-2\kappa$
+and use the period estimate, omitting the gradient-fibre input.
+See \leanref{BeyondBox/SquareAssembly/Main}{32}{BeyondBox.SquareAssembly.estimate} and
+\leanref{BeyondBox/SquareAssembly/Main}{45}{BeyondBox.SquareAssembly.bounds}.
+\end{proof}
+
+The remaining finite-field assumptions supply the bounded-genus row
+counts with the Hasse--Weil bound and the bounded-degree projection
+relations for the gradient fibres in the square range. The height
+presentations and the local field hypotheses of the sieve are
+unchanged.

@@ -1,0 +1,261 @@
+\subsection{Exceptional tuples and local model in the Titchmarsh comparison}
+
+Write \(H\) for the mass before imposing a finite set \(P\) of sieve tests.
+Let \(A_T\) be the subset of a finite sample \(A\) failing every test in
+\(T\subseteq P\), and let \(A^*\) pass all tests.  For arbitrary
+\(0\leq r_p\leq1\) put
+\[
+ D_j(A,P,H)=\sum_{\substack{T\subseteq P\\ |T|\le j}}
+ \left|\#A_T-H\prod_{p\in T}r_p\right|.
+\]
+\begin{lemma}
+For every \(H\geq0\) and every integer \(j\geq0\),
+\[
+ \left|\#A^*-H\prod_{p\in P}(1-r_p)\right|
+ \le D_j(A,P,H)+H\frac{(\sum_{p\in P}r_p)^j}{j!}.
+\]
+\end{lemma}
+\begin{proof}
+At order zero use \(0\leq\#A^*\leq\#A\) and the term indexed by
+the empty set. When the order is \(j+1\), split off one test of density
+\(x\). Subtract the survivor count among the elements failing this
+test from that among all elements, with only the remaining tests
+imposed. Apply induction on the number of tests with orders \(j+1\)
+and \(j\) and masses \(H\) and \(Hx\), respectively. The two error
+sums partition \(D_{j+1}\). Writing \(y\) for the sum of the remaining
+densities gives
+\[
+ \frac{y^{j+1}}{(j+1)!}+x\frac{y^j}{j!}
+ \leq\frac{(x+y)^{j+1}}{(j+1)!}.
+\]
+This proves the claim also when \(x=0\).
+\leanref{BeyondBox/SiftTuples/Brun}{87}{BeyondBox.SiftTuples.brun}
+\end{proof}
+
+On \([a,b)\cap\N\), let \(R_p\subseteq\Z/p\Z\) be the bad residues,
+\(r_p=\#R_p/p\), and \(\#R_p\leq c\). The Chinese remainder
+bijection gives \(\prod_{p\in T}\#R_p\) classes for an intersection.
+A single class has rounding error at most one at each endpoint.
+Hence
+\[
+ D_j\leq 2\sum_{m=0}^j \binom{\#P}m c^m
+ \leq 2(1+c\#P)^j.
+\]
+For the largest variable \(v\), exclude zero at forbidden band
+primes \(B\) and the root of \(dv+s\) at active primes \(U\) coprime
+to \(ds\). The root is nonzero. Consequently \(c=2\) suffices even
+on the intersection and the surviving density is at most
+\(\Delta(B)\Delta(U)\), where
+\(\Delta(T)=\prod_{p\in T}(1-1/p)\). This follows from the local
+inequality \(1-2/p\leq(1-1/p)^2\).
+
+\leanref{BeyondBox/SiftTuples/Sieve}{71}{BeyondBox.SiftTuples.interval_brun}
+For \(d|s|<2^r\) there are fewer than \(r\) exceptional primes
+dividing \(ds\) above \(c\geq 2r\), so the sum of their reciprocals
+is at most \(1/2\). When the extra sieve uses all primes up to
+\(z\geq c\) except those dividing \(ds\), this gives
+\[
+ \Delta(U)\leq 2\frac{\Delta(\{p\leq z\})}{\Delta(\{p\leq c\})}
+ \ll \frac{\log c}{\log z}.
+\]
+With \(r,c\) of order \(L\) and \(\log z=L/(\log L)^2\), this
+pays for the logarithmic weight up to powers of \(\log L\).
+Here and for the bands one can use
+\href{https://doi.org/10.1215/ijm/1255631807}{J.~B.~Rosser and
+L.~Schoenfeld, \emph{Approximate formulas for some functions of
+prime numbers} (1962), Theorems 7 and 8}.
+
+For a single coordinate take \(n\in(a,b]\cap\N\) and let
+\(d=\prod_{p\in P}p^{e_p}\). Fix one Liouville sign and sieve
+among multiples of \(d\) of that sign. The bad tests are \(dp\mid n\)
+for \(p\in P\). Thus their intersection over \(T\) is the single
+divisibility condition \(m\mid n\), \(m=d\prod_{p\in T}p\), and
+passing every test specifies the valuations exactly.
+If
+\[
+ \left|\sum_{1\leq k\leq y}\lambda(k)\right|\leq\delta y
+ \qquad(y\geq t),
+\]
+the count for this intersection differs from \((b-a)/(2m)\)
+by at most \(1+\delta b/m\) provided \(mt\leq a\). Indeed the
+signed sum up to either endpoint \(z\) is
+\(\lambda(m)\sum_{k\leq z/m}\lambda(k)\), by complete
+multiplicativity. Combine this with the ordinary floor count.
+A published source for the summatory input is
+\href{https://arxiv.org/pdf/1108.1524#page=5}{P.~Humphries,
+\emph{The distribution of weighted sums of the Liouville function
+and P\'olya's conjecture}, Theorem 2.1 with exponent zero}.
+
+Write \(Y\) for a bound on \(p\in P\), assume \(DtY^j\leq a\),
+and set \(M=\sum_{p\in P}1/p\). The preceding sieve bounds each
+joint atom of smooth part \(d\leq D\) and one sign by the main
+term \((b-a)\Delta(P)/(2d)\) with absolute error at most \(E/d\),
+where
+\[
+ E=D(1+\#P)^j+\delta b\prod_{p\in P}(1+1/p)
+       +\frac{b-a}2\,\frac{M^j}{j!}.
+\]
+The argument takes the difference of the two summatory values on
+the short intersections only. There is no unsieved sum over the
+large divisors of the product of primes.
+
+\leanref{BeyondBox/SiftTuples/Atom}{82}{BeyondBox.SiftTuples.atom_bound}
+To compare all the atoms at once, cap each geometric variable at
+\(C\geq b\) with \(2^C>D\). At the cap the atom has the probability
+of the entire tail. No tested integer reaches the cap since
+\(v_p(n)<n\), and the geometric probability of a vector with
+\(d\leq D\) is exactly \(\Delta(P)/d\). Choose \(\sigma>0\)
+such that \(p^\sigma\leq3/2\) for \(p\in P\). The capped geometric
+law satisfies
+\[
+ \mathbb{E}(d^\sigma)
+ \leq \prod_{p\in P}(1-p^{\sigma-1})^{-1}
+ \leq \exp(6M).
+\]
+Indeed \(r=1/p\leq1/2\) and \(t=p^\sigma\leq3/2\) give
+\((1-rt)^{-1}\leq1+6r\leq\exp(6r)\). By Markov's inequality
+the model tail has mass at most \(\exp(6M)D^{-\sigma}\).
+The restriction \(p^\sigma\leq3/2\) can be satisfied by
+\(\sigma=\log(3/2)/\log Y\).
+
+For nonnegative measures of equal total mass the absolute
+discrepancy on a complementary set is at most the discrepancy
+on the core plus twice the reference tail mass. Thus the entire
+one-coordinate norm with the sign is at most
+\[
+ 2\left(\frac{2E}{\Delta(P)}
+             +(b-a)\exp(6M)D^{-\sigma}\right).
+\]
+This argument avoids a separate estimate on the integer tail.
+More explicitly, the coordinate norm is at most \(12H L^{-A}\) if
+\begin{align*}
+ \log D+j\log(1+\#P)+2M+A\log L&\leq\log H,\\
+ \log\delta+\log b+3M+A\log L&\leq\log H,\\
+ 4M+A\log L&\leq j\log 2,\\
+ 6M+A\log L&\leq \sigma\log D.
+\end{align*}
+Use \(\Delta(P)^{-1}\leq e^{2M}\),
+\(\prod(1+1/p)\leq e^M\) and \(M^j/j!\leq e^{2M}2^{-j}\).
+
+\leanref{BeyondBox/SiftTuples/Budget}{43}{BeyondBox.SiftTuples.comparison_saving}
+For example, let \(m\) denote the logarithm of the ambient
+scale and \(u=\log Y\), with \(1\leq u\leq L\) and
+\(uL^\eta\leq m\). Take
+\(D=\lceil e^{m/3}\rceil\), \(t=\lceil e^{m/8}\rceil\),
+\(j=\lceil(A+8)\log L/\log 2\rceil\), and
+\(\delta=L^{-(A+6+F)}\), where \(F\) is fixed with
+\(\log b\leq\log H+F\log L\) and
+\(m\leq\log H+F\log L\). Assume also \(m-1\leq\log a\).
+The lower Mertens product bound gives
+\(M\leq 2\log L\) for sufficiently large \(L\). Then
+\(ju\leq m/12\) and \(\sigma\log D\gg L^\eta\), so the
+four inequalities and the quotient condition all hold.
+\leanref{BeyondBox/SiftTuples/Schedule}{98}{BeyondBox.SiftTuples.coordinate_eventually}
+
+For the joint law, switch one marginal at a time. Each change
+in the norm is at most the marginal error times the product of
+upper bounds for the other masses. Under the reference law,
+transpose the exponents on the common range into prime columns,
+keeping all other exponents and all signs as independent factors.
+There are no missing boundary factors at this step because each
+capped law is a probability measure. At a prime \(p\) not dividing
+\(qs\), the entire column is zero with probability
+\(u=(1-1/p)^k\). Its mean weight is
+\[
+ u\left(1-\frac1{(p-1)^2}\right)+(1-u)\frac p{p-1}
+ =\frac{1-(1-1/p)^{k-1}/p}{1-1/p}.
+\]
+At \(p\mid s\) only the all-zero column survives and
+at \(p\mid q\) the factor is constant, assuming \((q,s)=1\).
+Dividing each column by its own mean therefore gives exactly the
+specified local tilt. The normalised change on a regular prime
+is bounded in the sum of absolute discrepancies by
+\[
+ 2\left(\frac p{p-1}-1+\frac1{(p-1)^2}\right)(1-u)
+ \leq \frac{8k}{p^2}.
+\]
+To see the first inequality, compare both weights to the
+all-zero weight times the unweighted law, using that the mean
+weight is at least one. Summing over \(p>w\) costs at most
+\(8k/w\). Any finite projection can only decrease the discrepancy.
+
+\leanref{BeyondBox/SiftTuples/Tilt}{74}{BeyondBox.SiftTuples.regular_tilt_error}
+Truncate both products at \(w\geq |s|\).
+For \(N,q<2^r\) there are at most \(r\) exceptional prime divisors
+above \(w\), each with local deviation from one at most \(2/p\).
+Other deviations are bounded by \(B/p^2\), with \(B=4\) for
+the weight and \(B=2k\) for the series. The sum of deviations is
+at most \(u=(2r+B)/w\). For \(u\leq1/2\) the tail product
+differs from one by at most \(2u\). Both truncated products are
+bounded above by \(\prod_{p\leq w}(1-1/p)^{-1}\).
+Taking \(w\) a sufficiently large fixed power of \(L\) absorbs
+these losses into the target absolute logarithmic error.
+When a prime divides both \(q\) and \(s\) the corresponding
+weight vanishes and the series is defined to be zero.
+
+\leanref{BeyondBox/SiftTuples/LogModel}{79}{BeyondBox.SiftTuples.ModelData.Scale.joint}
+\leanref{BeyondBox/SiftTuples/LogModel}{94}{BeyondBox.SiftTuples.ModelData.Scale.plain}
+
+For a list family \(L_r\) of pairwise disjoint bands let \(J\)
+be their union. Admissible occupied subsets \(T\) satisfy
+\(\#(T\cap L_r)<K\) for each \(r\). Intersecting with the lists
+and taking the union are inverse bijections, so the fair
+probability of failure is
+\[
+ \prod_r 2^{-\# L_r}
+       \sum_{d<K}\binom{\# L_r}{d}.
+\]
+An empty band \(j\) has probability \(\delta_j=\Delta(B_j)\)
+under the reference geometric law. Simultaneous emptiness has
+product probability by disjointness, and subtracting one extra
+empty-band event at a time gives the mass of every exact
+pattern. If \(\lvert2\delta_j-1\rvert\leq e_j\) and
+\(\sum e_j\leq1/2\), each pattern differs from its fair mass by a
+relative error at most \(2\sum e_j\). This follows inductively
+since every partial product of the ratios lies between zero
+and two. The same relative bound survives summation over an
+arbitrary family of patterns. All these bands are disjoint from
+the weighted primes, which gives the additional fair probability
+factor also in the error arising from the singular series tail.
+
+\leanref{BeyondBox/SiftTuples/Lists}{99}{BeyondBox.SiftTuples.fair_patterns}
+For the bands \(2^j<\log p\leq 2^{j+1}\), take
+\(e_j=O(2^{-j})\) by dividing two Mertens estimates. The sum
+starting at \(2^j\geq T\) is \(O(1/T)\) for each coordinate.
+
+\leanref{BeyondBox/SiftTuples/LogFailure}{57}{BeyondBox.SiftTuples.ModelData.Scale.failure}
+
+\leanref{BeyondBox/SiftTuples/ModelBands}{43}{BeyondBox.SiftTuples.ModelData.Scale.primary}
+
+For simultaneous failure on the primary and reserve lists,
+cover the exceptional set by allowing the occupied bands
+in a pattern and forbidding all others. For \(m\) disjoint
+lists and \(J\) total bands, each pattern has at most
+\(m(K-1)\) occupied bands. The product of forbidden-prime
+densities is at most \(2^{m(K-1)+1}2^{-J}\) if
+\(\sum e_j\leq1/2\). Summing over patterns therefore costs at
+most a fixed multiple of the fair mass. In the largest variable
+use the two exclusions above for prime values. The other variables
+need only avoid the forbidden band primes. The absolute sieve
+error per interval must be bounded by a small multiple of
+\(H2^{-J}\). Take the truncation order a sufficiently large
+multiple of \(\log L\), since \(J=O(\log L)\) and
+\(\log L\log z=o(\log H)\) for its particular sieve cutoff.
+The contribution from higher prime powers enters separately.
+
+For reserve lists of lengths \(J_r\) the additional fair mass is at most
+\[
+ 2^{-\sum_r J_r}(1+\textstyle\sum_r J_r)^{m(K-1)}.
+\]
+The reserve contributes \(k\eta\log L/\log 2+O(1)\) bands in
+total. The logarithmic factors are thus absorbed with a saving
+of \(L^{-\eta/2}\). The distinguished coordinate may be the
+modulus or any other variable. Exchanging its index with the
+modulus gives an injective decomposition into the remaining
+factors and the one-dimensional fibre.
+
+\leanref{BeyondBox/SiftTuples/Reorder}{124}{BeyondBox.SiftTuples.reordered_double_failure}
+The formal estimate retains the separate upper bound for the
+higher prime powers and the two scalar inequalities on reserve
+mass and sieve cost. These must be supplied when applying it
+to any particular family of boxes.

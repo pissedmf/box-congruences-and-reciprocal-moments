@@ -1,0 +1,5 @@
+Discriminants and local identities pass.
+Both weighted syzygies and determinant pass.
+Hessian and leading terms pass.
+Example with q=11, n=80160733193, index=847, trace determinant=6425743146039331975249
+Exponents for remainders, quintic and Galois fields: 55/94, 55/188, 11/564

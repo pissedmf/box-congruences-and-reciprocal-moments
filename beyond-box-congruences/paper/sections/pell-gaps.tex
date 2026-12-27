@@ -1,0 +1,214 @@
+\subsection*{Minimum circular spacings of quadratic dilates}
+
+For a real irrational root $\alpha$ of $A X^2+B X+C$ with
+$A,B,C\in\Z$ and $A>0$, put
+\[
+ D=B^2-4AC,\qquad F(p,q)=Ap^2+Bpq+Cq^2 .
+\]
+Write $m$ for the minimum of $|F|$ on nonzero integer vectors and
+$m_*$ for the corresponding minimum restricted by $q\not\equiv2\bmod4$.
+For $1\le i<j\le N$ use the circular distance
+$\|\alpha(j^2-i^2)\|$ from the nearest integer. Denote the least such
+distance by $\Delta_\alpha(N)$ and its number of attaining pairs by
+$R_\alpha(N)$.
+
+\begin{theorem}
+For every $N\ge2$ one has $\Delta_\alpha(N)\asymp_\alpha N^{-2}$.
+Moreover
+\[
+   \frac{m}{\sqrt D}\le\frac{m_*}{\sqrt D}
+   \le \liminf_{N\to\infty}N^2\Delta_\alpha(N)
+   \le\frac A{\sqrt D}.
+\]
+If $m=A$, including the monic case, there is a strictly increasing
+sequence of $N$ along which $N^2\Delta_\alpha(N)\to A/\sqrt D$ and
+\[
+  \log\log R_\alpha(N)\ge
+       (\log 2-o(1))\frac{\log\log N}{\log\log\log N}.
+\]
+\end{theorem}
+
+\begin{proof}
+The polynomial equation gives $\sqrt D=|2A\alpha+B|$, an irrational
+positive number. Both minima exist and lie between $1$ and $A$, since
+the form never vanishes away from the origin and $F(1,0)=A$.
+For $e=|\alpha q-p|$ the factorization
+\[
+ F(p,q)=(p-\alpha q)\big(A(p-\alpha q)+(2A\alpha+B)q\big)
+\]
+gives $|F(p,q)|\le e(\sqrt D\,|q|+Ae)$. A difference of two squares
+avoids $2\bmod4$. Applying this estimate at a minimizing pair and using
+$e\le1/2$ gives
+\[
+ m_*\le N^2\Delta_\alpha(N)
+               \left(\sqrt D+\frac A{2N^2}\right).
+\]
+This proves the lower estimates.
+
+Let $E=x_1+y_1\sqrt d$ be a positive norm-one Pell unit with
+$x_1>1$, $y_1>0$ and write $E^k=x_k+y_k\sqrt d$.
+Take $d=D$. For $k\ge1$,
+\[
+ q_k=4Ax_ky_k=2Ay_{2k}
+        =(Ax_k+y_k)^2-(Ax_k-y_k)^2.
+\]
+The smaller index is positive since $x_k>y_k$. The integer
+$p=-By_{2k}\pm x_{2k}$ with sign chosen according to $2A\alpha+B$
+has $|\alpha q_k-p|=E^{-2k}<1/2$ since $E>2$. Hence this is
+the nearest-integer error. Also
+\[
+   4\sqrt d\,x_ky_k=E^{2k}-E^{-2k}.
+\]
+Hence $q_k|\alpha q_k-p|\le A/\sqrt D$. At large $N$ take $k$ with
+$(A+1)E^k\le N<(A+1)E^{k+1}$. This proves the uniform upper estimate
+since $E^k/2\le Ax_k+y_k\le(A+1)E^k$. These inequalities also
+bound the ratio of consecutive upper indices by $2(A+1)E$.
+Smaller $N$ obey the same estimate after enlarging the constant.
+
+\emph{Biasing both factors.}
+To keep all representations oriented in the same direction we construct a single odd $h_0$ and positive integers $r,s$ such that
+$r\mid x_{h_0}$, $s\mid y_{h_0}$ and, for a prescribed $\delta>0$,
+\[
+ \delta\le C_0=\log(A\sqrt d)+2\log(s/r)\le2\delta .
+\]
+For this, choose a large odd $t$, put $x=x_t$ and use
+\[
+ R=4x^2-3,\quad S=4x^2-1,\quad
+ x_{3t}=xR,\quad y_{3t}=y_tS.
+\]
+Both $R,S$ are odd, and $0<2\log(S/R)\le4/R$.
+Starting at $\log(A\sqrt d)-2\log x\le0$, take the first number
+of steps $i$ of length $2\log(S/R)$ reaching $\delta$.
+Set $r=xR^i$, $s=S^i$.
+
+To justify the simultaneous divisibilities, the Pell recurrence
+gives, for $m=2j+1$,
+\[
+ x_{mu}=x_u\big((-1)^jm+x_u v\big),\qquad
+ y_{mu}=y_u\big(m+y_u w\big)
+\]
+with integers $v,w$. Indeed, the identities
+$x_{n+2u}=-x_n+2x_ux_{n+u}=x_n+2d y_uy_{n+u}$ give
+$x_{2ju}\equiv(-1)^j\bmod x_u$ and
+$x_{2ju}\equiv1\bmod y_u$. Substitution in the first identity
+and in $y_{n+2u}=y_n+2y_ux_{n+u}$ proves the formulas by induction.
+Thus each odd multiple preserves both divisibilities. Multiplying
+the index by $RS$ gains a factor $R$ in the first coordinate and $S$
+in the second. Iterating from $3t$ gives the promised $h_0$.
+For every odd multiple $h$ of $h_0$, start with the integers
+\[
+ U_0=A(x_h/r)s,\qquad V_0=(y_h/s)r.
+\]
+
+\emph{Independent allocations.}
+Let $L$ be a product of $n$ distinct odd primes, $\mathcal D$ its
+set of divisors, $J=|\mathcal D|=2^n$, and $k=hL$. For each odd
+$e>1$ define
+\[
+ X_e=\left|E^{-h\varphi(e)}\Phi_e(-E^{2h})\right|,
+ \qquad
+ Y_e=\left|E^{-h\varphi(e)}\Phi_e(E^{2h})\right|.
+\]
+Take $X_1=x_h$ and $Y_1=y_h$. The polynomial product over divisors
+of $l$ is $T^l-1$, and $\sum_{e\mid l}\varphi(e)=l$.
+Substituting the two arguments and correcting the factor at $1$
+therefore gives, for odd $l$,
+\[
+ \prod_{e\mid l}X_e=x_{hl},\qquad \prod_{e\mid l}Y_e=y_{hl}.
+\]
+Each factor lies in $\Z[\sqrt d]$ because $E^{-1}=x_1-y_1\sqrt d$.
+By induction on $l$, it becomes an ordinary integer after
+multiplication by a nonzero integer, the product of the factors
+at proper divisors. Irrationality of $\sqrt d$ then forces its
+radical coefficient to vanish. All factors are positive.
+
+For each $e>1$ in $\mathcal D$, independently assign one factor
+of $(X_e,Y_e)$ to each side of $(U_0,V_0)$ to form $U,V$.
+Thus $4UV=q_k$. Put $z=E^{-2h}$, $K_l=\log(1-z^l)-\log(1+z^l)$ and
+\[
+ f_e=\log(Y_e/X_e)+{\bf1}_{e=1}\log\sqrt d.
+\]
+The product identities give $\sum_{e\mid l}f_e=K_l$.
+M\"obius inversion yields
+\[
+ \log(U/V)=C_0+\sum_{l\mid L} c_l K_l,\qquad
+ c_l=\sum_{l\mid e\mid L}\sigma_e\mu(e/l),
+\]
+where $\sigma_e=1$ for assigning $Y_e$ to $U$ and $-1$ otherwise,
+with $\sigma_1=-1$. For $0<z\le1/2$,
+$z^l\le |K_l|\le4z^l$. Since $|c_l|\le J$, the correction to $C_0$
+has absolute value at most $4J^2z$.
+
+Distinct allocations have different coefficient vectors. At the
+largest changed divisor the difference is the difference of the
+two signs. Now take the least $l$ where the coefficients differ.
+Its contribution to the logarithmic difference has absolute value
+at least $z^l$, and the other terms together have absolute value
+at most $8J^2z^{l+1}$. Thus $8J^2z<1$ proves distinctness.
+
+\emph{Putting all pairs at the minimum.}
+Take $0<\rho\le1/4$, set $\delta=\log(1+\rho)/3$ and require
+$8J^2z<\min(\delta,1)$. The bias then gives $1<U/V\le1+\rho$
+for every allocation, so $0<U-V<U+V$ and
+$(U+V)^2\le(1+\rho)q_k$. Taking $N$ to be the maximum $U+V$
+gives $q_k\le N^2\le(1+\rho)q_k$ and at least $2^{J-1}$
+distinct admissible pairs $(U-V,U+V)$.
+
+Suppose $q=q_k$ and $e=|\alpha q-p|$ satisfy
+$qe\le m/\sqrt D$ and $16Ae^2\le m$.
+For any $0<q'\le5q/4$ and $|\alpha q'-p'|\le e$, the norm
+estimate gives
+\[
+ 15m/16\le e\sqrt D\,q,\ e\sqrt D\,q'\le5m/4 .
+\]
+Consequently $e\sqrt D\,|q'-q|\le5m/16$.
+If the two vectors differed, applying the same estimate to their
+difference would give
+$m\le 2e\sqrt D\,|q'-q|+4Ae^2\le14m/16$.
+Thus every constructed pair attains the actual minimum when $m=A$
+and $q$ is large enough.
+
+\emph{The size of the family.}
+Use the odd primes at most $w$ and $h=(2w+1)h_0$.
+Then $8J^2z\le 8\cdot4^{-w}$ and the prime number theorem gives
+$\log L\sim w$, hence $\log k\sim w$. The inequalities
+$E^k\le q_k\le N^2\le8AE^{2k}$ give $\log\log N\sim w$.
+Since $n\log w\ge\log L$, the pair count gives the claimed constant
+in $\log\log R_\alpha(N)$. More explicitly, for each fixed
+$0<\eta<1$ the estimates yield
+\[
+ \eta^4\log 2\,\frac{\log\log N}{\log\log\log N}
+      \le\log\log R_\alpha(N)
+\]
+at sufficiently large stages. Choosing $\rho\to0$ and $\eta\to1$
+and extracting increasing indices proves the simultaneous assertions.
+For arbitrary $m$ the constructed pairs still give
+$N^2\Delta_\alpha(N)\le(1+\rho)A/\sqrt D$, proving the upper liminf.
+\end{proof}
+
+\begin{proposition}
+The liminf at $\sqrt2$ is $1/(2\sqrt2)$. At $\sqrt2/3$ one has
+$m=1$, $m_*=2$, giving the lower bound $2/\sqrt{72}$.
+\end{proposition}
+\begin{proof}
+The monic case gives the first value. For $\sqrt2/3$ the form
+$9p^2-2q^2$ is $1$ at $(1,2)$ and $-2$ at $(0,1)$. It cannot be
+$-1$ modulo three. In a representation of $1$, the pair
+$(3|p|,|q|)$ comes from a power of the fundamental solution
+$3+2\sqrt2$. Advancing the exponent by two sends
+$(x,y)$ to $(17x+24y,12x+17y)$. Thus $3\mid x$ forces an odd
+exponent and $y\equiv2\bmod4$.
+\end{proof}
+
+\paragraph{Lean and references.}
+The main declarations are \leanref{BeyondBox/PellGaps/Scale}{64}{BeyondBox.PellGaps.Quad.all_scales},
+\leanref{BeyondBox/PellGaps/Path}{56}{BeyondBox.PellGaps.Quad.circle},
+\leanref{BeyondBox/PellGaps/Main}{34}{BeyondBox.PellGaps.sqrt_two} and
+\leanref{BeyondBox/PellGaps/Main}{44}{BeyondBox.PellGaps.third_root_two}.
+The argument uses the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Pell.html}{Mathlib development of Pell solutions}
+and the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/WeakPNT.html}{formal prime number theorem in Chebyshev form}.
+For the metric setting, see Z.~Rudnick,
+\href{https://arxiv.org/abs/1710.01911}{\emph{A metric theory of minimal gaps}},
+Mathematika 64 (2018), 628--636.

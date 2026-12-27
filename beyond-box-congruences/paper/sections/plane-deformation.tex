@@ -1,0 +1,176 @@
+\subsection{The plane estimate on strict boxes and the deformation lower bound}
+
+The strict comparison underlying the area estimate uses the regular
+sites of \emph{Projected Curves}, Proposition 3 and Sections 3--5.
+Write $D_i$ for the digit coordinate set in block $i$, $i=1,2$,
+and $n_i=|D_i|+1$. The last coordinate is auxiliary. Fix $d>0$.
+The geometric input is
+\leanref{BeyondBox/PlaneDeformation/Main}{25}{BeyondBox.PlaneDeformation.Geometry}. It concerns the prepared
+support and its powers with free columns for the projection matrices,
+offsets and coefficients of all monomials of total degree at most $d$.
+
+\begin{proposition}
+Assume this geometric input, fixed-pair truncation on its specified
+pairs, and the exclusion of thick frozen families
+\leanref{BeyondBox/PlaneGlobal/Exclude}{18}{BeyondBox.PlaneGlobal.Exclude}. For every $\alpha>0$ and positive
+rational $\theta_1,\theta_2$ with $\theta_1+\theta_2<1$ there are
+$E$ and $C$ with the following property. For every prime $p$ take
+two boxes with injective scalar affine projections and volumes at most
+$p^{\theta_i}$. A polynomial of total degree at most $d$ over $\F_p$
+has at most $Cp^\alpha$ smooth zero sites on this grid passing the
+osculation tests for every $(e_1,e_2)$ with $0<e_1+e_2$ and
+$e_i\le E$.
+\end{proposition}
+
+\begin{proof}
+This is \leanref{BeyondBox/PlaneDeformation/Main}{59}{BeyondBox.PlaneDeformation.strict}.
+If there are no digits, the grid has size one. Otherwise put
+$n=\sum_i |D_i|$, $\sigma=\alpha/(2n^2)$ and $\delta=\sigma/4$.
+Use $\zeta=\min(\delta/8,1/2)$. Apply the exclusion with weights
+$\theta_i$ and tolerances $\delta,\zeta$ to choose $E,L$.
+Choose $N\ge L$ with $\zeta N\ge d+1$. These choices all precede
+the support, the copy count, the characteristic of reduction and
+the Frobenius power.
+
+\paragraph{Arithmetic side.}
+Scalar injectivity bounds every width by $p$. For the digit lattice
+the scalar prime formula bounds the slice functional by
+$\max(1,V_i/p^{\theta_i})=1$. The determinant comparison then gives
+the uniform subspace bound
+\leanref{BeyondBox/PlaneDeformation/Proper}{53}{BeyondBox.PlaneDeformation.Proper.bounded}.
+Failure of uniformity for the larger family satisfying these subspace
+bounds gives growing primes and a retained support. Include $P=p$
+among the shared parameters before choosing $r$ copies for the
+diagonal gap $2\delta<\sigma$.
+
+At each accepted site choose one nonzero gradient entry and a
+nonzero flag for every degree pair. The finite test criterion gives
+these choices over the algebraic closure. Their integral polynomials
+have the same evaluations under extension of scalars, so the choices
+work over $\F_p$. A product of the choices is a unit at $p$.
+Let $F$ denote the common zero divisor obtained from $P$ and the
+$r$ evaluations. Use the corrected divisor $F-\min(F,NB)$, with
+$B$ an effective pole and test allowance. In the geometric input,
+integral frames for the common ideal and its enlargement use as
+extra generators all products of one such choice per site in each
+of $N$ factors. The common ideal has norm $p^{-1}$ by $P=p$ and
+divisibility. Repeating the successful choices gives norm one for
+the enlargement. Thus the corrected norm is $p^{-1}$, as proved in
+\leanref{BeyondBox/PlaneDeformation/Frame}{81}{BeyondBox.PlaneDeformation.Principal.Ideals.order}.
+Choices may vary from site to site.
+
+On the support power, every eventual arithmetic condition in the
+lifted filter holds on the corresponding smaller tuple open. Sampling
+there gives properness of the filter. The integral frames and the
+specialized matrix on the normal cover give bounded determinant
+heights by the measured block comparison. Passing to the normalized
+height functional $a$ gives the simultaneous tests for both bundles.
+The relative diagonal inequality gives $a(M)\le-1$ for
+\[
+ M=K_Y+D+2B_0+(1+2r\delta)F ,
+\]
+with $B_0$ the shared parameter pole divisor and $D$ the reduced
+digit boundary. The simultaneous slope comparison therefore selects
+a common curve with
+\[
+ M\cdot C+r\sum_i n_i\max(0,\mu_i)<0
+\]
+in common degree units, where $\mu_i$ are the initial top slopes.
+
+\paragraph{Displacements and ordinary points.}
+For a good reduction of characteristic $\ell>E$ take $q$ a power of
+the residue field size. Write $f$ for the degree of the unamplified
+common divisor on the curve and $s$ for its support size. In the
+unmarked pullback chart all shared functions are fixed at their
+$q$th powers after the common constraints. The digit section
+coordinates recover the chart points. Subtract their initial values,
+obtaining one vector space per block across all copies, with finite
+joint zero fibre. For every copy and point with amplified orders
+$m=qF(P)>Nb=qNB(P)$ retain a label $c$. Thus
+\[
+ |\{c\}|\le rs,\qquad \sum_c m_c\le rqf,\qquad m_c\ge q .
+\]
+In the local parameter $t$ the projected displacement is
+$t^{-b_c}R_{ci}(x_i)$ where $R_{ci}$ is linear in the section
+coordinates. The equation graph and common vanishing constraints
+give order at least $m_c$ for the equation on the original output
+plus these displacements. This is
+\leanref{BeyondBox/PlaneDeformation/Unmarked}{37}{BeyondBox.PlaneDeformation.Digits.Lens.order_at}.
+
+Use $u_i$ for the amplified slope bounds. Impose ordinary zeros at
+$\lfloor\max(0,u_i)\rfloor+1$ points per block and copy and set
+$l_c=\lceil\zeta m_c\rceil$. Kill the coefficients of $R_{ci}$
+of indices below $b_c+l_c$. On the kernel use a basis and record
+the coefficients of indices $b_c+a$ for $a\ge l_c$. Division by
+$t^{b_c}$ now gives a power series with these coefficients and
+initial zeros. The joint zero fibre stays finite by recovery in
+the kernel bases.
+
+Suppose a nonzero marked direction has all recorded coefficients
+with $a<\theta_i m_c$ equal to zero. Take the saturated line orders
+$\nu_P$ supplied by the modified bundle. Their sum is at most $u_i$
+and each ordinary mark contributes at least one. A negative order
+would come from a quotient coordinate with an associated label $c$
+and integral modification order $w=\theta_i(m_c-Nb_c)$. The local
+frame inequality gives
+$\operatorname{ord}R_{ci}\le\nu_P+b_c+w$ there.
+But $w\le\theta_i m_c$ implies $t^{b_c+w}$ divides $R_{ci}$.
+Thus all orders are nonnegative and the marks exceed the slope
+bound. This proves injectivity of the low coefficient table on the
+whole kernel in \leanref{BeyondBox/PlaneDeformation/Series}{104}{BeyondBox.PlaneDeformation.Jets.rank}. The
+same determinant weights suffice in the low coefficient test.
+
+\paragraph{The dimension budget.}
+The inequalities $Nb_c<m_c$ and $\zeta N\ge d+1$ give
+$Lb_c<m_c$, $db_c<l_c\le m_c$ and
+$2(b_c+l_c)\le\delta m_c+2$. If $A$ is the charge before marks and
+freezing and $A'$ the total charge, then
+\[
+ A'+\delta\sum_c m_c\le
+ A+r\sum_i n_i\max(0,u_i)+r\sum_i n_i+2rs+2r\delta qf .
+\]
+The tangent and obstruction dimensions on the unmarked chart give
+a local dimension bound before the charged equations. If that bound
+exceeds the right hand side, the cut chart with its digit and
+series coordinates gives a thick frozen family. The contact identity
+holds at every point of the cut chart through the actual power
+series, including the prescribed coefficients through $2m_c$.
+For $q\ge E$ this contradicts the exclusion. These steps are
+\leanref{BeyondBox/PlaneDeformation/Cost}{57}{BeyondBox.PlaneDeformation.Settings.thick} and
+\leanref{BeyondBox/PlaneDeformation/Freezing}{73}{BeyondBox.PlaneDeformation.Jets.original}.
+
+Using the tangent Euler characteristic and the charge of the common
+equations, the resulting inequality is
+\[
+ -O(1)\le q(M\cdot C)+r\sum_i n_i\max(0,u_i).
+\]
+After fixing the reduction, the overhead is independent of $q$.
+Choose a small positive slope error within the strict negative
+margin, then choose $\ell$ sufficiently large for the one-step
+slope estimate to give $u_i\le q(\mu_i+\eps)$ at every power.
+Finally take $q$ large enough to absorb the overhead. The resulting
+contradiction is
+\leanref{BeyondBox/PlaneDeformation/Spread}{48}{BeyondBox.PlaneDeformation.Restriction.nonnegative} followed by
+\leanref{BeyondBox/PlaneDeformation/Conflict}{54}{BeyondBox.PlaneDeformation.Atlas.conflict}.
+\end{proof}
+
+\paragraph{Scope of the inputs.}
+The simultaneous geometric package includes the relative resolution,
+compatible generating frames, heights and intersection data, common
+curve restriction and good models with unmarked Hom charts and
+equation graphs. It also includes local series presentations, bounds
+by $b$ for the order of one gradient entry and one flag per degree
+pair, and the ordinary marks and local saturated line orders.
+Construction of these compatible data is an external requirement.
+For background on the geometric ingredients see
+\href{https://arxiv.org/pdf/math/0508332}{Koll\'ar, \emph{Resolution of
+singularities}, Theorem 26},
+\href{https://arxiv.org/pdf/2008.08153}{Matsuzawa, Theorem 4.33} on
+local heights,
+\href{https://repository.ias.ac.in/20414/1/308.pdf}{Mehta--Ramanathan,
+Math.\ Ann.\ 258 (1982), Theorem 6.1} on restriction,
+\href{https://arxiv.org/pdf/1408.5117}{Zhao, (2.1) and Proposition 2.1}
+on Frobenius slopes, and
+\href{https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/NotesGAEL.pdf}{Debarre,
+Theorem 1.9} on the local dimension of Hom schemes.
+We next exclude thick families by examining the limiting valuation and descending the polynomial parameter.

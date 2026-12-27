@@ -1,0 +1,95 @@
+\subsection*{Assembly of the crossing estimate}
+
+Let $1/8\le\alpha_1<\alpha_2\le0.1252$ and put $n=\lambda-1$.
+We use the estimates of the preceding crossing argument with fixed
+curve coefficients $A,B$. Choose the numerator constant $K$ as in
+the construction of the surviving records, and put $c=1/(32K^3)$.
+The small primes up to $L$ have product $P$. First choose $L$ so
+that the modulus supply and the regular census both apply, then take
+the dyadic scales sufficiently large for all the individual estimates.
+For each scale write $H=t^{1000}$,
+$W^2J=H$ and $R^2 c X=H^3J$.
+
+The modulus supply gives at least $dJR(\log R)^n$ good triples for
+some fixed $d>0$. A triple has expected row count
+$KHW/(P^2q^2)$. Since $q<8R$ and $\log R\ge(\log X)/5$, choose
+a common $\mu>0$ such that
+\[
+ \mu^2\le c,\qquad 64P^2\mu\le1,\qquad 2\cdot5^n\mu\le d.
+\]
+There are at least $2\mu JR(\log X)^n$ triples, each with expectation
+at least $\mu HW/R^2$. The regular census keeps at least half this
+expectation. Using $JWH/R=\sqrt{cX}$, its total is therefore at
+least $(\mu^2/2)\sqrt{cX}(\log X)^n$.
+\leanref{BeyondBox/TwistCrossing/Regular}{62}{BeyondBox.TwistCrossing.regular_rows}
+\leanref{BeyondBox/TwistCrossing/Block}{68}{BeyondBox.TwistCrossing.block}
+
+From these rows remove the large square and common prime cases and
+the union of exceptional groups. The combined upper bound is
+$6t^{-4}\sqrt{cX}$, so $24\le\mu^2 t^4$ suffices to leave at least
+$(\mu^3/4)\sqrt X(\log X)^n$ rows. If a common prime of $a,u$
+survived, it would be either above $t^{270}$ or in the exceptional
+groups. Both cases have been removed. Primitivity follows using
+$(a,j)=1$. A further square in $G/q^2$ is excluded for primes at
+most $t^5$ by the early tests and above $t^5$ by the large square
+bound. This gives the exact squarefree decompositions required by
+the output construction.
+\leanref{BeyondBox/TwistCrossing/Late}{28}{BeyondBox.TwistCrossing.late}
+
+The uniform lower bound on $t$ in the dyadic choices permits these
+arguments in every block at once. The output maps are injective
+inside the blocks. Equality of two rational directions recovers the
+primitive numerator and denominator, hence both squarefree
+decompositions. The half-open ranges of the numerator and of $j$
+then recover the block. There are $\gg(\log X)^2$ blocks, so the
+gain in directions is $\gg\sqrt X(\log X)^{\lambda+1}$.
+\leanref{BeyondBox/TwistCrossing/Family}{40}{BeyondBox.TwistCrossing.assemble}
+\leanref{BeyondBox/TwistCrossing/Main}{35}{BeyondBox.TwistCrossing.crossing}
+
+\subsection*{A pair estimate sufficient for both one-point conclusions}
+
+The passage from directions to twists needs only a power strictly
+below $1/2$. The following argument avoids the uncut parameter
+asymptotic. It uses (V), the fixed Kummer geometry, the line and
+diagonal presentations of the binary forms, and integral free
+coordinates with the canonical height multiplication law.
+
+For an admissible cover of genus $g\ge2$, put $m=2g+2$ and
+$T=X^{1/6}$. Its primitive samples with absolute squarefree kernel
+at most $X$ also have kernel at most $T^m$. For heights at most
+$T^{11/10}$ use the density estimate with slack $1/10$ and the
+elementary bound $2\log H+O(1)$ on the logarithmic score.
+This costs $O(T^{231/100})$. Above that cutoff the radical tail
+estimate costs $O(T^{2-\kappa})$ for some $\kappa>0$. Both are
+$O(T^{12/5})=O(X^{2/5})$. The bound holds on every finite subset,
+so the parameter set is finite with the same cardinality bound.
+A rational parameter uses its coprime numerator and denominator as
+a sample. Each parameter contributes at most two ordered
+specializations. The fixed-cover support theorem, with error
+exponent $2/5$, gives $O(X^{2/5})$ independent pairs in total.
+\leanref{BeyondBox/TwistCrossing/Weak}{50}{BeyondBox.TwistCrossing.weak_count}
+\leanref{BeyondBox/TwistCrossing/Projection}{53}{BeyondBox.TwistCrossing.weak_projection}
+
+After charging the exceptional directions to those pairs and to a
+fixed finite set of twists, the saturated line calculation gives
+\[
+ |A_\alpha(X)-w_E N_\alpha(X)|\ll X^{2/5}
+ \qquad(0<\alpha<3/8).
+\]
+Here $w_E$ is the number of rational branch points. The error is
+negligible on the main scale, giving the one-point asymptotic
+through $1/8$. For the crossing result subtract the exact lower
+bound $A_{\alpha_1}\ge w_E N_{\alpha_1}$ from the upper estimate
+at $\alpha_2$.
+\leanref{BeyondBox/TwistCrossing/Error}{80}{BeyondBox.TwistCrossing.PairGeometry.error}
+\leanref{BeyondBox/TwistCrossing/Transfer}{54}{BeyondBox.TwistCrossing.extended_one_point}
+
+Consequently
+\[
+ N_{\alpha_2}(X)-N_{\alpha_1}(X)\gg\sqrt X(\log X)^{\lambda+1}.
+\]
+Any two limiting coefficients at these thresholds must be strictly
+ordered. Existence of an equivalent beyond the transition is not
+established.
+\leanref{BeyondBox/TwistCrossing/Main}{53}{BeyondBox.TwistCrossing.gain}
+\leanref{BeyondBox/TwistCrossing/Main}{62}{BeyondBox.TwistCrossing.strict}

@@ -1,0 +1,94 @@
+\subsection{The binding chart of the fixed-rank parameter count}
+
+Let $F$ be the degree-$n$ homogenization of $f\in\Z[x]$ with simple
+complex roots, $\deg f\le n\le\deg f+1$ and $n\ge6$. Keep both
+primitive representatives, discard zeros and apply the prescribed sign
+test. The binding case has $0<\beta n\le2$. We explain the finite
+subdivision used in \leanref{BeyondBox/RankGrid/Main}{30}{BeyondBox.RankGrid.grids}.
+
+Use the circle with angular measure $\sigma$, and the primitive
+profinite pairs with the restriction $\nu$ of product Haar measure.
+The fixed presentation records polar integration, reduction maps
+compatible under divisibility, and the mass of a primitive residue
+cylinder $C_q(a)$,
+\[
+  \nu(C_q(a))=q^{-2}\prod_{p\nmid q}(1-p^{-2}).
+\]
+Indeed, the primes dividing $q$ contribute the mass of a single
+residue pair, which already enforces primitivity there. The others
+exclude just the zero pair modulo $p$. These data are independent
+of $F$. At each positive $d$, read $d^2\mid F(u)$ at level $d^2$.
+At any multiple of this level the same event is exactly the union
+of the corresponding primitive cylinders. Congruence invariance
+proves this assertion even if the level and the additional factor
+have common prime divisors. Adding the masses gives the planar
+density. The tests are nested under divisibility and closed under
+least common multiples. This gives \leanref{BeyondBox/RankGrid/Haar}{131}{BeyondBox.RankGrid.Local.profile}.
+Write $U_t$ for the exact stratum on which the tests hold precisely
+at divisors of $t$. The exact-stratum decomposition in
+\leanref{BeyondBox/RankStrata/Measure}{66}{BeyondBox.RankStrata.Profile.sum_restrict} gives
+\[
+  \sum_{t\ge1}\nu(C_q(a)\cap U_t)=\nu(C_q(a)).
+\]
+This is \leanref{BeyondBox/RankGrid/Resolution}{89}{BeyondBox.RankGrid.Local.mass_sum}.
+
+Take $T=X^{\beta/2}$, $L=X^\delta$, $P=TL^{1/4}$. For the fixed
+finite set $S$ of local places used by the height corrections, let
+$M=\prod_{p\in S}p^{j_p}$ where $j_p$ is the least nonnegative
+integer with $p^{j_p}\ge L$. Thus $M\le(\prod_{p\in S}p)L^{|S|}$.
+The fixed sample map depends only on a half-open angular sector
+among at most $HL$ sectors and a residue pair modulo $M$. Each
+bracket has constant radius on such a product, bounded by the fixed
+disk radius. For the square-part and inversion indices $s,k\ge1$
+use
+\[
+                   q=M(sk)^2.
+\]
+Keep just the primitive residue pairs $a$ at level $q$ satisfying
+$(sk)^2\mid F(a)$. Reduction to level $M$ fixes the bracket radius
+$R_i$ for each label $i=(E,a)$ with angular sector $E$. There
+are at most $HLq^2$ labels.
+
+Let $W_i$ be the sector $E$ cut at radius $R_i$, omitting the origin,
+the zeros of $F$ and the excluded sign. Impose $|F|\le s^2$ there
+exactly when $\beta n=2$. A radial ceiling $Z_s$ on the fixed disk
+encodes these real tests. It is zero in excluded directions, equals
+the disk radius on allowed directions off the transition, and at
+the transition can be taken to be the smaller of the disk radius
+and $(s^2/|F(\omega)|)^{1/n}$ on allowed unit vectors $\omega$.
+The disintegration proved in
+\leanref{BeyondBox/RankGrid/Integral}{98}{BeyondBox.RankGrid.Presentation.disintegrate} reads
+\[
+ \sum_{i=(E,a)}\operatorname{area}(W_i)\nu(C_q(a)\cap U_t)
+ ={\bf1}_{sk\mid t}
+ \int_{\mathbb{S}^1\times U_t}
+ \frac{\min(R_{\rm bracket}(\omega,u), Z_s(\omega))^2}{2}
+ \,d(\sigma\times\nu).
+\]
+Indeed, at a point of the product exactly one retained label applies
+if $sk\mid t$, and none applies otherwise. On each product cell the
+angular integral is the polar area of $W_i$.
+
+Dilating $W_i$ by $T$ multiplies area by $X^\beta$ and converts the
+transition inequality into $|F(v)|\le Xs^2$ since $T^n=X$ in that
+case. The disk bound puts every dilated sector inside $[-P,P]^2$
+for all sufficiently large $X$. The angular assignment, residue and
+integer sign test now give a bijection between primitive points of
+$TW_i$ reducing to $a$ and passing parameters with label $i$.
+Both directions use the same half-open boundaries.
+
+The only lattice input, \leanref{BeyondBox/RankGrid/Shapes}{53}{BeyondBox.RankGrid.BW}, follows from
+F. Barroero and M. Widmer, \emph{Counting lattice points and
+o-minimal structures}, Theorem~1.3,
+\url{https://arxiv.org/pdf/1210.5943#page=5}.
+The sectors with the disk, sign and optional form inequalities give
+a fixed semialgebraic family of bounded fibers. Include dilation
+and translation as parameters and translate the region to count a
+single class modulo $d$ on $d\Z^2$. The determinant is $d^2$,
+the first minimum is $d$, and the sum of the two projection lengths
+is at most $4P$. Hence the error for the unrestricted class is
+$O_F(1+P/d)$. The primitive adapter
+\leanref{BeyondBox/RankSlack/Ordinary}{30}{BeyondBox.RankSlack.ordinary} and the preceding identities now
+supply the required grids for both brackets. This step uses the
+fixed chart and its sampling law. It does not construct the local
+height functions of the underlying geometric model.

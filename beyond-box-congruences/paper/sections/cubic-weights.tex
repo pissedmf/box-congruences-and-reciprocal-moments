@@ -1,0 +1,33 @@
+\paragraph{Concrete weights for the short-coordinate saving.}
+Take $0<r\le1$ and $w_r(x)=\max(0,1-|x|/r)$.
+The product of $w_r$ at $D/H-1,U/H,V/H^3-2$ has support inside the
+prescribed box and takes values in $[0,1]$. On a progression each
+factor becomes $w_B(n-A)$ with arbitrary real $A$ and $B=rL$,
+where $L=H/m$ or $H^3/m$. For $L\ge1$ the integer interval
+$[\lfloor A-3L\rfloor,\lceil A+L\rceil)$ has at most $6L$ terms
+and contains the support after both shifts of length at most $L$
+towards the left.
+
+Put $g(x)=\max(0,x)$. Then
+\[
+ B w_B(x)=g(x+B)+g(x-B)-2g(x).
+\]
+Replacing $g$ by $g^2/2$ and dividing by $B$ gives a primitive.
+Its unit increment differs from $w_B$ by at most $2/B$ since
+$0\le g(x+1)^2-g(x)^2-2g(x)\le1$. Telescoping gives normalized
+mean $r+O(12/(rL))$. Each mean is bounded by six, so the error
+in the threefold product is at most $516m/(rH)$.
+
+The first differences have supremum at most $4/(rL)$.
+Each second difference of a translate of $g$ lies between zero
+and one and is supported on at most two consecutive integers.
+Thus the sum of absolute second differences is at most $8/(rL)$.
+For bounded factors of modulus at most one suppose the first
+difference supremum and second difference sum over any $24L$
+sites are at most $D/L$. The discrete product rule gives the
+same bounds for their product with constant $2D+48D^2$.
+The mixed term costs at most $2(24L)(D/L)^2$. Two iterations
+cover the translated correlations. The finite vertical inversion
+and the short-variable period estimates now supply all the
+weight data in \leanref{BeyondBox/CubicWeights/Main}{21}{BeyondBox.CubicWeights.boxes}. Its remaining
+hypothesis concerns the geometric models of the cubic covers.

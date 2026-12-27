@@ -1,0 +1,338 @@
+\subsection{Counting each signed twist once}
+
+\begin{sourceclaim}
+For $f\in\Z[x]$ of degree $d$ with distinct complex roots, let $N_j(X)$
+count the signed squarefree integers $D$ with $|D|\le X$ admitting
+$Dy^2=f(x)$ with $y\ne0$. Use integral coordinates for $j=1$, $d\ge3$,
+and rational coordinates for $j=2$, $d\ge5$. Set $n=d$ in the first
+case and $n=2(g+1)$, $g=\lfloor(d-1)/2\rfloor$, in the second.
+The proposed conclusion under the truncated height inequality is
+\[
+ N_j(X)=c_j X^{j/n}+O_f(X^{j/n-\beta}),\qquad
+ c_j=\frac{V_F}{e_j|G_j|}\sum_{m\ge1}m^{2j/n}\sigma(m)>0
+\]
+for some $\beta>0$, where $e_1=1$, $e_2=2$. The volume is that of
+$0<|F_*|\le1$ over the full real line or plane, with $F_*$ the leading
+monomial or the binary form. With $A_p(h)$ the normalized Haar
+probability of $p^{2h}\mid F$ together with primitivity at $p$ in
+dimension two, the factor is
+\[
+ \sigma(m)=\prod_p\bigl(A_p(v_p(m))-A_p(v_p(m)+1)\bigr).
+\]
+These exponents occur in
+\href{https://dms.umontreal.ca/~andrew/PDF/hyperelliptics.pdf}{Granville,
+\emph{Rational and integral points on quadratic twists}, Conjecture 1}.
+The argument uses no multiplicity claim from the
+\href{https://dms.umontreal.ca/~andrew/PDF/hyperellCorr.pdf}{corrigendum}.
+\end{sourceclaim}
+
+We give the deduction with the geometric models, height comparisons
+and arithmetic estimates specified below and in the preceding argument
+count. The Lean implications keep these hypotheses explicit.
+The binary form on a primitive pair is $F(a,b)=b^nf(a/b)$ by
+homogenization. Use the unique representative with positive denominator,
+or $(1,0)$. Only nonzero values occur. Write $F(v)=D(v)m(v)^2$ with
+$m(v)>0$ and $D(v)$ signed squarefree. Uniqueness over rational squares
+gives the affine equivalence with solvability, since clearing $b^n$
+rescales the ordinate by $b^{n/2}$. Deleting infinity costs at most one
+label. See \leanref{BeyondBox/GranvilleTwists/Kernel}{50}{GranvilleTwists.kernel_unique},
+\leanref{BeyondBox/GranvilleTwists/Arguments}{32}{GranvilleTwists.integral_iff} and \leanref{BeyondBox/GranvilleTwists/Arguments}{86}{GranvilleTwists.rational_iff}.
+
+To identify the probabilities with the finite factors in the
+argument count, reduce modulo $p^r$, where $r=\max(1,2h)$. The additive
+map is onto, with closed kernel by the norm test for divisibility.
+Translation identifies all its fibres and their measures sum to one.
+A union of residue classes has Haar probability equal to the fraction
+of selected classes. Reduction commutes with polynomial evaluation,
+and for a pair the primitive condition excludes simultaneous
+divisibility by $p$. In particular $A_p(0)=1-p^{-2}$ for pairs.
+See \leanref{BeyondBox/GranvilleTwists/Haar}{36}{GranvilleTwists.cylinder} and
+\leanref{BeyondBox/GranvilleTwists/HaarPlaces}{42}{GranvilleTwists.PadicReduction.planeA_haar}.
+
+Let $G_1$ consist of the maps $x\mapsto\pm x+b$, $b\in\Z$, preserving
+$f$. Let $G_2$ consist of the transformations in $\operatorname{PGL}_2(\Q)$
+represented by matrices $M$ with $F(Mv)=c^2 F(v)$ for some $c\in\Q^\times$.
+Even degree makes this independent of the representative by
+\leanref{BeyondBox/GranvilleTwists/PGL}{102}{GranvilleTwists.scales_iff}, and rescaling
+to a primitive pair preserves $D(v)$. The first family is finite by
+$f(b)=f(0)$. For the second, three distinct affine nonroots determine
+a projective map. Each has only finitely many possible images since each
+fixed kernel has a finite set of arguments by the radical estimates.
+Distinct maps coincide at only finitely many arguments. See
+\leanref{BeyondBox/GranvilleTwists/Binary}{57}{GranvilleTwists.rGroup_scale} and \leanref{BeyondBox/GranvilleTwists/RationalGroup}{43}{GranvilleTwists.finite_rGroup}.
+
+\begin{lemma}
+Let $S$ be the full argument set for $|D|\le T^n$, possibly restricted
+by a condition on $D$. Write $U$ for its affine part and $W$ for any
+subset of $S$. Let $R(W)$ count ordered pairs $(v,w)\in W^2$ of equal
+kernel for which no map in $G_j$ sends $v$ to $w$. Then
+\[
+ \bigl||G_j|\,|D(U)|-|S|\bigr|\ll_f 1+|S\setminus W|+R(W).
+\]
+\end{lemma}
+\begin{proof}
+Outside a fixed finite coincidence set, each representative gives
+$|G_j|$ distinct images in $S$. Images for different labels are disjoint.
+This gives one inequality. In $W$ choose one representative per label.
+Every element left uncovered by their images is the second coordinate
+of a counted pair with its chosen representative. This bounds $|W|$
+by $|G_j|\,|D(W)|+R(W)$, and $|D(W)|\le|D(U)|+1$. This argument
+requires invariance only of $S$. See \leanref{BeyondBox/GranvilleTwists/Orbit}{103}{GranvilleTwists.Symmetries.compare}.
+\end{proof}
+
+Use $W$ given by $H\le P=T^{1+1/400}$ and $m\le L=T^{1/100}$.
+The truncation estimates bound $|S\setminus W|$ with a power saving.
+They still apply after any restriction on $D$.
+
+\begin{lemma}
+In the integral case $R(W)\ll_f T^{247/320}$ under the uniform
+plane curve bound \leanref{BeyondBox/GranvilleTwists/PlaneBound}{24}{GranvilleTwists.Plane.UniformPlaneBound}.
+\end{lemma}
+\begin{proof}
+Fix $m,\ell\le L$. Factor $\ell^2 f(x)-m^2 f(y)$ over $\C$.
+The sum of the total degrees is at most $d$. Each factor of degree
+at least two contributes $O_d(P^{3/4})$ integral points. This is the
+bounded-degree consequence of
+\href{https://people.maths.ox.ac.uk/pila/Ovals.pdf}{Bombieri and Pila,
+\emph{The number of integral points on arcs and ovals}, Theorem 5}.
+For a component distinct from its complex conjugate, B\'ezout bounds
+their intersection instead. This uniform estimate is the external
+input. Factorization and the treatment of the lines are formalized.
+
+Two distinct active integral points on a linear factor determine a
+rational line. An axis-parallel line would force one fixed nonzero
+value to vanish upon evaluating the other coordinate at a complex
+root. Hence $y=ax+b$ with $a,b\in\Q$ and $a\ne0$. The map preserves
+the root set. Repetition of the simultaneous iterates of two distinct
+roots forces $a^r=1$ for some $r>0$, hence $a=\pm1$. If $a=1$ the same
+repetition gives $b=0$. In either case $b$ is integral and the map
+is an involution. Comparing the equation at the two ends of this
+involution gives $(\ell^2+m^2)(f(x)-f(ax+b))=0$ identically. Such a
+line also forces $m=\ell$ at an active pair, so it contributes no counted pair. Every other line costs at most one
+point. Summing gives $O_f(L^2P^{3/4})$. See
+\leanref{BeyondBox/GranvilleTwists/PlaneLines}{25}{GranvilleTwists.Plane.two_points}, \leanref{BeyondBox/GranvilleTwists/Lines}{84}{GranvilleTwists.OnLine.symmetry},
+\leanref{BeyondBox/GranvilleTwists/PlaneSplit}{87}{GranvilleTwists.Plane.all_pieces} and \leanref{BeyondBox/GranvilleTwists/PlaneBound}{67}{GranvilleTwists.Plane.integral}.
+\end{proof}
+
+\begin{lemma}
+For the rational problem, assume the fixed-cover data
+\leanref{BeyondBox/GranvilleTwists/CoverHeight}{34}{GranvilleTwists.CoverHeights}, \leanref{BeyondBox/GranvilleTwists/Presentation}{65}{GranvilleTwists.CoverModel}
+and \leanref{BeyondBox/GranvilleTwists/CoverCurves}{46}{GranvilleTwists.Decomposition}. The height inequality gives
+$R(W)\ll_f P$.
+\end{lemma}
+\begin{proof}
+The pair lifts to the fixed double cover
+\[
+ z^2=F(v)F(w)
+\]
+by taking $z=D(v)m(v)m(w)$. It lies over the unbranched open.
+Write $k=n/2\ge3$. The geometric model used in this step is the
+resolution of the double cover of $\PP^1\times\PP^1$ attached to
+$\mathcal O(k,k)$. The branch consists of distinct vertical and
+horizontal fibres. The singularities over crossings are $z^2=uv$.
+Adjunction gives the pullback of $\mathcal O(k-2,k-2)$ for the
+canonical class. Blowing up an ordinary double point of this
+hypersurface has discrepancy $2-2=0$. In coordinates, the tangent
+conic has two charts
+$(u,v,z)=(s,st^2,st)$ and $(st^2,s,st)$.
+The Jacobian determinants of $(u,v)$ are respectively $2st$ and
+$-2st$. Thus the residue form with denominator $2z$ has no additional
+exceptional factor. The chart and Jacobian identities are
+\leanref{BeyondBox/GranvilleTwists/Crossing}{89}{GranvilleTwists.Crossing.charts} and
+\leanref{BeyondBox/GranvilleTwists/Crossing}{115}{GranvilleTwists.Crossing.residue}. The global model and
+adjunction are geometric inputs. For the crepant calculation
+see also \href{https://arxiv.org/pdf/1209.1633}{\emph{Tate form and
+weak coupling limits}, Appendix A, Proposition A.6}.
+
+Let $B=\max(H(v),H(w))$. The formal height data supply
+$h_K\ge(k-2)\log B-O(1)$ and $h_A\le a(1+\log B)$ for a positive
+integer $a$. These are the canonical-class comparison and an ample
+upper bound on the open, where the inverse to the resolution is
+regular. Using the empty boundary and $\eta=1/(2a)$ bounds $B$
+outside a fixed proper closed set. The bounded part is finite.
+See \leanref{BeyondBox/GranvilleTwists/Presentation}{39}{GranvilleTwists.HeightModel.inequality} and
+\leanref{BeyondBox/GranvilleTwists/CoverHeight}{47}{GranvilleTwists.CoverHeights.bounded}. Equivalently, from a
+decomposition $mK=A+E$ with $A$ ample and $E$ effective, use
+$\eta=1/(2m)$. Off the support of $E$, the height of $E$ is bounded
+below. The resulting bounded ample height gives only finitely many
+points by Northcott. Adjoining them and the support of $E$ to the
+exceptional locus proves nondensity under these geometric inputs in
+\leanref{BeyondBox/GranvilleTwists/Big}{41}{GranvilleTwists.HeightModel.nondense}.
+
+The geometric input on a proper closed locus gives finitely many
+components with normalization data. Singular points and intersections
+of distinct conjugates contribute a finite set. A constant projection
+fixes the kernel, so there are only finitely many possibilities for
+the other argument. For genus at least two one uses
+\href{https://link.springer.com/article/10.1007/BF01388432}{Faltings's
+finiteness theorem}. On an elliptic component a nonconstant projection
+bounds the canonical height by $O_f(1+\log P)$. A Mordell--Weil lattice
+of fixed rank then gives a polynomial in $1+\log P$, hence $O_f(P)$.
+For a rational parametrization with a projection of degree $h\ge2$,
+its primitive parameter has height $H_0$ satisfying $H_0^h\ll_f P$.
+Counting pairs of integers in the resulting box gives $O_f(P^{2/h})$,
+hence $O_f(P)$.
+The height comparisons, the lattice embedding and higher-genus
+finiteness are inputs. The estimates from these data are
+\leanref{BeyondBox/GranvilleTwists/Lattice}{70}{GranvilleTwists.Lattice.count} and
+\leanref{BeyondBox/GranvilleTwists/ProjectiveCount}{22}{GranvilleTwists.Parametrization.projective_count}.
+
+When both projections have degree one, the graph comes from a
+fractional linear map $M$. Its lift gives a nonzero square root of
+$pq$ in $\Q(t)$, with $p=f(t)$ and $q=F(M(t,1))$. Divide that root
+by $p$ and write the result as $r/s$ in lowest terms. Then
+$q s^2=p r^2$. Consequently $s^2\mid p$ and $s$ is constant.
+Since $\deg q\le n\le\deg p+1$, $r$ is also constant.
+Thus $q=c^2p$ with $c\in\Q^\times$. Homogenizing at degree $n$,
+including the coefficient at infinity, gives precisely $M\in G_2$.
+Conversely, a square multiplier gives the lift $z=cp$.
+This identifies precisely the graphs eliminated by the symmetry test. See \leanref{BeyondBox/GranvilleTwists/FunctionField}{53}{GranvilleTwists.ProductSquare.ratio},
+\leanref{BeyondBox/GranvilleTwists/FunctionField}{24}{GranvilleTwists.constant_square},
+\leanref{BeyondBox/GranvilleTwists/GraphIff}{38}{GranvilleTwists.scales_iff_lift} and \leanref{BeyondBox/GranvilleTwists/CoverCurves}{93}{GranvilleTwists.rational_collision}.
+\end{proof}
+
+\begin{theorem}
+Under the preceding inputs, the argument estimates and the stated
+height inequality, both distinct-twist asymptotics in the source claim
+hold with the displayed constants.
+\end{theorem}
+\begin{proof}
+The two collision estimates save $73/320$ and $399/400$ respectively
+in the $T$ exponent. Combine them with the smaller of the power savings
+for the discarded arguments and the argument estimate. Divide by
+$|G_j|$, then set $T=X^{1/n}$. The sign normalization $e_j$ has already
+entered the argument estimate. Positivity follows from the positive
+unrestricted local series and real volume. See
+\leanref{BeyondBox/GranvilleTwists/Coefficient}{71}{GranvilleTwists.distinct_transfer},
+\leanref{BeyondBox/GranvilleTwists/Endpoints}{49}{GranvilleTwists.integral_twists} and
+\leanref{BeyondBox/GranvilleTwists/Endpoints}{115}{GranvilleTwists.rational_twists}. Substitution of the argument
+count with its single-translate lattice hypotheses
+\leanref{BeyondBox/GranvilleCount/Lattice}{24}{GranvilleCount.LineBW} and \leanref{BeyondBox/GranvilleCount/Lattice}{29}{GranvilleCount.PlaneBW}
+gives the Haar formulas in \leanref{BeyondBox/GranvilleTwists/Synthesis}{39}{GranvilleTwists.granville_integral}
+and \leanref{BeyondBox/GranvilleTwists/Synthesis}{56}{GranvilleTwists.granville_rational}.
+\end{proof}
+
+\subsection{New quadratic points}
+
+\begin{sourceclaim}
+For a smooth projective geometrically integral curve $C/\Q$ of genus
+$g\ge2$, let $Q_C(X)$ count quadratic fields $K$ of absolute
+discriminant at most $X$ such that $C(K)\setminus C(\Q)$ is nonempty.
+The proposed dichotomy under the height inequality is a positive main
+term of exponent $1/(g+1)$ with a power saving if $C$ has a rational
+degree-two pencil, and $Q_C(X)\ll_C (1+\log X)^A$ otherwise.
+\end{sourceclaim}
+
+The Lean formulation uses a family of point sets with conjugation and
+its rational fixed locus. Each new point gives the unordered pair of
+its two conjugates. The pair keeps its unique signed squarefree field
+label $D\ne1$. Taking the image of pairs under this label map counts
+each field once. Mathlib's classification of quadratic fields by
+fundamental discriminant gives
+\[
+ |\Delta_D|=
+ \begin{cases}
+ |D|&D\equiv1\pmod4,\\
+ 4|D|&D\not\equiv1\pmod4 .
+ \end{cases}
+\]
+See \leanref{BeyondBox/GranvilleTwists/Quadratic}{47}{GranvilleTwists.quadratic_label},
+\leanref{BeyondBox/GranvilleTwists/FieldLabels}{38}{GranvilleTwists.field_cutoff} and
+\leanref{BeyondBox/GranvilleTwists/Conjugates}{64}{GranvilleTwists.CurvePoints.new_eq_range}.
+
+\begin{lemma}
+Under the height, geometric and arithmetic hypotheses in
+\leanref{BeyondBox/GranvilleTwists/Symmetric}{104}{GranvilleTwists.SymmetricData}, the labels of conjugate pairs
+outside the degree-two pencil have a polylogarithmic bound.
+\end{lemma}
+\begin{proof}
+On $S=\operatorname{Sym}^2 C$ the ordering cover is branched along the
+smooth diagonal $B$. The pullback of $2K_S+B$ is twice the canonical
+class of $C^2$, so the class on $S$ is ample. The formal argument
+takes a model for this ample height and the following local description
+at good contacts as inputs. A branch equation evaluates to $b$, with
+contact order $r_p>0$. The ordering coordinate $z$ satisfies
+$z^2=bu$ in $\Q(\sqrt D)$ with $u$ a local unit. The two orderings are
+distinct and conjugate, so $z=s+t\sqrt D$ with $t\ne0$. The imaginary
+coefficient gives $2st=0$, whence $bu=Dt^2$.
+Thus $r_p$ is even away from $|\Delta_D|$. Summing
+$2\le r_p+[p\mid\Delta_D]$ times $\log p$ gives
+\[
+ 2N_B^{(1)}\le h_B+\log|\Delta_D|+O(1).
+\]
+The truncated height inequality with $\eta=1/4$ and
+$h_A\le 2h_K+h_B+O(1)$ then yields $h_A\ll 1+\log X$ outside
+a fixed proper closed locus. See
+\leanref{BeyondBox/GranvilleTwists/Local}{42}{GranvilleTwists.LocalEquation.parity},
+\leanref{BeyondBox/GranvilleTwists/Ramification}{23}{GranvilleTwists.ramification} and
+\leanref{BeyondBox/GranvilleTwists/Ramification}{71}{GranvilleTwists.BranchHeights.bounded}.
+
+The degree-two Abel map to $\operatorname{Pic}^2(C)$ is injective
+outside moving fibres. A fibre containing distinct rational effective
+divisors supplies a rational pencil, necessarily base-point-free in
+genus at least two. Two inequivalent such pencils would give a
+birational image of bidegree $(2,2)$ and arithmetic genus one.
+The moving-fibre description and bidegree inequality are geometric
+inputs. They imply uniqueness of the pencil and injectivity off it.
+Use a rational class as origin when present. Ample comparison bounds
+the canonical height of the image. The fixed-rank Mordell--Weil
+embedding with a finite torsion factor places the image in a box
+of side $O_C(1+\log X)$, sufficient for the claim.
+For background on canonical heights see
+\href{https://swc-math.github.io/aws/2024/2024SilvermanLecture1Slides.pdf}{Silverman's
+Arizona Winter School lectures}.
+
+Normalize each remaining exceptional curve and remove finitely many
+singular or intersection points. Write $h$ for its genus. For $h=0$
+the Picard map is constant when the curve has a rational point, leaving
+at most one point outside the pencil. For $h\ge2$ use Faltings.
+A component of the normalized ordering cover maps nontrivially to $C$
+by one projection, so its genus $h'$ is at least two. If $h=1$ the
+cover cannot split. By
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}
+its branch degree $b$ satisfies $2h'+2=4h+b$, hence $b>0$.
+The same height argument with this reduced branch divisor and the
+Mordell--Weil bound now apply on the elliptic normalization, with only
+a finite exception. These normalization data are explicit in
+\leanref{BeyondBox/GranvilleTwists/Symmetric}{64}{GranvilleTwists.NormalCurve}. Combining the finite list and
+passing to labels proves \leanref{BeyondBox/GranvilleTwists/Symmetric}{114}{GranvilleTwists.SymmetricData.off_pencil}.
+\end{proof}
+
+\begin{theorem}
+With these inputs and, in the pencil case, the rational twist model
+and the two restricted argument estimates, the claimed dichotomy
+follows. With the modular interpretation for $X_1(m)$ the same
+deduction counts quadratic fields supporting an elliptic curve with
+a point of exact order $m$, for each $m=13,16,18$, with exponent $1/3$.
+\end{theorem}
+\begin{proof}
+Without a pencil all pairs are covered by the lemma. In the pencil
+case take an affine chart $y^2=f(x)$. For $x\in\Q$, an irrational
+ordinate $s+t\sqrt D$ again has $s=0$ and gives $Dt^2=f(x)$
+with $t\ne0$. Conversely such an equation gives a new point for
+$D\ne1$. The chart and its finite complement are the inputs in
+\leanref{BeyondBox/GranvilleTwists/Pencil}{54}{GranvilleTwists.PencilModel}. The coordinate calculation is
+\leanref{BeyondBox/GranvilleTwists/Pencil}{38}{GranvilleTwists.new_fibre}.
+
+Let $c',c''$ be the two restricted twist coefficients for $D\equiv1$
+modulo four and its complement. By disjointness and uniqueness of a
+leading coefficient, both are nonnegative and $c'+c''=c_2>0$.
+The cutoffs in absolute value are $X$ and $X/4$ respectively. Thus
+the field coefficient is $c'+4^{-1/(g+1)}c''>0$. The split label,
+points at infinity and all labels off the pencil cost at most a
+polynomial in $1+\log X$, absorbed by reducing the saving if necessary.
+See \leanref{BeyondBox/GranvilleTwists/Conjugates}{75}{GranvilleTwists.CurvePoints.new_without_pencil},
+\leanref{BeyondBox/GranvilleTwists/Conjugates}{81}{GranvilleTwists.CurvePoints.new_with_pencil} and
+\leanref{BeyondBox/GranvilleTwists/Synthesis}{70}{GranvilleTwists.granville_fields}.
+
+For the modular application the inputs are genus two, the canonical
+pencil over $\Q$, the absence of rational noncuspidal points, finite
+quadratic cusp pairs and the usual interpretation of noncuspidal
+points. See \href{https://arxiv.org/abs/2401.14514}{Banwait and Derickx,
+\emph{Torsion subgroups of elliptic curves over quadratic fields and a
+conjecture of Granville}, Sections 1 and 5}. Deleting pairs consisting
+of cusps removes at most finitely many labels. The group condition is
+the exact additive order of a point on a Weierstrass elliptic curve
+over the specified quadratic field. The required models remain explicit
+hypotheses of \leanref{BeyondBox/GranvilleTwists/Modular}{86}{GranvilleTwists.modular_cases}.
+\end{proof}

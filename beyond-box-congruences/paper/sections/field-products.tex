@@ -1,0 +1,344 @@
+\subsection{Independent scales and finite groups}
+
+The following counting lemma applies to both the lifting argument and
+the direct-product argument. The symbols \(N(X)\) and \(S(X)\) count
+unmarked fields and specializations, respectively.
+
+\begin{lemma}
+Let \(J\) have size \(b>0\), let \(B>1\), and let \(p,q,C,D,M>0\).
+For each \(j\) and each integer \(a\ge a_0\) let \(U_{j,a}\) be a
+finite set of size at least \(CB^{pa}\), disjoint for different
+\(a\) at fixed \(j\). Suppose the associated tuples give fields
+counted by \(N(X)\) whenever \(DB^{q\sum a_j}\le X\), with at most
+\(M\) tuples per field across all scales. Then
+\[
+ N(X)\gg X^{p/q}(\log X)^{b-1}.
+\]
+\end{lemma}
+\begin{proof}
+Fix one distinguished coordinate. For a nonnegative integer \(L\),
+set all other coordinates to \(a_0+t_j\) with \(0\le t_j\le L\).
+Set the distinguished one to \(a_0+bL-\sum t_j\). This gives
+\((L+1)^{b-1}\) different scale vectors, each with sum \(b(a_0+L)\).
+The corresponding products are disjoint, and each has at least
+\(C^b B^{pb(a_0+L)}\) elements. For large \(X\) take the largest
+\(L\) with \(DB^{qb(a_0+L)}\le X\). Increasing \(L\) by one would
+multiply this cost by the fixed number \(B^{qb}\), so the exponential
+factor is \(\gg X^{p/q}\) and \(L+1\gg\log X\). Division by \(M\)
+gives the claim. See \leanref{BeyondBox/FieldProducts/Scales}{27}{BeyondBox.FieldProducts.simplex_box},
+\leanref{BeyondBox/FieldProducts/Scales}{71}{BeyondBox.FieldProducts.scale_tuples} and
+\leanref{BeyondBox/FieldProducts/Dyadic}{75}{BeyondBox.FieldProducts.dyadic_lower}.
+\end{proof}
+
+\begin{lemma}
+A subgroup \(H\) of a finite group \(G\) meeting every conjugacy
+class equals \(G\).
+\end{lemma}
+\begin{proof}
+Choose representatives \(t_z\) for the left cosets \(z\) and
+consider \((z,h)\mapsto t_zht_z^{-1}\) on \(G/H\times H\).
+The image is the union of the conjugates of \(H\), hence all of \(G\).
+The source and target have the same finite cardinality, so the map
+is injective. All pairs \((z,1)\) have the same image. Consequently
+there is only one coset. See
+\leanref{BeyondBox/FieldProducts/ClassTests}{26}{BeyondBox.FieldProducts.full_of_conjugates}.
+\end{proof}
+
+\subsection{Direct products}
+
+\begin{proposition}
+Suppose \(G=\prod_{i=1}^{l}G_i\) with \(l\ge2\), all factors
+nontrivial, and let a regular cover over \(\Q\) have genus \(g\ge2\).
+Write \(m=|G|\), \(m_i=|G_i|\), let \(g_i\) be the genus of the
+factor cover, and set
+\(\delta_i=(g_i-1)/m_i\), \(\delta=(g-1)/m\).
+Using the specialization upper bound \(S(X)\ll X^{1/(m+g-1)}\)
+and the arithmetic inputs below, one obtains
+\[
+ \frac{S(X)}{N(X)}\ll(\log X)^{1-l}.
+\]
+If some \(\delta_i<\delta\), one obtains a power saving.
+\end{proposition}
+\begin{proof}
+The abelian-normal-subgroup case uses Alberts, Corollary 1.7.
+Hilbert irreducibility supplies a realization. Every nonidentity
+regular index is positive and less than \(m\), so the resulting
+lower exponent \(1/a\) with \(0<a<m\) exceeds \(1/(m+g-1)\).
+Division gives a power saving, which dominates every fixed
+logarithmic saving.
+
+Otherwise every factor is nonsolvable. Indeed the last nontrivial
+term of its derived series would give a nontrivial abelian normal
+subgroup of the product. Hence \(g_i\ge2\). For genus one, the
+translations form an abelian normal subgroup with cyclic quotient
+over \(\C\). For genus zero, the classification of finite subgroups
+of \(\mathrm{PGL}_2(\C)\) leaves only \(A_5\) in the nonsolvable
+case. An element of order five on a rationally defined genus-zero
+curve would act on global vector fields with rational trace.
+Conjugating over \(\C\) to \(z\mapsto\zeta z\) gives trace
+\(t=1+\zeta+\zeta^{-1}\), where \(\zeta\) is a primitive fifth
+root. But \((2t-1)^2=5\), impossible over \(\Q\).
+Riemann--Hurwitz gives \(\delta_i\le\delta\).
+
+Choose a full specialization and, by Chebotarev, a good unramified
+prime for each conjugacy class in its Galois group. Hensel lifting
+of the finite \'{e}tale fibres preserves the local tests on small
+neighbourhoods. Each factor parameter may vary independently there.
+The joint image meets every class of \(G\), so is full by the
+preceding lemma. Clearing the finitely many congruences, one can
+use primitive pairs in a fixed residue class \((a,b)\bmod M\)
+with no prime of \(M\) dividing both residues.
+
+Here is an explicit estimate for these pairs. Take \(0\le a,b<M\)
+and write the coordinates as \(ML+a+Mi\) and \(ML+b+Mj\) with
+\(0\le i,j<L\). A common prime divisor \(p\) is coprime to \(M\)
+and at most \(2ML\). Each interval of \(p\) consecutive slots has
+at most one offending slot in each coordinate, so \(p\) removes
+at most
+\[
+ (L/p+1)^2\le (5/4)L^2/p^2+5
+\]
+pairs. Since \(\sum_{r\ge2}r^{-2}\le 1/4+\sum_{r\ge3}1/(r(r-1))
+=3/4\), at most \((15/16)L^2+10ML\) pairs are lost.
+Thus at least \(L^2/32\) survive for \(L\ge320M\). The boxes at
+\(L=2^r\) are disjoint, and primitive positive pairs specify
+distinct rational parameters. Fixed moduli only change constants.
+
+An unmarked compositum of degree \(m\) has boundedly many subfields.
+For each factor field there are boundedly many group identifications.
+Each identification specifies a twist on which a matching fibre
+has a rational point. With a right deck action the descent action
+is \(x\mapsto s(x)\rho(s)^{-1}\). Uniformity for curves of genus
+\(g_i\ge2\), from Caporaso--Harris--Mazur using the weak Lang
+consequence of (V), bounds the rational points on each twist.
+Hence a compositum arises from boundedly many tuples across
+all boxes.
+
+With the tensor-order bound and the individual cover height
+estimates, full image gives
+\[
+ |\operatorname{Disc} E|
+ \le \prod_i|\operatorname{Disc} E_i|^{m/m_i}
+ \ll \prod_i(2^{a_i})^{2m(1+\delta_i)}.
+\]
+Every exponent here is at most \(Q=2(m+g-1)\). Apply the counting
+lemma with \(p=2\), \(q=Q\) to obtain
+\(N(X)\gg X^{1/(m+g-1)}(\log X)^{l-1}\). At a strict coordinate
+vary only that one while the others stay at their first scale.
+The exponent becomes \(1/(m(1+\delta_i))>1/(m+g-1)\).
+
+The Lean arguments include the two elementary group and trace
+obstructions, the primitive-pair estimate, the class test, the
+multiplicity count and the exponent comparison. See
+\leanref{BeyondBox/FieldProducts/Primitive}{135}{BeyondBox.FieldProducts.primitiveBox_count},
+\leanref{BeyondBox/FieldProducts/Twists}{95}{BeyondBox.FieldProducts.ProductData.count},
+\leanref{BeyondBox/FieldProducts/Pencils}{73}{BeyondBox.FieldProducts.Pencils.compositum},
+\leanref{BeyondBox/FieldProducts/Deck}{97}{BeyondBox.FieldProducts.Deck.parameters_cover} and
+\leanref{BeyondBox/FieldProducts/Product}{123}{BeyondBox.FieldProducts.direct_density}. The geometric and
+number-field inputs giving the local test, twist and discriminant
+data remain explicit.
+\end{proof}
+
+\subsection{A symmetric kernel with permuted factors}
+
+\begin{proposition}
+For \(G=S_n^\Omega\rtimes J\), \(n\ge2\), with \(J\) acting on a
+nonempty finite set \(\Omega\) and with a fixed \(J\)-extension
+\(M/\Q\), put \(m=|G|\). The construction below gives
+\(N(X)\gg X^{1/m}\) without (V). The specialization upper estimate
+for \(g\ge2\) then yields
+\[
+ S(X)/N(X)\ll X^{-(g-1)/(m(m+g-1))}.
+\]
+\end{proposition}
+\begin{proof}
+On each orbit use a monic degree-\(n\) polynomial over the field
+fixed by the stabilizer of a representative. The usual coset formula
+\(\rho(t_{si}^{-1}st_i)\) transports roots from \(i\) to \(si\)
+and composes by cancellation. Together with the map to \(J\) this
+gives the required permutation action. For each orbit and each
+conjugacy class of \(S_n\), choose a distinct sufficiently large
+rational prime splitting completely in \(M\). At one place over it
+impose that class through the squarefree factor degrees of the
+residue polynomial. Impose full splitting at the other places and
+on the other orbits. There are enough distinct irreducible residue
+polynomials in each required degree for large primes. The Chinese
+remainder theorem makes these requirements simultaneous.
+
+The image contains a representative of every class supported in
+one coordinate per orbit. Apply the class lemma to its intersection
+with that factor. Conjugation by lifts of \(J\) transports the full
+factor around the orbit. This gives the whole direct power in the
+kernel and surjectivity on \(J\) finishes the argument. It uses
+neither faithfulness nor transitivity of \(J\) on \(\Omega\).
+See \leanref{BeyondBox/FieldProducts/Orbit}{85}{BeyondBox.FieldProducts.full_orbit_tests}.
+
+Fix all but one orbit of size \(k\). For its stabilizer field \(K\),
+impose \(|\sigma a_i|\le T^i\) at all embeddings on the coefficients
+of \(x^n+\sum_{i=1}^n a_i x^{n-i}\). Each congruence class contains
+a translate of a common lattice generated by a modulus times an
+integral basis. Integer basis coefficients in
+\([0,\lfloor T^i/(2D)\rfloor]\), with a fixed \(D\) dominating
+the offset and sum of basis lengths at every embedding, suffice
+when \(T\ge2D\) and \(T\ge1\). Thus one has
+\(\gg T^{kn(n+1)/2}\) polynomials, each irreducible over \(K\) by
+the full image. For any root \(z\) with \(|z|>T\), the monic
+equation gives \(|z|^n\le nT|z|^{n-1}\). Hence all roots have
+modulus at most \(nT\).
+
+A fixed Galois field \(E\) of degree \(m\) contains boundedly many
+possible intermediate root fields \(L\) of degree \(kn\).
+In any one \(L\), roots of different polynomials differ by a nonzero
+algebraic integer, so the absolute norm of the difference is at least
+one. Some real or imaginary coordinate differs by at least \(1/2\).
+Using one complex embedding per conjugate pair and both of its
+real coordinates, there are \(kn\) real coordinates in all.
+Partition the interval \([-nT,nT]\) into half-unit cells by taking
+\(\lfloor 2(x+nT)\rfloor\). The multiplicity is at most a constant
+times \((4nT+1)^{kn}\). Consequently the number of Galois fields
+is \(\gg T^q\) with \(q=kn(n-1)/2\).
+
+The product of the \(kn(n-1)\) ordered root differences over all
+embeddings bounds the norm of the polynomial discriminant by
+\((2nT)^{2q}\). The tower and order discriminant formulas give
+\(|\operatorname{Disc} L|\ll T^{2q}\).
+Outside the primes ramifying in \(M\), the fixed auxiliary fields
+and their conjugates, and the primes dividing \(m\), tame inertia
+acts through the varying blocks. This action on the \(kn\)
+embeddings is faithful. For its generator \(\tau\), let \(I\)
+be the sum of the lengths minus one over nontrivial cycles.
+Then
+\[
+ m(1-1/\operatorname{ord}\tau)\le (m/2) I.
+\]
+Indeed \(I=0\) gives the identity and \(I=1\) forces exactly one
+cycle of length two. For \(I\ge2\) the right side is at least \(m\).
+Multiply the resulting inequalities for tame discriminant exponents,
+absorbing the fixed primes by local finiteness in bounded degree.
+This yields \(|\operatorname{Disc} E|\ll T^{mq}\).
+The choice \(T=(X/D')^{1/(mq)}\) for a suitable \(D'>0\)
+gives the claimed exponent.
+
+The proof uses \leanref{BeyondBox/FieldProducts/Induce}{68}{BeyondBox.FieldProducts.Chart.induce},
+\leanref{BeyondBox/FieldProducts/EmbeddingBox}{106}{BeyondBox.FieldProducts.embedded_difference},
+\leanref{BeyondBox/FieldProducts/OrbitCosts}{122}{BeyondBox.FieldProducts.OrbitData.lower} and
+\leanref{BeyondBox/FieldProducts/Symmetric}{168}{BeyondBox.FieldProducts.wreath_lower}.
+The local splitting tests and their realization by congruence classes,
+the field and root interpretations of the polynomial actions, and
+the discriminant inputs are recorded in
+\leanref{BeyondBox/FieldProducts/Symmetric}{60}{BeyondBox.FieldProducts.OrbitModel.Arithmetic}.
+\end{proof}
+
+\subsection{Many everywhere unramified extensions}
+
+\begin{lemma}
+Let \(\rho_i:\Gamma\to A\) be finitely many surjections with
+pairwise distinct kernels, where \(A\) is nonabelian simple.
+For any map \(\chi:\Gamma\to B\) of groups with \(B\) abelian,
+the map \((\rho_i)_i\) takes \(\ker\chi\) onto \(\prod_i A\).
+\end{lemma}
+\begin{proof}
+Distinct kernels are different maximal proper normal subgroups.
+Thus for \(j\ne i\), \(\rho_i(\ker\rho_j)\) is nontrivial and
+normal in \(A\), hence all of \(A\). Also the commutator subgroup
+of \(\Gamma\) lies in \(\ker\chi\) and maps onto \(A\) by
+perfectness. If two normal subgroups \(P,Q\) both map onto \(A\),
+then their commutator subgroup lies in \(P\cap Q\) and maps onto
+\([A,A]=A\). Iteration provides elements in \(\ker\chi\) with
+arbitrary \(i\)-th component and all others trivial. Taking
+products proves the assertion. See
+\leanref{BeyondBox/FieldProducts/Independent}{86}{BeyondBox.FieldProducts.independent_over_abelian} and its
+specialization \leanref{BeyondBox/FieldProducts/Independent}{116}{BeyondBox.FieldProducts.independent_A5}.
+\end{proof}
+
+\begin{proposition}
+Suppose a set of good odd squarefree integers \(n>1\) has
+\(\gg Y^\beta\) elements up to \(Y\), with \(\beta>0\).
+For each such \(n\) suppose there is a totally real \(A_5\)-Galois
+field over \(\Q\) ramified precisely at primes dividing \(n\), with
+all nontrivial inertia groups of order two. For each sign,
+\(0<c<\beta\) and \(r<\beta-c\), at least \(X^r\) quadratic fields
+of that sign and absolute discriminant at most \(X\) admit
+\(c\log X/\log\log X\) or more independent everywhere unramified
+\(A_5\)-extensions, for all sufficiently large \(X\).
+\end{proposition}
+\begin{proof}
+Set \(h=\lceil c\log X/\log\log X\rceil\).
+Choose \(h\) distinct good integers in a set \(U\) and write
+\(P=\prod_{u\in U}u\). For a variable good \(n\), take
+\(N=\prod_{p\mid Pn}p\) and \(k=\Q(\sqrt{\pm N})\).
+The variable \(n\) may repeat a fixed choice, since all \(h\)
+required extensions already come from \(U\). Their different
+ramification supports distinguish the kernels, so the preceding
+lemma gives independence over \(k\). At a prime ramifying in an
+individual field of \(U\), the prime is odd and divides \(N\).
+The quadratic field ramifies there. Indeed its discriminant
+\(D\) equals the signed radicand or four times it. Write its ring
+of integers as \(\Z[w]\), with \(w^2=a+bw\) and \(b^2+4a=D\).
+Two images \(u,v\) of \(w\) satisfy
+\((u-v)(u+v-b)=0\). If they differ, then \((u-v)^2=D\).
+Thus all automorphisms act trivially on the residue field at a
+prime dividing \(D\). See
+\leanref{BeyondBox/FieldProducts/Signed}{50}{BeyondBox.FieldProducts.quad_discr} and
+\leanref{BeyondBox/FieldProducts/QuadraticInertia}{50}{BeyondBox.FieldProducts.quadratic_inertia}.
+The joint inertia image of the pair is cyclic by tameness and both
+projections have exponent two. A
+generator projects nontrivially to the quadratic group, so each
+power in that kernel has even exponent and trivial other projection.
+At all other primes the other projection is already trivial.
+Total reality handles infinity. See
+\leanref{BeyondBox/FieldProducts/Independent}{153}{BeyondBox.FieldProducts.tame_pair}.
+
+The quadratic discriminant is at most \(4Pn\) in absolute value.
+Knowing \(N\) specifies the prime divisors of \(n\) outside those
+of \(P\). The remaining subset of primes of \(P\) recovers \(n\),
+which is squarefree. Take real numbers
+\(c<d<e<\beta\) with \(r<\beta-e\).
+The supply at \(Y=(\log X)^{1/\beta}\) gives \(\gg\log X\)
+choices, enough to select \(h\), and
+\[
+ \log P\le (h/\beta)\log\log X\le (d/\beta)\log X
+\]
+eventually. Let \(v=(\beta-e)/\beta\) and use \(n\le X^v\).
+Then \(4PX^v\le X\) for large \(X\). The number of subsets of
+the prime divisors of \(P\) is \(O_\eta(P^\eta)\) for any
+\(\eta>0\), since \(2\le p^\eta\) for all sufficiently large
+primes and the small primes cost a fixed factor.
+Choosing \(\eta<\beta-e-r\) gives the claimed lower bound.
+
+Apply this argument with \(\beta=55/94\) allowing arbitrarily
+small losses. For fixed \(r<\beta-c\), first choose \(\beta'\)
+strictly between \(\max(c,r+c)\) and \(\beta\), then apply the
+argument with the supply at \(\beta'\). The correspondence for the
+actual relative compositum is proved in
+\leanref{BeyondBox/FieldProducts/Joint}{78}{BeyondBox.FieldProducts.relative_group}. All places above a
+given prime are handled by conjugation in
+\leanref{BeyondBox/FieldProducts/Everywhere}{27}{BeyondBox.FieldProducts.everywhere_of_inertia}.
+The count uses actual signed field discriminants as isomorphism
+invariants. The lower bound for the controlled-square parameters is
+the hypothesis of
+\leanref{BeyondBox/FieldProducts/Combined}{81}{BeyondBox.FieldProducts.LocalTheory.independent_combined}.
+The standard restriction, conjugacy and tame cyclicity inputs
+are explicit in \leanref{BeyondBox/FieldProducts/LocalTheory}{25}{BeyondBox.FieldProducts.LocalTheory}.
+\end{proof}
+
+\paragraph{References for the arithmetic inputs.}
+The abelian-normal-subgroup estimate is Corollary~1.7 of
+B.~Alberts, \href{https://arxiv.org/abs/1907.06289}{Statistics of
+the first Galois cohomology group, a refinement of Malle's conjecture}.
+The uniformity input is Theorem~1.1 of L.~Caporaso, J.~Harris
+and B.~Mazur, \href{https://doi.org/10.1090/S0894-0347-97-00195-1}
+{Uniformity of rational points}, with their
+\href{https://arxiv.org/abs/2012.14461}{corrections}.
+For the group classification see A.~Beauville,
+\href{https://arxiv.org/abs/0909.3942}{Finite subgroups of
+\(\mathrm{PGL}_2(K)\)}.
+For Hilbert irreducibility see J.-P.~Serre,
+\href{https://indico.math.cnrs.fr/event/11410/attachments/4760/7351/SerreTopicsGaloisTheory.pdf}
+{Topics in Galois Theory}, Chapter~3.
+For Chebotarev see J.~S.~Milne,
+\href{https://www.math.ucsd.edu/~csorense/teaching/math204B_W19/Milne_ANT.pdf}
+{Algebraic Number Theory}, version~3.07, Theorem~8.31.
+The tensor-order and tame permutation-index formulas are reviewed in
+J.~Wang, \href{https://arxiv.org/abs/1705.00044}
+{Malle's conjecture for \(S_n\times A\) for \(n=3,4,5\)}, Section~2.

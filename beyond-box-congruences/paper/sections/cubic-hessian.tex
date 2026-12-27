@@ -1,0 +1,37 @@
+\subsection*{The differential of the four translated gradients}
+
+\begin{lemma}
+Over an algebraically closed field in which $64980000$ is nonzero,
+any four translates of the weighted cubic admit a simultaneous point
+on the simple-root open at which the signed sum of their gradients
+has invertible differential.
+\end{lemma}
+
+\begin{proof}
+For a root $v$ of $R(d,u,v)$ the gradient has coordinates
+$g_i=-R_i/R_v$, for $i=d,u$. Its differential has entries
+\[
+ H_{ij}=-\frac{R_{ij}+R_{iv}g_j+R_{jv}g_i+R_{vv}g_i g_j}{R_v}.
+\]
+The calculation in \leanref{BeyondBox/CubicHessian/Dual}{104}{BeyondBox.CubicHessian.tangent_sheet}
+evaluates both the equation and the gradient over the dual numbers.
+
+Work on the line $(D,U)=(1/t,0)$ and rescale each translate to
+$(1+t b_{i,1},t b_{i,2})$. The Hessian has weight one.
+At $t=0$ all four cubics coincide and have three distinct roots.
+For each root $x$, the entries $H_{dd},H_{du}$ equal $6x,2g_u$.
+By \leanref{BeyondBox/CubicFourier/Orthogonality}{240}{BeyondBox.CubicFourier.hessian_test}, some pair of roots
+$x,y$ gives a nonsingular difference of Hessians. Use the four roots
+$(x,y,y,y)$ with signs $(+,-,-,+)$. Clearing the four nonzero
+derivative denominators and multiplying by the product of the four
+$dJ$ factors gives a polynomial $P$ nonzero at this point.
+
+If $P$ vanished on all simultaneous sheets at $t\ne0$, the
+Nullstellensatz would put $(tP)^N$ in the ideal of their equations
+for some $N$. Lift each chosen root modulo $t^{N+1}$ by successive
+linear corrections using its unit derivative. Substitution now forces
+$t^{N+1}\mid t^N P^N$, impossible since $P$ has nonzero constant term.
+Rescaling back proves \leanref{BeyondBox/CubicHessian/Main}{56}{BeyondBox.CubicHessian.exists_regular_sheet}.
+The separate geometric argument uses irreducibility to pass from this
+point to the generic point.
+\end{proof}

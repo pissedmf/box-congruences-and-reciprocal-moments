@@ -1,0 +1,210 @@
+\subsection{The averaged hyperbola and its product frequencies}
+
+Fix $q\ge2$, an integer $a$ prime to $q$, and $1\le H,K\le q$.
+Write $e_m(z)=\exp(2\pi i z/m)$. We use the count
+\[
+ A_H(x,y)=\frac1K\sum_{r=1}^K\sum_{u,v=1}^H
+     {\bf 1}_{a(x+u)(y+v)=r\bmod q},\qquad
+ D_H=A_H-\lambda,\qquad \lambda=H^2/q.
+\]
+Here $x,y$ are independent uniform residues. Lists retain multiplicity
+when a side or target interval traverses a period.
+
+\begin{lemma}[Translation bias]
+With $b_q(r)=\sum_{g\mid (r,q)}\varphi(q/g)/(q/g)$,
+\[
+ {\mathbb E} A_H=\frac{\lambda}{K}\sum_{r=1}^K b_q(r),\qquad
+ \big|{\mathbb E} A_H-\lambda\big|\le \lambda\tau(q)/K .
+\]
+\end{lemma}
+\begin{proof}
+At fixed offsets $u,v$, addition permutes both coordinates. If the
+first residue has greatest common divisor $g$ with $q$, the second has $g$ choices
+if $g\mid r$, and none otherwise. There are $\varphi(q/g)$ such first
+residues, so the complete count is $q b_q(r)$. Sum over the $H^2$ offsets.
+After interchanging the target and divisor sums, the multiplicity of $g$
+is $\lfloor K/g\rfloor$. Replacing this by $K/g$ gives total $K$ by the
+totient identity. The error is at most one per divisor.
+See \leanref{BeyondBox/HyperCompletion/Mean}{80}{BeyondBox.HyperCompletion.mean_exact} and
+\leanref{BeyondBox/HyperCompletion/Mean}{137}{BeyondBox.HyperCompletion.mean_bound}.
+\end{proof}
+
+For $Q\mid q$, $Q>1$, write
+\[
+ I_Q(h)=\sum_{u=1}^H e_Q(hu),\qquad
+ F_Q(b)=\frac1K\sum_{r=1}^K e_Q(-br),\qquad
+ C_Q(n)=\sum_{b\bmod Q}^{*} F_Q(b)e_Q(-a^{-1}nb^{-1}),
+\]
+where the star selects units. Orthogonality removes the constant mode
+as $\lambda$. Every remaining residue has a unique representative
+$(q/Q)b\bmod q$ with $b$ a unit modulo $Q$, since its gcd with $q$
+is $q/Q$. For each $b$, the sum over $h,k\bmod Q$ of
+$e_Q(-a^{-1}b^{-1}hk+hx+ky)$ is $Qe_Q(abxy)$, since summing over $k$
+forces $h=aby$. Applied to all translated offsets this gives
+\[
+ D_H(x,y)=\sum_{\substack{Q\mid q\\Q>1}}
+ \frac1{qQ}\sum_{h,k\bmod Q} I_Q(h)I_Q(k)C_Q(hk)e_Q(hx+ky).
+\]
+In the other direction summing first over $v$ forces $u=(ab)^{-1}k$, so
+\[
+  \sum_{u,v\bmod Q}e_Q(abuv-hu-kv)=Qe_Q(-a^{-1}b^{-1}hk).
+\]
+See \leanref{BeyondBox/HyperCompletion/Expansion}{65}{BeyondBox.HyperCompletion.complete_bilinear} and
+\leanref{BeyondBox/HyperCompletion/Expansion}{165}{BeyondBox.HyperCompletion.discrepancy_expansion}.
+
+\begin{lemma}[Lifting the completed graph]
+Put $R_Q(t)=\sum_{n\bmod Q}|C_Q(n)|^2e_Q(tn)$. Then
+\[
+ R_Q(t)=Q\sum_{\substack{b,c\bmod Q\\b,c\ {\rm units}\\
+                          b^{-1}-c^{-1}=at\bmod Q}}
+            F_Q(b)\overline{F_Q(c)}, \qquad
+ 0\le R_Q(0)\le Q^2/K .
+\]
+For $r=(t,Q)$ and $m=Qr$, there is a unit $d\bmod m$ with
+$rd=at\bmod Q$. Put $w=d^{-1}\bmod m$. The substitutions $X=w-rb$, $Y=w+rc$ send the
+graph bijectively onto
+\[
+ \{(X,Y)\bmod m: XY=w^2\bmod m,\ (w-X,m)=r\}.
+\]
+\end{lemma}
+\begin{proof}
+Open the square and sum in $n$. At $t=0$ the graph is diagonal.
+At nonzero frequencies the full periods of $K$ vanish, leaving
+$s=K\bmod Q$ terms. Parseval over all frequencies on this remainder
+gives the upper bound $Q^2s/K^2$.
+
+The class of $at/r$ modulo $Q/r$ is a unit. Surjectivity of reduction
+on unit groups lifts it to $d$ modulo $m$, so $atw=r\bmod Q$.
+Multiplication by $r$
+embeds residues modulo $Q$ in those modulo $m$. Expanding the product
+and using this injection gives
+\[
+ XY=w^2\bmod m \quad\Longleftrightarrow\quad c-b=atbc\bmod Q.
+\]
+For unit $b$, $(w-X,m)=r$. Conversely this gcd condition recovers a
+unique unit $b$. A point on the hyperbola has $X$ a unit, and
+$Y-w=(w-X)wX^{-1}$ recovers the unit $c=bwX^{-1}\bmod Q$.
+No coprimality between $r$ and $Q/r$ is needed.
+See \leanref{BeyondBox/HyperCompletion/Weil}{80}{BeyondBox.HyperCompletion.graph_formula},
+\leanref{BeyondBox/HyperCompletion/Weil}{119}{BeyondBox.HyperCompletion.R_zero_le},
+\leanref{BeyondBox/HyperCompletion/Lift}{77}{BeyondBox.HyperCompletion.Lift.lifted_iff} and
+\leanref{BeyondBox/HyperCompletion/Lift}{129}{BeyondBox.HyperCompletion.Lift.graph_sum}.
+\end{proof}
+
+\begin{sourceclaim}[Two separate inputs]
+The classical Weil--Estermann estimate used below is
+\[
+ \Big|\sum_{X\bmod m}^{*}e_m(AX+BX^{-1})\Big|
+    \le \tau(m)\sqrt{m}\sqrt{(A,B,m)} .
+\]
+See V.~Blomer, M.~S.~Risager and I.~E.~Shparlinski,
+\emph{Triple sums of Kloosterman sums and the discrepancy of modular
+inverses}, J.~London Math.~Soc. \textbf{112} (2025), e70291,
+equation (1.4), \url{https://doi.org/10.1112/jlms.70291}.
+It is a named input \leanref{BeyondBox/HyperCompletion/Base}{66}{BeyondBox.HyperCompletion.WeilEstermann}.
+The alternative hypothesis \leanref{BeyondBox/HyperCompletion/Base}{59}{BeyondBox.HyperCompletion.BH} asks
+that, for every $m\ge2$ and every unit target modulo $m$, the number of
+solutions of a product congruence in arbitrary translated intervals of
+lengths $U,V\le m$ be at most $B(m)(1+UV/m)$ for some uniform
+$1\le B(m)\ll_\eps m^\eps$. Set $B(1)=1$.
+\end{sourceclaim}
+
+\begin{remark}[Interface to the box library]
+The bridge uses the two linear factors in
+\leanref{BoxMoments/Counting/Products}{129}{BoxMoments.modular_hyperbola}. At positive lengths its bound is
+$A_\eta(UV)^\eta\max(1,UV/m)$. Represent the two translated coordinates
+by integer lifts of the shifts plus the positive offsets. This embeds
+the counted pairs in the library's fibre of the product map. Since
+$UV\le m^2$, taking $\eta=\eps/2$ gives the required bound for every
+$\eps>0$. A single loss $B(m)$ is obtained by taking the supremum of
+$1$ and the counts divided by $1+UV/m$, over all admissible data for
+that modulus. Empty sides contribute zero.
+The implication \leanref{BeyondBox/HyperCompletion/Bridge}{132}{BeyondBox.HyperCompletion.BH_of_strict} starts
+from \leanref{BoxMoments/Counting/Endpoint}{104}{BoxMoments.Leading.StrictRanges} in dimension two with
+degree one on both sides. All prerequisites for that input remain
+separate from the completion argument.
+\end{remark}
+
+The translation variance uses $C_Q(hk)$ at products of frequencies.
+The following interval estimate controls such products even when their
+integer representatives span several periods.
+
+\begin{lemma}[Product-frequency input to the translation variance]
+Let $1<Q\le q$, $(a,Q)=1$, $K\ge1$, and let $\mathcal I$ be any
+interval of $T$ consecutive integers. Then
+\[
+ \sum_{n\in\mathcal I}|C_Q(n)|^2
+ \ll_\eps q^\eps\left(\frac{TQ}K+E_Q\right),
+ \qquad
+ E_Q=\begin{cases}
+ Q^{3/2} &\text{using Weil--Estermann},\\
+ Q+Q^2/K^2 &\text{under (BH)}.
+ \end{cases}
+\]
+The first input also gives $|C_Q(n)|\le \tau(Q)^2\sqrt Q$ for every $n$.
+\end{lemma}
+\begin{proof}
+For the classical estimate, open the target sums on the lifted graph.
+For $u,v\in[1,K]$ the phase is
+$e_m(uX+vY-(u+v)w)$. The gcd restriction is exactly
+\[
+ \sum_{e\mid Q}\mu(e){\bf 1}_{re\mid w-X}.
+\]
+For each $e$, expand the indicator into its $re$ additive characters
+with weight $1/(re)$. These change only the first coefficient of the
+complete Kloosterman sum, leaving second coefficient $vw^2$. Its
+absolute value is therefore bounded by $\tau(m)\sqrt m\sqrt{(v,m)}$.
+The elementary estimate
+\[
+ \sum_{v=1}^K \sqrt{(v,m)}
+ \le \sum_{v=1}^K (v,m)
+ = \sum_{f\mid m}\varphi(f)\lfloor K/f\rfloor\le K\tau(m)
+\]
+gives $|R_Q(t)|\le Q\tau(Q)\tau(m)^2\sqrt m$.
+Applying the same average to the single Kloosterman sum obtained by
+opening $F_Q$ in $C_Q$ proves the pointwise bound.
+See \leanref{BeyondBox/HyperCompletion/Restricted}{170}{BeyondBox.HyperCompletion.R_weil} and
+\leanref{BeyondBox/HyperCompletion/Weil}{187}{BeyondBox.HyperCompletion.C_bound}.
+
+For the box estimate let $j_+(b),j_-(b)$ denote the positive
+representatives of $b,-b$ and put $f(j)=\min(1,Q/(Kj))$.
+The geometric series gives $|F_Q(b)|\le f(j_+(b))+f(j_-(b))$.
+For any fixed choice of signs on $b,c$, the conditions
+$j_\pm(b)\le U$ and $j_\pm(c)\le V$ put $X,Y$ in intervals of lengths
+$rU,rV$. Injectivity and (BH) bound the count by $B(m)(1+rUV/Q)$.
+To sum with weights, set $f(Q+1)=0$ and $\delta_u=f(u)-f(u+1)$ for
+$1\le u\le Q$. These differences are nonnegative and satisfy
+\[
+ f(j)=\sum_{u\ge j}\delta_u,\quad
+ \sum_u\delta_u\le1,\quad
+ \sum_u u\delta_u=\sum_{j=1}^Q f(j)
+ \le \frac{2Q}K\log(1+Q).
+\]
+Applying the prefix count to both factors and summing the four sign
+choices yields
+\[
+ |R_Q(t)|\le 4QB(m)\left(1+\frac{rQ}{K^2}(2\log(1+Q))^2\right).
+\]
+See \leanref{BeyondBox/HyperCompletion/Layers}{98}{BeyondBox.HyperCompletion.layer_bound} and
+\leanref{BeyondBox/HyperCompletion/Signed}{175}{BeyondBox.HyperCompletion.R_BH}.
+
+Finally, Fourier inversion on the interval gives the term
+$TR_Q(0)/Q$ at zero. At $1\le j<Q$, the interval sum is bounded by
+$Q/j+Q/(Q-j)$, including for $T>Q$. Both estimates above have
+$|R_Q(j)|\ll_\eps q^\eps E_Q (j,Q)$ because $m\le q^2$. The needed
+weighted harmonic sum satisfies
+\[
+ \sum_{j=1}^{Q-1}(j,Q)\left(\frac1j+\frac1{Q-j}\right)
+ \le 4\tau(Q)\log(1+Q)
+\]
+by reflection and summation over divisors of $(j,Q)$.
+See \leanref{BeyondBox/Targets/Weights}{76}{BeyondBox.Pairs.Targets.gcd_total} and
+\leanref{BeyondBox/HyperCompletion/Complete}{88}{BeyondBox.HyperCompletion.complete_bound}.
+For explicit constants set $L=4(1+\log q)$,
+$P=\max_{1\le m\le q^2}\tau(m)$ and
+$B_*=\max_{1\le m\le q^2}B(m)$. The factors multiplying
+$TQ/K+E_Q$ can be taken as $P^4 L$ and $4B_* P L^3$ respectively.
+Splitting the exponent among these factors gives the stated bound. This proves
+\leanref{BeyondBox/HyperCompletion/Main}{102}{BeyondBox.HyperCompletion.short_weil} and
+\leanref{BeyondBox/HyperCompletion/Main}{141}{BeyondBox.HyperCompletion.short_BH}.
+\end{proof}

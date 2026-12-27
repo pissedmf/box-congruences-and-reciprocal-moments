@@ -1,0 +1,73 @@
+\subsection*{Quadratic distribution in the lifted progressions}
+
+The Lean namespace is
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/CrossDistribution}{\src{BeyondBox.CrossDistribution}}. Set $t=H^{1/1000}$,
+$t^{498}\leq W\leq t^{500}$ and $N=W/(vP)$. Take fixed $K>0$ and
+a fixed positive integer $P$. Let $j,\theta$ be nonnegative integers,
+let $r,v,n$ be positive integers, and assume
+$v\leq t^{270}$, $n\geq t^{500}$, $(r,P)=(rP,n)=1$.
+
+\begin{lemma}
+Count the pairs of natural numbers $a,u$ with
+\[
+ \begin{gathered} KH\leq a<2KH,\quad W\leq u<2W,\\
+ r\mid a,\quad vP\mid u,\quad a\equiv1\pmod P,\quad
+ a\equiv\theta j u^2\pmod {n^2}.\end{gathered}
+\]
+For all sufficiently large $t$ the count differs from
+$KHW/(rvP^2n^2)$ by at most $W/(vt^{14})$, unless there exist
+integers $h,z_1$ with
+\[
+ 1\leq h\leq t^{58},\quad
+ r z_1\equiv h\theta jv^2P\pmod{n^2},\quad
+ |z_1|\leq 4n^2t^{40}/N^2.
+\]
+\end{lemma}
+\begin{proof}
+Choose integers $A,B$ with $rn^2A\equiv1\bmod P$ and
+$rB\equiv\theta jv^2P\bmod n^2$. For $u=vPz$ the admissible
+$a$ form the residue class $rPBz^2+rn^2A$ modulo $rPn^2$ by
+pairwise coprimality. Put $L=KH/(rPn^2)$, $\xi=B/n^2$ and
+$x_z=\xi z^2+A/P$. The exact count for each integer $N\leq z<2N$
+is $\lceil2L-x_z\rceil-\lceil L-x_z\rceil$ by \leanref{BeyondBox/CrossDistribution/Rows}{105}{Lift.rows_eq}.
+For real $c,x$,
+\[
+ \lceil c-x\rceil=\lfloor c\rfloor-\lfloor x\rfloor+
+              {\bf 1}_{\{\{x\}<\{c\}\}}.
+\]
+Thus subtracting $L$ leaves two centered tests of fractional parts
+even if $L>1$, with the endpoints as stated.
+
+Write $M$ for the number of integers in $[N,2N)$ and
+$e(x)=\exp(2\pi i x)$. The two external inputs are
+\href{https://www.oemg.ac.at/IMN/imn220.pdf}{A.~Winterhof,
+\emph{Topics Related to Character Sums}, Proposition~3}
+and \href{https://doi.org/10.1017/CBO9780511470929.005}{R.~C.~Vaughan,
+\emph{The Hardy--Littlewood Method}, second edition, Lemma~2.4}.
+The first bounds the absolute sum of each centered test by
+\[
+ C_1\left(\frac{M}{J}+
+   \sum_{k=1}^J k^{-1}\left|\sum_z e(k x_z)\right|\right).
+\]
+The second bounds the inner sum, for $(b,q)=1$ and
+$|k\xi-b/q|\leq q^{-2}$, by
+$C_2 M^{1+\eps}(q^{-1}+M^{-1}+q/M^2)^{1/2}$ with
+$\eps=1/1000$. Translating the starting integer only changes the
+lower coefficients of the quadratic. These are the Lean hypotheses
+\leanref{BeyondBox/CrossDistribution/Basic}{27}{ErdosTuran} and \leanref{BeyondBox/CrossDistribution/Basic}{35}{Weyl}.
+
+Take $J=\lfloor t^{18}\rfloor$ and
+$D=\lfloor N^2/t^{40}\rfloor$. Dirichlet approximation, proved in
+mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/NumberTheory/DiophantineApproximation/Basic.lean\#L150}{\src{Real.exists_rat_abs_sub_le_and_den_le}}, gives
+$1\leq q\leq D$ and $|qk\xi-b|\leq1/(D+1)$ in reduced form.
+If $q\leq t^{40}$, set $h=qk$ and $z_1=hB-bn^2$ to obtain the
+displayed exception. Otherwise $q>t^{40}$. For large $t$ we have
+$t^{200}\leq N\leq t^{500}$ and $|M-N|\leq1$, so
+$q^{-1}+M^{-1}+q/M^2\leq6/t^{40}$. Also $M^\eps\leq t$.
+Taking $t\geq\max(C_1,C_2,20)$ gives the inner bound
+$3M/t^{18}$. Since $\sum_{k\leq J}1/k\leq19t$,
+each centered sum costs at most $120N/t^{16}$.
+Finally $|ML-NL|\leq L\leq K\leq t\leq N/t^{16}$ for large $t$.
+The total cost is at most $241N/t^{16}\leq N/t^{14}$.
+See \leanref{BeyondBox/CrossDistribution/Approx}{84}{approximate}, \leanref{BeyondBox/CrossDistribution/Transfer}{43}{quadratic} and \leanref{BeyondBox/CrossDistribution/Main}{51}{distribution}.
+\end{proof}

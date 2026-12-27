@@ -1,0 +1,33 @@
+\paragraph{Dyadic scales above the transition.}
+For the lower bound take
+$1/8\le\alpha_1<\alpha_2\le0.1252$ and a fixed $c>0$.
+Choose $a,b$ with
+\[
+  1/4+2\alpha_1<a<b<1/4+2\alpha_2.
+\]
+Index the first dyadic window by $X$ as in
+\leanref{BeyondBox/TwistAsymptotic/Dyadic}{58}{BeyondBox.TwistAsymptotic.transitionPairs}, keeping $cX$ in
+the exact square-part identity. Write
+$Y=\log X$, $D=\log(cX)$, $L=\log H$, $M=\log J$.
+The two windows yield
+\[
+  Y/2\le L\le0.5004Y,\qquad 0.002L\le M\le0.004L.
+\]
+For $Y\ge2000|\log c|$ we have $0.9995Y\le D\le1.0005Y$.
+In particular
+\[
+  L\le 3L+M-D\le 1.007L
+\]
+since $2.002L\ge1.001Y$ and
+$1.997L\le1.997\cdot0.5004Y<0.9995Y$ for $Y>0$.
+Set $t=\exp(L/1000)$, $W=\exp((L-M)/2)$ and
+$R=\exp((3L+M-D)/2)$. Then
+\[
+  \begin{gathered} W^2J=H=t^{1000},\qquad R^2(cX)=H^3J,\\
+  t^{498}\le W\le t^{500},\quad t^2\le J\le t^4,\quad
+  t^{500}\le R,\quad R^2\le t^{1007}.\end{gathered}
+\]
+Also $\log R\ge Y/4\ge Y/5$ and $t\ge\exp(Y/2000)$.
+Thus a single lower cutoff on $X$ ensures any prescribed lower
+cutoff on $t$ simultaneously in every block.
+This is \leanref{BeyondBox/CrossScale/Main}{65}{BeyondBox.CrossScale.scales}.

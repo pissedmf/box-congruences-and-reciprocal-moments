@@ -1,0 +1,101 @@
+\subsection{Uniform costs in the labelled-factor comparison}
+
+Here \(L\) is the logarithm of the unrounded product scale.
+Take a natural upper bound \(X_*\) for the products and shifted
+values with \(L\leq\log X_*\leq6L/5\), and assume shifted logarithms
+are at least \(L/2\). Use Mertens in the form
+\[
+ \left|t\prod_{p\leq e^t}(1-1/p)-C\right|\leq R_0/t
+ \qquad (t\geq t_0),
+\]
+with \(C>0\). See
+\href{https://doi.org/10.1215/ijm/1255631807}{Rosser and Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Theorems 7 and 8}.
+
+\begin{proposition}
+Take \(0<\eta\leq 1/2\) and fixed \(K\geq1\). The largest interval
+has log length at least \(L/A\) for fixed \(A>0\). Its bands
+have upper logarithmic endpoints at most \(\sqrt L\). Each other
+interval either has no bands and contains at least one integer,
+or has upper logarithmic endpoints at most \(u\in[1,L]\) and
+log length at least \(uL^\eta/2\). All band lower endpoints
+are at least \(L^\eta\). Take four primary and four
+reserve lists, with all eight lists disjoint within each coordinate.
+Suppose one labelled coordinate contains the reserve range
+from \(L^{a-2\eta}\) to \(L^{a-\eta}\) with \(a\geq8\eta\),
+sorted by index modulo four.
+Write \(V_*\) for the product of integer lengths including the modulus,
+and \(B\) for the primary fair failure probability. For any subset of
+tuples failing both searches, the combined mass of Mangoldt and
+model weights is at most
+\[
+ e^{3L/4}+V_* B L^{-\eta/2}.
+\]
+This holds uniformly for sufficiently large \(L\), provided
+all products of the remaining variables lie in \([1,X_*]\).
+\end{proposition}
+\begin{proof}
+Use order \(j=\lceil14\log L/\log 2\rceil\). Mertens at \(e^L\)
+bounds the sum of prime reciprocals by \(2\log L\).
+For a logarithmic cutoff \(u\) the log of the rounding factor
+\(1+2\#P\) is at most \(4u\). Hence
+\(7\log L+4ju\leq\log H\) suffices for error \(2HL^{-6}\)
+on an interval of integer length \(H\). This holds
+for the ordinary variables in the stated ranges. For the largest
+use \(u=L/(\log L)^2\), which allows the extra prime test and
+satisfies the same length requirement.
+For \(n\) distinct bands with upper endpoints at most \(L\)
+one has \(2^n\leq L\), so the error costs at most \(HL^{-1}2^{-n}\).
+When the modulus is short and has no tests, the rounding term is
+just two. We allow \(3H2^{-n}\) on every remaining side and keep
+the stronger estimate on the largest. This covers \(Q=1\).
+\leanref{BeyondBox/TupleBudgets/Geometry}{60}{BeyondBox.TupleBudgets.Other.accurate}
+
+Set \(r=\lceil4L/\log 2\rceil\), \(c=4r+8\).
+The prime test multiplies the density by at most
+\(6\log c/u\), as the remaining product times the fixed shift
+in absolute value is below \(2^r\). Truncating the model at
+\(c\) costs at most a factor two and the truncated weight is
+bounded by \(2\log c/C\). Together with the factor \(2L\) on
+actual primes, the total cost after factoring out the fair
+probabilities is at most a constant times \((\log L)^3\),
+hence at most \(L^{\eta/4}\) eventually.
+\leanref{BeyondBox/TupleBudgets/Cost}{56}{BeyondBox.TupleBudgets.Cut.price_bound}
+
+The number \(N\) of reserve bands of the chosen coordinate
+satisfies \(\lvert N\log 2-\eta\log L\rvert\leq5\log 2\).
+Count \(j=4n+r'\) satisfying both endpoint
+inequalities by rounding the interval for \(n\), separately
+for the four residues. Its fair probability of failure is
+at most \(2^{-N}(1+N)^{4(K-1)}\leq L^{-3\eta/4}\) eventually.
+The other reserve lists only decrease this probability.
+Charge the higher powers once on the unsieved domain.
+The higher-power tuple bound with exponent \(1/2+1/8\)
+gives \(X_*^{5/8}\leq e^{3L/4}\).
+\leanref{BeyondBox/TupleBudgets/Double}{26}{BeyondBox.TupleBudgets.double_eventually}
+\end{proof}
+
+For the per-modulus subbox estimate take
+\(w=\lceil L^{R+4}\rceil\) with \(R\geq0\). Then
+\[
+ 2r+10k+4\leq w L^{-(R+2)},\qquad
+ \prod_{p\leq w}(1-1/p)^{-1}\leq L
+\]
+eventually. Under the coordinate size and separation hypotheses
+of the signed geometric comparison, the summatory estimate of
+\href{https://arxiv.org/pdf/1108.1524#page=5}{Humphries,
+\emph{The distribution of weighted sums of the Liouville function
+and P\'olya's conjecture}, Theorem 2.1 at exponent zero}
+gives a uniform absolute error at most \(V L^{-R}\).
+Here \(V\) is the product of the majorizing outer lengths,
+and the same bound holds for the sum of absolute discrepancies
+on any finite projected valuation and sign labels.
+
+For primary failures, \(B\geq L^{-k}\) by retaining
+the all-empty pattern. The dyadic Mertens errors sum to
+\(O_k(L^{-\eta})\) in relative terms. For
+\(R\geq k+\eta/3\) the total error for an admissible modulus is
+at most \(V(1+\mathfrak S(q))B L^{-\eta/3}\).
+\leanref{BeyondBox/TupleBudgets/Estimates}{37}{BeyondBox.TupleBudgets.estimates_eventually}
+\leanref{BeyondBox/TupleBudgets/Estimates}{85}{BeyondBox.TupleBudgets.Estimates.primary}

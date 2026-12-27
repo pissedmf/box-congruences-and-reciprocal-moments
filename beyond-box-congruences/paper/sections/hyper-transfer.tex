@@ -1,0 +1,118 @@
+\subsection{From translated moments to quadratic differences}
+
+Write $\|x\|$ for distance to the nearest integer and $\mu(\alpha)$ for
+the supremum of the exponents $\nu$ for which $|\alpha-a/q|<q^{-\nu}$
+for infinitely many reduced fractions. The increasing-index count is
+\[
+ T_\sigma(N,s;\alpha)=
+ \#\{1\le i<j\le N:\|\alpha(j^2-i^2)\|\le sN^{-\sigma}\}.
+\]
+
+\begin{theorem}[Conditional quadratic transfer]
+Let $0<\sigma<2$, $1/2<b\le 2/(2+\sigma)$ and $c=1-\sigma b$.
+Suppose one of the two estimates
+\[
+ \mathbb E_{x,y}|D_H(x,y)|^4=o((H/q)^2\lambda^4),
+ \qquad
+ \sup_x\mathbb E_y |D_H(x,y)|^2=o((H/q)\lambda^2)
+\]
+holds with $\lambda=H^2/q$ along every sequence of unit multipliers,
+$q\to\infty$, $H=q^{b+o(1)}$, $K=q^{c+o(1)}$. Then
+$T_\sigma(N,s;\alpha)\sim sN^{2-\sigma}$ for every irrational
+$\alpha$ with $\mu(\alpha)=2$ and every fixed $s>0$.
+\end{theorem}
+
+\begin{proof}
+Persistence gives relative error $o(1)$ on every translated square,
+uniformly in both translations. To pass to origin rectangles, let
+$D=K/q$. For a nonnegative weight with square sums within $\eta DL^2$
+of $DL^2$ on all translates of side $L$, the error from $DXY$ on
+$(0,X]\times(0,Y]$ is at most
+\[
+ \eta DXY+(1+\eta)DL(X+Y+L).
+\]
+Indeed take the largest array of complete squares inside the rectangle
+and the array with one further row and column outside. Their areas
+differ from $XY$ by at most $L(X+Y+L)$. For $0<\eta\le1$ and
+$L\le\eta\min(X,Y)$ this gives error at most $7\eta DXY$.
+Apply this to the positive residue count with $Y=H$, $X/H\to A>0$
+and $L=\lfloor\eta\min(1,A/2)H\rfloor$. The side retains exponent $b$.
+Letting $\eta\downarrow0$ proves the required rectangle estimate.
+See \leanref{BeyondBox/HyperTransfer/Tiles}{142}{BeyondBox.HyperTransfer.relative_tile} and
+\leanref{BeyondBox/HyperTransfer/Origin}{35}{BeyondBox.HyperTransfer.origin_of_squares}.
+
+For each fixed positive integer $d$, put $\gamma=d\alpha$.
+The exponent hypothesis implies that for every $\delta>0$,
+\[
+ h\|h\gamma\|\ge h^{-\delta}
+\]
+for all sufficiently large integers $h$. Otherwise dividing the
+approximations to $\gamma$ by $d$ and reducing yields infinitely many
+reduced approximants to $\alpha$ of exponent $2+\delta/2$. Indeed
+the reduced denominator is at most $dh$, the fixed factor is absorbed
+by $h^{\delta/2}$, and irrationality forces the reduced denominators
+to escape every bounded set. For consecutive convergents $a_i/q_i$
+and $a_{i+1}/q_{i+1}$ of $\gamma$ we have
+$|\gamma q_i-a_i|\le 1/q_{i+1}$. Thus eventually
+$q_i\le q_{i+1}\le q_i^{1+\delta}$. See
+\leanref{BeyondBox/HyperTransfer/Reduced}{55}{BeyondBox.HyperTransfer.typeTwo_of_reduced},
+\leanref{BeyondBox/HyperTransfer/Exponent}{34}{BeyondBox.HyperTransfer.TypeTwo.mul} and
+\leanref{BeyondBox/HyperTransfer/Convergents}{72}{BeyondBox.HyperTransfer.consecutive_exponent}.
+
+Set $\beta=1/b$ and take the first convergent $a/q$ with
+$q\ge X=N^\beta\log N$. Its predecessor has denominator below $X$,
+so $\log q/\log N\to\beta$. Moreover
+\[
+ |\gamma-a/q|N^{2+\sigma}\le N^{2+\sigma}/q^2
+ \le N^{2+\sigma-2\beta}(\log N)^{-2}\to0.
+\]
+The logarithm handles $\beta=(2+\sigma)/2$. See
+\leanref{BeyondBox/HyperTransfer/Approximation}{120}{BeyondBox.HyperTransfer.approximants}.
+
+Take $K=\lfloor sqN^{-\sigma}\rfloor$. Then $K=q^{c+o(1)}\to\infty$,
+since $c>0$, and $2K<q$ eventually. In the rectangle with sides
+$AN,BN$ for fixed $A,B>0$, the condition $\|auv/q\|\le sN^{-\sigma}$
+is the disjoint sum of the zero class and the first $K$ positive
+classes for each of $a,-a$. The zero class contributes at most
+\[
+ BN\sum_{1\le u\le AN}\frac{(u,q)}q
+ \le \frac{ABN^2}q\sum_{d\mid q}\frac{\varphi(d)}d
+ \le \frac{ABN^2}q\tau(q)=o(N^{2-\sigma}).
+\]
+The first inequality uses the exact period $q/(u,q)$ of admissible
+$v$ and positivity of the coordinates. The second uses
+$(u,q)=\sum_{d\mid (u,q)}\varphi(d)$.
+For each sign the rectangle estimate gives $(sAB+o(1))N^{2-\sigma}$.
+Replacing $s$ by $s-\eta$ and $s+\eta$ sandwiches the count with
+coefficient $\gamma$ by the phase estimate. Let $\eta\downarrow0$.
+See \leanref{BeyondBox/HyperTransfer/Zero}{170}{BeyondBox.HyperTransfer.rational_identity},
+\leanref{BeyondBox/HyperTransfer/Zero}{87}{BeyondBox.HyperTransfer.zero_small} and
+\leanref{BeyondBox/HyperTransfer/Rational}{137}{BeyondBox.HyperTransfer.rectangle_limit}.
+
+By addition and subtraction the same limit with density $2s$ holds
+for signed rectangular step functions. Taking upper and lower steps of
+arbitrarily close integrals proves the limit for bounded Jordan regions
+in the positive quadrant. Set $u=j-i$, $v=j+i$. The image consists of
+pairs of equal parity in $N$ times the triangle $0<x<y$, $x+y\le2$
+of area one. The equal-parity indicator is
+$1-{\bf1}_{2\mid u}-{\bf1}_{2\mid v}+2{\bf1}_{2\mid u}{\bf1}_{2\mid v}$.
+Dividing an even coordinate by two halves the area and doubles
+the coefficient. Apply the product limits at $\alpha$, $2\alpha$,
+$4\alpha$ with independently chosen rational approximants. This gives
+$2s(1-1/2-1/2+2/4)=s$.
+See \leanref{BeyondBox/HyperTransfer/Jordan}{42}{BeyondBox.HyperTransfer.jordan_limit},
+\leanref{BeyondBox/HyperTransfer/Jordan}{87}{BeyondBox.HyperTransfer.transfer_origin} and
+\leanref{BeyondBox/HyperTransfer/Conclusion}{71}{BeyondBox.HyperTransfer.count_asymptotic}.
+\end{proof}
+
+\begin{remark}
+The two threshold exponents are $10b-6$ and $5b-3$. For
+$\sigma=11/10$ the row comparison gives a decreasing exponent gap
+from $1/11$ to $2/31$. At the latter endpoint $b=20/31$, $c=9/31$,
+the box estimate (BH) together with the stated signed block saving
+would yield $T_{11/10}(N,s;\alpha)\sim sN^{9/10}$. The saving remains
+open. See \leanref{BeyondBox/HyperTransfer/Origin}{107}{BeyondBox.HyperTransfer.criterion_exponents},
+\leanref{BeyondBox/HyperTransfer/Main}{28}{BeyondBox.HyperTransfer.bh_gap},
+\leanref{BeyondBox/HyperTransfer/Conclusion}{82}{BeyondBox.HyperTransfer.gap_decreases} and
+\leanref{BeyondBox/HyperTransfer/Main}{35}{BeyondBox.HyperTransfer.signed_transfer}.
+\end{remark}

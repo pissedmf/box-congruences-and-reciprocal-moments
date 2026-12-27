@@ -1,0 +1,341 @@
+\subsection*{Finite Fourier bounds for moving arcs}
+Let $s$ be a finite index set of cardinality $L$, and allow repeated values
+among the $\xi_i\in\R$. Put $e(x)=\exp(2\pi i x)$ and
+$S_h=\sum_{i\in s} e(h\xi_i)$. For $u,y\in\R$ let $F(y)$ count
+$\xi_i$ in $y+[u,u+p)$ modulo one, with multiplicity.
+For $0\le p\le 1$, the mean of $F$ over $[0,1)$ is $Lp$ by
+the substitution $x=\xi_i-y$ and periodicity.
+\leanref{BeyondBox/SelbergArc/Base}{43}{BeyondBox.SelbergArc.count_avg}
+
+\begin{proposition}
+For every integer $M\ge 1$ and $1/M\le p\le 1$, put
+$w_h=\min(p,1/h)$. Then, uniformly in $u$ and $y$,
+\begin{align*}
+ |F(y)-Lp| &\le 4\left(\frac{L}{M}+
+           \sum_{h=1}^{M} w_h |S_h|\right),\\
+ \int_{[0,1)} |F(y)-Lp|^2\,dy
+   &\le 16\left(\left(\frac{L}{M}\right)^2+
+           \sum_{h=1}^{M} w_h^2 |S_h|^2\right).
+\end{align*}
+Both inequalities hold also for every bounded measurable count between
+the corresponding open and closed arc counts.
+\end{proposition}
+\leanref{BeyondBox/SelbergArc/Main}{169}{BeyondBox.SelbergArc.discrepancy_le}
+\leanref{BeyondBox/SelbergArc/Main}{177}{BeyondBox.SelbergArc.variance_le}
+
+\begin{proof}
+Write $q=M+1$, $a_h=e(-hu)$ and $b_h=e(-h(u+p))$.
+For $\sigma\in\{-1,1\}$, set
+\[
+ C_{\sigma,h}
+ =-i\frac{\widehat J(h/q)}{\pi h}(a_h-b_h)
+    +\frac{\sigma}{q}\left(1-\frac hq\right)(a_h+b_h)
+ \qquad (1\le h\le M),
+\]
+where $\widehat J$ is Vaaler's sawtooth weight.
+The checked periodic interval minorant and majorant give
+\[
+ P_{-1}(y)\le F(y)-Lp\le P_1(y),
+\]
+where
+\[
+ P_\sigma(y)=\frac{\sigma L}{q}+
+       \sum_{h=1}^{M}\operatorname{Re}\big(C_{\sigma,h} S_h e(-hy)\big).
+\]
+Indeed, for each $x=\xi_i-y$ the sawtooth difference contributes
+the difference of the two endpoint sines with weight
+$\widehat J(h/q)/(\pi h)$. The two endpoint Fej\'er kernels,
+multiplied by $\sigma/(2q)$, contribute the constant $\sigma/q$
+and the cosine sum with weight $\sigma(1-h/q)/q$.
+Summing in $i$ gives the displayed bounds, including at the endpoints.
+\leanref{BeyondBox/SelbergArc/Main}{73}{BeyondBox.SelbergArc.Between.bounds}
+
+Since $0\le\widehat J\le 1$ and
+$|a_h-b_h|=2|\sin(\pi hp)|\le 2\min(\pi hp,1)$, one has
+\[
+ |C_{\sigma,h}|\le 2(w_h+1/q)\le 4w_h .
+\]
+Taking absolute values gives the first estimate.
+For the second, the mean of $e(ky)$ is zero for nonzero integral $k$,
+as translation by $1/(2k)$ reverses its sign. Expanding products
+of real parts therefore gives
+\[
+ \int_{[0,1)}P_\sigma(y)^2\,dy
+ = (L/q)^2+\tfrac12\sum_{h=1}^M |C_{\sigma,h}|^2 |S_h|^2.
+\]
+The square of any number between two real numbers is bounded by the sum
+of their squares. Applying this to the two polynomials gives
+$2(L/q)^2+16\sum_h w_h^2|S_h|^2$ as an upper bound, as required.
+\leanref{BeyondBox/SelbergArc/Parseval}{58}{BeyondBox.SelbergArc.avg_poly_sq}
+\leanref{BeyondBox/SelbergArc/Main}{116}{BeyondBox.SelbergArc.Between.variance_weighted}
+Integrating the original two-sided bounds gives
+$|\int_0^1F(y)\,dy-Lp|\le L/(M+1)$ for all $M$.
+Thus the same mean holds for every measurable endpoint choice.
+\leanref{BeyondBox/SelbergArc/Variance}{30}{BeyondBox.SelbergArc.Between.mean}
+\end{proof}
+
+This finite expansion handles the Fourier approximation in B08 for both
+a prefix and an individual block. It leaves the separate frequency
+moment estimates to be supplied for the lists under consideration.
+
+
+\subsection*{From frequency moments to moving-interval discrepancy}
+
+For $m\ge1$ put $H_m=\sum_{h=1}^m 1/h$. We apply Lemma~\ref{lem:frequency-prefixes} to the following finite sums.
+
+\begin{lemma}
+Let $M,j\ge 1$ be integers, $p>0$, $A,B\ge 0$ and
+$0\le\theta\le 1$. Suppose $f_h\ge0$ and
+\[
+ F_m=\sum_{h=1}^m f_h\le A m+B m^{(1-\theta)j}
+ \qquad(1\le m\le M).
+\]
+Then
+\[
+ \sum_{h=1}^M \min(p,1/h)^j f_h
+ \le (1+j H_M)\bigl(Ap^{j-1}+Bp^{\theta j}\bigr).
+\]
+\leanref{BeyondBox/FrequencyWeights/Prefix}{51}{BeyondBox.FrequencyWeights.weighted_prefix}
+\end{lemma}
+
+\begin{proof}
+Set $v_m=\min(p,1/m)$ and $w_m=v_m^j$. Since $v_m\le p$ and
+$m v_m\le1$, one has $m w_m\le p^{j-1}$ and
+\[
+ m^{(1-\theta)j}w_m
+ =v_m^{\theta j}(m v_m)^{(1-\theta)j}\le p^{\theta j}.
+\]
+Thus $w_m F_m\le C=Ap^{j-1}+Bp^{\theta j}$. Both entries in the
+minimum defining $v_{m+1}$ are at least $m v_m/(m+1)$.
+Bernoulli's inequality yields
+\[
+ w_m-w_{m+1}\le w_m\bigl(1-(1-1/(m+1))^j\bigr)
+ \le j w_m/(m+1).
+\]
+Consequently summation by parts gives
+\[
+ \sum_{h=1}^M w_h f_h
+ =w_M F_M+\sum_{m=1}^{M-1}(w_m-w_{m+1})F_m
+ \le C+jC\sum_{m=1}^{M-1}\frac1{m+1}
+ \le (1+j H_M) C .
+\]
+The Lean proof uses the inductive form of the same estimate.
+\leanref{BeyondBox/FrequencyWeights/Abel}{26}{BeyondBox.FrequencyWeights.sum_le_of_drop}
+\leanref{BeyondBox/FrequencyWeights/Abel}{64}{BeyondBox.FrequencyWeights.min_pow_drop}
+The explicit logarithmic version uses $H_M\le 2\log(1+M)$.
+\leanref{BeyondBox/FrequencyWeights/Prefix}{68}{BeyondBox.FrequencyWeights.weighted_prefix_log}
+\end{proof}
+
+\begin{proposition}
+For a finite index set $s$ and real points $\xi_i$, let $D_s(y)$ be
+the count in $y+[u,u+p)$ modulo one minus its mean $|s|p$. Put
+$S_h(s)=\sum_{i\in s}\exp(2\pi\mathrm{i} h\xi_i)$.
+Suppose $1/M\le p\le1$ with $M,A,B,\theta$ as above.
+If $\sum_{h=1}^m|S_h(s)|\le A m+B m^{1-\theta}$ for
+$1\le m\le M$, then for all $u,y$,
+\[
+ |D_s(y)|\le 4\left(\frac{|s|}{M}
+       +(1+H_M)(A+Bp^\theta)\right).
+\]
+For a finite indexed family of blocks $s_b$, assume instead that
+\[
+ \sum_{h=1}^m\sum_b |S_h(s_b)|^2
+ \le A m+B m^{2-2\theta}\qquad(1\le m\le M).
+\]
+Then
+\[
+ \int_0^1\sum_b D_{s_b}(y)^2\,dy
+ \le16\left(\sum_b\left(\frac{|s_b|}{M}\right)^2
+       +(1+2H_M)(Ap+Bp^{2\theta})\right).
+\]
+\leanref{BeyondBox/FrequencyWeights/Integrated}{55}{BeyondBox.FrequencyWeights.discrepancy_of_prefix}
+\leanref{BeyondBox/FrequencyWeights/Integrated}{85}{BeyondBox.FrequencyWeights.block_variance_of_prefix}
+\end{proposition}
+
+\begin{proof}
+Use the finite interval estimates
+\leanref{BeyondBox/SelbergArc/Main}{139}{BeyondBox.SelbergArc.Between.discrepancy_le}
+and \leanref{BeyondBox/SelbergArc/Main}{177}{BeyondBox.SelbergArc.variance_le}.
+The first leaves the weighted sum in the lemma with $j=1$ and
+$f_h=|S_h(s)|$. For the second, each squared discrepancy is
+bounded and measurable. Integrate the finite sum termwise,
+interchange the block and frequency sums, and take
+$j=2$ and $f_h=\sum_b|S_h(s_b)|^2$. This uses the aggregate
+prefix estimate just once, regardless of the number of blocks.
+
+For a single list, the same bounds apply with arbitrary endpoint
+choices. The pointwise estimate only needs the count to lie between
+the open and closed interval counts. The integral estimate also assumes
+the count is bounded and measurable.
+\leanref{BeyondBox/FrequencyWeights/Integrated}{24}{BeyondBox.FrequencyWeights.discrepancy_between_of_prefix}
+\leanref{BeyondBox/FrequencyWeights/Integrated}{39}{BeyondBox.FrequencyWeights.variance_between_of_prefix}
+
+For $L$ levels satisfying the same second moment hypothesis at each
+level and $\sum_b|s_b|\le T$ at each level, summing these estimates gives
+\[
+ \int_0^1\sum_{\ell=1}^L\sum_b D_{s_{\ell,b}}(y)^2\,dy
+ \le16L\left((T/M)^2+(1+2H_M)(Ap+Bp^{2\theta})\right).
+\]
+Indeed, the sum of squares of the block sizes is bounded by the square
+of their sum. Pairwise disjoint blocks in a common parent list satisfy
+the size condition with $T$ equal to the size of the parent.
+\leanref{BeyondBox/FrequencyWeights/Integrated}{160}{BeyondBox.FrequencyWeights.levels_variance_of_size}
+\leanref{BeyondBox/FrequencyWeights/Integrated}{121}{BeyondBox.FrequencyWeights.blocks_card_le}
+\end{proof}
+
+Take $\theta=1/\kappa$. The single-list moment bound
+$D N^j[m+(m^{1-\theta}N^{1-2\theta})^j]$ gives
+$A=D N^j$ and $B=D N^{(2-2\theta)j}$. At a fixed block length the
+second moment uses $A=D X^2$ and $B=D X^{4-4\theta}$. Here $D$ records
+the common loss explicitly. The list-specific moment bounds remain inputs.
+\leanref{BeyondBox/FrequencyWeights/Moments}{22}{BeyondBox.FrequencyWeights.weighted_centmom}
+\leanref{BeyondBox/FrequencyWeights/Moments}{56}{BeyondBox.FrequencyWeights.weighted_blocksum}
+
+For a level with $T=C X^2$ and $X^2\le M$, the finite-cutoff term
+obeys $(C X^2/M)^2\le C^2 X^2p$ by $1/M\le p$. Thus the sum of
+the averaged squares at this level is bounded by
+\[
+ 16\bigl(C^2+(1+2H_M)D\bigr)
+ \bigl(X^2p+X^{4-4\theta}p^{2\theta}\bigr).
+\]
+\leanref{BeyondBox/FrequencyWeights/Scale}{37}{BeyondBox.FrequencyWeights.block_avg_of_scale}
+
+\begin{corollary}
+Let the finite index sets $s_n$ be nested and suppose
+$|s_N|/N^2\to c$. Fix $\mu\ge2$. For each $0<\theta<1/\mu$ and each
+$\eps>0$, suppose there exists $D>0$ such that for all large $N$,
+all $KL=N$, and all $1\le m\le N^6$, the increments
+$B_k=s_{(k+1)L}\setminus s_{kL}$ satisfy
+\[
+ \sum_{h=1}^m\sum_{k=0}^{K-1}|S_h(B_k)|^2
+ \le D N^\eps\bigl(N^2m+N^{4-4\theta}m^{2-2\theta}\bigr).
+\]
+Then, for each such $\theta,\eps$, a constant $C'>0$ gives
+\[
+ \sum_{k=0}^{K-1}\int_0^1 D_{B_k}(y)^2\,dy
+ \le C' N^\eps\bigl(N^2p+N^{4-4\theta}p^{2\theta}\bigr)
+\]
+for all large $N$, uniformly over $KL=N$, $u\in\R$ and $N^{-2}\le p\le1$.
+\leanref{BeyondBox/FrequencyWeights/Levels}{27}{BeyondBox.FrequencyWeights.LevelMoment.levels}
+\end{corollary}
+
+\begin{proof}
+The total size of the increments telescopes to $|s_N|-|s_0|$,
+which is at most $(c+1)N^2$ eventually. The width restriction allows
+the cutoff $M=N^2$, inside the given range. Apply the preceding bound
+with $X=N$ and the moment estimate with exponent $\eps/2$.
+Write $D$ for its constant. Since $1+H_{N^2}\le7N^{\eps/2}$
+eventually, we can take $C'=16((c+1)^2+14D)$.
+\leanref{BeyondBox/FrequencyWeights/LevelMoment}{47}{BeyondBox.FrequencyWeights.level_avg_le}
+\leanref{BeyondBox/FrequencyWeights/LevelMoment}{73}{BeyondBox.FrequencyWeights.level_cost_le}
+Setting $N=2^a$, $L=2^i$ and $K=2^{a-i}$ for $0\le i\le a$
+gives the dyadic variance input with the same constant for every level.
+\leanref{BeyondBox/FrequencyWeights/Levels}{52}{BeyondBox.FrequencyWeights.listVariance_of_levelMoment}
+\end{proof}
+
+The elementary inequalities used above are documented in the Lean
+community's Mathlib library under
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Pow.html}{Bernoulli's inequality}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Ring/Finset.html}{finite sums in ordered rings}.
+
+\subsection*{A rate uniform over all centers}
+For a sequence of finite lists write $L_N$ for the size and
+$S_h(N)$ for its exponential sums as above. Assume $L_N/N^2\to c>0$.
+The first-moment input is the following assertion for some real $\mu\ge2$.
+For each $0<\theta<1/\mu$ and $\eps>0$ there is a constant $C>0$
+such that for all sufficiently large $N$ and $1\le m\le N^6$,
+\[
+ \sum_{h=1}^m |S_h(N)|\le C N^\eps
+      \left(Nm+N^{2-2\theta}m^{1-\theta}\right).
+\]
+\leanref{BeyondBox/SelbergArc/UniformScale}{28}{BeyondBox.SelbergArc.FirstMoment}
+
+\begin{proposition}
+Assume the stated first moment and size law. Let
+$0<t<\min(1,2/(\mu-1))$ and
+$0<d<\min(1-t,(2+t)/\mu-t)$.
+Fix $a<b$ and set $c_{a,b}=1/(4+4\max(|a|,|b|))$.
+For $J$ between $(a,b)$ and $[a,b]$, let $C_N(y,\lambda,J)$
+count points in $y+\lambda J$ modulo one. Then
+\[
+ \left|\frac{C_N(y,\lambda,J)}{L_N\lambda}-(b-a)\right|
+       \ll N^{-d}
+ \qquad(N^{-t}\le\lambda\le c_{a,b}).
+\]
+The bound holds simultaneously for all $y$, $\lambda$ and allowed
+endpoint choices. In particular the supremum over $\lambda$ tends to
+zero even when the center varies with $N$.
+\end{proposition}
+\leanref{BeyondBox/SelbergArc/Uniform}{52}{BeyondBox.SelbergArc.FirstMoment.uniform_rate}
+\leanref{BeyondBox/SelbergArc/Uniform}{96}{BeyondBox.SelbergArc.Uniform.tendsto_sup}
+
+\begin{proof}
+Choose $(d+t)/(2+t)<\theta<1/\mu$, then choose $\eps>0$ with
+\[
+ 2\eps-1+t\le-d,\qquad 2\eps-2\theta+t(1-\theta)\le-d .
+\]
+Set $p=(b-a)\lambda$ and $K=(b-a)^{-1}$. We have
+$p\le1$ and $p^{-1}\le KN^t\le N^2$ eventually.
+Use the preceding finite discrepancy estimate with $M=N^2$.
+Summation by parts bounds the weighted sum by
+\[
+ C N^\eps(1+H_M)\left(N+N^{2-2\theta}p^\theta\right),
+ \qquad H_M=\sum_{h=1}^M h^{-1}.
+\]
+
+\leanref{BeyondBox/FrequencyWeights/Integrated}{24}{BeyondBox.FrequencyWeights.discrepancy_between_of_prefix}
+Since $1+H_{N^2}\le 7N^\eps$ eventually and
+$L_N\gg N^2$, division by $L_Np$ yields an error bounded by a
+constant times
+\[
+ N^{t-2}+N^{2\eps-1+t}
+             +N^{2\eps-2\theta+t(1-\theta)}.
+\]
+Multiplication by $b-a$ changes the normalizing factor to $L_N\lambda$.
+All estimates are independent of $y$ and apply to every endpoint convention.
+\leanref{BeyondBox/SelbergArc/Uniform}{25}{BeyondBox.SelbergArc.FirstMoment.arc_rate}
+\leanref{BeyondBox/SelbergArc/Uniform}{73}{BeyondBox.SelbergArc.FirstMoment.uniform}
+\end{proof}
+
+\paragraph{Direct variance.}
+Suppose $L_N/N^2\to c>0$. For $\mu\ge2$, assume the second
+frequency estimate for every $0<\theta<1/\mu$, $\eps>0$,
+uniformly in $1\le m\le N^6$ once $N$ is large,
+\[
+ \sum_{h=1}^m |S_h(N)|^2 \le
+ C N^{\eps/2}\left(N^2m+N^{4-4\theta}m^{2-2\theta}\right).
+\]
+At $M=N^2$ summation by parts gives
+\[
+ \sum_{h=1}^M w_h^2 |S_h(N)|^2
+ \le (1+2H_M) C N^{\eps/2}
+      \left(N^2p+N^{4-4\theta}p^{2\theta}\right).
+\]
+
+\leanref{BeyondBox/FrequencyWeights/Integrated}{39}{BeyondBox.FrequencyWeights.variance_between_of_prefix}
+For $N^{-2}\le p\le 1$ the constant contribution $(L_N/N^2)^2$
+is bounded by $(3c/2)^2N^2p$ eventually. As
+$1+2H_{N^2}\le14N^{\eps/2}$ eventually, the integral for any
+bounded measurable count between the open and closed counts is at most
+\[
+ 16\big((3c/2)^2+14C\big)N^\eps
+        \left(N^2p+N^{4-4\theta}p^{2\theta}\right).
+\]
+The same conclusion holds for positive dilates $\lambda J$ upon taking
+$p=(b-a)\lambda$. The interval $J$ differs from $(a,b)$ only at a
+subset of $\{a,b\}$, so all these counts are measurable. Their mean
+is $L_Np$. This gives the single-scale input for the dimension estimate.
+\leanref{BeyondBox/SelbergArc/Variance}{45}{BeyondBox.SelbergArc.intervalCount_avg}
+\leanref{BeyondBox/SelbergArc/Variance}{118}{BeyondBox.SelbergArc.SecondMoment.scaled}
+\leanref{BeyondBox/SelbergArc/Variance}{94}{BeyondBox.SelbergArc.SecondMoment.intervals}
+\leanref{BeyondBox/SelbergArc/Variance}{132}{BeyondBox.SelbergArc.SecondMoment.variance}
+
+\paragraph{Interval approximation.}
+The interval polynomials come from J.~D.~Vaaler,
+\emph{Some extremal functions in Fourier analysis}, Bull.\ Amer.\ Math.\
+Soc.\ (N.S.) \textbf{12} (1985), 183--216, Theorem~19,
+\url{https://doi.org/10.1090/S0273-0979-1985-15349-2}.
+The checked Lean implementation uses the local adaptation of the
+CSLib Frontier interval development,
+\url{https://github.com/cslib-community/cslib-frontier/tree/866dfc40e7c97b577ca6cb6142a04a68343f4e5d/CslibFrontier/Foundations/Analysis/SpecialFunctions}.

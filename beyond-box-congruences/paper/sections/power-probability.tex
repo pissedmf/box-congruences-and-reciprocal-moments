@@ -1,0 +1,227 @@
+\subsection{Uniform Littlewood minima and products near the height}
+
+Write $\|t\|$ for distance to the nearest integer. For a set $S$ of primes let $w_S(n)=\prod_{p\in S}p^{-v_p(n)}$ and set
+\[
+ U_S(Q,x,\gamma)=\min_{1\le n\le Q} Q w_S(n)\|nx-\gamma\|,\qquad
+ W_S(Q,x)=\sup_\gamma U_S(Q,x,\gamma).
+\]
+Only primes dividing $n$ contribute to the product. Write $W_S^*$ for the
+worst target when the minimum uses only integers supported on $S$.
+For these integers $w_S(n)=1/n$.
+
+\begin{lemma}
+Fix $v,p>0$ in $\N$. For positive integers $m<H$ and $n=vp^i m\le Q$,
+the distinct fractions $a/n$ with $a\in\Z$ have separation at least
+$1/(QH)$.
+\end{lemma}
+\begin{proof}
+For $i\le i'$ use the common denominator $vp^{i'}m'm=n'm<QH$.
+Its product with a nonzero difference of the two fractions is a nonzero
+integer. Interchanging the fractions covers the other order.
+\leanref{BeyondBox/PowerProbability/Separation}{58}{BeyondBox.PowerProbability.separation}
+\end{proof}
+
+\begin{theorem}
+For a prime $p$ and a sequence $Q_j\to\infty$ with
+$Q_{j+1}\ge Q_j^{1+\eps}$ eventually for some $\eps>0$, the set
+\[
+ \{x:\liminf_j U_{\{p\}}(Q_j,x,0)>0\}
+\]
+is absolute winning. The set with positive limsup over all real heights is
+also absolute winning.
+\end{theorem}
+\begin{proof}
+Let $0<\beta<1/3$, $R=2/\beta$, $a=1/(10R)$ and $\delta=\beta^2a/2$.
+First assume that successive heights in a tail satisfy $Q'\ge RQ^2$
+and $Q\ge1$. At a turn with Bob's radius $\rho$ use a pair
+$(Q,M)$, $M=R^i\le Q$, if
+\[
+ \beta a<\rho QM\le a.
+\]
+There is at most one such pair. In one stage the scales $QM$ are spaced
+by a factor $R$, and the last scale is at most $Q^2$.
+For this pair consider the rational centers of the lemma with $v=1$,
+$M\le m<RM$, within $(1+\beta/2)\rho$ of Bob's center.
+At most one exists since $2(1+\beta/2)aR<1$. Delete the closed interval
+of radius $\beta\rho$ about this center if it exists, and otherwise about
+Bob's center. In either case the next radius is at most $(1-\beta/4)\rho$
+by nesting and disjointness.
+
+For each sufficiently large height, every threshold $a/(QM)$ starts
+below the initial radius. Its first crossing satisfies the displayed
+test since consecutive radii have ratio at least $\beta$.
+If a surviving point $x$ had cost less than $\delta$ at some $n=p^i m$
+with $p\nmid m$, it would satisfy
+$|x-v'/n|<\delta/(Qm)$ for some integer $v'$.
+Choose the block $M\le m<RM$. The last radius bound for the forbidden
+interval is below $\beta\rho/2$ at the crossing. Thus its center was
+considered and the deletion removed $x$, a contradiction.
+
+For the stated growth choose $h$ with $(1+\eps)^h>3$.
+Each residue class modulo $h$ eventually has successive heights
+$Q'\ge Q^3$. Run its rule with parameter $\beta^h$ on turns in that
+class. The actual deletion contains its prescribed deletion, and the
+radius after $h$ turns is at least $\beta^h$ times the starting radius.
+The nested closed intervals have a common point. Every such point satisfies
+all $h$ lower bounds, whose minimum is positive. Taking $Q_j=2^{2^j}$
+gives the limsup assertion.
+\leanref{BeyondBox/PowerProbability/Interleaving}{67}{BeyondBox.PowerProbability.interleave}
+\leanref{BeyondBox/PowerProbability/Winning}{36}{BeyondBox.PowerProbability.single_liminf}
+\leanref{BeyondBox/PowerProbability/Winning}{48}{BeyondBox.PowerProbability.single_limsup}
+\end{proof}
+
+The game uses the interval rules in C.~T. McMullen,
+\emph{Winning sets, quasiconformal maps and Diophantine approximation},
+equations (1.4)--(1.5),
+\url{https://people.math.harvard.edu/~ctm/papers/home/text/papers/winning/winning.pdf}.
+Alice can enlarge a deletion to the maximum allowed radius.
+
+\begin{theorem}
+Let $S$ have $d+1\ge2$ primes and fix $r\in S$. Set
+$\mathcal M(Y)=\{n:Y/r<n\le Y,\ n\text{ supported on }S\}$.
+For normalized length $\mu$ on $\R/\Z$, $Y\ge1$, $0<\delta\le1$ and
+every $\gamma$, one has
+\[
+ \mu\{x:\ \|nx-\gamma\|\ge\delta\text{ for every }n\in\mathcal M(Y)\}
+ \le C\exp(-a\delta^{1/d}\log Y)
+\]
+for positive constants depending only on $S$ and $r$.
+\end{theorem}
+\begin{proof}
+For a set $A$ on the circle let $N_q(A,z)$ count points of
+$z+\{k/q:0\le k<q\}$ in $A$. If $(m,q)=1$, translation invariance gives
+\[
+ \int_{\{x:qx\in E\}} N_q(A,mx)\,d\mu(x)
+   =q\mu\{x:mx\in A,\ qx\in E\}.
+\]
+Indeed each shift $k/q$ lifts through multiplication by $m$ to a shift
+annihilated by $q$. Packing disjoint intervals of radius $1/(2q)$
+around the points in a ball of radius $t$ gives
+$N_q\le q(2t+1/q)$. Conversely, if $A$ contains the open $1/q$-neighborhood
+of $B$, balls of radius $1/q$ about the counted points cover $B$.
+Thus $N_q(A,z)\ge q\mu(B)/2$.
+\leanref{BeyondBox/PowerProbability/Averaging}{50}{BeyondBox.PowerProbability.grid_integral}
+\leanref{BeyondBox/PowerProbability/Grid}{113}{BeyondBox.PowerProbability.gridCount_ball}
+\leanref{BeyondBox/PowerProbability/Grid}{146}{BeyondBox.PowerProbability.gridCount_cover}
+
+Consider any finite family $T$ of distinct positive $S$-supported
+integers. Count hits at radius $\delta/2$ by $Z$. Then
+$\int Z=|T|\delta=c$. For $n,m\in T$ divide by their greatest common
+divisor, obtaining coprime $A,B$. Integer multiplication preserves
+$\mu$. Applying the grid bound with the larger reduced integer as $q$
+gives a double hit probability at most
+$\delta(\delta+1/\max(A,B))$. For fixed $n$ the pair $(A,B)$ determines
+$m$. Therefore the sum over $m$ of the error factors is at most
+\[
+ \sum_{m\in T}(AB)^{-1/2}\le
+ \prod_{p\in S}(1-p^{-1/2})^{-2}=H.
+\]
+This finite-family estimate follows by bounding the exponents in a
+finite box and multiplying geometric sums. Consequently
+$\int Z^2\le c^2+cH$. When $c\ge1$ the union of hits has measure at least
+$1/(1+H)$ by the second moment inequality.
+\leanref{BeyondBox/PowerProbability/Ratios}{65}{BeyondBox.PowerProbability.ratio_row}
+\leanref{BeyondBox/PowerProbability/BlockProbability}{34}{BeyondBox.PowerProbability.block_hit}
+
+Put $w=\delta^{1/d}$, $L=\lceil1/w\rceil$ and
+$P=\prod_{p\in S\setminus\{r\}}p$. Choose a power $D$ of one prime other
+than $r$ with $D\ge 2rP\,2^d$, and put $q=D^L$.
+Then $q\ge 2rP^L L^d$. For $Y\ge q$ choose $b$ such that
+$P^Lr^b\le Y<P^Lr^{b+1}$. For each of the $L^d$ products $u$ with
+exponents in $\{0,\ldots,L-1\}$ at the other primes, choose $k\ge0$
+so $r^b F\in\mathcal M(Y)$ for $F=ur^k$. The $F$ are distinct and
+$F\le rP^L$. Hence $|T|\delta\ge1$ for this family, and $F/q\le\delta/2$.
+The grid lower bound applies to the union of hits at radius $\delta$ by
+taking $B$ to be the union at radius $\delta/2$.
+
+Write $M(Y)$ for the miss event. If $x\in M(Y)$, then
+$qx\in M(Y/q)$ and $r^b x$ misses the constructed family.
+Using the integral identity with $m=r^b$ and $E=M(Y/q)$ yields
+\[
+ \mu M(Y)\le(1-g)\mu M(Y/q),\qquad g=\frac1{2(1+H)}.
+\]
+After $\lfloor\log Y/\log q\rfloor$ steps, use $wL\le2$ and
+$1-g\le e^{-g}$. This proves the claim with $C=e^g$ and
+$a=g/(2\log D)$.
+\leanref{BeyondBox/PowerProbability/Iteration}{79}{BeyondBox.PowerProbability.miss_step}
+\leanref{BeyondBox/PowerProbability/Finite}{31}{BeyondBox.PowerProbability.prime_power_probability}
+\end{proof}
+
+\begin{theorem}
+For the same finite $S$ one has for almost every $x$ and all sufficiently
+large $Q$,
+\[
+ W_S(Q,x)\le W_S^*(Q,x)
+ \ll_S\left(\frac{\log\log Q}{\log Q}\right)^d .
+\]
+For some $b>0$ depending only on $S$ and every $0<c\le1$,
+\[
+ \dim_{\rm H}\{x:\limsup_Q W_S(Q,x)\ge c\}
+ \le 1-bc^{1/d}.
+\]
+\end{theorem}
+\begin{proof}
+A net with at most $2/\delta$ points reduces an arbitrary missed target
+at radius $2\delta$ to a missed net point at radius $\delta$.
+At $Y=2^l$ choose $\delta=(A\log l/l)^d$ with
+$aA\log2=d+2$. The failure probability is $O_S(l^{-2})$, so the first
+Borel--Cantelli lemma applies. A witness at $Y$ still costs at most
+$4r\delta$ for $Y\le Q<2Y$. The logarithms on this range satisfy
+$\log Q\le2l$ and $\log l\le2\log\log Q$ eventually.
+\leanref{BeyondBox/PowerProbability/Finite}{46}{BeyondBox.PowerProbability.uniform_supported_bound}
+
+For the dimension bound put $u=c/(16r)$ and $w=u^{1/d}$.
+A point in the exceptional set must miss some shift at radius $4u$
+for infinitely many dyadic $Y$. Otherwise the same height interpolation
+bounds the limsup by $c/2$. Partition each integer translate of the unit
+interval into $q$ cells with $1/q\le u/Y$ and $q\le 2Y/u$.
+At the left endpoint of every cell meeting this miss event, the shift is
+still missed at radius $3u$. The disjoint circle balls of radius $1/(2q)$
+about those endpoints miss at radius $2u$. Thus at most
+$O_{S,c}(Y^{1-aw})$ cells are needed. At dimension
+$D=1-\min(1/2,a/2)w$ their total cost over dyadic heights converges.
+The finite-cover criterion
+\leanref{BeyondBox/Dimension/Covers}{35}{BeyondBox.Pairs.Correlation.Cantor.cover_null}
+and the countable union over integer translates give the result.
+\leanref{BeyondBox/PowerProbability/Finite}{62}{BeyondBox.PowerProbability.uniform_dimension_drop}
+\end{proof}
+
+Combining the supported upper estimate with the geometric-sum lower
+estimate for supported denominators yields, for almost every $x$,
+\[
+ \lim_{Q\to\infty}\frac{\log W_S^*(Q,x)}{\log\log Q}=1-|S|.
+\]
+\leanref{BeyondBox/PowerProbability/Main}{25}{BeyondBox.PowerProbability.exact_supported_exponent}
+
+\begin{theorem}
+Suppose $S$ contains a positive lower relative proportion of all primes.
+Assume Vinogradov's equidistribution theorem for irrational rotations
+along the primes. Then $U_S(Q,x,0)\to0$ for every $x$.
+For irrational $x$ one has $W_S(Q,x)\to0$ using supported witnesses
+in $(\kappa Q,Q]$ for some fixed $\kappa>0$.
+\end{theorem}
+\begin{proof}
+Take $\eta>0$ with at least $\eta\pi(X)$ allowed primes up to $X$
+eventually. Chebyshev bounds give
+$\pi(\theta X)\le\eta\pi(X)/4$ eventually with $\theta=\eta/48$.
+Indeed $\pi(X)\ge X\log2/(2\log X)$ and
+$\pi(\theta X)\le3\theta X\log2/\log(\theta X)$ for large $X$,
+where $\log(\theta X)\ge(\log X)/2$.
+Fix two allowed primes $p,r$ and a small $u>0$. Choose one height $Y$
+so each fixed target has miss probability below $\eta/2$ for the pair
+at radius $u$. Each miss set is closed. By weak convergence and the
+closed-set bound, fewer than $\eta\pi(X)/2$ primes have their rotation
+in this set for each point of a fixed finite $u$-net, eventually
+simultaneously. At $X=Q/Y$ an allowed prime $\ell\in(\theta X,X]$
+therefore survives for each net point. Its witness $m$ supplies
+$n=m\ell$ with $\theta Q/r<n\le Q$. Every target has distance less
+than $2u$ from one of these products times $x$. Let $u$ decrease to zero.
+For rational $x$ the denominator gives homogeneous cost zero.
+\leanref{BeyondBox/PowerProbability/Equidistribution}{73}{BeyondBox.PowerProbability.positive_proportion}
+
+The input \leanref{BeyondBox/PowerProbability/Equidistribution}{28}{BeyondBox.PowerProbability.PrimeEquidistribution}
+is the weak-convergence formulation of I.~M. Vinogradov's theorem.
+For the equidistribution statement and its source see J.~Steuding and
+M.~Technau, \emph{The Least Prime Number in a Beatty Sequence},
+pp.~2--3 and reference 17, \url{https://arxiv.org/pdf/1512.08382}.
+\end{proof}

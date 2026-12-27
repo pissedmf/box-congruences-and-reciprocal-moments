@@ -1,0 +1,275 @@
+\subsection*{From connected parameters to distinct specialization fields}
+
+Let $C\to\PP^1$ be a finite map of degree $m\geq2$ over $\Q$, with
+$C$ smooth, projective and geometrically integral of genus $g\geq2$.
+Use unbranched rational parameters. Label each parameter by the
+isomorphism class of its finite \'etale fibre algebra. Write $D(t)$ for
+its absolute discriminant and restrict the count to field labels. In
+the regular Galois case these are the full-group specializations and a
+label determines a unique normal subfield in a fixed algebraic closure.
+Write $\Gamma$ for the group of rational base transformations that lift
+to automorphisms of the cover. Its order $k$ counts each base transformation
+once, irrespective of the number of lifts. Put
+\[
+ B=2m+2g-2,\qquad T=X^{1/B},\qquad
+ \sigma=(1-2m/B)/2000,\qquad P=T^{501/500},\quad L=T^{1/100}.
+\]
+The reduced branch form $F$ has degree $r\geq3$. Its values below are
+taken at fixed primitive representatives $v$ of points in $\PP^1(\Q)$.
+Write $H$ for the sup height, $n=|F(v)|$, $K=n/\operatorname{rad}n$,
+and $W=H^r/\operatorname{rad}n$.
+
+\begin{theorem}
+Assume the truncated height inequality on the stated models and the
+local, geometric and counting inputs described below and in the
+parameter estimate. With $I=\prod_p I_p$, the number of distinct
+specialization fields satisfies
+\[
+ S(X)=\frac{V_\infty I}{2k}X^{2/B}
+           +O\bigl(X^{(2-\sigma)/B}\bigr).
+\]
+The coefficient is positive. Apart from $O(X^{(2-\sigma)/B})$
+fields, the full parameter fibre of each field counted is one free
+$\Gamma$-orbit. If $n(E)$ is its multiplicity, for each integer $j\geq1$
+the corresponding sum of $n(E)^j$ has leading coefficient
+$k^{j-1}V_\infty I/2$, with the same exponents.
+\end{theorem}
+
+\paragraph{Fibre algebras.}
+For a finite reduced rational algebra $A$, its geometric sheets are
+the algebra maps $A\to\overline{\Q}$. These maps separate points.
+Indeed, for each prime ideal the quotient is a finite-dimensional
+domain over $\Q$, hence a field which embeds in $\overline{\Q}$.
+The intersection of the prime ideals is zero by reducedness. If the
+absolute Galois group is transitive on the nonempty sheet set, all
+the kernels coincide and hence vanish, so $A$ is a field. Conversely,
+two embeddings of a field are conjugate by extension of the isomorphism
+of their images. This is \leanref{BeyondBox/SpecializationFields/Algebras}{99}{FibreAlgebra.transitive_iff}.
+Thus a disconnected fibre corresponds to a fixed nonempty proper
+subset of sheets. The finite covers of subsets give the thin sets
+removed in the connected parameter estimate. The output in
+\leanref{BeyondBox/SpecializationFields/Unmarked}{68}{FibreAlgebra.unmarked_fields} takes isomorphism classes of actual
+finite subfields of $\overline{\Q}$. Hermite finiteness supplies a
+finite set at each discriminant bound.
+
+\paragraph{Coincident fields and branch ratios.}
+For two covers take the union $\mathcal S$ of their bad prime sets,
+write $Z=\prod_{p\in\mathcal S}p$ and let $R$ be the product of ramifying
+primes outside $\mathcal S$ in one common field. Tame specialization
+gives $R\mid n$ and places each good prime of valuation one in $R$.
+Every remaining prime in $\operatorname{rad}n$ divides $ZK$. Hence
+\[
+ \operatorname{rad}n\mid RZK,\qquad n/R\mid ZK^2 .
+\]
+In particular, for retained parameters with $H\leq P$ and $K\leq L$,
+the two absolute values are in the ratio $a/b$ with
+$1\leq a,b\leq ZL^2$. Taking $a=n_1/R$ and $b=n_2/R$ avoids a further
+coprimality condition. This deduction is \leanref{BeyondBox/SpecializationFields/Branch}{107}{small_ratio}.
+
+For equal branch degrees these pairs give primitive integral points in
+four coordinates on one of
+\[
+             bF_1(u,v)=\pm aF_2(w,z).
+\]
+The chosen integral representatives give an injection into this set
+of points. Over an algebraic closure, write a split branch form as
+$c\prod_i [r_i,x]$, where $[u,v]$ is the two by two determinant and
+the root vectors have distinct projective directions. At a nonzero
+critical point Euler's identity would force the value to vanish.
+Only one factor could then vanish, and differentiating this factor in
+a transverse direction gives a nonzero derivative. Applying this in
+both coordinate blocks proves smoothness.
+\href{https://arxiv.org/pdf/math/0405392}{Heath-Brown, \emph{The density
+of rational points on curves and surfaces}, Theorem 10} supplies the
+uniform bound $O_r(P^{4/3+16/(9r)+1/200})$ off lines, for each choice
+of sign and coefficients.
+
+\paragraph{Lines and isomorphism covers.}
+On a geometric line write the two blocks as $Au,Bu$ with joint kernel
+zero. Suppose $Au_0$ and $Bu_0$ give an admissible pair. If $Av=0$,
+the value $F_2(Bu_0+tBv)$ is nonzero and constant for all $t$.
+Every linear factor must be constant in $t$, since a nonconstant linear
+polynomial has a root. Thus $Bv$ is in the kernel of every factor and
+$Bv=0$. The joint kernel condition gives $v=0$, and interchanging the
+blocks proves both maps invertible. This proves \leanref{BeyondBox/SpecializationFields/Lines}{122}{SplitForm.line_is_graph}
+without a separate classification of singular projections.
+
+The projective transformation induced by $BA^{-1}$ maps the first root
+set bijectively to the second. Three distinct projective arguments
+determine such a transformation. One way to see the rigidity is to
+expand $[Mu,Nu]$ for two maps $M,N$ in a basis of two arguments. The
+pure squares vanish by agreement on the basis. At the third argument
+both coordinates are nonzero, so the mixed coefficient also vanishes.
+There are at most $r!$ transformations across \emph{all} ratios.
+Three rational pairs also certify rational descent. For source vectors
+$u,v,w$ and corresponding target vectors $U,V,W$, a matrix representing
+the projective map sends $z$ to
+\[
+     [z,v][u,w][W,V]\, U - [u,z][w,v][W,U]\, V .
+\]
+Indeed its first two images have the required independent directions
+and its third is proportional to $W$. This expression has integral
+coefficients when the six vectors are integral. Remaining nonrational
+graphs each give at most two rational pairs.
+
+For a rational graph $\gamma$ use the finite \'etale cover of the
+common open parametrizing isomorphisms between the two fibre algebras
+after pullback by $\gamma$. Its geometric fibres are sets of all
+bijections. The action for sheet permutations $a(g),b(g)$ sends
+$e$ to $b(g)e a(g)^{-1}$. Thus a fixed bijection is equivariant.
+Every fibre algebra isomorphism gives such a bijection by precomposing
+embeddings into an algebraic closure with the inverse isomorphism.
+For the generic converse take the two function fields $E,F$ inside
+a common finite Galois splitting field $L$. If an equivariant
+bijection carries the inclusion of $E$ to $u:F\to L$, their stabilizers
+are equal. The Galois correspondence gives $E=u(F)$. Thus a degree-one
+component gives a generic isomorphism that extends to the smooth
+complete curves by normalization. Such graphs are exactly the allowed
+base equivalences. On every other graph the liftable rational
+arguments form a thin set. The fixed-cover input is
+\href{https://indico.math.cnrs.fr/event/11410/attachments/4760/7351/SerreTopicsGaloisTheory.pdf}{Serre,
+\emph{Topics in Galois Theory}, Proposition 3.4.2}, which bounds their
+number up to height $P$ by $O(P)$. The surface count and this estimate
+are separate hypotheses. The geometric interpretation of fibre labels,
+the isomorphism covers and extension by normalization are supplied as
+realization data.
+
+Thus \leanref{BeyondBox/SpecializationFields/Comparison}{266}{retained_pairs} bounds the total number of retained ordered
+coincidences outside allowed graphs by
+\[
+ O\!\left(L^4 P^{4/3+16/(9r)+1/200}+P\right)
+        = O(T^{2-\sigma}).
+\]
+Indeed $4/3+16/(9r)\leq52/27$ and
+$4/100+(501/500)(52/27+1/200)<2-1/2000$.
+The branch-ratio count multiplies only the contribution off lines.
+
+\paragraph{Passing to fields.}
+For a single cover let $S$ be the complete set of connected parameters
+at discriminant at most $X$, and $S'$ the retained subset. The parameter
+estimate gives $|S|=(V_\infty I/2)T^2+O(T^{2-\sigma})$ and
+$|S\setminus S'|=O(T^{2-\sigma})$. Every nonidentity base transformation
+has at most two fixed arguments, by the same three-point rigidity.
+Except for at most $2k$ labels represented at such points, every orbit
+contains $k$ distinct parameters. This gives $k S(X)\leq |S|+2k^2$.
+For the reverse bound, remove the first projections of all retained
+off-graph coincident pairs from $S'$. For each surviving parameter,
+every remaining parameter with the same label lies in its orbit.
+At most $k$ remain per field. Hence $|S|\leq kS(X)+O(T^{2-\sigma})$.
+This proves the main term without any invariance of $S'$ or any
+uniform bound on individual field multiplicities.
+
+\paragraph{Uniform multiplicity.}
+Let $F_i$ have degree $r_i$ and inertia index $a_i$. Put
+$b_i=1-a_i/m$. At a good contact of depth $j>0$ with no ramification,
+the local inequality $j a_i-d_p\leq m(j-1)$ and $d_p=0$ give
+$j b_i\geq1$. Thus the logarithmic mass of unramified good contacts
+at $t$ is bounded above by
+\[
+  \sum_i b_i\log|F_i(v)|
+     \leq (r-B/m)\log H(t)+O(1),
+\]
+using $\sum r_i a_i=B$. For a tuple with a common ramified support
+of product $R$, take the union of all good contacts. Its logarithmic
+mass is at most
+\[
+       \log R+(r-B/m)\sum_{\nu=1}^{s}\log H(t_\nu)+O_s(1).
+\]
+The factor of $\log R$ is one because the counting function is truncated
+on the union. On the product of $s$ projective lines with coordinate
+branch boundaries, the log canonical degree per coordinate is $r-2$.
+The truncated inequality, with Segre height and a rational error smaller
+than $c=(B/m-2)/2$, gives a fixed principal open on the affine chart
+where
+\[
+        c\sum_{\nu=1}^{s}\log H(t_\nu)\leq \log R+E_s .
+\]
+Here the product model, its height and contact comparisons and the
+pullback of a generic open are explicit inputs.
+
+Choose $s$ such that $sc>r$. There is no need to separate small and
+large $R$. For each coordinate $\log R\leq r\log H(t_\nu)+C$, by
+support on the reduced branch value. Sum these $s$ inequalities and
+multiply the preceding Vojta bound by $s$. The result is
+\[
+ (sc-r)\sum_\nu\log H(t_\nu)\leq s(C+E_s).
+\]
+Every tuple on the open therefore has some coordinate of height at
+most $\exp((C+E_s)/(sc-r))$. Delete the bounded set of parameters of
+that height. The entire Cartesian power of the rest with any given
+support must lie in the zero set of a fixed nonzero polynomial.
+Interpolation in each coordinate bounds the size of this remaining
+set by the maximum coordinate degree times the chart multiplicity.
+This proves \leanref{BeyondBox/SpecializationFields/Uniform}{44}{uniform_ramification} for all unbranched parameters.
+The prime factors of the prescribed product recover exactly the
+ramified support.
+
+Each discarded parameter now has a bounded number of partners. Adding
+both discarded projections to the retained count bounds \emph{all}
+off-graph coincidences by $O(T^{2-\sigma})$. A field whose fibre fails
+to be a single free orbit is represented by such a pair or by a point
+fixed by a nonidentity element. Every exceptional field contributes
+$O_j(1)$ to the $j$th moment. The other fields contribute $k^j$ each,
+proving the multiplicity and moment assertions.
+
+\paragraph{Two covers.}
+For inequivalent covers of equal degree, genus and branch count, a common
+field either has a discarded witness or contributes a retained pair
+outside all allowed graphs. If $r_1>r_2$, put $\rho=1/(1000r_1)$.
+Keep $H_1\geq T^{1-\rho}$, $W_1\leq T^{1/100}$ and
+$H_1,H_2\leq T^{1+\rho}$. The elementary small-height count and the
+two tail estimates cost a power saving. For a common field, the
+radical divisibility above gives
+$\operatorname{rad} n_1\leq Z n_2 K_1$. Since $K_1\ll W_1$,
+\[
+ T^{(1-\rho)r_1}\leq H_1^{r_1}
+     \ll W_1^2 H_2^{r_2}\leq T^{2/100+(1+\rho)r_2}.
+\]
+The difference of the exponents is positive, precluding any common
+field in these windows for all sufficiently large $T$. Equivalent
+covers give identical field sets by transport of the rational fibres.
+In a finite family of equal degree, take one representative per
+equivalence class of least genus. Subtract the pairwise intersections
+for the lower bound and add the higher-genus terms for the upper bound.
+All these errors have smaller exponent, so the main coefficients of
+the selected representatives add.
+
+\paragraph{Scope of the density deduction.}
+\href{https://arxiv.org/pdf/1904.05051}{K\"onig and Legrand,
+\emph{Density results for specialization sets of Galois covers},
+Question 1.1} asks about density zero among all $G$-extensions of $\Q$
+ordered by their own discriminants, allowing a small exceptional list.
+The authors single out genus at least two in the discussion. Their
+Theorem 1.3 uses at least seven branch points, the $abc$ conjecture
+and the Malle lower bound. The present numerator estimate covers three
+branch points under the stated inputs. Its density consequence needs a
+separate denominator. If $N_G(X)\gg X^\lambda$ and $\lambda>2/B$,
+the proportion is $O(X^{-(\lambda-2/B)})$ and hence tends to zero.
+
+In the regular action, $2/B=1/(m+g-1)<1/m$. The index of an element of
+order $h>1$ is $m(1-1/h)<m$, so the weak Malle lower prediction suffices.
+For a nontrivial abelian normal subgroup one uses
+\href{https://arxiv.org/pdf/1907.06289}{Alberts,
+\emph{Statistics of the first Galois cohomology group},
+Corollary 1.7} once a realization exists. Its power is the reciprocal of
+the minimum nonidentity index on that subgroup and its logarithmic
+exponent is nonnegative. The positive specialization main term gives
+a realization. A nontrivial solvable group has such a subgroup by its
+derived series.
+
+For $S_n$, $n\geq3$, take the squarefree-discriminant family in
+\href{https://arxiv.org/pdf/2207.05592}{Bhargava, Shankar and Wang,
+\emph{Squarefree values of polynomial discriminants II}, Theorem 3
+and the following remark}. It gives $\gg Y^{1/2+1/(n-1)}$ degree-$n$
+fields of discriminant at most $Y$. With $m=n!$, the tame transposition
+index outside the small primes and fixed bounds at the remaining primes
+give $D_{\rm closure}^2\mid Z D_{\rm subfield}^{m}$ for a fixed integer
+$Z$. Each closure has at most $2^m$ subfields, by
+injection into the subsets of the Galois group via pointwise
+stabilizers. Reindexing at
+$Y=(X/Z)^{2/m}$ gives the lower exponent $(1+2/(n-1))/m$. The local
+index comparison and the literature estimates
+are external to this reindexing argument. A second realization at a
+strictly smaller genus at least two also gives a sufficient denominator
+by the field count. No general denominator estimate for every group
+is asserted.

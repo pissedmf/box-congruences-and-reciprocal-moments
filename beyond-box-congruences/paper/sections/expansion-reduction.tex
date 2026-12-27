@@ -1,0 +1,176 @@
+\subsection*{From the plane estimate to polynomial expansion}
+
+Let $p$ be prime and let $k=\overline{\F_p}$. A plane equation is
+path-free when no nonconstant pair of polynomials over $k$ satisfies
+it identically. A set $A$ has doubling at most $K$ when
+$|A+A|\le K|A|$.
+
+\begin{sourceclaim}
+Assume the plane estimate \eqref{sp:area}. For each degree bound,
+doubling bound and $\delta>0$, every geometrically integral path-free
+plane curve defined over $\F_p$ meets an independent product of
+nonempty sets of sizes $X,Y$ and bounded doubling in at most
+\[
+ C(XY)^\delta(1+XY/p)
+\]
+rational points, uniformly in $p$ and the coefficients.
+\end{sourceclaim}
+\leanref{BeyondBox/ExpansionReduction/Scale}{32}{BeyondBox.ExpansionReduction.PlaneInput}
+
+\begin{theorem}
+Under this assumption, take $m\ge2$ independent sets $A_i\subset\F_p$
+of common size $N>0$ and doubling at most $K$. If $F$ has total degree
+at most $d$ and is not a polynomial in one affine linear form over $k$,
+then
+\[
+ |F(A_1,\ldots,A_m)|\ \gg_{d,K,\eps}\ N^{-\eps}\min(N^2,p).
+\]
+\end{theorem}
+\leanref{BeyondBox/ExpansionReduction/Main}{82}{BeyondBox.ExpansionReduction.expansion_of_plane}
+
+\begin{proof}
+It suffices to handle $d<N\le p$. Set
+$T=N^\eps(1+N^2/p)$, so $T\ge1$. We use the plane estimate with
+$\delta=\eps/2$. All the rectangles below have both sides $O_K(N)$.
+A bound on both separate degrees by $d$ gives total degree at most $2d$.
+
+\paragraph{Geometric components.}
+Write a plane equation $G$ over $k$ as a polynomial in the first
+variable with polynomial coefficients in the second. An irreducible
+factor $H$ defines a curve over $\F_p$ exactly when its principal
+ideal is stable under coefficient Frobenius $\sigma$. Indeed,
+$H\mid \sigma H$ implies that these equations differ by a nonzero
+scalar, by equality of degrees. Normalizing any fixed nonzero
+coefficient to one gives an equation over $\F_p$.
+If $H\nmid \sigma H$ and $\deg_X H>0$, Gauss's lemma over $k[Y]$
+gives a nonzero resultant in $Y$. Its Sylvester determinant has size
+at most $2d$ and entries of degree at most $d$, so its degree is at
+most $2d^2$. At an $\F_p$-point of $H$ both equations vanish, hence
+the second coordinate annihilates the resultant. For a path-free
+factor every section in $X$ is nonzero, so at most $2d^3$ rational
+points arise. A factor of outer degree zero has no hits whenever the
+whole equation has no identically zero section. The remaining factors
+are at most $d$ in number with multiplicity. Thus the plane input
+bounds any path-free equation by $d(R+2d^3)$ when $R$ bounds an
+individual rational geometric component.
+\leanref{BeyondBox/ExpansionReduction/Intersection}{98}{BeyondBox.ExpansionReduction.nonstable_bound}
+\leanref{BeyondBox/ExpansionReduction/Components}{95}{BeyondBox.ExpansionReduction.pathfree_bound}
+
+\paragraph{Exceptional components in a pair of rows.}
+For $P,Q\in k[X]$ of degree $0<e<p$, consider $P(X)=Q(Y)$.
+A nonconstant polynomial solution $(U,V)$ has
+$\deg U=\deg V=r>0$. Let $a$ be the ratio of their leading
+coefficients, that of $V$ divided by that of $U$. Comparison of
+leading terms gives $a^e\operatorname{lc}(Q)=\operatorname{lc}(P)$
+and then $\deg(V^e-(aU)^e)\le(e-1)r$. The geometric sum multiplying
+$V-aU$ in this difference has coefficient
+$e\operatorname{lc}(V)^{e-1}\ne0$ at degree $(e-1)r$. Therefore
+$V=aU+b$ with $b$ constant. Composition by $U$ is injective.
+It follows that $P=Q(aX+b)$ and the irreducible component carrying
+the path is precisely the line $Y=aX+b$. If it contains two rational
+points then $a,b\in\F_p$ by subtraction. The remaining such lines
+cost at most one hit per component. For a prescribed slope the
+intercept is unique, since
+\[
+ [X^{e-1}]Q(aX+b)
+   =a^{e-1}\bigl([X^{e-1}]Q+e b\operatorname{lc}(Q)\bigr).
+\]
+Thus at most $e$ rational lines occur, with at most
+$d(1+R+2d^3)$ points off them.
+\leanref{BeyondBox/ExpansionReduction/Paths}{90}{BeyondBox.ExpansionReduction.path_is_affine}
+\leanref{BeyondBox/ExpansionReduction/Cover}{110}{BeyondBox.ExpansionReduction.good_cover}
+
+\paragraph{A binary map.}
+Write $F(X,Y)$ with outer degree $e>0$, leading coefficient $L(Y)$,
+and suppose $F$ has no representation $Q_0(X+R_0(Y))$ over $\F_p$.
+Put $P_y=F(X,y)$ and $U=\{y\in B\mid L(y)\ne0\}$. At most $d$ parameters
+are discarded and each remaining row has fibres of cardinality at
+most $e$. The row summations in the structured-input argument apply
+to these data.
+\leanref{BeyondBox/ExpansionReduction/Regular}{59}{BeyondBox.ExpansionReduction.good_regular}
+
+When $L$ is constant, fix $z\in U$ and put $Q=P_z$. The possible
+slopes satisfy $a^e=1$. The preceding coefficient identity forces the
+intercept of $P_y=Q(aX+b)$ to be $b=b(y)$ of degree at most $d$.
+At least one coefficient of $F(X,Y)-Q(aX+b(Y))$ is nonzero,
+since otherwise rescaling by $a$ gives the excluded representation.
+Its degree in $Y$ is at most $d^2$. Thus at most $d^3N$ ordered
+pairs admit any rational line, each contributing at most $eN$
+solutions. All other pairs have $O_d(1+R)$ solutions.
+\leanref{BeyondBox/ExpansionReduction/Rows}{72}{BeyondBox.ExpansionReduction.good_rare}
+
+When $L$ is nonconstant, let $D=(A-A)\setminus\{0\}$. Charge the
+first hit on each rational line separately. Subtracting it from
+another hit gives $u,v\in D$ satisfying
+\[
+ u^e L(y)=v^e L(z).
+\]
+For each quadruple there are at most $e$ possible lines, as in the
+row summation. Every nonzero fibre $X^e L(Y)=t$ is path-free.
+Indeed a polynomial product equal to a nonzero constant has both
+factors constant, and degrees multiply under composition.
+The Pl\"unnecke--Ruzsa inequality gives
+$|A-A|\le K^2N$ and $|2A-2A|\le K^4 N$. Since $|A-A|\ge N$,
+the full difference set has bounded doubling. Apply the plane
+bound on $(A-A)\times B$ to each nonzero fibre.
+The sum of squared fibre sizes on $D\times U$ is at most the
+maximum fibre size times $|D||U|$, hence $O_{d,K,\eps}(TN^2)$.
+This uses the same plane input for both the original and the
+difference rectangles.
+\leanref{BeyondBox/ExpansionReduction/Scale}{64}{BeyondBox.ExpansionReduction.Small.difference}
+\leanref{BeyondBox/ExpansionReduction/Product}{82}{BeyondBox.ExpansionReduction.product_energy}
+
+Both cases now give at most $O_{d,K,\eps}(TN^2)$ ordered collisions,
+including discarded rows. Cauchy--Schwarz gives an image of size
+$\gg N^2/T\gg N^{-\eps}\min(N^2,p)$.
+\leanref{BeyondBox/ExpansionReduction/Binary}{70}{BeyondBox.ExpansionReduction.row_energy}
+\leanref{BeyondBox/ExpansionReduction/Binary}{114}{BeyondBox.ExpansionReduction.row_expansion}
+
+\paragraph{Choosing a coordinate plane.}
+Suppose that on every coordinate plane through the grid, in every
+orientation whose first degree is maximal and positive, there is a
+representation $Q(X+R(Y))$. Specializing $X=0$ shows that
+$\deg Q\deg R$ is at most the second degree, hence $\deg R\le1$.
+If one degree is strictly smaller, the smaller variable is absent.
+In a fixed orientation either the first variable is absent or
+the representation is $Q(X+aY+b)$.
+\leanref{BeyondBox/ExpansionReduction/Oriented}{64}{BeyondBox.ExpansionReduction.simple_of_pair}
+
+Fix a base point $v$ on the grid. Write $P_i(x)$ for the polynomial
+in coordinate $i$ obtained by fixing all other coordinates at $x$.
+Moving along one coordinate, its degree is constant, as is its
+leading coefficient when the degree is positive. These facts
+propagate across the grid. If all degrees are zero, the function
+is constant on the grid. Otherwise fix $i$ with positive degree $e$
+and leading coefficient $l$. On changing $x_j$ to $t$, the polynomial
+$P_i(x)$ is translated by $a_j(x)(t-x_j)$, with $a_i=0$.
+For $j\ne i$, the coefficient of degree $e$ of $P_j(x)$ equals
+$l a_j(x)^e$. This coefficient is constant since $\deg P_j\le e$.
+Consequently each slope has constant $e$-th power.
+\leanref{BeyondBox/ExpansionReduction/Propagation}{78}{BeyondBox.ExpansionReduction.AllAligned.slopes}
+
+The scalar function $[X^{e-1}]P_i(x)/(el)$ is affine separately in
+each coordinate, with slopes $a_j(x)$. Taking a difference quotient
+at two fixed distinct $j$-values shows that $a_j$ is itself affine
+in each other coordinate. An affine function on more than $e$
+distinct points with constant $e$-th power must be constant.
+Each slope therefore has one value $a_j$ throughout the grid.
+Summing translations along a coordinate path yields
+\[
+ F(x)=P_i(v)\left(x_i+\sum_j a_j(x_j-v_j)\right).
+\]
+Both sides have degree at most $d<N$, so interpolation on the
+Cartesian product gives a polynomial identity. This also handles the
+constant case. Extension of scalars gives the forbidden geometric
+representation. Hence one plane satisfies the binary hypothesis,
+and its image is contained in the full image.
+\leanref{BeyondBox/ExpansionReduction/Grid}{78}{BeyondBox.ExpansionReduction.slopes_constant}
+\leanref{BeyondBox/ExpansionReduction/Classification}{82}{BeyondBox.ExpansionReduction.all_aligned_oneForm}
+\end{proof}
+
+The checked algebra and combinatorics use the Mathlib developments of
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/GaussLemma.html}{Gauss's lemma},
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Resultant/Basic.html}{the resultant},
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.html}{the Pl\"unnecke--Ruzsa inequality}
+and the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Nullstellensatz.html}{combinatorial Nullstellensatz}.

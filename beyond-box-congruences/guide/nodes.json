@@ -1,0 +1,2643 @@
+{
+  "pin": "b843a3fbdd6b892d894d463fef1b7af3d9ab2db4",
+  "start": "pairs",
+  "nodes": [
+    {
+      "id": "height",
+      "key": "Ch. 1 · Input",
+      "name": "Truncated height inequality",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BoxMoments.Geometry.Truncated"
+      ],
+      "detail": "Fix a geometric pair before choosing the exceptional locus. The earlier Box project passes the required height inequality as an explicit argument. The proof in the external development is outside this dependency audit.",
+      "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md",
+      "passage": "The height input and its quantifiers"
+    },
+    {
+      "id": "boxdata",
+      "key": "Ch. 1 · Input",
+      "name": "Presentations for the box estimate",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BoxMoments.Vojta.Presentation",
+        "BoxMoments.Leading.StrictRanges"
+      ],
+      "detail": "The earlier comparison needs fixed models, local height formulas and arithmetic restrictions. These must be supplied to instantiate the count.",
+      "passage": "Two forms of the comparison"
+    },
+    {
+      "id": "box",
+      "key": "Ch. 1 · Main",
+      "name": "The earlier box comparison",
+      "status": "conditional",
+      "deps": [
+        "boxdata"
+      ],
+      "lean": [
+        "BoxMoments.modular_hyperbola"
+      ],
+      "detail": "Apply the original theorem to a prescribed number of linear factors. Fourier completion uses short prefixes of the two-factor case.",
+      "passage": "Two forms of the comparison"
+    },
+    {
+      "id": "open-translate",
+      "key": "Ch. 1 · Question",
+      "name": "Centered translation moment",
+      "status": "limit",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DivisorTransfer.MomentInput"
+      ],
+      "detail": "The transfer to an individual reduced class requires this moment bound with unit-adjusted centering. The paper establishes the transfer and leaves this stronger premise open.",
+      "passage": "A more ambitious transfer in the same"
+    },
+    {
+      "id": "translate",
+      "key": "Ch. 1 · Transfer",
+      "name": "Reduced divisor classes",
+      "status": "conditional",
+      "deps": [
+        "box",
+        "open-translate"
+      ],
+      "lean": [
+        "BeyondBox.DivisorTransfer.transfer_of_strict"
+      ],
+      "detail": "Four moving strips and a descent in height convert the proposed centered translation moment into an error bound for individual reduced classes. The moment estimate is open.",
+      "passage": [
+        "divisortransfer",
+        1
+      ]
+    },
+    {
+      "id": "visible",
+      "key": "Ch. 1 · Projection",
+      "name": "Visible points",
+      "status": "conditional",
+      "deps": [
+        "units",
+        "box"
+      ],
+      "lean": [
+        "BeyondBox.ProjectedBoxes.visible_asymptotic",
+        "BeyondBox.ProjectedBoxes.box_input"
+      ],
+      "detail": "Apply Möbius inversion to the coordinates. Complete small divisors and sum the larger ones with harmonic weights in overlapping intervals."
+    },
+    {
+      "id": "nonprimitive",
+      "key": "Ch. 1 · Obstruction",
+      "name": "Why representatives matter",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.ProjectedBoxes.shift_obstruction"
+      ],
+      "detail": "Give every offset pair a distinct auxiliary prime, then choose translations by simultaneous congruences. Each product is unchanged modulo the original modulus, but every pair acquires a common prime divisor."
+    },
+    {
+      "id": "proper",
+      "key": "Ch. 2 · Example",
+      "name": "Paths invisible to a linear map",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.ProjectedBoxes.insensitive_path",
+        "BeyondBox.ProjectedBoxes.reduce_to_curve",
+        "BeyondBox.ProjectedBoxes.benchmark_cover",
+        "BeyondBox.ProjectedBoxes.direction_bound",
+        "BeyondBox.ProjectedBoxes.determinant"
+      ],
+      "detail": "A line can move the digits without changing the measurement. Cut the digit box at the indicated widths and use properness to bound the integral directions."
+    },
+    {
+      "id": "geometry",
+      "key": "Ch. 2 · Lattice",
+      "name": "Flat factors on integer grids",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Covers.flat",
+        "BeyondBox.Cut.prime_cover"
+      ],
+      "detail": "Use short lattice vectors to isolate a flat. Counting the image of an aligned grid in a finite quotient gives a cover at the smaller prime while retaining the dependence on the flat.",
+      "passage": "Computing the flat factor"
+    },
+    {
+      "id": "primes",
+      "key": "Ch. 2 · Transfer",
+      "name": "Choose a smaller prime",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Specialization.good_prime"
+      ],
+      "detail": "Polynomial division controls the exceptional primes. Counting prime powers leaves a usable prime in the permitted range.",
+      "passage": [
+        "goodprime",
+        30
+      ]
+    },
+    {
+      "id": "contacts",
+      "key": "Ch. 2 · Local",
+      "name": "Simultaneous contact orders",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Joint.divides",
+        "BeyondBox.Contact.simultaneous",
+        "BeyondBox.Polarization.Models.simultaneous"
+      ],
+      "detail": "A joint minor records several local vanishing conditions at once. The determinant divisibility and contact bounds keep the costs of additional markings visible.",
+      "passage": [
+        "contact",
+        1
+      ]
+    },
+    {
+      "id": "models",
+      "key": "Ch. 2 · Geometry",
+      "name": "Geometric data for each support",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.SupportModels.Geometries",
+        "BeyondBox.SupportModels.GeometryInput",
+        "BeyondBox.SupportModels.Cover",
+        "BeyondBox.BaseCase.Layout.Realizations"
+      ],
+      "detail": "Supply compatible compactifications, resolutions, height frames, restrictions and reductions on the prepared support charts. The next step constructs the lift for a given arithmetic tuple."
+    },
+    {
+      "id": "realize",
+      "key": "Ch. 2 · Geometry",
+      "name": "Lift a tuple to the support model",
+      "status": "conditional",
+      "deps": [
+        "models",
+        "contacts"
+      ],
+      "lean": [
+        "BeyondBox.SupportModels.realizations",
+        "BeyondBox.SupportModels.models"
+      ],
+      "detail": "Fit each tuple to the fixed geometric data, choose compatible finite lifts, and recover the geometric realization required in the comparison."
+    },
+    {
+      "id": "chart",
+      "key": "Ch. 2 · Arithmetic",
+      "name": "Arithmetic replacement in a chart",
+      "status": "lean",
+      "deps": [
+        "primes"
+      ],
+      "lean": [
+        "BeyondBox.ArithmeticChart.uniform",
+        "BeyondBox.ArithmeticChart.small_solution",
+        "BeyondBox.ArithmeticChart.lift",
+        "BeyondBox.ArithmeticChart.replacement"
+      ],
+      "detail": "Use bounded polynomial division at a modular point. Select a bounded packet of tests, then lift the parameter to a number field with controlled degree and height."
+    },
+    {
+      "id": "cosets",
+      "key": "Ch. 2 · Input",
+      "name": "Proper coset progressions",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.ArithmeticChart.GreenRuzsa",
+        "BeyondBox.PlaneEstimate.Additive"
+      ],
+      "detail": "Green and Ruzsa, Theorem 1.1, places each set of bounded doubling in a proper coset progression with controlled rank and size. Apply it with the group and doubling constant fixed.",
+      "url": "https://arxiv.org/abs/math/0505198",
+      "passage": [
+        "arithmetic-chart",
+        140
+      ]
+    },
+    {
+      "id": "structured",
+      "key": "Ch. 2 · Main",
+      "name": "Overlapping measurements",
+      "status": "conditional",
+      "deps": [
+        "geometry",
+        "height",
+        "realize",
+        "chart",
+        "cosets"
+      ],
+      "lean": [
+        "BeyondBox.ArithmeticChart.grid",
+        "BeyondBox.ArithmeticChart.progressions",
+        "BeyondBox.ArithmeticChart.structured_of_cosets",
+        "BeyondBox.ArithmeticChart.scalar",
+        "BeyondBox.ArithmeticChart.mixed_estimate"
+      ],
+      "detail": "Transfer a grid to the comparison with the chosen pair, then cover sets of bounded doubling by proper coset progressions. Choose constants before the local weights. The scalar and mixed estimates record their respective degree and volume budgets."
+    },
+    {
+      "id": "applications",
+      "key": "Ch. 2 · Consequences",
+      "name": "Products and reciprocal moments",
+      "status": "conditional",
+      "deps": [
+        "structured"
+      ],
+      "lean": [
+        "BeyondBox.ArithmeticChart.product_estimate",
+        "BeyondBox.ArithmeticChart.reciprocal_estimate",
+        "BeyondBox.ArithmeticChart.bilinear_estimate",
+        "BeyondBox.Mixed.multiset"
+      ],
+      "detail": "Apply the measured bounds to product fibres. For reciprocal sums keep the overlap of subsets in the conductor comparisons. The multiset statement records multiplicities.",
+      "passage": "Reciprocal sums on small-doubling sets"
+    },
+    {
+      "id": "prog",
+      "key": "Ch. 2 · Progressions",
+      "name": "Energy and the quarter threshold",
+      "status": "conditional",
+      "deps": [
+        "structured"
+      ],
+      "lean": [
+        "BeyondBox.ArithmeticChart.energy",
+        "BeyondBox.ProgressionShift.quarter_threshold"
+      ],
+      "detail": "Use a common energy container on large progressions. The Burgess amplification also needs the complete character moment of Treviño, Theorem A.",
+      "url": "https://arxiv.org/pdf/1412.3062#page=2"
+    },
+    {
+      "id": "norm",
+      "key": "Ch. 2 · Applications",
+      "name": "Circles and mixed norms",
+      "status": "conditional",
+      "deps": [
+        "structured"
+      ],
+      "lean": [
+        "BeyondBox.ArithmeticChart.norm_set",
+        "BeyondBox.ArithmeticChart.circles",
+        "BeyondBox.ArithmeticChart.sparse_matrix",
+        "BeyondBox.ArithmeticChart.unequal_lengths"
+      ],
+      "detail": "Use the determinant of multiplication for the norm and an affine flat estimate for the measurement. The unequal-length examples test where rank and invertibility enter.",
+      "passage": "Simultaneous rank for mixed products"
+    },
+    {
+      "id": "jacobian",
+      "key": "Ch. 3 · Paths",
+      "name": "Exceptional loci on a grid",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Jacobian.obstruction",
+        "BeyondBox.Jacobian.smooth_adjoin",
+        "BeyondBox.Smooth.grid"
+      ],
+      "detail": "Differentiate the finite path equations in characteristic zero. A rank obstruction and bounds on the degree of the exceptional locus then control bad grid starts in large characteristic under the stated rank conditions.",
+      "passage": [
+        "jacobian",
+        1
+      ]
+    },
+    {
+      "id": "sparse-charts",
+      "key": "Ch. 3 · Geometry",
+      "name": "Curve and projection data",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.SparseApplications.Geometric.Curve",
+        "BeyondBox.SparseApplications.CurveData",
+        "BeyondBox.SparseApplications.Projection.Sections"
+      ],
+      "detail": "Supply the geometry of the normalized curve, bounded degrees, generic projections and the normalizations of general plane sections. The count on a grid is proved separately.",
+      "passage": [
+        "sparse-applications",
+        1
+      ]
+    },
+    {
+      "id": "sparse",
+      "key": "Ch. 3 · Curves",
+      "name": "Cubic thresholds and weighted observations",
+      "status": "conditional",
+      "deps": [
+        "structured",
+        "jacobian",
+        "sparse-charts"
+      ],
+      "lean": [
+        "BeyondBox.SparseApplications.Geometric.classification",
+        "BeyondBox.SparseApplications.sparse_curve",
+        "BeyondBox.SparseApplications.cubics",
+        "BeyondBox.SparseApplications.Cylinder.cubic",
+        "BeyondBox.SparseApplications.Weighted.digits_from_height",
+        "BeyondBox.SparseApplications.Projection.from_height"
+      ],
+      "detail": "Use the generator of a moving polynomial path to separate the rational case. Bound weighted observations on a copied grid and pass to plane sections. A cylinder gives the lower construction."
+    },
+    {
+      "id": "resultant",
+      "key": "Ch. 3 · Elimination",
+      "name": "Ordinary resultant data",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Eliminant.Family.Projection"
+      ],
+      "detail": "The elimination step takes ordinary projective resultant facts as input. The file separates those data from the transformations and degree estimates proved in this project."
+    },
+    {
+      "id": "relation",
+      "key": "Ch. 3 · Elimination",
+      "name": "Extract a relation",
+      "status": "conditional",
+      "deps": [
+        "contacts",
+        "resultant"
+      ],
+      "lean": [
+        "BeyondBox.Eliminant.invariance",
+        "BeyondBox.Eliminant.alternative",
+        "BeyondBox.Size.Source.curve"
+      ],
+      "detail": "Transform a family of equations while preserving the weighted cost. Cleared contacts and independent variations produce a controlled relation carrying a nonconstant polynomial path."
+    },
+    {
+      "id": "series",
+      "key": "Ch. 3 · Valuations",
+      "name": "Control coefficients after normalization",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Series.detects",
+        "BeyondBox.Series.survives",
+        "BeyondBox.Discs.Marks.pick"
+      ],
+      "detail": "Test integral coefficients after substitution into formal series. A surviving coefficient and a controlled choice among marked discs give the estimates used on the normalization.",
+      "passage": [
+        "series",
+        1
+      ]
+    },
+    {
+      "id": "osculate",
+      "key": "Ch. 3 · Paths",
+      "name": "Bound exceptional starting points",
+      "status": "lean",
+      "deps": [
+        "jacobian"
+      ],
+      "lean": [
+        "BeyondBox.Osculation.path_free",
+        "BeyondBox.Osculation.impossible"
+      ],
+      "detail": "A finite osculation test bounds bad starts with a separate allowance for singularities. At a chosen parameter the specified valuation and normalization data rule out an inexact contact.",
+      "passage": [
+        "osculation",
+        1
+      ]
+    },
+    {
+      "id": "plane-data",
+      "key": "Ch. 3 · Models",
+      "name": "Family and deformation data",
+      "status": "model",
+      "deps": [
+        "models",
+        "resultant"
+      ],
+      "lean": [
+        "BeyondBox.PlaneGlobal.Geometry",
+        "BeyondBox.PlaneDeformation.Geometry",
+        "BeyondBox.PlaneDeformation.Atlas",
+        "BeyondBox.PlaneDeformation.Digits.Lens"
+      ],
+      "detail": "The normalization, specialization of components, compactification, resolution and compatible local charts must realize the same family. Lean requires these data explicitly."
+    },
+    {
+      "id": "flags",
+      "key": "Ch. 3 · Degeneration",
+      "name": "Local contact on the special fibre",
+      "status": "conditional",
+      "deps": [
+        "plane-data",
+        "osculate"
+      ],
+      "lean": [
+        "BeyondBox.CurveValuation.Geometric.osculation",
+        "BeyondBox.FibreFamily.Laurent.local_bound"
+      ],
+      "detail": "Normalize the moving component and derive the Laurent order bounds. Excess contact leaves only boundedly many starts under the projective resultant input."
+    },
+    {
+      "id": "plane",
+      "key": "Ch. 3 · Main",
+      "name": "Area estimate on path-free plane curves",
+      "status": "conditional",
+      "deps": [
+        "plane-data",
+        "series",
+        "osculate",
+        "height",
+        "flags",
+        "cosets"
+      ],
+      "lean": [
+        "BeyondBox.PlaneGlobal.exclude",
+        "BeyondBox.PlaneDeformation.strict",
+        "BeyondBox.PlaneEstimate.area"
+      ],
+      "detail": "Freeze the coefficients and pass from vanishing of the determinant to excessive contact on a component. The exceptional points are bounded by elimination. The regular bound then transfers to two doubling sets using the Green–Ruzsa covering theorem."
+    },
+    {
+      "id": "expansion",
+      "key": "Ch. 3 · Consequence",
+      "name": "Expansion outside affine compositions",
+      "status": "conditional",
+      "deps": [
+        "plane"
+      ],
+      "lean": [
+        "BeyondBox.ExpansionReduction.expansion_of_plane",
+        "BeyondBox.PlaneEstimate.full_expansion"
+      ],
+      "detail": "Select a binary restriction that is outside the classified exceptional slices. Apply the area estimate to its regular fibres and sum the level sets."
+    },
+    {
+      "id": "surface",
+      "key": "Ch. 3 · Consequence",
+      "name": "Structured sections of a surface",
+      "status": "conditional",
+      "deps": [
+        "plane"
+      ],
+      "lean": [
+        "BeyondBox.StructuredEnergy.plane_under_estimate",
+        "BeyondBox.StructuredEnergy.surface_under_estimate"
+      ],
+      "detail": "Use the plane estimate and the specified classical geometry to bound the nonlinear slices. The result permits an arbitrary third set outside the displayed exceptional family."
+    },
+    {
+      "id": "mixedenergy",
+      "key": "Ch. 3 · Open",
+      "name": "Mixed multiplicative energy",
+      "status": "limit",
+      "deps": [],
+      "lean": [],
+      "detail": "The proposed energy estimate for one structured input and an arbitrary comparison set remains open. A single large fibre cannot decide it.",
+      "passage": "Plane curves, contact and expansion"
+    },
+    {
+      "id": "one",
+      "key": "Ch. 3 · Conditional reduction",
+      "name": "One structured input",
+      "status": "conditional",
+      "deps": [
+        "plane",
+        "mixedenergy"
+      ],
+      "lean": [
+        "BeyondBox.StructuredEnergy.one_structured",
+        "BeyondBox.StructuredEnergy.ratio_inverse"
+      ],
+      "detail": "Combine the plane bound with the mixed energy estimate for the given first set. Compare squared multiplicities across all power cosets. The inverse-set example identifies the obstruction."
+    },
+    {
+      "id": "hecke",
+      "key": "Ch. 3 · Hypotheses",
+      "name": "Critical-line control for the Gaussian case",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.StructuredEnergy.HeckeGRH",
+        "BeyondBox.StructuredEnergy.ChandeeEstimate",
+        "BeyondBox.StructuredEnergy.MellinShift"
+      ],
+      "detail": "The special example takes Hecke GRH, a critical-line bound and the shifted Mellin formula. GRH itself is conjectural.",
+      "url": "https://arxiv.org/abs/0906.4177"
+    },
+    {
+      "id": "gaussian",
+      "key": "Ch. 3 · Example",
+      "name": "Balanced Gaussian progressions",
+      "status": "conditional",
+      "deps": [
+        "hecke"
+      ],
+      "lean": [
+        "BeyondBox.StructuredEnergy.gaussian_uniform"
+      ],
+      "detail": "For a balanced Gaussian progression, use the ray series and a shifted Mellin integral to control the mixed energy. The proof uses neither a plane estimate nor a general mixed-energy hypothesis.",
+      "url": "https://arxiv.org/abs/0906.4177"
+    },
+    {
+      "id": "mertens",
+      "key": "Ch. 4 · Input",
+      "name": "Reciprocal primes",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.PrimeBins.Mertens"
+      ],
+      "detail": "Use the explicit Mertens estimate of Dusart with the endpoint convention in the prime bins. Partial summation and the subsequent bin estimates are proved in Lean.",
+      "url": "https://arxiv.org/pdf/1002.0442#page=10",
+      "passage": [
+        "finitefourier",
+        16
+      ]
+    },
+    {
+      "id": "mean",
+      "key": "Ch. 4 · Input",
+      "name": "Mean value for prime factors",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Tail.Mean"
+      ],
+      "detail": "The tail argument uses the mean-value estimate of Chan, Koymans, Pagano and Sofos. Its support and level conditions must hold for the sequence in the application.",
+      "url": "https://arxiv.org/pdf/2402.08710#page=3",
+      "passage": [
+        "rows",
+        133
+      ]
+    },
+    {
+      "id": "smooth",
+      "key": "Ch. 4 · Smoothing",
+      "name": "Divisor smoothing",
+      "status": "conditional",
+      "deps": [
+        "mertens"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.PrimeBins.divisor_smoothing"
+      ],
+      "detail": "Average over choices of divisors inside independent prime bins. Control the zero frequency separately and pass from the finite sums to the limiting smoothing estimate.",
+      "passage": [
+        "finitefourier",
+        1
+      ]
+    },
+    {
+      "id": "rectangles",
+      "key": "Ch. 4 · Rational arcs",
+      "name": "Products in a short rational arc",
+      "status": "conditional",
+      "deps": [
+        "smooth",
+        "mean"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Dilation.rational"
+      ],
+      "detail": "Split the rational approximation into sectors, control long rectangles by complete periods and sum the remaining rows with a variance bound. Truncation preserves the product condition.",
+      "passage": "label{pa:rp}"
+    },
+    {
+      "id": "pairs",
+      "key": "Ch. 4 · Pair statistics",
+      "name": "Pair correlation below type three",
+      "status": "conditional",
+      "deps": [
+        "rectangles"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Limit.heath_brown",
+        "BeyondBox.Pairs.Limit.conjecture_one",
+        "BeyondBox.Pairs.Limit.pair_correlation"
+      ],
+      "detail": "Approximate the coefficient by a rational at the needed scale. Splitting into the same-parity factors of a difference of squares produces the ordered pair law for irrationality exponent less than three. The hypotheses are the two analytic inputs upstream.",
+      "url": "https://arxiv.org/pdf/0904.0714#page=2",
+      "passage": "label{pa:hb}"
+    },
+    {
+      "id": "truelsen",
+      "key": "Ch. 4 · Divisors",
+      "name": "Consecutive residue targets",
+      "status": "conditional",
+      "deps": [
+        "rectangles"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Limit.Restricted.truelsen"
+      ],
+      "detail": "Sum the congruence count over the specified signed residue window. The exact residue bijection and the grid normalization recover the asymptotic in Truelsen’s Conjecture 2.2 under the two analytic inputs.",
+      "url": "https://arxiv.org/pdf/0908.4389#page=6",
+      "passage": [
+        "quadratic",
+        1
+      ]
+    },
+    {
+      "id": "units",
+      "key": "Ch. 4 · Input",
+      "name": "Unit modular rectangles",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Hyperbola.UnitEstimate"
+      ],
+      "detail": "Use Shparlinski’s estimate for a unit modular hyperbola on a rectangle. The project takes the stated specialization in the unit case.",
+      "url": "https://arxiv.org/pdf/1103.2879#page=14",
+      "passage": [
+        "drift",
+        47
+      ]
+    },
+    {
+      "id": "necessary",
+      "key": "Ch. 4 · Necessity",
+      "name": "Large convergent jumps",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Endpoint.divergence",
+        "BeyondBox.Pairs.Endpoint.Centered.condition"
+      ],
+      "detail": "A sufficiently close rational approximation leaves an empty annulus. Repeated large jumps force the stated divergence and yield the necessary continued-fraction condition.",
+      "passage": [
+        "criterion",
+        41
+      ]
+    },
+    {
+      "id": "criterion",
+      "key": "Ch. 4 · Main",
+      "name": "Continued-fraction criterion",
+      "status": "conditional",
+      "deps": [
+        "rectangles",
+        "necessary",
+        "units"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Endpoint.criterion"
+      ],
+      "detail": "Treat exceptional labels separately and compare the others to the grid predicted by a convergent. The criterion combines this sufficiency argument with the unconditional necessity argument.",
+      "passage": [
+        "criterion",
+        11
+      ]
+    },
+    {
+      "id": "shiu",
+      "key": "Ch. 4 · Input",
+      "name": "Short sums of multiplicative weights",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Thin.Shiu"
+      ],
+      "detail": "Use the ordinary interval estimate recorded by Nair and Tenenbaum for the nonnegative weights that arise on rejected rows.",
+      "url": "https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf#page=1",
+      "passage": [
+        "thin",
+        5
+      ]
+    },
+    {
+      "id": "thin",
+      "key": "Ch. 4 · Main",
+      "name": "Arcs shorter by logarithmic factors",
+      "status": "conditional",
+      "deps": [
+        "rectangles",
+        "shiu"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Thin.product",
+        "BeyondBox.Pairs.Thin.quadratic",
+        "BeyondBox.Pairs.Thin.minimum",
+        "BeyondBox.Pairs.Targets.consecutive"
+      ],
+      "detail": "Keep the least eligible transferable prime. Control the rejected rows with short sums, smooth the divisor weights and squeeze the sharp windows. The argument is uniform through a factor of (log N)^(1/2−ρ).",
+      "passage": [
+        "thin",
+        23
+      ]
+    },
+    {
+      "id": "counter",
+      "key": "Ch. 4 · Higher correlations",
+      "name": "Pair statistics and the fourth correlation",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Correlation.Cantor.rsz",
+        "BeyondBox.Pairs.Correlation.Cantor.three_quarters"
+      ],
+      "detail": "A Cantor construction enforces offset recurrence while excluding too-close rational approximations. A repeated cluster violates the fourth correlation in equation (1.5) of Rudnick, Sarnak and Zaharescu. This construction has dimension 3/4.",
+      "url": "https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf#page=2",
+      "passage": [
+        "rsz",
+        1
+      ]
+    },
+    {
+      "id": "variance",
+      "key": "Ch. 4 · Moments",
+      "name": "Variance of quadratic differences",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Variance.bound",
+        "BeyondBox.Pairs.Variance.squares",
+        "BeyondBox.Pairs.Variance.thin_bound"
+      ],
+      "detail": "Integrate over the coefficient and classify two hits by their common divisor. A cutoff for repeated approximations controls rare clusters more sharply than the basic divisor bound.",
+      "passage": [
+        "metric",
+        26
+      ]
+    },
+    {
+      "id": "almost",
+      "key": "Ch. 4 · Metric convergence",
+      "name": "Almost every coefficient",
+      "status": "lean",
+      "deps": [
+        "variance"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Spectrum.metric_and_ordered",
+        "BeyondBox.Pairs.Spectrum.upper_dimension"
+      ],
+      "detail": "Apply the variance bounds on a mesh, sum the exceptional measures and interpolate between consecutive sizes and widths. The ordered law follows by subtracting the diagonal and controlling endpoints.",
+      "passage": [
+        "metric",
+        7
+      ]
+    },
+    {
+      "id": "simul",
+      "key": "Ch. 4 · Joint statement",
+      "name": "Ordinary pairs together with fourth-order failure",
+      "status": "lean",
+      "deps": [
+        "counter",
+        "almost"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Spectrum.Ordinary.two",
+        "BeyondBox.Pairs.Spectrum.simultaneous_result"
+      ],
+      "detail": "Remove exceptional sets of dimension below 3/4, retaining dimension 3/4. The ordinary pair law holds for every admissible continuous test, and centered pairs have the expected count at every positive exponent below 6/5.",
+      "passage": [
+        "rsz",
+        157
+      ]
+    },
+    {
+      "id": "multiplicity",
+      "key": "Ch. 4 · Alternative construction",
+      "name": "Repeated squares on rational grids",
+      "status": "lean",
+      "deps": [
+        "almost"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Multiplicity.dimension",
+        "BeyondBox.Pairs.Multiplicity.with_pair_laws"
+      ],
+      "detail": "Count repeated square residues in families of rational grids. Cover the limsup from above and construct a nested family from below. The dimension calculation survives imposing the stated pair laws.",
+      "passage": [
+        "rsz",
+        191
+      ]
+    },
+    {
+      "id": "mtp",
+      "key": "Ch. 4 · Input",
+      "name": "Mass transference on rational grids",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Spectrum.RationalTransfer"
+      ],
+      "detail": "Beresnevich and Velani, Theorem 2, supplies the one-dimensional transfer from enlarged rational intervals to positive Hausdorff measure for the required gauge.",
+      "url": "https://arxiv.org/pdf/math/0412141#page=7",
+      "passage": [
+        "metric",
+        182
+      ]
+    },
+    {
+      "id": "spectrum",
+      "key": "Ch. 4 · Exact dimension",
+      "name": "Dimension at a prescribed threshold",
+      "status": "conditional",
+      "deps": [
+        "almost",
+        "mtp"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Spectrum.scale_spectrum"
+      ],
+      "detail": "For 0 < t < 2, combine the exceptional covering with rational obstructions and the gauge lower bound. The dimension is 2t/(2+t), including either prescribed behavior at the threshold itself.",
+      "passage": [
+        "metric",
+        151
+      ]
+    },
+    {
+      "id": "frequencies",
+      "key": "Ch. 4 · Fourier control",
+      "name": "Prefix estimates for two lists",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Pairs.Centers.Admissible.first",
+        "BeyondBox.Pairs.Centers.Admissible.level",
+        "BeyondBox.FrequencyWeights.weighted_prefix"
+      ],
+      "detail": "Control the product sums and the increments of differences of squares. Apply partial summation to the frequency prefixes before estimating a maximum in two variables."
+    },
+    {
+      "id": "centers",
+      "key": "Ch. 4 · Main",
+      "name": "A fixed coefficient and moving centers",
+      "status": "lean",
+      "deps": [
+        "frequencies"
+      ],
+      "lean": [
+        "BeyondBox.Pairs.Centers.almost_all_centers",
+        "BeyondBox.Pairs.Centers.uniform_centers",
+        "BeyondBox.Pairs.Centers.centers_dimension",
+        "BeyondBox.Pairs.Centers.eleven_tenths_centers"
+      ],
+      "detail": "Combine interval polynomials, two dyadic maximal bounds and covers at each scale. When the irrationality exponent is two, the exceptional centers at 11/10 have dimension at most 2/11."
+    },
+    {
+      "id": "obstruction",
+      "key": "Ch. 4 · Converse",
+      "name": "Failure at every center",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MovingObstruction.centers_converse",
+        "BeyondBox.MovingObstruction.exponent_eq_reduced"
+      ],
+      "detail": "Good rational approximations place the entire list near a grid. Choose a symmetric test that sees a forbidden gap or excess. The endpoint statement needs the specified finite lower limit."
+    },
+    {
+      "id": "delta",
+      "key": "Ch. 4 · Input",
+      "name": "Mean of Hooley’s divisor function",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Hooley.Mean"
+      ],
+      "detail": "Use the upper mean estimate of de la Bretèche and Tenenbaum, Theorem 1.1, with the logarithmic factor retained.",
+      "url": "https://tenenb.perso.math.cnrs.fr/PPP/MeanDeltaUp.pdf#page=2"
+    },
+    {
+      "id": "families",
+      "key": "Ch. 4 · Input",
+      "name": "Multiplicative weights on families",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Hooley.Families"
+      ],
+      "detail": "Chan, Koymans, Pagano and Sofos, Theorem 1.9, gives a weighted upper bound. The Lean proof specializes it to the required finite family with density 1/d.",
+      "url": "https://research-explorer.ista.ac.at/download/19363/20889/2025_JourNumberTheory_Chan.pdf#page=5"
+    },
+    {
+      "id": "hooley",
+      "key": "Ch. 4 · Upper bound",
+      "name": "An upper estimate at all centers",
+      "status": "conditional",
+      "deps": [
+        "delta",
+        "families"
+      ],
+      "lean": [
+        "BeyondBox.Hooley.upper",
+        "BeyondBox.Hooley.Families.finite"
+      ],
+      "detail": "Control small products by a harmonic weight and apply the family bound at larger products. This gives the expected order times a power of a double logarithm, insufficient for an asymptotic."
+    },
+    {
+      "id": "char",
+      "key": "Ch. 4 · Input",
+      "name": "Character prefixes",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CommonFrequency.CharBound"
+      ],
+      "detail": "Lean accepts the square-root prefix bound for each divisor modulus. Its deduction from Dirichlet GRH is external.",
+      "url": "https://arxiv.org/pdf/math/9903196"
+    },
+    {
+      "id": "common",
+      "key": "Ch. 4 · Fourier identity",
+      "name": "One frequency for all target pairs",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CommonFrequency.unconditional",
+        "BeyondBox.CommonFrequency.signed_uniform",
+        "BeyondBox.CommonFrequency.digit_test"
+      ],
+      "detail": "Keep the signs until orthogonality forces a collision. Completion in the first coordinate and target gives uniform bounds, including a finite test for digit selection."
+    },
+    {
+      "id": "translate2",
+      "key": "Ch. 4 · Exceptions",
+      "name": "Two translated windows",
+      "status": "conditional",
+      "deps": [
+        "common",
+        "char",
+        "box"
+      ],
+      "lean": [
+        "BeyondBox.CommonFrequency.subset_average",
+        "BeyondBox.CommonFrequency.uniform_eventually"
+      ],
+      "detail": "Control selected frequencies by class energy. The error persists under small translations. The uniform result keeps both arithmetic inputs."
+    },
+    {
+      "id": "digits",
+      "key": "Ch. 4 · Construction",
+      "name": "Bounded digits and the centered law",
+      "status": "lean",
+      "deps": [
+        "common"
+      ],
+      "lean": [
+        "BeyondBox.DigitPath.centre_zero",
+        "BeyondBox.DigitPath.selected_law"
+      ],
+      "detail": "Prune the bad continued-fraction windows. Each remaining address determines an actual coefficient, and a mass estimate controls the dimension."
+    },
+    {
+      "id": "adjacent",
+      "key": "Ch. 4 · Obstruction",
+      "name": "Adjacent weights change the variance",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.AdjacentWeights.eventual_obstruction"
+      ],
+      "detail": "Calculate the contribution of adjacent weights. The lower bound for the weighted perturbation leaves the unweighted case open."
+    },
+    {
+      "id": "pell",
+      "key": "Ch. 4 · Circle",
+      "name": "Circular minimum gaps",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.PellGaps.one_difference",
+        "BeyondBox.PellGaps.Quad.circle",
+        "BeyondBox.PellGaps.sqrt_two",
+        "BeyondBox.PellGaps.third_root_two"
+      ],
+      "detail": "A balanced Pell denominator can be written as a difference of two squares. The norm obstruction respects the excluded residue class modulo four and the construction gives order N⁻²."
+    },
+    {
+      "id": "billiard",
+      "key": "Ch. 4 · Spectrum",
+      "name": "Two simultaneous differences",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DoublePell.billiard_quadratic",
+        "BeyondBox.DoublePell.billiard_norm_two_shape"
+      ],
+      "detail": "Balance the factors of the numerator and denominator simultaneously. The ordered rectangular spectrum has the subpower loss in general and order 1/N in the stated norm-two family."
+    },
+    {
+      "id": "ballot",
+      "key": "Ch. 4 · Input",
+      "name": "A ballot probability",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.BilliardTable.StrictBallot"
+      ],
+      "detail": "Apply the strict ballot bound of Addario-Berry and Reed, Theorem 1, to keep prefixes of the chosen prime counts under control.",
+      "url": "https://problab.ca/louigi/papers/ballot.pdf#page=3"
+    },
+    {
+      "id": "ford",
+      "key": "Ch. 4 · Input",
+      "name": "Multiplication-table upper bound",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.BilliardLaw.FordCorollaryTwo",
+        "BeyondBox.BilliardLaw.FordUpper"
+      ],
+      "detail": "Ford’s Corollary 2 bounds the number of distinct products. The proof uses the logarithmic factor that distinguishes the two iterated-log thresholds.",
+      "url": "https://arxiv.org/pdf/math/0401223#page=6"
+    },
+    {
+      "id": "tables",
+      "key": "Ch. 4 · Product counts",
+      "name": "A large controlled multiplication table",
+      "status": "conditional",
+      "deps": [
+        "mertens",
+        "ballot",
+        "ford"
+      ],
+      "lean": [
+        "BeyondBox.BilliardTable.tables_of_strict",
+        "BeyondBox.BilliardLaw.billiard_table_cardinality"
+      ],
+      "detail": "Keep products with restricted prime counts and control repetitions. The lower estimate also counts coprime pairs. Ford gives the matching upper order."
+    },
+    {
+      "id": "law",
+      "key": "Ch. 4 · Lower envelope",
+      "name": "Metric gap criterion",
+      "status": "conditional",
+      "deps": [
+        "tables"
+      ],
+      "lean": [
+        "BeyondBox.BilliardLaw.billiard_criterion",
+        "BeyondBox.BilliardLaw.billiard_prediction13"
+      ],
+      "detail": "Sieve both coordinates in a unimodular chart and apply the second moment. Rational dilations promote positive measure to full measure. This gives the infinitely-often prediction (13) of Aistleitner, El-Baz and Munsch.",
+      "url": "https://arxiv.org/pdf/2108.02227#page=7"
+    },
+    {
+      "id": "miss",
+      "key": "Ch. 4 · Open",
+      "name": "Upper envelope",
+      "status": "limit",
+      "deps": [
+        "law"
+      ],
+      "lean": [],
+      "detail": "The second moment does not quantify the probability of missing every admissible fraction on a whole block of scales. Prediction (14) remains open here.",
+      "passage": "An upper bound for the probability of missing"
+    },
+    {
+      "id": "chartmom",
+      "key": "Ch. 5 · Geometry",
+      "name": "Resolution and graph data",
+      "status": "model",
+      "deps": [
+        "models"
+      ],
+      "lean": [
+        "BeyondBox.PowerJets.ResolutionInput",
+        "BeyondBox.PowerJets.Frame",
+        "BeyondBox.MomentGeometry.SmallModels",
+        "BeyondBox.MomentGeometry.LargeInput",
+        "BeyondBox.MomentGeometry.Arithmetic.Packing",
+        "BeyondBox.MomentGeometry.Arithmetic.LargeCase",
+        "BeyondBox.MomentGeometry.Arithmetic.LargeModels"
+      ],
+      "detail": "Supply a log resolution frame for a homogeneous log canonical hypersurface of degree equal to the ambient dimension. Counting also requires the progression cover, the small-range models, affine graph models and compatible heights.",
+      "passage": [
+        "moment-geometry",
+        191
+      ]
+    },
+    {
+      "id": "jets-ref",
+      "key": "Ch. 5 · Input",
+      "name": "Jet-flatness for power sums",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.PowerJets.DavidsonWooley",
+        "BeyondBox.PowerJets.FlatJets"
+      ],
+      "detail": "Davidson and Wooley, Theorems 1.8 and 1.9(ii) with Lemma 2.3, give the input for the coordinate map. For consecutive degrees at the critical dimension the sum of the coefficients must be nonzero.",
+      "url": "https://hexagonmath.org/pdf/2612.01303v1#page=5",
+      "passage": [
+        "power-jets",
+        36
+      ]
+    },
+    {
+      "id": "jets-test",
+      "key": "Ch. 5 · Input",
+      "name": "Jet criterion for a hypersurface",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.PowerJets.JetCriterion",
+        "BeyondBox.PowerJets.LogCanonical"
+      ],
+      "detail": "Use Mustaţă’s Theorem 0.1 in the equivalent local integrability formulation. Jets of length m have index m − 1 in the dimension formula.",
+      "url": "https://arxiv.org/pdf/math/0102201",
+      "passage": [
+        "power-jets",
+        43
+      ]
+    },
+    {
+      "id": "jet-product",
+      "key": "Ch. 5 · Algebra",
+      "name": "From the jet map to the product",
+      "status": "conditional",
+      "deps": [
+        "jets-ref",
+        "jets-test"
+      ],
+      "lean": [
+        "BeyondBox.PowerJets.vanishing_prod",
+        "BeyondBox.PowerJets.product_codim",
+        "BeyondBox.PowerJets.product_lc",
+        "BeyondBox.PowerJets.powers_flat"
+      ],
+      "detail": "For product order at least m, distribute m units of contact across the factors. In the coordinate jet space each profile cuts out m independent coordinates. Flatness preserves the lower bound on codimension after pullback.",
+      "passage": [
+        "power-jets",
+        6
+      ]
+    },
+    {
+      "id": "jet-chart",
+      "key": "Ch. 5 · Charts",
+      "name": "Logarithmic chart on each power-sum arc",
+      "status": "conditional",
+      "deps": [
+        "jet-product",
+        "chartmom"
+      ],
+      "lean": [
+        "BeyondBox.PowerJets.Frame.chart",
+        "BeyondBox.PowerJets.genericInput"
+      ],
+      "detail": "Use homogeneity of the product and the log resolution premise. Taking the determinant of the change of local coordinates gives the log chart. Regularity at infinity bounds the degree of its numerator.",
+      "passage": [
+        "power-jets",
+        49
+      ]
+    },
+    {
+      "id": "momcount",
+      "key": "Ch. 5 · Counts",
+      "name": "Regular and exceptional solutions",
+      "status": "conditional",
+      "deps": [
+        "chartmom",
+        "height",
+        "jacobian"
+      ],
+      "lean": [
+        "BeyondBox.MomentGeometry.Arithmetic.proposition_two"
+      ],
+      "detail": "Choose an affine sample and charge extra contact by the row degree. Descend through subsets of variables to control exceptional solutions."
+    },
+    {
+      "id": "mapping",
+      "key": "Ch. 5 · Input",
+      "name": "Specialization from characteristic zero",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.ModularMoment.MappingIncidences"
+      ],
+      "detail": "Vu, Wood and Wood, Theorem 1.1, provides specializations in unbounded characteristics preserving the required finite incidences.",
+      "url": "https://arxiv.org/pdf/0711.4407",
+      "passage": "Exact equations."
+    },
+    {
+      "id": "mom",
+      "key": "Ch. 5 · Main",
+      "name": "Modular mean values",
+      "status": "conditional",
+      "deps": [
+        "momcount",
+        "jet-chart"
+      ],
+      "lean": [
+        "BeyondBox.PowerJets.modular",
+        "BeyondBox.ModularMoment.theorem_A",
+        "BeyondBox.ModularMoment.sharp_from_models",
+        "BeyondBox.ModularMoment.cubic_from_models"
+      ],
+      "detail": "Orthogonality turns the moment into a weighted matching count. Each degree k costs max(1,Nᵏ/p). The cubic case gives the transition at the twelfth moment."
+    },
+    {
+      "id": "exact",
+      "key": "Ch. 5 · Application",
+      "name": "Diameter-independent counts",
+      "status": "conditional",
+      "deps": [
+        "mom",
+        "mapping"
+      ],
+      "lean": [
+        "BeyondBox.ModularMoment.exact_from_models"
+      ],
+      "detail": "Specialize the coefficients and solutions at a sufficiently large prime and apply only the small range of the modular estimate."
+    },
+    {
+      "id": "sixth-open",
+      "key": "Ch. 5 · Question",
+      "name": "Sixth moment for odd moduli",
+      "status": "limit",
+      "deps": [],
+      "lean": [
+        "BeyondBox.ModularMoment.Pair.CenteredSixth"
+      ],
+      "detail": "The centered sixth-moment hypothesis for odd moduli remains open. The fixed-scale pair theorem in Chapter 4 takes a different route.",
+      "passage": "a sixth central moment"
+    },
+    {
+      "id": "sixth",
+      "key": "Ch. 5 · Reduction",
+      "name": "Centered sixth moments and quadratic pairs",
+      "status": "conditional",
+      "deps": [
+        "sixth-open"
+      ],
+      "lean": [
+        "BeyondBox.ModularMoment.Pair.heath_brown"
+      ],
+      "detail": "A separate open sixth-moment estimate for odd moduli would suffice for the indicated pair asymptotic."
+    },
+    {
+      "id": "kloosterman",
+      "key": "Ch. 5 · Input",
+      "name": "Weil–Estermann estimate",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.HyperCompletion.WeilEstermann"
+      ],
+      "detail": "Use the complete Kloosterman estimate in equation (1.4) of Blomer, Risager and Shparlinski.",
+      "url": "https://doi.org/10.1112/jlms.70291"
+    },
+    {
+      "id": "hyper",
+      "key": "Ch. 5 · Translations",
+      "name": "Average over shifts of a hyperbola",
+      "status": "conditional",
+      "deps": [
+        "kloosterman",
+        "box"
+      ],
+      "lean": [
+        "BeyondBox.HyperCompletion.short_of_strict",
+        "BeyondBox.HyperTranslate.variance_weil",
+        "BeyondBox.HyperTranslate.variance_boxes"
+      ],
+      "detail": "Complete the residue count and sum decreasing weights against signed prefixes. The classical and short-box inputs give separate variance estimates."
+    },
+    {
+      "id": "xfer",
+      "key": "Ch. 5 · Test",
+      "name": "Transfer to one center",
+      "status": "conditional",
+      "deps": [
+        "hyper"
+      ],
+      "lean": [
+        "BeyondBox.HyperTransfer.count_asymptotic",
+        "BeyondBox.HyperTransfer.signed_transfer"
+      ],
+      "detail": "Choose the first convergent above a logarithmically enlarged cutoff. Either proposed moment criterion suffices. The signed route to 11/10 requires a saving on separated dilates."
+    },
+    {
+      "id": "multi",
+      "key": "Ch. 5 · Averages",
+      "name": "Varying the multiplier",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MultiplierMoment.direct_bounds",
+        "BeyondBox.MultiplierMoment.balanced_exceptions",
+        "BeyondBox.MultiplierMoment.normalized_projection"
+      ],
+      "detail": "Separate primitive characters, sum direct moments and bound endpoint errors. Exceptional convergents can remain after averaging over multipliers."
+    },
+    {
+      "id": "twisted-input",
+      "key": "Ch. 5 · Input",
+      "name": "Uniform twisted prefix estimate",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MultiplierMoment.TwistInput"
+      ],
+      "detail": "Supply the square-root estimate with a subpower loss for each nonprincipal Dirichlet character and the stated range of real twists. The paper explains the implication from Dirichlet GRH outside Lean. GRH remains conjectural."
+    },
+    {
+      "id": "twisted",
+      "key": "Ch. 5 · Variation",
+      "name": "Maximal twisted sums",
+      "status": "conditional",
+      "deps": [
+        "multi",
+        "twisted-input"
+      ],
+      "lean": [
+        "BeyondBox.MultiplierMoment.twisted_maximal",
+        "BeyondBox.MultiplierMoment.twisted_exceptions"
+      ],
+      "detail": "Positive Fourier interpolation converts the twisted sum estimate to variation on disjoint intervals. Its GRH derivation remains external.",
+      "passage": [
+        "multiplier-moment",
+        221
+      ]
+    },
+    {
+      "id": "sieve",
+      "key": "Ch. 5 · Input",
+      "name": "Linear sieve",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.SparseSieve.LowerSieve",
+        "BeyondBox.SparseSieve.UpperSieve"
+      ],
+      "detail": "Use the lower and upper dimension-one sieve with Mertens normalization.",
+      "url": "https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf#page=3"
+    },
+    {
+      "id": "signed",
+      "key": "Ch. 5 · Equivalence",
+      "name": "A signed test for Truelsen’s conjecture",
+      "status": "conditional",
+      "deps": [
+        "multi",
+        "sieve"
+      ],
+      "lean": [
+        "BeyondBox.SignedTest.quarter_test",
+        "BeyondBox.SignedTest.quarter_test_absolute"
+      ],
+      "detail": "Preserve the primitive sign and sharp cutoff at the quarter scale. The lower sieve suffices for the equivalence. Neither side is proved for every multiplier."
+    },
+    {
+      "id": "supply",
+      "key": "Ch. 5 · Denominators",
+      "name": "Squarefree supply",
+      "status": "conditional",
+      "deps": [
+        "sieve"
+      ],
+      "lean": [
+        "BeyondBox.SparseSieve.synthesis",
+        "BeyondBox.SparseSieve.shared_target"
+      ],
+      "detail": "Count differences to exclude large squares and identify when nearby moduli produce the same target."
+    },
+    {
+      "id": "paths",
+      "key": "Ch. 5 · Selection",
+      "name": "A coefficient for all close approximants",
+      "status": "lean",
+      "deps": [
+        "digits",
+        "multi"
+      ],
+      "lean": [
+        "BeyondBox.ApproxPath.all_approximants",
+        "BeyondBox.ApproxPath.four_digits"
+      ],
+      "detail": "Control bad windows for every close approximant, prune the digit cylinders and pass to a path with a proved error bound."
+    },
+    {
+      "id": "universal",
+      "key": "Ch. 5 · Open",
+      "name": "Every coefficient at scale 11/10",
+      "status": "limit",
+      "deps": [
+        "centers",
+        "xfer",
+        "signed",
+        "paths"
+      ],
+      "lean": [],
+      "detail": "Almost every center, most multipliers and a family of chosen coefficients each allow exceptions. The missing cancellation concerns the actual convergents of a given coefficient.",
+      "passage": "An obstruction specific to"
+    },
+    {
+      "id": "curve",
+      "key": "Ch. 5 · Input",
+      "name": "Curve bound and resolutions",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.SphereCaps.CurveBound",
+        "BeyondBox.SphereCaps.ComplexCurveBound"
+      ],
+      "detail": "Supply a uniform point estimate for curves, fixed resolutions, discrepancies and height data. Even the empty-boundary cases have these additional requirements."
+    },
+    {
+      "id": "caps",
+      "key": "Ch. 5 · Main",
+      "name": "Lattice points in spherical caps",
+      "status": "conditional",
+      "deps": [
+        "curve"
+      ],
+      "lean": [
+        "BeyondBox.SphereCaps.spherical_caps",
+        "BeyondBox.SphereCaps.bourgain_rudnick"
+      ],
+      "detail": "The diagonal comparison confines exceptional tuples to curves. Separate circular and noncircular components and use uniform estimates."
+    },
+    {
+      "id": "bands",
+      "key": "Ch. 5 · Main",
+      "name": "One band and a cover for two bands",
+      "status": "conditional",
+      "deps": [
+        "curve"
+      ],
+      "lean": [
+        "BeyondBox.SphereBands.one_band_of_principal",
+        "BeyondBox.SphereBands.two_band_cover"
+      ],
+      "detail": "Control projected agreement on a cone. In dimension four the two-band cover has sections of dimension at most two. Counting within both narrow bands is open."
+    },
+    {
+      "id": "restriction",
+      "key": "Ch. 5 · Applications",
+      "name": "Restriction and polynomial bands",
+      "status": "conditional",
+      "deps": [
+        "bands"
+      ],
+      "lean": [
+        "BeyondBox.SphereRestriction.torus_segment",
+        "BeyondBox.SphereRestriction.torus_regular",
+        "BeyondBox.SphereRestriction.polynomial_band"
+      ],
+      "detail": "Round tangent frequencies and apply Parseval for torus restriction. The polynomial band argument requires separate compatible resolutions for the Morse family."
+    },
+    {
+      "id": "hughes",
+      "key": "Ch. 5 · Input",
+      "name": "Prime estimate with variable start",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MarkedThreshold.HughesInput",
+        "BeyondBox.MarkedComparison.Published"
+      ],
+      "detail": "Use the shifted prime estimate from Hughes, version 1, Theorems 12 and 36, retaining the allowed widths, starting points and uniformity. This is a preprint assumption.",
+      "url": "https://arxiv.org/pdf/2612.15815v1"
+    },
+    {
+      "id": "bv",
+      "key": "Ch. 5 · Input",
+      "name": "Maximal Bombieri–Vinogradov",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MarkedThreshold.DistributionInput",
+        "BeyondBox.MarkedComparison.MaximalBV"
+      ],
+      "detail": "Use the standard maximal estimate for primes in progressions with the level specialized to at most the cube root.",
+      "url": "https://personal.science.psu.edu/rcv4/Bombieri.pdf"
+    },
+    {
+      "id": "prod-sieve",
+      "key": "Ch. 5 · Input",
+      "name": "Mertens product estimate",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TupleBudgets.ProductInput"
+      ],
+      "detail": "Rosser and Schoenfeld, Theorems 7 and 8, give the product estimate for the uniform sieve budget.",
+      "url": "https://doi.org/10.1215/ijm/1255631807",
+      "passage": [
+        "local-assembly",
+        3
+      ]
+    },
+    {
+      "id": "liouville",
+      "key": "Ch. 5 · Input",
+      "name": "Summatory Liouville cancellation",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.SiftTuples.HumphriesInput"
+      ],
+      "detail": "Use the case of exponent zero in Humphries, Theorem 2.1. This supplies any fixed logarithmic saving in the unweighted sum.",
+      "url": "https://arxiv.org/pdf/1108.1524#page=5",
+      "passage": [
+        "local-assembly",
+        3
+      ]
+    },
+    {
+      "id": "tuples",
+      "key": "Ch. 5 · Sieve",
+      "name": "Labelled factors and higher powers",
+      "status": "conditional",
+      "deps": [
+        "hughes",
+        "bv",
+        "prod-sieve",
+        "liouville"
+      ],
+      "lean": [
+        "BeyondBox.LocalTitchmarsh.Input.labelled_factors",
+        "BeyondBox.LocalTitchmarsh.balanced_asymptotic",
+        "BeyondBox.TupleBudgets.double_eventually"
+      ],
+      "detail": "Control subbox suprema, subtract the prime powers and keep the local congruence factors in the singular series. The simultaneous sieve also charges reserve failures."
+    },
+    {
+      "id": "records",
+      "key": "Ch. 5 · Observation",
+      "name": "Primary and reserve searches",
+      "status": "conditional",
+      "deps": [
+        "tuples"
+      ],
+      "lean": [
+        "BeyondBox.MarkedThreshold.eventual_marked",
+        "BeyondBox.TupleBudgets.estimates_eventually"
+      ],
+      "detail": "Choose a threshold before the box and partition. Sum errors over the recorded factors while preserving the event of reaching the reserve stage."
+    },
+    {
+      "id": "local",
+      "key": "Ch. 5 · Main",
+      "name": "Uniform localized Titchmarsh law",
+      "status": "conditional",
+      "deps": [
+        "tuples",
+        "records",
+        "prod-sieve",
+        "liouville"
+      ],
+      "lean": [
+        "BeyondBox.LocalAssembly.labelled_factors",
+        "BeyondBox.LocalAssembly.balanced",
+        "BeyondBox.LocalAssembly.records",
+        "BeyondBox.LocalAssembly.joint_law"
+      ],
+      "detail": "Choose a margin before the sizes are fixed. Assemble the losses over the full modulus block and every subbox. The same estimate controls the marked records and their joint law."
+    },
+    {
+      "id": "random",
+      "key": "Ch. 5 · Fourier moments",
+      "name": "Control nested digit constraints",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.RandomOscillation.conditional_band_moment",
+        "BeyondBox.RandomOscillation.eventually_model_Lp"
+      ],
+      "detail": "Order the nested digit constraints and bound the loss by their rank. Integrating the remaining oscillatory variables gives moments for one frequency band."
+    },
+    {
+      "id": "density",
+      "key": "Ch. 5 · Main",
+      "name": "Sharp density thresholds for random products",
+      "status": "lean",
+      "deps": [
+        "random"
+      ],
+      "lean": [
+        "BeyondBox.ProductDensity.density",
+        "BeyondBox.ProductDensity.full_threshold",
+        "BeyondBox.ProductDensity.iid_threshold",
+        "BeyondBox.ProductDensity.binary_threshold",
+        "BeyondBox.ProductDensity.sums"
+      ],
+      "detail": "Sum the band estimates to obtain Hölder densities in all nonzero directions simultaneously. The interval criterion for full digit images addresses Question 1 of Peres, Simon and Solomyak. The tail argument includes the critical case.",
+      "url": "https://arxiv.org/pdf/math/0502200#page=20"
+    },
+    {
+      "id": "ford-primes",
+      "key": "Ch. 5 · Input",
+      "name": "Transfer prime-factor counts",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DivisorPoisson.Ford"
+      ],
+      "detail": "Ford’s estimate compares counts of small prime factors with a model of independent prime variables.",
+      "url": "https://arxiv.org/pdf/2006.12650"
+    },
+    {
+      "id": "harper",
+      "key": "Ch. 5 · Input",
+      "name": "Twisted prime sums",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DivisorPoisson.Harper"
+      ],
+      "detail": "Harper’s prime sum estimate is used with zero real shift. The text specifies the ordinary and oscillatory specializations.",
+      "url": "https://wrap.warwick.ac.uk/160749/7/WRAP-Almost-sure-large-fluctuations-random-multiplicative-functions-2021.pdf"
+    },
+    {
+      "id": "match",
+      "key": "Ch. 5 · Input",
+      "name": "Couple the integer and the limiting process",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DivisorProfile.HaddadKoukoulopoulos",
+        "BeyondBox.DivisorProfile.HaddadKoukoulopoulos.matched"
+      ],
+      "detail": "Haddad and Koukoulopoulos give a coupling sufficient for the required matching in probability.",
+      "url": "https://arxiv.org/abs/2406.09360",
+      "passage": [
+        "divisor-profile",
+        24
+      ]
+    },
+    {
+      "id": "profile",
+      "key": "Ch. 5 · Main",
+      "name": "A uniform local law for divisors",
+      "status": "conditional",
+      "deps": [
+        "random",
+        "ford-primes",
+        "harper",
+        "match"
+      ],
+      "lean": [
+        "BeyondBox.DivisorPoisson.divisor_band_tail",
+        "BeyondBox.DivisorProfile.c09_local_law",
+        "BeyondBox.DivisorProfile.c09_delta",
+        "BeyondBox.DivisorProfile.c09_ratios"
+      ],
+      "detail": "Sum the high-frequency estimates, smooth and bracket all translates, then pass to suprema or reduced divisor ratios. The exponent must lie strictly below the threshold."
+    },
+    {
+      "id": "ek",
+      "key": "Ch. 5 · Input",
+      "name": "Gaussian law for distinct prime factors",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.DivisorBoundary.ErdosKac"
+      ],
+      "detail": "Only the classical Erdős–Kac law for the number of distinct prime factors is needed in the critical-width obstruction.",
+      "url": "https://www.renyi.hu/~p_erdos/1940-12.pdf",
+      "passage": [
+        "divisor-boundary",
+        6
+      ]
+    },
+    {
+      "id": "critical",
+      "key": "Ch. 5 · Boundary",
+      "name": "The critical divisor window fails",
+      "status": "conditional",
+      "deps": [
+        "ek"
+      ],
+      "lean": [
+        "BeyondBox.DivisorBoundary.large_peak",
+        "BeyondBox.DivisorBoundary.fails_tightness",
+        "BeyondBox.DivisorBoundary.critical_fails_tightness"
+      ],
+      "detail": "Control the repeated-prime correction to the logarithm of the divisor count. A single atom then exceeds any fixed normalized threshold with lower limiting probability at least one half, even with fixed powers of log log X."
+    },
+    {
+      "id": "littlewood",
+      "key": "Ch. 5 · Deterministic",
+      "name": "Restricted-prime minima",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.UniformLittlewood.distinct_quantifiers",
+        "BeyondBox.UniformLittlewood.deterministic",
+        "BeyondBox.UniformLittlewood.sparseHeights",
+        "BeyondBox.UniformLittlewood.finite_supply"
+      ],
+      "detail": "Split the denominator into its supported and coprime parts. Use the forbidden intervals to treat finite type and sparse heights, keeping the worst-target and fixed-target quantifiers separate."
+    },
+    {
+      "id": "winning",
+      "key": "Ch. 5 · Game",
+      "name": "One prime and absolute winning",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.PowerProbability.single_liminf",
+        "BeyondBox.PowerProbability.single_limsup"
+      ],
+      "detail": "Group turns by scale. Center separation allows a full-radius deletion to protect every relevant bad interval."
+    },
+    {
+      "id": "supported",
+      "key": "Ch. 5 · Metric",
+      "name": "Exact exponent for supported products",
+      "status": "lean",
+      "deps": [
+        "littlewood"
+      ],
+      "lean": [
+        "BeyondBox.PowerProbability.prime_power_probability",
+        "BeyondBox.PowerProbability.exact_supported_exponent"
+      ],
+      "detail": "Average over a grid by finite translations, control double hits by the reduced ratio, then iterate the probability of a miss. A matching geometric sum gives exponent 1−|S| almost everywhere."
+    },
+    {
+      "id": "twoprime",
+      "key": "Ch. 5 · Open",
+      "name": "The homogeneous two-prime question",
+      "status": "limit",
+      "deps": [
+        "supported",
+        "winning"
+      ],
+      "lean": [],
+      "detail": "The statements about typical coefficients, finite type and individual primes leave the proposed homogeneous law for every coefficient with primes 2 and 3 open.",
+      "passage": "The homogeneous question for every"
+    },
+    {
+      "id": "radmodel",
+      "key": "Ch. 6 · Models",
+      "name": "Fixed pairs and local metrics",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.RadicalBound.Presented",
+        "BeyondBox.RadicalBound.BinaryPresentation",
+        "BeyondBox.RadicalBound.IntegralPresentation"
+      ],
+      "detail": "Supply the global pairs, divisors and compatible local height comparisons for the radical inequality. Their construction is external.",
+      "passage": [
+        "radical-bound",
+        1
+      ]
+    },
+    {
+      "id": "rad",
+      "key": "Ch. 6 · Truncation",
+      "name": "Small radicals",
+      "status": "conditional",
+      "deps": [
+        "radmodel"
+      ],
+      "lean": [
+        "BeyondBox.RadicalBound.integral_of_fixed",
+        "BeyondBox.RadicalBound.rational_of_fixed"
+      ],
+      "detail": "Use both truncations, preserving the sign of the value and the distinction between one integral coordinate and a primitive rational pair."
+    },
+    {
+      "id": "bw",
+      "key": "Ch. 6 · Input",
+      "name": "Translated lattice counts",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.GranvilleCount.LineBW",
+        "BeyondBox.GranvilleCount.PlaneBW",
+        "BeyondBox.FieldParameters.Volume.BarroeroWidmer",
+        "BeyondBox.RankAssembly.Translates"
+      ],
+      "detail": "Barroero and Widmer, Theorem 1.3, supplies single-translate estimates in fixed definable families. The summation over the translates is formalized.",
+      "url": "https://arxiv.org/pdf/1210.5943"
+    },
+    {
+      "id": "gran",
+      "key": "Ch. 6 · Arguments",
+      "name": "Granville parameter counts",
+      "status": "conditional",
+      "deps": [
+        "rad",
+        "bw"
+      ],
+      "lean": [
+        "BeyondBox.GranvilleCount.lineFull",
+        "BeyondBox.GranvilleCount.planeSplit",
+        "BeyondBox.GranvilleCount.series_product"
+      ],
+      "detail": "Split the square part, truncate the costly remainder and sum the lattice errors. Local divisibility probabilities yield the product constant."
+    },
+    {
+      "id": "twists",
+      "key": "Ch. 6 · Main",
+      "name": "Distinct signed twists",
+      "status": "conditional",
+      "deps": [
+        "gran"
+      ],
+      "lean": [
+        "BeyondBox.GranvilleTwists.granville_integral",
+        "BeyondBox.GranvilleTwists.granville_rational",
+        "BeyondBox.GranvilleTwists.rational_collision"
+      ],
+      "detail": "Separate symmetry graphs from exceptional collisions before dividing by the group order. The passage to distinct twists uses the stated geometric and plane-counting inputs."
+    },
+    {
+      "id": "pointsmodel",
+      "key": "Ch. 6 · Models",
+      "name": "Quotient and support families",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.NewDiscriminant.Input",
+        "BeyondBox.NewPoints.CurveGeometry",
+        "BeyondBox.NewPoints.Realization"
+      ],
+      "detail": "Supply quotient charts, local different formulas, orbit identifications, fixed heights and moving families. They are not derived from an arbitrary curve in Lean.",
+      "passage": [
+        "new-points",
+        31
+      ]
+    },
+    {
+      "id": "different",
+      "key": "Ch. 6 · Local",
+      "name": "Bound the discriminant height",
+      "status": "conditional",
+      "deps": [
+        "pointsmodel"
+      ],
+      "lean": [
+        "BeyondBox.NewDiscriminant.OrderingQuotient.injection",
+        "BeyondBox.NewDiscriminant.OrderingQuotient.height",
+        "BeyondBox.NewDiscriminant.Product.bound"
+      ],
+      "detail": "Pass from orderings to residue orbits, sum local contributions and choose independent coordinates simultaneously across sites."
+    },
+    {
+      "id": "barthe",
+      "key": "Ch. 6 · Input",
+      "name": "Radial isotropic position",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.MovingSupports.UniformBarthe",
+        "BeyondBox.MovingSupports.UniformBarthe.specialize"
+      ],
+      "detail": "Barthe’s rank criterion supplies a real change of coordinates. Apply the rational hyperplane consequence to select a spanning sample. See Artstein-Avidan, Kaplan and Sharir, §2.",
+      "url": "https://arxiv.org/abs/2005.04918"
+    },
+    {
+      "id": "new",
+      "key": "Ch. 6 · Main",
+      "name": "New points of fixed degree",
+      "status": "conditional",
+      "deps": [
+        "different",
+        "barthe"
+      ],
+      "lean": [
+        "BeyondBox.MovingSupports.MovingChart.span_selection",
+        "BeyondBox.NewPoints.uniform_points",
+        "BeyondBox.NewPoints.uniform_pencil"
+      ],
+      "detail": "Choose a transverse evaluation and a basis of sites on the moving support. Apply the height bound with the support fixed first. The pencil comparison adds degree and coordinate data."
+    },
+    {
+      "id": "projective",
+      "key": "Ch. 6 · Input",
+      "name": "Projective counting estimate",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.NewPoints.Projective.Estimate"
+      ],
+      "detail": "Barreto and Price, version 1, Lemma 2.2, Theorem 3.1 and Corollary 1.4. This preprint input concerns the refined projective count after slicing. The preceding spanning argument uses a separate rank criterion.",
+      "url": "https://hexagonmath.org/pdf/2612.02325v1",
+      "passage": "With the uniform projective counting"
+    },
+    {
+      "id": "abel",
+      "key": "Ch. 6 · Refinement",
+      "name": "Abel slices and field density",
+      "status": "conditional",
+      "deps": [
+        "new",
+        "projective"
+      ],
+      "lean": [
+        "BeyondBox.NewPoints.uniform_abel",
+        "BeyondBox.NewPoints.degree_density",
+        "BeyondBox.NewPoints.quadratic_density",
+        "BeyondBox.NewPoints.fields_rare"
+      ],
+      "detail": "Pass to bounded-degree Abel slices. The projective estimate is required for this refinement. Comparing with a family of fields also requires a lower bound with a strictly larger exponent."
+    },
+    {
+      "id": "cover-model",
+      "key": "Ch. 6 · Models",
+      "name": "Arithmetic and geometric data for covers",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.BranchFactors.Cover",
+        "BeyondBox.BranchFactors.Models",
+        "BeyondBox.FieldParameters.Charts",
+        "BeyondBox.SpecializationFields.Counted",
+        "BeyondBox.SpecializationFields.FibreAlgebra.GraphData",
+        "BeyondBox.SpecializationFields.Realization"
+      ],
+      "detail": "Specify the branch and chart data for a fixed cover. Identify the connected fibre labels with distinct field classes of the indicated discriminants. The comparison of coincident fibres needs the symmetry graphs of this same cover.",
+      "passage": "Specialization fields and the"
+    },
+    {
+      "id": "branch",
+      "key": "Ch. 6 · Local",
+      "name": "Tame losses and repeated branches",
+      "status": "conditional",
+      "deps": [
+        "radmodel",
+        "cover-model"
+      ],
+      "lean": [
+        "BeyondBox.BranchFactors.BranchData.positive_constant",
+        "BeyondBox.BranchFactors.LocalForm.integral_eq",
+        "BeyondBox.BranchFactors.radical_tail"
+      ],
+      "detail": "The branch factors give local densities and the product is positive. The proof keeps the analytic charts, tame specialization information and bad-prime bounds explicit."
+    },
+    {
+      "id": "params",
+      "key": "Ch. 6 · Parameters",
+      "name": "Count connected specializations",
+      "status": "conditional",
+      "deps": [
+        "branch",
+        "bw"
+      ],
+      "lean": [
+        "BeyondBox.FieldParameters.Canonical.branch_parameters"
+      ],
+      "detail": "Sum the local weights over real cusps and rational lattices. Serre’s fixed-cover estimate controls parameters with a proper orbit. Actual cover models are additional input.",
+      "passage": [
+        "field-parameters",
+        21
+      ]
+    },
+    {
+      "id": "fields",
+      "key": "Ch. 6 · Main",
+      "name": "Distinct unmarked fields",
+      "status": "conditional",
+      "deps": [
+        "params",
+        "cover-model"
+      ],
+      "lean": [
+        "BeyondBox.SpecializationFields.specialization_theorem",
+        "BeyondBox.SpecializationFields.FibreAlgebra.unmarked_fields",
+        "BeyondBox.SpecializationFields.simultaneous"
+      ],
+      "detail": "Remove pairs off the symmetry graphs. Once the action is free on the retained fibres, division by the number of base transformations gives distinct fields. A density claim also requires a lower bound counting all fields.",
+      "url": "https://arxiv.org/pdf/1904.05051"
+    },
+    {
+      "id": "s3",
+      "key": "Ch. 6 · Example",
+      "name": "A symmetric cover of degree six",
+      "status": "conditional",
+      "deps": [
+        "fields"
+      ],
+      "lean": [
+        "BeyondBox.NewPoints.Sextic.symmetric_cover",
+        "BeyondBox.SymmetricCover.sextic_specializations",
+        "BeyondBox.SymmetricCover.cStar_radius"
+      ],
+      "detail": "The generic group calculation is algebraic. The count keeps local and height inputs. Two interval enclosures checked outside Lean enter the numerical radius alongside the proved logarithmic tail."
+    },
+    {
+      "id": "icosa",
+      "key": "Ch. 6 · Polynomial",
+      "name": "The geometric alternating group",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.Icosahedron.geometric_group",
+        "BeyondBox.Icosahedron.twist_character",
+        "BeyondBox.Icosahedron.discr_f"
+      ],
+      "detail": "A simple pole and a degree drop force a large orbit. Use the discriminant and the orbit size to determine the group and the character of the twist."
+    },
+    {
+      "id": "diagonal-model",
+      "key": "Ch. 6 · Models",
+      "name": "Twists of the quintic family",
+      "status": "model",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.WeightedDiagonal.Rational.GeometricData"
+      ],
+      "detail": "Realize the resolutions for the screened parameters and the twists of the family. Specify the splitting data for irreducible specializations. The estimate for the number of successful parameters is then a conclusion."
+    },
+    {
+      "id": "weighted",
+      "key": "Ch. 6 · Supply",
+      "name": "Weighted diagonals and the squarefree supply",
+      "status": "conditional",
+      "deps": [
+        "icosa",
+        "diagonal-model"
+      ],
+      "lean": [
+        "BeyondBox.WeightedDiagonal.icosahedral_of_geometric_data"
+      ],
+      "detail": "Apply the weighted diagonal comparison with the explicit rational sieve. The geometric model, specialization and height data still need realizations."
+    },
+    {
+      "id": "lifting-model",
+      "key": "Ch. 6 · Models",
+      "name": "Ramification for the lifted quotient",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.QuotientLift.Realization",
+        "BeyondBox.QuotientLift.Problem",
+        "BeyondBox.QuotientLift.Ramification",
+        "BeyondBox.QuotientLift.Places",
+        "BeyondBox.QuotientLift.Problem.TwistedBox"
+      ],
+      "detail": "Use a continuous quotient over the prescribed map with compatible ramification at the good and bad places. The twisted parameter boxes have to be supplied for every orbit."
+    },
+    {
+      "id": "sign",
+      "key": "Ch. 6 · Lifting",
+      "name": "Prescribed quadratic quotient",
+      "status": "conditional",
+      "deps": [
+        "icosa",
+        "weighted",
+        "lifting-model"
+      ],
+      "lean": [
+        "BeyondBox.QuotientLift.prescribed_sign"
+      ],
+      "detail": "Twist to the prescribed sign over each stabilizer field. The unmarked count requires the stipulated local and height data for the weighted family."
+    },
+    {
+      "id": "products",
+      "key": "Ch. 6 · Products",
+      "name": "Direct and wreath products",
+      "status": "conditional",
+      "deps": [
+        "fields"
+      ],
+      "lean": [
+        "BeyondBox.FieldProducts.direct_density",
+        "BeyondBox.FieldProducts.wreath_lower"
+      ],
+      "detail": "For direct products compare the normalized genera and count independent specializations. The wreath estimate uses separate lattice, group and ramification data and does not assume (V)."
+    },
+    {
+      "id": "quintic",
+      "key": "Ch. 6 · Example",
+      "name": "An explicit quintic order",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.SquareAlgebra.Example.explicit_basis",
+        "BeyondBox.SquareAlgebra.Example.field_discriminant",
+        "BeyondBox.SquareAlgebra.Example.power_index"
+      ],
+      "detail": "Use an integral basis and local maximality tests to compute the field discriminant and the power-basis index 847. The square dividing that index affects the field count."
+    },
+    {
+      "id": "cubic-bg",
+      "key": "Ch. 6 · Input",
+      "name": "Curve and projection results",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CubicRows.Standard",
+        "BeyondBox.CubicSurface.Standard"
+      ],
+      "detail": "The general inputs cover finite étale orbits, completion of curves, Riemann–Hurwitz, Hasse–Weil, the differential criterion for dominance, projections of bounded degree and plane Bézout. The arithmetic families are then constructed in Lean.",
+      "passage": [
+        "cubic-rows",
+        1
+      ]
+    },
+    {
+      "id": "cubic-model",
+      "key": "Ch. 6 · Geometry",
+      "name": "The translated cubics",
+      "status": "conditional",
+      "deps": [
+        "cubic-bg"
+      ],
+      "lean": [
+        "BeyondBox.CubicRows.rows",
+        "BeyondBox.CubicHessian.tangent_sheet",
+        "BeyondBox.CubicHessian.exists_regular_sheet",
+        "BeyondBox.CubicSurface.surface_models",
+        "BeyondBox.CubicSurface.geometry"
+      ],
+      "detail": "Control the row sums by completing finite covers. Use the differential on a smooth sheet and primitive projection relations to bound exceptional gradients. This supplies both model estimates used in the finite sum.",
+      "passage": [
+        "cubic-surface",
+        1
+      ]
+    },
+    {
+      "id": "cubic",
+      "key": "Ch. 6 · Fourier",
+      "name": "Weights for a prescribed square",
+      "status": "conditional",
+      "deps": [
+        "cubic-model"
+      ],
+      "lean": [
+        "BeyondBox.CubicWeights.boxes",
+        "BeyondBox.SquareAssembly.Spectrum.line",
+        "BeyondBox.CubicFourier.Grid.hard_bound"
+      ],
+      "detail": "Use triangular weights and finite Fourier inversion on the vertical classes. A second-difference bound controls the coefficients. The translated cubic models provide the row and gradient estimates."
+    },
+    {
+      "id": "tail",
+      "key": "Ch. 6 · Height estimates",
+      "name": "Large squares and repetitions",
+      "status": "conditional",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.SquareAlgebra.uniform_repetitions",
+        "BeyondBox.SquareTail.large_explicit"
+      ],
+      "detail": "Truncate repeated prime factors on the restricted lattice. The sparse estimate and the repetition bound retain explicit fixed pairs, resolution data and height comparisons."
+    },
+    {
+      "id": "power",
+      "key": "Ch. 6 · Main",
+      "name": "Improved field lower bounds",
+      "status": "conditional",
+      "deps": [
+        "cubic",
+        "tail"
+      ],
+      "lean": [
+        "BeyondBox.CubicSurface.estimate",
+        "BeyondBox.CubicSurface.distinct_parameters",
+        "BeyondBox.CubicSurface.bounds",
+        "BeyondBox.CubicSurface.period_bound"
+      ],
+      "detail": "Combine the prescribed-square count with the large-prime and repetition estimates. Under the height, local-field, geometric and prime inputs, the exponents are 11/564, 55/188 and 55/94 for the three families specified by the theorem.",
+      "passage": "Consequences and next tests"
+    },
+    {
+      "id": "many-fields",
+      "key": "Ch. 6 · Consequence",
+      "name": "Many unramified extensions",
+      "status": "conditional",
+      "deps": [
+        "power"
+      ],
+      "lean": [
+        "BeyondBox.FieldProducts.LocalTheory.independent_combined",
+        "BeyondBox.FieldConsequences.many_extensions"
+      ],
+      "detail": "Feed the proved parameter supply into the compositum argument with compatible inertia choices. For either sign and fixed 0 < c < 55/94 the exponent can be any r < 55/94 − c. Each base supports at least c log X / log log X independent unramified A₅-extensions."
+    },
+    {
+      "id": "kummer",
+      "key": "Ch. 7 · Height",
+      "name": "Kummer surface and fixed supports",
+      "status": "conditional",
+      "deps": [
+        "height"
+      ],
+      "lean": [
+        "BeyondBox.TwistKummer.fixed_twists",
+        "BeyondBox.TwistKummer.fixed_pairs"
+      ],
+      "detail": "Combine the proved height floor with a comparison on the exceptional supports. The fixed geometric, Jacobian and lattice data remain hypotheses."
+    },
+    {
+      "id": "rank-model",
+      "key": "Ch. 7 · Models",
+      "name": "Parameter charts for independent points",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TwistKummer.Inputs",
+        "BeyondBox.RankAssembly.Inputs",
+        "BeyondBox.RankAssembly.Packet.LocalInputs"
+      ],
+      "detail": "Supply a compatible geometric atlas, height transport, specialization and comparisons on pairs. The primitive binary chart must carry homogeneous point coordinates or the local duplication and polar integration data for binding maps."
+    },
+    {
+      "id": "strata",
+      "key": "Ch. 7 · Densities",
+      "name": "Distribution of exact square parts",
+      "status": "conditional",
+      "deps": [
+        "rad",
+        "bw"
+      ],
+      "lean": [
+        "BeyondBox.RankStrata.make",
+        "BeyondBox.RankStrata.multiples",
+        "BeyondBox.RankStrata.Profile.sum_restrict",
+        "BeyondBox.RankStrata.Profile.massData"
+      ],
+      "detail": "Recover the square-part distribution by grouping an absolutely convergent sum over multiples. The measure calculation controls both support and decay on the restricted primitive domain.",
+      "passage": [
+        "rank-strata",
+        1
+      ]
+    },
+    {
+      "id": "parameters",
+      "key": "Ch. 7 · Vectors",
+      "name": "Primitive parameter asymptotic",
+      "status": "conditional",
+      "deps": [
+        "rad",
+        "bw",
+        "rank-model",
+        "strata"
+      ],
+      "lean": [
+        "BeyondBox.RankSlack.slack",
+        "BeyondBox.RankGrid.grids",
+        "BeyondBox.RankAssembly.Packet.window",
+        "BeyondBox.TwistParameters.ParameterData.asymptotic",
+        "BeyondBox.TwistParameters.ParameterData.law"
+      ],
+      "detail": "In the slack case use the homogeneous height upper bound. Otherwise sandwich the local height tests by sampled grids and sum the exact strata. This also covers βn = 2. The vector count precedes identification of twists."
+    },
+    {
+      "id": "rank",
+      "key": "Ch. 7 · Several points",
+      "name": "Distinct twists with independent points",
+      "status": "conditional",
+      "deps": [
+        "kummer",
+        "rank-model",
+        "parameters"
+      ],
+      "lean": [
+        "BeyondBox.RankAssembly.Inputs.all_ranks",
+        "BeyondBox.RankAssembly.Inputs.fixed",
+        "BeyondBox.TwistRank.FixedInputs.all_ranks"
+      ],
+      "detail": "Reduce to independent odd maps and unite the tests over the projective stabilizer before dividing. Bounds on coincidences yield a leading term with a power saving for positive exponent and a subpower estimate at exponent zero."
+    },
+    {
+      "id": "volume",
+      "key": "Ch. 7 · Normalization",
+      "name": "The unrestricted real domain has infinite volume",
+      "status": "lean",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TwistAsymptotic.proposed_volume_infinite"
+      ],
+      "detail": "A scaled positive-area slice contributes an integral of du/u at the origin. This gives a separate diagnostic. The discrete conclusion uses the direct lower bound."
+    },
+    {
+      "id": "quartic",
+      "key": "Ch. 7 · Input",
+      "name": "Uniform point bound off lines",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TwistAsymptotic.UniformSurfaceBound",
+        "BeyondBox.TwistLogTest.SalbergerQuartic"
+      ],
+      "detail": "Use Salberger’s Theorem 0.5 on the complement of lines. This estimate enters both the direct logarithm test and the short-range multiplicity control.",
+      "url": "https://doi.org/10.1112/plms.12508"
+    },
+    {
+      "id": "log",
+      "key": "Ch. 7 · Test",
+      "name": "Four logarithms in the split example",
+      "status": "conditional",
+      "deps": [
+        "quartic"
+      ],
+      "lean": [
+        "BeyondBox.TwistLogTest.corrected_lower",
+        "BeyondBox.TwistLogTest.split_counterexample",
+        "BeyondBox.TwistLogTest.no_cubic_asymptotic"
+      ],
+      "detail": "A rectangular congruence sieve yields four independent harmonic sums. At α = 1/240, the lower bound conflicts with the cubic-logarithm equivalent for the specified positive-height count in Petit, arXiv v3. The comparison is version-specific.",
+      "url": "https://arxiv.org/pdf/2004.02500v3"
+    },
+    {
+      "id": "dedekind",
+      "key": "Ch. 7 · Number fields",
+      "name": "Local roots and Euler products",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TwistEuler.Dedekind"
+      ],
+      "detail": "For each irreducible factor, provide the degree-one prime identification at good primes and the Dedekind zeta Euler product. The positive residue follows in Mathlib."
+    },
+    {
+      "id": "directions",
+      "key": "Ch. 7 · Directions",
+      "name": "From quartic points to directional weights",
+      "status": "conditional",
+      "deps": [
+        "dedekind"
+      ],
+      "lean": [
+        "BeyondBox.TwistCensus.physical",
+        "BeyondBox.TwistEuler.profiles",
+        "BeyondBox.TwistPlanar.planar",
+        "BeyondBox.TwistFrames.actual_directional"
+      ],
+      "detail": "Construct the profile labels for primitive pairs and their local roots. Sum the planar discrepancies, evaluate the Euler factors and take the limit of the directional profile."
+    },
+    {
+      "id": "short-point",
+      "key": "Ch. 7 · Main",
+      "name": "One-point count through 1/88",
+      "status": "conditional",
+      "deps": [
+        "directions",
+        "quartic"
+      ],
+      "lean": [
+        "BeyondBox.TwistFrames.actual_short_one_point",
+        "BeyondBox.TwistFrames.shortConstant_pos",
+        "BeyondBox.TwistFrames.actual_cubic_scale_divergence"
+      ],
+      "detail": "Control extra directions on each positive squarefree twist using the quartic surface estimate. The leading constant is positive, with one extra logarithm from the denominator. Monotonicity gives divergence on the cubic scale for every positive exponent."
+    },
+    {
+      "id": "point-geom",
+      "key": "Ch. 7 · Geometry",
+      "name": "Geometry and groups for pairs",
+      "status": "model",
+      "deps": [],
+      "lean": [
+        "BeyondBox.TwistLong.Presentation",
+        "BeyondBox.TwistCrossing.PairGeometry"
+      ],
+      "detail": "Supply the binary presentations, Kummer geometry and free coordinates with the quadratic multiplication law for each positive squarefree twist. There is no hypothesis on the number of independent pairs.",
+      "passage": [
+        "twist-long",
+        1
+      ]
+    },
+    {
+      "id": "pair-error",
+      "key": "Ch. 7 · Collisions",
+      "name": "Charge independent pairs",
+      "status": "conditional",
+      "deps": [
+        "point-geom",
+        "kummer",
+        "rad"
+      ],
+      "lean": [
+        "BeyondBox.TwistCrossing.PairGeometry.estimate",
+        "BeyondBox.TwistCrossing.PairGeometry.error"
+      ],
+      "detail": "Split at parameter height X¹⁄⁵ and apply the radical bound above that cutoff. The resulting error O(X²⁄⁵) suffices both for the equivalent and for the gain.",
+      "passage": [
+        "twist-crossing",
+        1
+      ]
+    },
+    {
+      "id": "minimum",
+      "key": "Ch. 7 · Sieve",
+      "name": "The shortest vector and the radical tail",
+      "status": "conditional",
+      "deps": [
+        "rad"
+      ],
+      "lean": [
+        "BeyondBox.TwistLong.box",
+        "BeyondBox.TwistLong.minima",
+        "BeyondBox.TwistMinimum.planar",
+        "BeyondBox.TwistExtended.long_data",
+        "BeyondBox.TwistExtended.actual_upper"
+      ],
+      "detail": "Track the first minimum in each primitive lattice. Bound lifts using the square part of the nonzero quartic value at the shortest vector. The separate upper bound holds at every fixed positive cutoff.",
+      "passage": [
+        "twist-minimum",
+        1
+      ]
+    },
+    {
+      "id": "long-point",
+      "key": "Ch. 7 · Extended range",
+      "name": "One point through 1/8",
+      "status": "conditional",
+      "deps": [
+        "directions",
+        "minimum",
+        "pair-error"
+      ],
+      "lean": [
+        "BeyondBox.TwistExtended.extended_directional",
+        "BeyondBox.TwistCrossing.extended_one_point"
+      ],
+      "detail": "Apply the extended directional sieve and subtract the charged pairs. The same positive coefficient as in the shorter range applies up to and including 1/8.",
+      "passage": [
+        "twist-crossing",
+        1
+      ]
+    },
+    {
+      "id": "frob",
+      "key": "Ch. 7 · Input",
+      "name": "A scalar Frobenian mean",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CrossModuli.FrobenianMean",
+        "BeyondBox.CrossModuli.MeanData"
+      ],
+      "detail": "Apply Loughran and Matthiesen, Lemma 2.8, to each squarefree local weight. Fix the finite exclusions before taking the mean. No uniformity in the exclusions is used.",
+      "url": "https://doi.org/10.4171/JEMS/1374",
+      "passage": [
+        "cross-moduli",
+        1
+      ]
+    },
+    {
+      "id": "erdos-turan",
+      "key": "Ch. 7 · Input",
+      "name": "Erdős–Turán discrepancy",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CrossDistribution.ErdosTuran"
+      ],
+      "detail": "Use the one-dimensional discrepancy estimate for intervals starting at zero. The harmonic frequency weights are retained in the sum.",
+      "url": "https://www.oemg.ac.at/IMN/imn220.pdf",
+      "passage": [
+        "cross-distribution",
+        1
+      ]
+    },
+    {
+      "id": "weyl",
+      "key": "Ch. 7 · Input",
+      "name": "Quadratic Weyl bound",
+      "status": "ref",
+      "deps": [],
+      "lean": [
+        "BeyondBox.CrossDistribution.Weyl"
+      ],
+      "detail": "Use Vaughan, Lemma 2.4, in degree two on consecutive integers for a reduced rational approximation to the leading coefficient.",
+      "url": "https://doi.org/10.1017/CBO9780511470929.005",
+      "passage": [
+        "cross-distribution",
+        1
+      ]
+    },
+    {
+      "id": "moduli",
+      "key": "Ch. 7 · Blocks",
+      "name": "Supply the square moduli",
+      "status": "conditional",
+      "deps": [
+        "frob"
+      ],
+      "lean": [
+        "BeyondBox.CrossScale.scales",
+        "BeyondBox.CrossBoxes.boxes",
+        "BeyondBox.CrossModuli.supply"
+      ],
+      "detail": "Choose the two dyadic scales inside the cutoffs and balance the factors of the square part. Count compatible roots, subtract overlaps and large reciprocal-prime mass, then recover the factors to make the records distinct.",
+      "passage": [
+        "cross-scale",
+        1
+      ]
+    },
+    {
+      "id": "early",
+      "key": "Ch. 7 · Removal",
+      "name": "Count the regular rows",
+      "status": "conditional",
+      "deps": [
+        "erdos-turan",
+        "weyl"
+      ],
+      "lean": [
+        "BeyondBox.CrossDistribution.distribution",
+        "BeyondBox.CrossSmall.not_resonant",
+        "BeyondBox.CrossPrime.lifts",
+        "BeyondBox.CrossCensus.census"
+      ],
+      "detail": "Use Dirichlet approximation to turn excess discrepancy into a congruence on a short vector. Exclude that vector for the early tests by rational-root separation. Sum the local rejection costs.",
+      "passage": [
+        "cross-distribution",
+        1
+      ]
+    },
+    {
+      "id": "late",
+      "key": "Ch. 7 · Removal",
+      "name": "Remove exceptional and large prime factors",
+      "status": "conditional",
+      "deps": [
+        "rad"
+      ],
+      "lean": [
+        "BeyondBox.CrossSmall.extract",
+        "BeyondBox.CrossExceptional.groups_eventually",
+        "BeyondBox.CrossLarge.losses",
+        "BeyondBox.CrossOutput.survives",
+        "BeyondBox.CrossOutput.output"
+      ],
+      "detail": "A resonant common prime divides a coordinate of an auxiliary vector. Count that prime together with the modulus and the root. Remove the large factors using the radical bound and recover each surviving row from its primitive candidate.",
+      "passage": [
+        "cross-exceptional",
+        1
+      ]
+    },
+    {
+      "id": "gain",
+      "key": "Ch. 7 · Main",
+      "name": "Newly qualifying twists above 1/8",
+      "status": "conditional",
+      "deps": [
+        "pair-error",
+        "moduli",
+        "early",
+        "late"
+      ],
+      "lean": [
+        "BeyondBox.TwistCrossing.crossing",
+        "BeyondBox.TwistCrossing.gain",
+        "BeyondBox.TwistCrossing.strict"
+      ],
+      "detail": "Combine the arithmetic blocks and discard directions that participate in independent pairs. For two fixed cutoffs in [1/8, 0.1252] the increment has at least the leading order. If both coefficients exist, the second is larger.",
+      "passage": [
+        "twist-crossing",
+        1
+      ]
+    },
+    {
+      "id": "edge",
+      "key": "Ch. 7 · Limit",
+      "name": "Beyond the determinant transition",
+      "status": "limit",
+      "deps": [
+        "long-point",
+        "gain"
+      ],
+      "lean": [],
+      "detail": "The increment between two cutoffs gives a lower bound. Existence and evaluation of the leading equivalent at a fixed cutoff above 1/8 remain open here.",
+      "passage": "Where the one-point argument runs out"
+    },
+    {
+      "id": "frontier",
+      "key": "Ch. 8 · Tests",
+      "name": "Separate selection, symmetry and cancellation",
+      "status": "conditional",
+      "deps": [
+        "power"
+      ],
+      "lean": [
+        "BeyondBox.Frontiers.count_after_symmetries",
+        "BeyondBox.Frontiers.leading_coefficient",
+        "BeyondBox.Frontiers.signed_identity",
+        "BeyondBox.Frontiers.cross_real"
+      ],
+      "detail": "Count whole orbits before transferring power estimates. The signed second-moment identity isolates the cross term a dispersion estimate would have to control."
+    },
+    {
+      "id": "square-test",
+      "key": "Ch. 8 · Open",
+      "name": "A larger prescribed square",
+      "status": "limit",
+      "deps": [
+        "frontier"
+      ],
+      "lean": [],
+      "detail": "A proof at κ = 8/5 would need to pass the analytic cutoff 25/16 while retaining the exact square part. Repetition control has its own threshold at two.",
+      "passage": "A numerical target for icosahedral fields"
+    }
+  ]
+}

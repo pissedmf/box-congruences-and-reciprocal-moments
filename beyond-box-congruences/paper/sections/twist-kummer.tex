@@ -1,0 +1,237 @@
+\subsection{Small twists, exceptional pairs and fixed covers}
+
+Write $f(x)=x^3+Ax+B$ with $A,B\in\Z$ and $4A^3+27B^2\ne0$.
+Let $E_d$ be $d y^2=f(x)$, where $d$ is signed squarefree.
+We count affine points with $y\ne0$. Fix one square root of each $d$
+over $\overline{\Q}$. All independence tests take place in the same
+geometric group $E_1(\overline{\Q})$ using $(x,\sqrt d\,y)$.
+Independence means that a torsion integral combination has all coefficients
+zero. We allow either sign for $d$, with the option to restrict to $d>0$.
+
+\begin{lemma}
+For $x=a/b$ in lowest terms, set $H(x)=\max(|a|,|b|)$ and
+$Q(a,b)=b(a^3+Aab^2+Bb^3)$. Away from $Q=0$, the only possible $d$ is
+the signed squarefree kernel of $Q$, and it occurs. Uniformly in $d$,
+\[
+  |2\widehat h(P)-\log H(x)|\le D_E,\qquad
+  \widehat h(P)\ge
+  \frac{\log|d|-\log(1+|A|+|B|)-4D_E}{8}.
+\]
+Only finitely many twists contain torsion off the branch.
+\end{lemma}
+
+\begin{proof}
+Since $Q=b^4 f(a/b)$, writing $Q=d m^2$ with $m>0$ gives the
+ordinate $m/b^2$. Uniqueness follows by comparing rational squares.
+Use the homogeneous doubling formula
+\[
+ D(a,b)=
+ (a^4-2Aa^2b^2-8Bab^3+A^2b^4,\ 4Q(a,b)).
+\]
+The symmetric addition and subtraction map on two copies of the same
+point gives $D(a,b)$ and the vanishing third coordinate. The projective
+identity includes doubling to infinity. The symmetric square height
+comparison and the degree-two height comparison for that map give
+$|h(Dz)-4h(z)|\le C_E$ on rational representatives.
+Thus $4^{-n}h(D^nz)$ converges to $2\widehat h(P)$ with error from the
+initial value at most $C_E/3$. Combining this with
+$|d|\le |Q|\le(1+|A|+|B|)H(x)^4$ gives the asserted floor.
+For torsion, the multiples $2^nP$ run through a finite set. Two rational
+representatives of the same geometric projective point have equal
+height, so the limit vanishes and the floor bounds $|d|$.
+See \leanref{BeyondBox/TwistKummer/Heights}{42}{BeyondBox.TwistKummer.occurs_iff},
+\leanref{BeyondBox/TwistKummer/Iterates}{57}{BeyondBox.TwistKummer.Geometric.iterate},
+\leanref{BeyondBox/TwistKummer/Canonical}{46}{BeyondBox.TwistKummer.Duplication.bounds} and
+\leanref{BeyondBox/TwistKummer/Torsion}{80}{BeyondBox.TwistKummer.Geometric.torsion_finite}.
+For context see \href{https://arxiv.org/abs/1404.7738}{Le Boudec,
+Section 2.2, on heights of quadratic twists}.
+\end{proof}
+
+\paragraph{Small radicals.}
+Take a degree-$n$ integral binary form $F$ with reduced branch divisor.
+On primitive vectors $v$ with $F(v)\ne0$, put
+$H(v)=\max(|v_1|,|v_2|)$, $|F(v)|=k(v)m(v)^2$ with $k$ squarefree,
+and $W(v)=H(v)^n/\operatorname{rad}(F(v))$.
+Assume the fixed line and diagonal models of the radical estimate and
+the rational truncated height inequality. The common radical argument
+gives $W(v)\ll H(v)^{2+\eps}$ and a bound
+$\ll_\eps\exp(b+\eps h)$ for vectors with
+\[
+ \log H(v)\le h,\qquad
+ s(v)=\log\operatorname{rad}(F(v))-(n-2)\log H(v)\le b
+ \quad(h,b\ge0).
+\]
+On $H(v)\le H$, either $W(v)\ge Y$ or $m(v)\ge Y$ implies
+$s(v)\le C+\log(1+H^2/Y)$. For the second implication use
+$\operatorname{rad}(F(v))\le k(v)m(v)$ and polynomial growth.
+This gives $\ll_\eps H^\eps(1+H^2/Y)$ for the whole box, hence also
+for the shell with lower endpoint $H$ by using $2H$.
+For $k(v)\le X$ the same inequality gives
+\[
+ s(v)\le \tfrac12\log X-(n/2-2)\log H(v)+O_F(1).
+\]
+For $n>4$, the pointwise bound first gives a polynomial height cutoff.
+With $T=X^{1/n}$ and $H(v)>T^{1+\xi}$ the coefficient of $\log T$
+in this last upper bound is $2-(n/2-2)\xi$. Taking the maximum with
+zero and choosing the initial loss sufficiently small saves a positive
+power of $T$ compared with $T^2$. For $n=4$ use $H(v)\le b_0X^M$
+and initial loss $\eps/(M+1)$, giving $O(X^{1/2+\eps})$.
+The arithmetic adapters are \leanref{BeyondBox/TwistKummer/Samples}{60}{BeyondBox.TwistKummer.BinaryForm.boxes},
+\leanref{BeyondBox/TwistKummer/Samples}{72}{BeyondBox.TwistKummer.BinaryForm.high} and
+\leanref{BeyondBox/TwistKummer/Samples}{77}{BeyondBox.TwistKummer.BinaryForm.quartic_count}.
+
+\begin{proposition}
+Fix $c>0$ and $r\ge2$. Assume the truncated height inequality and the
+geometric and arithmetic data described below. Among $0<|d|\le X$ admitting
+$r$ independent points of canonical height at most $c\log X$,
+all but $O_\xi(X^\xi)$ distinct twists are supported on finitely many
+fixed binary covers for each $\xi>0$. The original cutoff tests remain
+in force after specialization. For $r=2$ this exception counts all
+ordered pairs. Each contributing cover has genus $g\ge r$ and
+independent induced homomorphisms.
+\end{proposition}
+
+\begin{proof}
+The pair image is $(x_1,x_i,z_i)$ with $z_i=d y_1 y_i$ on
+$z_i^2=f(x_1)f(x_i)$. It determines $d$ by the preceding lemma,
+then the first sign determines the pair. The full list of images
+and that one sign determine the entire tuple.
+
+We use the repulsion argument of
+\href{https://arxiv.org/abs/1011.5825}{McKinnon, Theorem 3.1 and
+Corollary 4.3}. Here is the deduction with the precise additional
+inputs. Take the smooth Kummer model of the double cover of
+$(\PP^1)^2$ branched on four fibres of each ruling, including infinity.
+Its local crossings $z^2=uv$ resolve crepantly. The double cover
+formula gives trivial canonical class, and
+$\mathcal O\oplus\mathcal O(-2,-2)$ gives irregularity zero.
+See \href{https://arxiv.org/abs/math/0609473}{Kuwata and Shioda
+on product Kummer surfaces}. For the explicit packing argument
+use half the projective chordal distance on each base coordinate,
+taking the maximum. Give distinct sheets over an identical base point
+distance one. Denote this separation function by $\delta$.
+The pair ideal to principalize is now the pullback of the base
+diagonal. Its two graphs contribute either equal points or zero
+logarithmic cost.
+
+For a dominating pair stratum other than the two graphs, take a
+resolution principalizing this ideal with divisor $D$ and simple
+normal crossings support $D_{\rm red}$. A covering family of rational
+curves would project nontrivially to at least one K3 factor, since the
+resolution is birational onto the stratum. Both projections dominate,
+so this would give a covering family there. Consequently the canonical
+class is pseudoeffective by
+\href{https://arxiv.org/abs/math/0405285}{Boucksom, Demailly,
+P\u{a}un and Peternell}. On a dense open the ample perturbation and
+Kodaira's lemma give $h_K\ge-\nu h_L-O(1)$ for rational $\nu>0$.
+At a good contact prime the canonical section of the reduced divisor
+has order at least one. Retaining the real term in the sum of local
+heights bounds the finite contact sum, with the bad places absorbed
+in a constant. For $m$ at least the largest multiplicity of $D$ the
+correction $mD_{\rm red}-D$ is effective. A compact metric ratio
+compares its section and the generator norm of the principalized
+ideal with the $m$-th power of the reduced section. This gives
+\[
+ -\log\delta\le \lambda_D+O(1)
+  \le m\lambda_{D_{\rm red}}+O(1),\qquad
+ \lambda_{D_{\rm red}}\le h_{K+D_{\rm red}}-h_K-N^{(1)}+O(1).
+\]
+Use the truncated inequality for $K+D_{\rm red}$ and the inverse
+height comparison $h_L\le A_0(h(P)+h(Q))+O(1)$, where $h$ is the
+maximum of the two base logarithmic heights. For
+$0<\nu<\rho/(2mA_0)$ this gives
+$-\log\delta(P,Q)\le\rho(h(P)+h(Q))+O(1)$ generically.
+On the exceptional components repeat by dimension descent. A deficient
+projection deletes a proper locus on one factor. Rational points on a
+component with distinct conjugates lie in intersections of smaller
+dimension. Finite unions preserve a fixed deleted locus and the
+constants can be maximized. This is the deduction in
+\leanref{BeyondBox/TwistKummer/Resolution}{53}{BeyondBox.TwistKummer.Resolution.generic_separation}
+and \leanref{BeyondBox/TwistKummer/Descent}{90}{BeyondBox.TwistKummer.Strata.separation}. The inverse
+height comparison follows from projective polynomials in the six affine
+coordinates of the two surface points. In particular $z^2=f(u)f(v)$
+bounds $h(z)$ by $4\max(h(u),h(v))+O_E(1)$. See
+\leanref{BeyondBox/TwistKummer/Inverse}{76}{BeyondBox.TwistKummer.PairModel.Inverse.bound}.
+
+For each base coordinate $x$, use $(x+1)/2$ on $|x|\le1$,
+and $(x^{-1}+1)/2$ otherwise. On each chart the absolute coordinate
+difference equals
+$|x-y|/(2\max(1,|x|)\max(1,|y|))$. Add the sign of $z$ to the two
+chart choices. In these eight charts, if $h\le B$, round both scaled
+coordinates down with scale $L=\exp(C+2\rho B)$. No cell contains
+two points, so there are at most $8(L+1)^2$ points. This gives an
+arbitrarily small exponential rate in $B$, by
+\leanref{BeyondBox/TwistKummer/Atlas}{111}{BeyondBox.TwistKummer.Kummer.atlas} and
+\leanref{BeyondBox/TwistKummer/Packing}{62}{BeyondBox.TwistKummer.repulsion}. The height bound gives
+$B\le2c\log X+O(1)$. A tuple meeting the open in any face therefore
+costs $O_\xi(X^\xi)$ twist labels, or ordered pairs in rank two.
+
+The fixed deleted locus decomposes into finitely many constant
+coordinate exceptions and curves finite over both coordinates.
+One constant coordinate fixes the twist. On each fixed twist the
+Mordell--Weil lattice with its positive height pairing gives finitely
+many torsion and sign tags, and coordinate bounds polynomial in $B+1$.
+Even the tuple count is then polynomial in $B+1$. For the remaining
+faces take the fibre product over $x_1$ and normalize components. A
+finite set of bad anchor values has finite fibres. On a genus-one
+component the pullback of the anchor height is ample and the same
+lattice bound applies. Higher genus contributes finitely many points
+by \href{https://doi.org/10.1007/BF01388432}{Faltings' finiteness theorem}.
+A genus-zero component with a rational point has rational parameter
+$t$, with finitely many exceptions. These decompositions, normalizations
+and genus alternatives are geometric inputs, independent of the cutoff.
+
+For a rational component write $x_1=p/q$ in lowest terms and
+$m=\max(\deg p,\deg q)>0$. Set
+$G=q(p^3+Apq^2+Bq^3)$ and $W=p'q-pq'$. Coprimality in characteristic
+zero gives $W\ne0$. With $U,V$ the two partial derivatives of the
+binary quartic evaluated at $(p,q)$,
+\[
+ UW=qG'-4q'G,\qquad VW=4p'G-pG'.
+\]
+Explicit quadratic cofactors express
+$48(4A^3+27B^2)r_0^5$ in $(U,V)$ for each $r_0=p,q$.
+The identities are verified by polynomial expansion in
+\leanref{BeyondBox/TwistKummer/Gradient}{55}{BeyondBox.TwistKummer.Quartic.bezout}. If $L^2\mid G$ then
+$L$ divides both $G$ and $G'$, hence both $p^5 W$ and $q^5 W$,
+so $L\mid W$. Choosing $r_0$ of degree $m$ also gives
+$5m+\deg W<3m+\deg G$. Since $\deg G\le4m$, this precludes
+$G$ being a scalar times a square. This accounts for poles as well
+as finite zeros.
+Write $G=L^2D$ with $D$ squarefree. Clear denominators by multiplying
+$D$ by a rational square and compensate in $L/q^2$. Homogenization
+to the next even degree $2g+2$, allowing one branch at infinity,
+gives a fixed integral form $F$. See
+\leanref{BeyondBox/TwistKummer/NoLine}{96}{BeyondBox.TwistKummer.no_line_of_discriminant} and
+\leanref{BeyondBox/TwistKummer/Clear}{47}{BeyondBox.TwistKummer.clear_cubic}.
+
+On $w^2=f(x_1(t))$ the maps have ordinates $w$ and $z_i/w$.
+Cofinite rational identities give polynomial identities by interpolation.
+Squaring verifies the equations and changing $w$ to $-w$ negates both
+ordinates. See \leanref{BeyondBox/TwistKummer/Specialization}{70}{BeyondBox.TwistKummer.Presentation.specializes}. At $t=a/b$ the
+change of square factor includes $b^{g+1}$. The signed kernel of
+$F(a,b)$ and one ordinate determine all others from $z_i$,
+giving exactly the simultaneous sign ambiguity.
+The \href{https://jmilne.org/math/CourseNotes/AV.pdf}{Jacobian
+universal property in Milne's \emph{Abelian Varieties}} supplies
+a common geometric Abel--Jacobi map and translations for the extended
+morphisms. A zero integral combination of the homomorphisms leaves
+a constant sum of translations. Negating the common ordinate negates
+that sum, making it two-torsion. Independence at one specialization
+therefore excludes every nonzero relation. Faithful pullback of a
+fixed invariant differential in characteristic zero maps the rational
+homomorphisms additively into $\Q^g$. Clearing denominators now gives
+$r\le g$. This proves the needed genus bound directly.
+See \leanref{BeyondBox/TwistKummer/Jacobian}{75}{BeyondBox.TwistKummer.Cover.independent_jac},
+\leanref{BeyondBox/TwistKummer/Jacobian}{96}{BeyondBox.TwistKummer.Cover.genus_bound} and
+\leanref{BeyondBox/TwistKummer/Multiplicity}{39}{BeyondBox.TwistKummer.Cover.card_le_twice}.
+
+The final finite unions and the two support bounds are
+\leanref{BeyondBox/TwistKummer/Main}{64}{BeyondBox.TwistKummer.fixed_twists} and
+\leanref{BeyondBox/TwistKummer/Main}{71}{BeyondBox.TwistKummer.fixed_pairs}. The formal implications use
+\leanref{BeyondBox/TwistKummer/Concrete}{31}{BeyondBox.TwistKummer.Inputs}. Constructing smooth models,
+the required effective sections and metrics, the normalized components and
+the Jacobian and Mordell--Weil data from the cited geometry remains
+external. The radical estimates separately require the line and
+blowup presentations.
+\end{proof}

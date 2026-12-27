@@ -1,0 +1,213 @@
+\subsection{Metric scales and the size of exceptional sets}\label{sec:metric-scale}
+
+Write $C_N(\alpha,I)$ for the number of $1\le m<n\le N$ with
+$\alpha(n^2-m^2)\in I+\Z$ and put $P=\binom N2$.
+If $J$ has endpoints $a<b$, let $c_J=(32(1+\max(|a|,|b|)))^{-1}$.
+
+\begin{theorem}\label{th:metric-beyond}
+For almost every $\alpha\in[0,1]$, simultaneously for all $\eps>0$
+and bounded intervals $J$ of positive length,
+\[
+ \sup_{N^{-2}(\log N)^{2+\eps}\le\lambda\le c_J}
+ \left|\frac{C_N(\alpha,\lambda J)}{P\lambda}-|J|\right|\longrightarrow0.
+\]
+The ordered count over distinct indices at scale $N^{-t}J$, multiplied
+by $N^{t-2}$, tends to $|J|$ for all $0<t<2$ on one set of full measure.
+\end{theorem}
+
+The first assertion concerns widths at which the mean still tends to
+infinity. Compare \href{https://arxiv.org/abs/2203.06266}{Hille,
+Theorem 1.3} for a fixed $t<(9-\sqrt{17})/4$. We give the proof
+used in \leanref{BeyondBox/MetricLaw/Uniform}{65}{Pairs.Spectrum.metric_and_ordered}, which takes no
+external analytic estimate.
+
+\capline{A second moment for any translated arc}
+For $0\le p\le1$, put $I=[u,u+p)$ and $H(X)=\sum_{1\le i\le X}1/i$.
+Each hit $w\alpha\in I+\Z$, $w\ge1$, has probability $p$. The covariance
+of hits at $w,v$ is at most $3p(w,v)/\max(w,v)$. Indeed, take $w\ge v$
+and average over translations of $\alpha$ by $j/w$, $0\le j<w$.
+The first hit is unchanged, and the second phase runs through a uniform
+grid of $w/(w,v)$ points with equal multiplicities. The bound follows
+by counting grid points in the arc.
+
+For $w=n^2-m^2$ let $a_w$ count the representations. Since the map
+$(m,n)\mapsto(n-m,n+m)$ is injective, splitting $d\mid w$ between the
+two factors gives
+\[
+ \sum_{d\mid w}\frac{a_w}{\sqrt w}\le\frac{8N\tau(d)}d .
+\]
+Here and below a sum over $w$ with $d\mid w$ ranges over the multiples
+of the fixed $d$. We used
+$\sum_{i\le X,\,b\mid i}i^{-1/2}\le2\sqrt X/b$. By
+$\tau(d)^2\le\tau_4(d)$, with $\tau_4$ counting ordered four-factor
+decompositions, $\sum_{d\le Z}\tau(d)^2/d\le H(Z)^4$.
+Thus the contribution from $(w,v)\le Z$ is at most
+\[
+ 3p\sum_{d\le Z}d\left(\sum_{d\mid w}\frac{a_w}{\sqrt w}\right)^2
+ \le 192pN^2H(Z)^4.
+\]
+Taking $Z=N^2$ bounds the full variance. For single squares $n^2$ the
+corresponding bound is $12pNH(N)$. Indeed, writing $n=di,m=dj$ with
+$d=(m,n)$ leaves a kernel $1/\max(i,j)^2$. Summing over $i,j\le N/d$
+and then $d\le N$ gives the claim.
+
+\capline{Removing repetitions in narrow arcs}
+For integers $R\ge1$, $Z\ge 2N^2(|u|+p)$ retain only hits
+$w\alpha-k\in I$ with $(w,k)\le R$. The discarded mean is at most
+$pB$, where $B=(2NH(2N))^2/R$. In fact, for each $d\mid w$, hits with
+$d\mid k$ have measure $p/d$. Sum over $d>R$ and use
+$\sum_w a_w\tau(w)\le(\sum_{i\le2N}\tau(i))^2$.
+
+For retained hits at $w,v$ with $d=(w,v)>Z$, the integer $vk-wk'$
+is divisible by $d$ and has absolute value at most $Z$. It vanishes.
+Consequently $w/d\mid k$ and $v/d\mid k'$, so both quotients are
+at most $R$. To bound the retained second moment, subtract $p^2$
+for each ordered pair of frequencies, using the original covariance
+bound wherever a simultaneous hit is possible. The extra contribution
+from $d>Z$ is bounded by
+\[
+ 3p\sum_{d\ge1}\sum_{i,j\le R}\frac{a_{di}a_{dj}}{\max(i,j)}
+ \le 12p\sum_w a_w^2\tau_{\le R}(w).
+\]
+Here $\tau_{\le R}$ counts divisors at most $R$. To check the kernel
+inequality let $S_i=\sum_{j\le i}b_j$. Completing squares gives
+\[
+ 2b_iS_i/i+S_i^2/i-S_{i-1}^2/(i-1)\le4b_i^2,
+\]
+with the last term on the left taken as zero for $i=1$. Sum and
+reflect the triangle for $b_i=a_{di}$.
+
+Enlarge the factorizations to the box of side $T=2N$. After ordering
+the two first factors, write an equal product as
+$(ab)(cz)=(ac)(bz)$ where $c\le b$ and $a,z\le T/b$. Dropping
+coprimality gives an upper bound. Each divisor at most $R$ splits
+among $a,b,c,z$, so the weight is bounded by the product of their
+four truncated divisor functions. The sums over $a,z,c$ are bounded
+by $(T/b)^2 b H(R)^3$. Since
+$\sum_{b\le T}\tau_{\le R}(b)/b\le H(R)H(T)$, restoring the order
+costs at most $2T^2H(T)H(R)^4$. Put
+\[
+ A=192H(Z)^4+96H(2N)H(R)^4.
+\]
+Expanding the square about $Pp$ for the retained count costs at most
+$2Pp^2B$ from the change of mean. Chebyshev for that count and Markov
+for the loss now give, for any $h>0$,
+\[
+ \Pr\{|C_N-Pp|\ge h\}
+ \le\frac{pN^2A+2Pp^2B}{(h/2)^2}+\frac{pB}{h/2}.
+\]
+
+\capline{Summing over sizes and widths}
+It suffices first to handle $[0,p)$ and $[-p,0)$ with $p\le1/4$.
+Fix a ratio $1<\gamma\le2$ and a tolerance $0<\delta\le1$. Sample
+$N=\lceil\gamma^j\rceil,\lceil\gamma^{j+1}\rceil$ and
+$p=\gamma^{-i}\le1/2$. Use $h=\delta N^2p$. If $4pN^2\ge j^8$,
+the ordinary second moment gives risk $O_\delta(j^{-4})$. Otherwise
+use $R=Z=j^8$. Since $H(R)^4\ll_\sigma j^\sigma$ for any $\sigma>0$,
+the risk in either case is
+\[
+ \ll_{\gamma,\delta,\sigma}
+ \frac{j^{1+\sigma}}{p\gamma^{2j}}+j^{-4}.
+\]
+There are $O(j)$ widths with $p^{-1}\le\gamma^{2j}/j^{2+2\sigma}$.
+Their reciprocals form a geometric sequence, so the sum of the risks
+is $O(j^{-1-\sigma}+j^{-3})$. Borel--Cantelli applies.
+
+For $\gamma^j\le N<\gamma^{j+1}$, bracket the count by the two
+neighboring sizes and the widths just above and below the requested
+width. The ratio of either normalizer $N^2p$ to the other is bounded
+by $\gamma^3+o(1)$. Taking $2\sigma<\eps$ absorbs every fixed
+multiplicative loss in the lower cutoff. Use countable choices
+$\sigma,\delta\downarrow0$ and $\gamma\downarrow1$. Signed differences
+of the two one-sided primitives recover the count between any two
+fixed multiples of the width. Moving both endpoints slightly in and
+out handles any endpoint convention. This proves the first assertion
+of Theorem~\ref{th:metric-beyond}. Adding the counts for $J$ and $-J$
+proves the second.
+
+\capline{The critical covering cost}
+For $0<t<2$ write $D=2t/(2+t)$ and $f_k(r)=r^D/(-\log r)^k$
+near zero. Outside a set of zero Hausdorff $f_6$-measure the one-sided
+asymptotic holds uniformly over $N^{-t}/K\le p\le1/4$ for every fixed
+$K>0$. To see this, partition the unit interval into cells of length
+$\rho=\delta p/(8N^2)$. If the count at a point deviates by at least
+$\delta N^2p$, a displacement by $\rho$ moves every phase by at most
+$\delta p/8$. An excess persists on enlarging the arc at both ends
+and a deficit persists on shrinking it, with tolerance at least
+$\delta N^2p/2$. Thus the union of the affected cells has length
+$O_\delta(H(N^2)^4/(N^2p))$ by the ordinary variance bound, with the
+last cell treated by periodicity. Its covering cost is
+\[
+ \ll_{\delta,\gamma} j^{-2} N^{-2D}p^{D-2}.
+\]
+At the two sampled sizes, sum geometrically over $p^{-1}\ll_{K,\gamma}
+\gamma^{jt}$ and use $t(2-D)=2D$. The result is summable in $j$,
+with maximal cell diameter tending to zero. Apply the preceding
+interpolation for countably many integer $K$. This proves the
+assertion, formalized as \leanref{BeyondBox/Gauge/Null}{53}{Pairs.Spectrum.power}. Since
+$r^{D+\eta}=o(f_6(r))$ for every $\eta>0$, the exceptional dimension
+is at most $D$.
+
+\begin{theorem}\label{th:spectrum-beyond}
+Let $\mathcal P_t$ denote the ordered limit in
+Theorem~\ref{th:metric-beyond}, or the centered law
+$C_N(\alpha,N^{-t}[-b,b])/N^{2-t}\to b$ for every $b>0$.
+Put $s_*=\sup(\{0\}\cup\{s\in(0,2):\mathcal P_s\})$. Then on $[0,1]$
+\[
+ \dim_{\rm H}\{\mathcal P_t\text{ fails}\}
+ =\dim_{\rm H}\{s_*=t\}=D .
+\]
+Set $\nu=1+2/t$. Even requiring irrationality exponent $\nu$, success
+for every $0<s<t$, failure for every $t<s<2$, and prescribing either
+outcome at $t$ gives dimension $D$. Both statistics may be required
+to have this same behavior simultaneously.
+\end{theorem}
+
+The critical covering estimate proves the upper bound for failure.
+Each level set lies in the failure set at every $s\in(t,2)$, so let
+$s\downarrow t$. This uses no monotonicity of the statistics.
+
+For the lower bounds take $c=1/(4\cdot10^\nu)$. A reduced fraction
+with $|\alpha-a/q|\le c q^{-\nu}$ gives an empty closed annulus
+\[
+ N^{-t}\le\|\alpha w\|\le2N^{-t},\qquad
+ 1\le w\le N^2,\qquad N=\lfloor(10q)^{1/t}\rfloor .
+\]
+Indeed $N^t\ge5q/2$ and $N^{2+t}\le(10q)^\nu$. The perturbation is
+at most $N^{-t}/4$ and the nonzero rational distances are at least
+$1/q$. Infinitely many such approximants contradict the two centered
+limits at $b=1,2$. More generally, infinitely many approximants of
+exponent $\kappa>1+2/s$ force failure at $s$.
+
+\begin{sourceclaim}[Rational grids and mass transference]
+For $0<D<1$, integer $k\ge0$, $r_q>0$ eventually and $r_q\to0$, if
+$f_k(r_q)\ge b/q^2$ eventually for some $b>0$, the irrationals in
+$(0,1)$ within $r_q$ of a reduced $a/q$ infinitely often have positive
+Hausdorff $f_k$-measure.
+\end{sourceclaim}
+
+This is the explicit input \leanref{BeyondBox/Obstruction/Transfer}{35}{Pairs.Spectrum.RationalTransfer}.
+Apply \href{https://arxiv.org/abs/math/0412141}{Beresnevich and
+Velani, Theorem 2}, in dimension one. Near zero $f_k$ is increasing
+and $f_k(r)/r$ decreasing, as seen by logarithmic differentiation.
+Extend the germ linearly past a sufficiently small fixed radius,
+keeping $f_k(r)/r$ constant there. Use the gauge $f_k/b$ on balls
+about reduced fractions with $|a|\le q^2$. Dirichlet approximation
+gives full measure for the enlarged limsup on every real interval.
+The original limsup therefore has full gauge measure in every ball.
+Rationals are null and replacing radii by diameters changes costs by
+bounded factors near zero.
+
+Use the input with $r_q=cq^{-\nu}(\log q)^{k/D}$. We have
+$\nu D=2$ and eventually $-\log r_q\le(\nu+1)\log q$, so one may take
+$b=c^D/(\nu+1)^k$. Both choices $k=0,6$ give approximants of every
+exponent below $\nu$, hence failure at every $s>t$ in our range.
+For $k=0$ the annulus forces failure at $t$ too. Remove the null sets
+of the critical controls for rational $s<t$, which are also null for
+$r^D$. These uniform controls imply the limits at every smaller real
+exponent. For $k=6$ remove only the exceptional set for the critical
+control at $t$ itself, giving success there and below. In either case
+a larger irrationality exponent would force failure somewhere below
+$t$ by the annulus argument. Finally $f_k(r)\le r^D$ near zero, so
+both surviving sets have dimension at least $D$. This proves
+Theorem~\ref{th:spectrum-beyond} as \leanref{BeyondBox/Obstruction/Dimension}{68}{Pairs.Spectrum.scale_spectrum}.

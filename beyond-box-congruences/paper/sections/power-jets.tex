@@ -1,0 +1,64 @@
+\subsection{Jet calculation for the logarithmic chart}
+This supplies the product step in the geometric premise for excluding
+paths at $K=\sum_j k_j$ coordinates.
+
+\begin{lemma}
+Let $F=(F_j)_j$ be a polynomial map with rational coefficients, and
+suppose its maps on jets over $\C$ are flat. For $H=\prod_j F_j$ the
+locus of length-$m$ jets on $H=0$ has codimension at least $m$ for
+each $m\geq 1$.
+\end{lemma}
+
+\begin{proof}
+Write the universal arc as
+$x_i(T)=\sum_{0\leq a<m}x_{ia}T^a$. In the spectrum of the polynomial
+ring in the $x_{ia}$ the underlying locus is
+\[
+ \{T^m\mid H(x(T))\}=
+ \bigcup_{\substack{0\leq b_j\leq m\\ \sum_j b_j=m}}
+ \bigcap_j\{T^{b_j}\mid F_j(x(T))\}.
+\]
+Indeed, reduce coefficients modulo any prime. In the resulting domain
+$T$ is prime. Remove a factor of $T$ from one divisible factor and
+repeat $m$ times, counting the removals for each $j$. This also works
+when a factor is zero. Multiplication gives the converse. See
+\leanref{BeyondBox/PowerJets/Locus}{59}{BeyondBox.PowerJets.vanishing_prod}.
+
+Each intersection pulls back a coordinate subspace on the target jet
+space, defined by exactly $m$ distinct variables. Adding these variables
+one at a time gives a chain of $m$ strict inclusions of prime ideals.
+For any source prime in the intersection, its contraction contains the
+last ideal. Going down for the flat map gives height at least $m$ for
+the source prime. The same bound holds on the finite union
+(\leanref{BeyondBox/PowerJets/Locus}{79}{BeyondBox.PowerJets.product_codim}).
+\end{proof}
+
+Take $0<k_1<\dots<k_t$ and $F_j=\sum_{i=1}^K x_i^{k_j}$. The external
+jet-flatness input is the consequence of Davidson and Wooley,
+\emph{Bombieri--Lang and the main conjecture for systems of diagonal
+equations}, Theorems 1.8, 1.9(ii), Lemma 2.3 and p.~7
+(\url{https://hexagonmath.org/pdf/2612.01303v1}). For consecutive
+degrees starting at $1$, the all-ones coefficient sum is $K\ne 0$.
+The other systems already have threshold $K$. The external jet
+criterion of Musta\c{t}\u{a}, \emph{Singularities of pairs via jet
+schemes}, Theorem 0.1
+(\url{https://arxiv.org/pdf/math/0102201}), uses jet index $m-1$
+here. With the analytic interpretation of the threshold it gives
+local integrability of $|H|^{-2s}$ for $0<s<1$.
+
+The remaining resolution input concerns any log canonical homogeneous
+form of degree the ambient dimension $K$. Along a polynomial arc $f$
+with $H(f)\ne 0$, it supplies coordinates $u_i/v_i$, a matrix $J$ and
+a common denominator $D$ with
+\[
+ D\,df_i=\sum_j J_{ij}(v_j\,du_j-u_j\,dv_j),\qquad
+ \frac{A}{B}=
+ \frac{\det J\prod_i u_iv_i}{D^K H(f)}
+ \quad\text{regular at infinity}.
+\]
+After changing to the reciprocal parameter, clearing a local unit
+denominator gives $\deg A\leq\deg B$ by comparing orders at zero.
+Taking determinants on arbitrary lists of derivations gives precisely
+the cleared chart identity. Thus \leanref{BeyondBox/PowerJets/Main}{25}{BeyondBox.PowerJets.genericInput}
+provides the premise for the path argument. The conditional weighted
+bound is \leanref{BeyondBox/PowerJets/Main}{41}{BeyondBox.PowerJets.modular}.

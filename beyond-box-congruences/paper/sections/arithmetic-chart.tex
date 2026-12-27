@@ -1,0 +1,213 @@
+\subsection{Attainment and counting in the determinant comparison}
+\begin{lemma}[Attainment in the determinant comparison]
+For any fixed widths, output map and real weight, a saturated section
+of the scaled lattice maximizes the exponentiated determinant degree.
+\end{lemma}
+\begin{proof}
+Let $n$ be the number of digits and $H=\prod_i h_i$. For a section
+of rank $r$, take a lattice basis $v_1,\ldots,v_r$ in the scaled
+coordinates. The matrix of these vectors in any orthonormal basis
+of their span has absolute determinant equal to the covolume $c$.
+Thus $\det(\langle v_i,v_j\rangle)=c^2$. Each $Hv_i$ has integral
+coordinates, so $H^{2r}c^2$ and therefore $H^{2n}c^2$ are integers.
+For each attained residue direction, take a least such integer.
+The residue group is finite, so the best of these choices is a
+maximizer. This also works for the empty basis. Together with
+\leanref{BeyondBox/Geometry/Determinant}{76}{BeyondBox.Widths.determinant_le} and
+\leanref{BeyondBox/Geometry/Converse}{67}{BeyondBox.Widths.phi_le}, this gives both directions of the
+comparison for $0\le t\le1$.
+See \leanref{BeyondBox/ArithmeticChart/Maximum}{51}{BeyondBox.ArithmeticChart.score_maximum}.
+\end{proof}
+
+\begin{theorem}[Uniform prime replacement for finite polynomial charts]
+Fix the digit and output dimensions, a positive integer $d$, and
+integer polynomial equations in the output variables and a fixed
+finite tuple of parameters. At level $k$ fix a finite list of integer
+polynomial tests in the same variables. At a counted site require all
+equations to hold and at least one test to be nonzero. The output is
+given by a separate affine digit map for each block.
+
+There are positive exponents $B,C$ independent of $k$ with the following
+property. For each $k$ take the total grid volume $M$ sufficiently
+large and $p>M^B$ prime. Any sites counted simultaneously for a single
+choice of maps and parameters over $\F_p$ can be counted simultaneously
+over some $\F_q$ with $M^{2d}\le q\le M^C$. The new maps do not
+identify any two digits in a block with originally unequal outputs.
+\end{theorem}
+
+\begin{proof}
+Use variables for the parameters, offsets and entries of the digit
+maps. At each counted site keep one successful test. For each pair of
+unequal outputs in each whole input block keep one separating
+coordinate difference. For $j$ blocks this uses at most $(1+j)M^2$
+tests. Each digit is at most $M$.
+
+We track an integer budget for a polynomial. Constants of absolute
+value at most $M^a$ have budget $a$. Multiplication by a variable
+increases it by one, as does adding or subtracting terms with the same
+budget. Products add budgets by distribution. A budget bounds both
+total degree and the exponent in the coefficient bound when $M\ge2$.
+Substitution into a fixed chart polynomial thus has bounded budget.
+Write $D$ for an equation budget independent of $k$, and $t$ for a
+test budget that may depend on $k$. Allow any number of equations
+and at most $M^o$ tests, initially $o=3$.
+
+Write the given point as $(z,x)$ and specialize the other variables at
+$x$. Suppose an equation survives as a nonzero polynomial $H$ in $X$.
+It has degree $r>0$ since $H(z)=0$. For each equation $P$ perform
+pseudo-division by $H$, replacing the current polynomial $R$ by
+\[
+ H_rR-R_{r+j}X^jH
+\]
+for $j=D-1,\ldots,0$, with subscripts denoting coefficients.
+Use the symbolic coefficients throughout. At $x$ the degree falls below
+$r$, and at every root of $H$ the remainder vanishes exactly when $P$
+does. If any remainder survives, replace $H$ by it and repeat with all
+the original equations. The specialized degree strictly decreases.
+Thus the final $H$ and the conditions that all remainders vanish have
+budgets bounded in terms of $D$ alone. Require also that every
+coefficient above $r$ of the final $H$ vanish and that $H_r\ne0$.
+These conditions suffice to ensure that every root of the new fibre
+solves all the equations.
+
+For each list of $r$ tests, allowing entries equal to $1$, let $U$
+be their product. Reduce $U^r$ by $H$ using $tr^2$ or more rounds.
+The remainder has a coefficient nonzero at $x$, since its value at
+$z$ is nonzero. Keep one such coefficient as an inequation for each
+list. There are at most $(M^o+1)^r$ lists. Over the algebraic closure
+of the lifted field, suppose every distinct root of $H$ failed some
+test. Choose one failed test per root and pad with ones. Then $H$
+divides $U^r$, including all multiplicities. The remainder is divisible
+by $H$ and of degree below $r$, contradicting the chosen coefficient.
+Thus one root works for every test at once.
+See \leanref{BeyondBox/ArithmeticChart/Eliminate}{73}{BeyondBox.ArithmeticChart.eliminant} and
+\leanref{BeyondBox/ArithmeticChart/Packets}{57}{BeyondBox.ArithmeticChart.solve_tests}.
+
+If every equation specializes to zero, impose vanishing of all its
+coefficients and retain one nonzero coefficient of each test. After
+lifting, avoid fewer than $M^{o+1}$ forbidden values by taking an
+integer between $0$ and $M^{o+1}-1$ when $M>t$. In both cases the
+projected equations, the exponent for the number of projected tests,
+and the relation for the recovered coordinate have bounds independent
+of $t$. Only the budgets of the individual projected tests and the
+threshold on $M$ may depend on $t$. In zero variables take $p$ larger
+than the absolute values of the equation constants. A nonzero residue
+already certifies that a test constant is nonzero in characteristic
+zero. This proves the induction for existence.
+
+To track heights, suppose the lifted prefix generates a number field
+of degree at most $n$. Let $N\le M^b$ be a positive denominator so
+that the scaled coordinates are integral with every complex conjugate
+bounded by $M^b$. For a polynomial of budget $a$, multiplication of its
+value by $N^a$ gives an algebraic integer bounded at every embedding by
+$M^{(b+1)a}$, by induction on the budget. Clear the coefficients of
+the relation for the new coordinate $w$ with this same power of $N$.
+If $c$ is its leading coefficient, integral normalization gives a
+monic equation for $cw$. Cauchy's bound controls every conjugate.
+The nonzero constant term of the minimal polynomial of $c$ is
+polynomially bounded by expanding over its conjugates. Its absolute
+value $D_0$ equals $c$ times an algebraic integer of bounded conjugates,
+obtained by deleting the constant term, dividing by $X$ and evaluating
+at $c$ with the appropriate sign. Thus $ND_0$ works as common denominator.
+Adjoining $w$ increases the degree by a factor at most the relation
+degree. This proves uniformity of the field degree and height exponent
+in \leanref{BeyondBox/ArithmeticChart/Base}{93}{BeyondBox.ArithmeticChart.uniform}.
+
+Choose an integral linear combination of the scaled coordinates
+separating the embeddings. A grid of side $M$ avoids the fewer than
+$M$ hyperplanes to exclude for large $M$. Its minimal polynomial is
+monic with polynomially bounded coefficients. The power-basis
+discriminant is a nonzero integer of polynomial size by the
+Vandermonde formula, and its product with any integral coordinate lies
+in the generated order. Invert the discriminant and the common
+denominator. For each test invert the constant term of the minimal
+polynomial of its cleared nonzero value. This makes the test a unit.
+The initial
+$(1+j)M^2$ tests each cost at most a fixed power of $M$ for fixed
+$k$, so the product of all integers inverted is at most $M^{M^3}$
+once $M$ is sufficiently large. The order polynomial has degree and
+coefficient exponent bounded independently of $k$. The existing
+prime-selection theorem \leanref{BeyondBox/Specialization/Reduction}{53}{BeyondBox.Specialization.reduce_model}
+gives a suitable prime. Reduction of the order preserves all equations
+and all units, proving \leanref{BeyondBox/ArithmeticChart/Lift}{90}{BeyondBox.ArithmeticChart.lift} and
+\leanref{BeyondBox/ArithmeticChart/Lift}{103}{BeyondBox.ArithmeticChart.replacement}.
+\end{proof}
+
+\begin{corollary}[Use in the sparse comparison]
+Assume the truncated height inequality and the geometric realizations
+for the indicated layouts. The sparse comparison on affine digit
+images follows with the volume loss $M^\eps$. For sets the additive
+input is the proper coset-progression theorem of Green and Ruzsa.
+\end{corollary}
+\begin{proof}
+First apply the bounded-range estimate with the upper exponent $C$
+of the replacement prime. This fixes the level $k$. At large $p$
+apply that estimate after replacement, using uniform weight $1/d$.
+Since $M\le q^{1/(2d)}$, a nontrivial residue direction contributes
+at most one to the new flat maximum. A point fibre is bounded by an
+old point fibre by separation. This gives the comparison for every
+old feasible weight. In the remaining bounded range use the original
+prime, increasing the level by monotonicity if needed. Small volumes
+are absorbed by the constant. See \leanref{BeyondBox/Sparse/Volume}{48}{BeyondBox.Sparse.volume}
+and \leanref{BeyondBox/ArithmeticChart/Comparison}{27}{BeyondBox.ArithmeticChart.measured}. The admissible weight
+set is a closed subset of the unit cube, since all unit vectors occur
+in the support. A flat maximum varies continuously in its weight, as
+the maximum of a finite family of continuous functions. The minima
+are therefore attained.
+
+In a vector group the subgroup of a proper coset progression is a
+linear subspace. Choose a basis with digits of width $p$ and pad
+unused directions by width one. Directness gives injectivity and
+preserves the size bound. This gives the required progression cover
+in \leanref{BeyondBox/ArithmeticChart/Freiman}{47}{BeyondBox.ArithmeticChart.structured_of_cosets}. The scalar
+specialization uses canonical integer representatives and the
+existing multilinear comparison. For the full multilinear window,
+the product of maxima is at least one, and the full monomial gives the
+lower bound $\prod_i N_i/p$. Conversely choose lengths
+$1\le L_i\le N_i$ with $\prod_i L_i=\min(p,\prod_i N_i)$ using
+the existing conductor allocation and take $\theta_i=\log_p L_i$.
+This attains the larger lower bound. See
+\leanref{BeyondBox/ArithmeticChart/ScalarMin}{40}{BeyondBox.ArithmeticChart.product_cost_optimal}.
+At common size at most $p^{1/r}$
+the $r$-fold product cost is one. For any $1/r<\gamma<1$, nonzero
+intervals of length $\lfloor p^\gamma\rfloor$ have doubling at most
+two and yield some fibre of size at least
+$\lfloor p^\gamma\rfloor^r/(p-1)$ by averaging.
+For energy, charge the zero fibre separately, then bound the sum
+of squares on other fibres by their maximum times $N^2$. Apply the
+two-variable estimate with exponent $\eps/2$. The product-set
+bound follows by Cauchy--Schwarz.
+
+For the reciprocal moment use the existing partition by residue
+intervals and the no-motion argument for tuples without a vanishing
+reciprocal subsum. Pull weights back along the bijection to canonical
+representatives. The moment comparison on $r$ copies with exponent
+$\eps/r$ gives loss $N^\eps$ and factor $p+N^r$ in the unnormalized
+sum. For the bilinear bound apply both moments with their losses
+chosen so that their product after taking the $2rs$-th root costs at
+most $p^\eps$. Under $N^r,H^s\ge p$, the remaining power saving is
+$p^{-1/(2rs)}$.
+
+For norms, squarefreeness and the existing Vandermonde calculation
+exclude all motion at a nonzero level. In an affine image of a
+Cartesian product, doubling costs at most the product of the
+individual doubling constants. The Cartesian flat formula is
+unchanged under translation and invertible linear maps. At equal
+side lengths in dimension two its two factors multiply to
+$\max(1,N^2/p)$. The loss again uses exponent $\eps/2$, giving
+the translated-circle bound. For sparse full-column-rank products
+take the maximum of the uniform constants over the finitely many
+possible support patterns, using the sum of row maxima to bound the
+weight of each resulting monomial.
+\end{proof}
+
+\begin{remark}
+The additive input is B.~Green and I.~Z.~Ruzsa,
+\href{https://arxiv.org/abs/math/0505198}{\emph{Freiman's theorem in an arbitrary abelian group}},
+Theorem~1.1. For the library results used in the height argument see
+the Mathlib documentation on
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/IntegralNormalization.html}{integral normalization},
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Polynomial/CauchyBound.html}{Cauchy's root bound}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Discriminant.html}{power-basis discriminants}.
+\end{remark}

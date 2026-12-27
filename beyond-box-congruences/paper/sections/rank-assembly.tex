@@ -1,0 +1,59 @@
+\subsection{Passing from binary chart data to the fixed-rank count}
+
+Fix the sign convention and the cubic. Assume the geometric atlas,
+specialization, Kummer and coincidence data of the fixed-rank argument.
+For each occupied block take its representative integral binary form,
+of degree $n=2g+2$, and the transported tuples, including stabilizer
+translates. Assume that off a fixed finite set their individual tests
+on primitive vectors describe the corresponding atlas tests. Pull back
+the union through the chart injection and delete those exceptions.
+A vector is accepted exactly when its twist passes the size test and
+some \emph{whole} tuple passes every height test. Restoring the deleted
+vectors changes every count by a bounded amount.
+See \leanref{BeyondBox/RankAssembly/Packet}{82}{BeyondBox.RankAssembly.Packet.exact_test}.
+
+Let $b$ denote the block rate. Each label $j$ has
+$b=\min(2/n,4c/m_j)$, with $m_j$ its maximal map degree, and $n\ge6$.
+If $m_jb<4c$ for some label then $nb=2$. The short Weierstrass
+abscissa of a transported map of degree $e$ is supplied as a quotient
+of integral forms of degree $e$. Its reduced numerator and denominator
+are bounded by $C H(v)^e$. The uniform duplication estimate gives
+$2\widehat h\le e\log H(v)+O(1)$, also after increasing the constant
+on the fixed finite set. Thus this one label supplies the sufficient
+test in the slack count, while every accepted vector satisfies the
+twist bound. See \leanref{BeyondBox/RankAssembly/Rates}{96}{BeyondBox.RankAssembly.Packet.from_slack}.
+
+Otherwise all $m_jb=4c$. Positivity of $b$ gives a common $m$.
+Take the local duplication data and angular and primitive Haar charts.
+The normalized initial norms and the $4^{-k-1}$-weighted defects
+supply the bounded correction to the degree times the logarithmic norm.
+The sampled estimates give a power modulus of continuity with the very
+same sample map as the finite residue and angular partition.
+The upper brackets converge to the actual radius, proving its
+measurability. See \leanref{BeyondBox/RankAssembly/Binding}{54}{BeyondBox.RankAssembly.Packet.sampled} and
+\leanref{BeyondBox/RankAssembly/Area}{86}{BeyondBox.RankAssembly.measurable_radius}.
+
+On an allowed unit ray $\omega$ at square part $t>0$, impose the
+additional ceiling $(t^2/|F(\omega)|)^{1/n}$ when $nb=2$ and the whole
+fixed disk otherwise. Use zero on the excluded rays. Homogeneity gives
+the exact form test. Scale an allowed nonzero point towards the origin
+until it lies strictly inside the disk and $0<|F|<1$.
+A small open neighborhood has radii at least some $a>0$.
+All its angles therefore admit radius $a$ for every positive index,
+and polar integration shows that the common set of such angles has
+positive length. The tuple radius is bounded away from zero, so the
+intersection gives a positive constant times each exact Haar mass
+as a lower bound on its area integral. The fixed disk gives the upper
+bound and integrability. See \leanref{BeyondBox/RankAssembly/Sector}{78}{BeyondBox.RankAssembly.sector_exists}
+and \leanref{BeyondBox/RankAssembly/Model}{31}{BeyondBox.RankAssembly.model}.
+
+For both branches the ordinary single-translate lattice bounds are
+explicit inputs from \href{https://arxiv.org/pdf/1210.5943#page=5}
+{Barroero and Widmer, \emph{Counting lattice points and o-minimal
+structures}, Theorem 1.3}. The fixed semialgebraic families include
+the translate parameters. Substitution of the resulting slack and
+binding estimates now constructs every required window. The original
+orbit and coincidence argument gives the stated positive-exponent law
+and the arbitrary positive power bound at exponent zero, conditional
+on the remaining geometric data and the truncated height inequality.
+See \leanref{BeyondBox/RankAssembly/Main}{90}{BeyondBox.RankAssembly.Inputs.all_ranks}.

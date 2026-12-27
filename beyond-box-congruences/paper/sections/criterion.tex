@@ -1,0 +1,85 @@
+For the convergents $p_n/q_n$ of $\alpha$ write
+\[
+ g(q)=\sum_{d\mid q}\frac{\varphi(d)}d
+     =\prod_{p^a\parallel q}(1+a(1-1/p)),\qquad
+ L_n=g(q_n)^3\frac{q_{n+1}}{q_n^2}.
+\]
+The identity $\sum_{u=1}^q(u,q)=qg(q)$ counts the solutions of
+$q\mid uv$ in a complete square. This multiplicity detects an
+obstruction invisible to the irrationality exponent alone.
+
+\begin{theorem}[Criterion for quadratic pairs]\label{pa:criterion}
+For every irrational $\alpha$ the following conditions are equivalent.
+\begin{enumerate}
+\item $L_n\to0$.
+\item For every fixed $c>0$, $C_N(\alpha,I)/N\to c/2$ uniformly in
+the position of the arc of length $c/N$ and the choices at its endpoints.
+\item For every fixed $s>0$ the normalized count $R(N,s)$ with
+$\|\alpha(n^2-m^2)\|\le s/N$ tends to $s$.
+\end{enumerate}
+If $\limsup L_n=\infty$ then $\limsup_N R(N,s)=\infty$ for every $s>0$.
+\end{theorem}
+
+\paragraph{The rational form of the criterion.}
+For $r=a/q$ reduced write $H(r)=q^3|\alpha-r|$.
+We use the equivalent condition
+\begin{equation}\label{pa:regular}
+  H(r)/g(q)^3\longrightarrow\infty\qquad (q\to\infty).
+\end{equation}
+Indeed, for successive convergents $a/q,b/q'$ the determinant
+has absolute value one and
+$\alpha=(b+\theta a)/(q'+\theta q)$ with $0<\theta<1$.
+Thus $q^2/(2q')\le H(a/q)\le q^2/q'$.
+Conversely $g(q)\le\tau(q)=q^{o(1)}$, so a violation
+$H(r)\le K g(q)^3$ at large $q$ forces
+$|\alpha-r|<1/(2q^2)$. Legendre's theorem makes $r$ a convergent.
+This proves the equivalence. Condition~\eqref{pa:regular} passes to
+$k\alpha$ for each positive integer $k$. The denominator of $r/k$
+is a multiple of $q$ at most $kq$, so $g$ can only increase and
+$H_\alpha(r/k)\le k^2H_{k\alpha}(r)$.
+
+\paragraph{Necessity.}
+Assume the centered limits. First $H(r)\to\infty$. Otherwise fix
+$K\ge1$ with $H(r)\le K$ along an unbounded sequence of denominators.
+Choose $t>0$ with $32t^2K\le1$, and take $N=\lceil tq\rceil\le2tq$.
+Then $N^3|\alpha-r|\le t/4$. A difference counted at radius $t/2$
+has rational phase within $3t/(4N)$ of an integer. Since
+$3tq/(4N)<1$, the rational phase is integral. The difference is
+already counted at radius $t/4$. The two limiting values cannot agree.
+
+For fixed $t>0$ put $g=g(q)$, $M=\lceil tq/g\rceil$ and $N=3M$.
+For large $q$ we claim
+\begin{equation}\label{pa:fold}
+ 216t^3 H(r)\le s g^3,\quad
+ 4\#\{d\mid q:d\le g/t\}\le g
+ \quad\Longrightarrow\quad R(N,s)\ge t/48 .
+\end{equation}
+The divisors $d\le M$ with $q/d\le M$ carry at least $g/2$
+of the weight $\varphi(d)/d$, since each excluded end costs at
+most the small-divisor count. On a row $u\le M$ where such
+a divisor divides $u$, we have $q/(q,u)\le M$. There are at least
+$M(q,u)/(2q)$ allowed $v\le M$. Using
+$(q,u)=\sum_{d\mid(q,u)}\varphi(d)$ and
+$\lfloor M/d\rfloor\ge M/(2d)$ on the retained divisors gives at
+least $M^2g/(8q)$ solutions. At least half have $u\le v$.
+The injection $(u,v)\mapsto(2v-u,2v+u)$ keeps the diagonal and
+gives difference of squares $8uv$. As $N\le6tq/g$, the first
+inequality of~\eqref{pa:fold} gives $N^3|\alpha-r|\le s$.
+Dividing by $N$ proves the claim.
+
+The second inequality of~\eqref{pa:fold} holds for $t\ge4$ or,
+for fixed $t$, as soon as $g$ is large enough. Indeed
+\[
+ \#\{d\mid q:d\le g/t\}\le(g/t)^{1/2}D(q),\qquad
+ D(q)=\sum_{d\mid q}d^{-1/2},\qquad
+ D(q)^4\le256^{121}g(q).
+\]
+For the last inequality multiply over prime powers.
+At a prime $p\ge121$ the geometric series is at most $11/10$,
+whose fourth power is below $3/2\le g(p)$. Each smaller prime
+costs at most $4^4$. Now if $H(r)\le K g^3$ infinitely often,
+we must have $g\to\infty$ there. Take $s=t/96$ and choose
+$t>0$ so small that $216t^3K\le s$. This contradicts the
+centered limit by~\eqref{pa:fold}. For the assertion about infinite
+upper limits, take any $t\ge4$ and use convergents with
+$L_n>216t^3/s$. Both conclusions are independent of analytic estimates.

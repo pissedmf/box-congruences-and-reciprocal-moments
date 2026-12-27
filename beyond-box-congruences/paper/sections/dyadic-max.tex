@@ -1,0 +1,229 @@
+\subsection*{Joint maxima for list size and arc length}
+
+The cutoff in the combined paper is $8c_J=(4+4\max(|a|,|b|))^{-1}$.
+Write $\mathbb E$ for integration in the center $y$ against Lebesgue
+measure on $[0,1)$. All the finite families of functions below are
+bounded and measurable. The proof begins with integrated block
+estimates. It is independent of how those estimates are obtained.
+
+\begin{lemma}[Two dyadic axes]
+Let $D(n,w)$ vanish on the two coordinate axes. Take
+$0\le n\le 2^a$ and $0\le w\le 2^b$, with both variables integral.
+Write $\Delta_{i,k}$ for the difference of the values at
+$(k+1)2^i$ and $k2^i$ in the first variable and $\Delta'_{j,l}$
+for its analogue in the second variable. Suppose that
+\[
+ \sum_{0\le k<2^{a-i}}\mathbb E
+       |\Delta_{i,k}\Delta'_{j,l} D|^2\le B_j
+\]
+for every $0\le i\le a$, $0\le j\le b$, $0\le l<2^{b-j}$.
+Then
+\[
+ \mathbb E\max_{n,w}|D(n,w)|^2
+ \le (a+1)^2(b+1)\sum_{j=0}^b2^{b-j} B_j .
+\]
+\end{lemma}
+
+\begin{proof}
+Set $d_i=2^i\lfloor n/2^i\rfloor$. Then $d_0=n$ and $d_{a+1}=0$,
+including the boundary case $n=2^a$. For each $i$ either
+$d_i=d_{i+1}$ or $d_i=d_{i+1}+2^i$. In the second case the two
+endpoints give one of the allowed blocks. For a function $F$ with
+$F(0)=0$, telescope $F(d_i)-F(d_{i+1})$ and apply Cauchy--Schwarz.
+This gives
+\[
+ \max_n |F(n)|^2 \le (a+1)\sum_{i=0}^a
+          \sum_{0\le k<2^{a-i}}|\Delta_{i,k}F|^2 .
+\]
+Apply the same argument first to the length coordinate of $D$.
+Maximize in $n$ by taking the maximum of each nonnegative summand.
+For each resulting length cell use the displayed one-axis bound,
+then integrate the finite sums. The input controls each list level
+by $B_j$. Summing over the $a+1$ list levels and the $2^{b-j}$
+length cells proves the claim.
+\end{proof}
+\leanref{BeyondBox/DyadicMax/Blocks}{59}{BeyondBox.DyadicMax.prefix_sq}
+\leanref{BeyondBox/DyadicMax/Maxima}{91}{BeyondBox.DyadicMax.avg_sqMax_le}
+\leanref{BeyondBox/DyadicMax/Grid}{65}{BeyondBox.DyadicMax.avg_gridMax_le}
+
+\begin{proposition}[The two powers in the exceptional measure]
+Let $X>0$ and let $P>0$ be the top length of a band. Take length
+$wP/2^b$ at grid point $w$. For $q\le1$ put
+\[
+ H(v)=X^2v+X^{4-r}v^q .
+\]
+Suppose the block hypothesis of the lemma holds with
+$B_j=A H(P/2^{b-j})$ and $A\ge0$. Then
+\begin{align*}
+ \frac{\mathbb E\max_{n,w}|D(n,w)|^2}{(X^2P)^2}
+ &\le (a+1)^2(b+1)^2 A\\
+ &\quad{}\cdot
+       \left(X^{-2}P^{-1}+X^{-r}P^{q-2}(2^b)^{1-q}\right).
+\end{align*}
+For $s$ tests, covering all bands and directions, suppose each
+$P\ge c X^{-t}$ and $2^b\le E X^\beta$ with $c,E>0$.
+The measure of centers for which some test has
+$|D(n,w)|>X^{-\beta} X^2P$ at any grid point is at most
+\begin{align*}
+ s(a+1)^2(b+1)^2 A
+ \big(&c^{-1}X^{2\beta-2+t}\\
+      &{}+c^{q-2} E^{1-q}
+          X^{\beta(3-q)-r+t(2-q)}\big).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+At a fixed level with $L=2^{b-j}$ cells the total cost is
+$L H(P/L)=X^2P+X^{4-r}P^q L^{1-q}$. It is largest for $L=2^b$.
+After dividing by $(X^2P)^2$ the bound decreases with $P$.
+Apply Chebyshev's inequality to each normalized maximum square
+with threshold $X^{-2\beta}$. The union bound and the two endpoint
+substitutions give the stated powers.
+\end{proof}
+\leanref{BeyondBox/DyadicMax/Profile}{57}{BeyondBox.DyadicMax.avg_gridMax_relative}
+\leanref{BeyondBox/DyadicMax/Tail}{58}{BeyondBox.DyadicMax.joint_power_tail}
+
+\begin{theorem}[Simultaneous one-sided rate from integrated blocks]
+Let $F_z(n,p,y)$ be any finite family of one-sided counts of
+nonnegative mass $M_n$, monotone in $p$ on $[0,1/2]$. Assume that
+$M_0=0$, that the list at zero and counts of length zero vanish,
+and that $n^2\le K M_n$ eventually for some $K>0$.
+Fix $\mu\ge2$. For each $\kappa>\mu$ and $\eps>0$, suppose that
+at all sufficiently large dyadic $X=2^m$, uniformly in $z$,
+$0\le i\le m+1$, $u\ge0$, $v\ge X^{-2}$ and $u+v\le1/2$,
+\begin{align*}
+ &\sum_{0\le k<2^{m+1-i}}\mathbb E
+       |\Delta_{i,k}(F_z(n,u+v,y)-F_z(n,u,y)-M_n v)|^2\\
+ &\hspace{30mm}\le A_{\kappa,\eps} X^\eps
+          \left(X^2v+X^{4-4/\kappa}v^{2/\kappa}\right).
+\end{align*}
+For almost every center $y$, simultaneously for every $c,t,\beta>0$
+with
+\[
+ \beta < \frac{2(2+t)/\mu-2t}{3-2/\mu},
+\]
+all sufficiently large $n$, all $z$ and all $c n^{-t}\le p\le 1/2$
+satisfy
+\[
+ \left|\frac{F_z(n,p,y)}{M_np}-1\right|
+ \le 4(K+1)n^{-\beta}.
+\]
+The starting index may depend on $c,t,\beta$ and $y$.
+\end{theorem}
+
+\begin{proof}
+The strict condition reads $(3\mu-2)\beta+(2\mu-2)t<4$.
+It still holds with a slightly larger $\kappa$ in place of $\mu$.
+Taking $q=2/\kappa$ and $r=4/\kappa$ makes the second power
+exponent in the proposition negative. Its excess over the first
+exponent equals $(1-q)(\beta+2+t)\ge0$. Choose $\eps>0$ small enough
+to keep both powers negative after adding $\eps$.
+
+For a fixed $c_0>0$, use $a=m+1$ and $b=\lceil\beta m\rceil$.
+Then $X^\beta\le 2^b\le2X^\beta$. Test the band endpoints
+$P=2^{-d-1}\ge c_0 X^{-t}$ with $0\le d\le 2m$. Since
+$t+\beta<2$, every such band has finest width at least
+$c_0 X^{-t-\beta}/2\ge X^{-2}$ eventually. On each band use
+\[
+ D(n,w)=F_z(n,wP/2^b,y)-M_n wP/2^b .
+\]
+Its mixed increments are exactly the block discrepancies in the
+hypothesis. The list maximum, the length maximum and the number of
+bands cost together at most a constant times $m^5$. The two resulting
+geometric sequences times $m^5$ are summable. Borel--Cantelli gives
+simultaneous success at every sufficiently late grid.
+
+Every $c_0 X^{-t}\le p\le1/2$ lies in a tested band $P/2\le p\le P$
+for all large $m$. At intermediate lengths, bracket $p$ by adjacent
+grid points. Monotonicity bounds its discrepancy by the maximum
+grid error plus $M_n P/2^b$. As $P\le 2p$, this gives
+\[
+ |F_z(n,p,y)-M_np|\le 2X^{-\beta}(X^2+M_n)p .
+\]
+Now take $c_0=c2^{-t}$ and $X\le n<2X$. The lower length
+condition follows from $p\ge c n^{-t}$. Use $X^2\le K M_n$ and
+$X^{-\beta}\le 2n^{-\beta}$, the latter because $\beta\le1$.
+This proves the fixed-parameter assertion.
+
+Intersect the full-measure sets for all admissible rational $t,\beta$
+and all $c=1/(k+1)$ with $k\ge0$. The open linear inequality admits
+slightly larger rational values of both exponents. Decrease $c$
+to one of the tested values. These changes enlarge the length range
+and improve the rate, so the same center works throughout.
+\end{proof}
+\leanref{BeyondBox/DyadicMax/Simultaneous}{88}{BeyondBox.DyadicMax.Counter.ae_all_rates}
+
+
+\begin{corollary}[Quantitative arbitrary endpoints]
+Let $s_n$ be nested finite index sets with $s_0=\varnothing$, each
+index carrying a point on the circle, and suppose
+$M_n=|s_n|\sim c_* n^2$ with $c_*>0$.
+For dyadic $Y=2^a$ write $B_{i,k}=s_{(k+1)2^i}\setminus s_{k2^i}$.
+Assume the fixed-level variance bound
+\[
+ \sum_{0\le k<2^{a-i}}\mathbb E
+ \left|C(B_{i,k},y+[u,u+v)) - |B_{i,k}|v\right|^2
+ \le C_{\theta,\eps}Y^\eps
+       (Y^2 v+Y^{4-4\theta}v^{2\theta})
+\]
+for all $0<\theta<1/\mu$, $\eps>0$, all sufficiently large $Y$,
+$0\le i\le a$, all $u$ and $Y^{-2}\le v\le1/2$.
+Here $C$ counts the indicated entries with multiplicity.
+For almost every $y$, for all exponent pairs in the theorem, all
+$a_0<b_0$ and all $(a_0,b_0)\subseteq J\subseteq [a_0,b_0]$,
+\[
+ \sup_{n^{-t}\le\lambda\le (4+4\max(|a_0|,|b_0|))^{-1}}
+ \left|\frac{C(s_n,y+\lambda J)}{M_n\lambda}-(b_0-a_0)\right|
+ \ll_{c_*,a_0,b_0} n^{-\beta}
+\]
+eventually, with a starting index allowed to depend on the center,
+exponents and endpoints.
+\end{corollary}
+
+\begin{proof}
+Take $Y=2X$ and $\theta=1/\kappa$. The two one-sided counts
+use $[0,p)$ and $[-p,0)$. The difference between lengths $u+v$
+and $u$ is a count on $[u,u+v)$ or $[-u-v,-u)$, respectively.
+Nestedness turns list increments into counts on the displayed
+set differences. The preceding theorem now applies with $K=2/c_*$.
+
+To pass from half-open intervals to every endpoint convention,
+put $d=n^{-\beta}$, and bracket $J$ by the half-open intervals
+$[a_0+d,b_0-d)$ and $[a_0-d,b_0+d)$. The cutoff keeps each
+scaled endpoint within $[-1/4,1/4]$ once $d\le1$.
+For the signed primitive at endpoint $x$, take the positive
+one-sided count if $x\ge0$ and the negative of the other one-sided
+count if $x<0$, both at length $|x|\lambda$. Its error after
+normalizing by $M_n\lambda$ is $|x|$ times the relative one-sided
+error. For $x=a_0\pm d$ and $a_0\ne0$ one has
+$|a_0|/2\le|x|\le|a_0|+1$ eventually. The original rate therefore
+controls both perturbed endpoints.
+
+If $a_0=0$, the strict exponent condition gives
+$(2\mu-2)(t+\beta)<4$. Choose a small $\gamma>0$ so that
+$(t+\beta,\gamma)$ is admissible. Now $|x|\lambda\ge n^{-(t+\beta)}$.
+The resulting bounded relative error is multiplied by
+$|x|=n^{-\beta}$, which suffices. The same argument applies to $b_0$.
+Subtract the two signed primitives and account for the change
+$2d$ in interval length. This proof handles arbitrary endpoint
+masses without a divisor multiplicity estimate.
+\end{proof}
+\leanref{BeyondBox/DyadicMax/Sides}{67}{BeyondBox.DyadicMax.ListVariance.estimates}
+\leanref{BeyondBox/DyadicMax/Endpoints}{65}{BeyondBox.DyadicMax.SideRates.shifted}
+\leanref{BeyondBox/DyadicMax/Intervals}{75}{BeyondBox.DyadicMax.ListVariance.ae_intervals}
+\leanref{BeyondBox/DyadicMax/Main}{50}{BeyondBox.DyadicMax.ListVariance.ae_sup_rate}
+
+At $\lambda=n^{-t}$ the absolute error against the exact mean is
+$O(n^{2-t-\beta})$. For $\mu=2$ and $t=11/10$, take $\beta$ just
+below $9/20$ to obtain $O(n^{9/20+\eps})$ for every $\eps>0$.
+\leanref{BeyondBox/DyadicMax/Absolute}{68}{BeyondBox.DyadicMax.ListVariance.eleven_tenths}
+
+\begin{remark}
+The list-specific Fourier and arithmetic estimates enter through
+the integrated block hypothesis. The finite maximal argument above uses the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Chebyshev.html}{Mathlib finite square-sum inequality}.
+The almost sure step uses Mathlib's
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecificLimits/Normed.html}{polynomially weighted geometric series}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/OuterMeasure/BorelCantelli.html}{first Borel--Cantelli lemma}.
+\end{remark}

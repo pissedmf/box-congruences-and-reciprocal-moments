@@ -1,0 +1,236 @@
+\subsection*{Moving supports and a transverse prime}
+
+For a populated height range of positive exponent \(\gamma\), we
+need a prime whose logarithm approaches \(\gamma\log X\) from below.
+The support family must already be fixed when the number of sites
+and the equations defining the exceptional set are chosen.
+The selection argument is adapted from K.~Barreto and L.~Price,
+\href{https://hexagonmath.org/pdf/2612.02325v1}{Concentration of rational
+points, Hypothesis \(K\), and the weak Manin conjecture}, Section~4.
+Their Lemma~4.1 is stated in a range whose lower endpoint exceeds a
+geometric threshold.  Here the lower endpoint need only be positive.
+The following proof uses two independent blocks of samples.
+
+\begin{lemma}
+Let the cardinalities of finite sets \(E_i\) tend to infinity.  Suppose
+there is an ambient support containing all sites, and a support of
+dimension zero contains at most one site.  Along a subsequence there
+are supports \(Y_i\) of one positive dimension and bounded degree such
+that \(A_i=E_i\cap Y_i\) contains a fixed positive fraction of \(E_i\).
+For each fixed \(K\), uniformly over sets whose trace on \(Y_i\) can
+be covered by at most \(K\) lower-dimensional supports of degree at
+most \(K\), the fraction of \(A_i\) lying in that set tends to zero.
+\end{lemma}
+
+\begin{proof}
+Minimize the dimension among all possible fixed positive fractions,
+degree bounds and subsequences.  The dimension is positive by the
+cardinality assumption.  For each lower dimension and fixed degree
+bound the largest fraction of the original set captured by a support
+tends to zero, since otherwise it would witness a smaller minimum.
+There are finitely many lower dimensions.  Sum the resulting bounds
+over the cover and divide by the retained fraction.
+\leanref{BeyondBox/MovingSupports/Geometric}{58}{BeyondBox.MovingSupports.SupportSystem.selectGeometric}
+
+For rational traces, an irreducible geometric component which does
+not descend meets all its rational sites in its intersection with a
+distinct conjugate.  Decompose this intersection and continue.  The
+dimension decreases at each step.  Given the bounded component and
+intersection estimates of B\'ezout and the conjugacy alternative, this
+gives a uniform bound for the number and degree of the final supports.
+\leanref{BeyondBox/MovingSupports/Family}{182}{BeyondBox.MovingSupports.Pieces.decomposition}
+
+Fix a separating degree for the supports.  The sample spans the
+same space of rational evaluation vectors as the rational trace of
+its support.  Indeed any functional annihilating the sample gives a
+polynomial cut containing all the sample, so escape forces it to vanish
+on the rational trace.  A separating form shows that the inverse image of this
+linear space is exactly the support on the given chart.  Clear each
+row by a nonzero scalar, choose a row basis from the sample, and
+pass to a subsequence of fixed span dimension.  The same minimization
+for the sequence of parameters in this Grassmannian gives a subsequence
+avoiding each fixed lower-dimensional cut eventually.
+For a constructible condition, write the good set as a finite union
+of differences of closed sets.  If the condition holds infinitely
+often on this subsequence, some piece has full outer closed set and
+proper inner closed set.  This gives a dense open of good parameters.
+For Veronese coordinates bounded by \(X^C\), a minor of size \(k\)
+is at most \(k!X^{kC}\) in absolute value, by expanding its determinant.
+These statements control the parameter choice and its height.
+\leanref{BeyondBox/MovingSupports/Parameter}{56}{BeyondBox.MovingSupports.SupportSystem.DenseSequence.shrink}
+\leanref{BeyondBox/MovingSupports/Span}{30}{BeyondBox.MovingSupports.SupportSystem.Escapes.span}
+\leanref{BeyondBox/MovingSupports/Span}{107}{BeyondBox.MovingSupports.one_family}
+\leanref{BeyondBox/MovingSupports/Span}{74}{BeyondBox.MovingSupports.basis_minors}
+\end{proof}
+
+\begin{proposition}
+Suppose \(X\to\infty\), \(L=|A|\ge cX^\gamma\), \(c>0\), and
+\(0<\lambda<\mu<\gamma\).  Work on a fixed smooth family chart
+with injective affine coordinates, integral homogeneous representatives
+of size \(X^{O(1)}\), and the principal-open reduction criterion below.
+Each good reduction has a nonzero fibre tangent vector.  Assume uniform
+escape and bounded lower-dimensional covers of geometrically proper
+polynomial cuts in each fixed degree.  In dimension one assume the
+reduced components have projections to the affine line with uniformly
+bounded total fibre size.  In higher dimension assume the coordinate
+functions generate a subalgebra over which the function field is
+algebraic, of transcendence degree at least two.
+
+For every fixed degree and lower prime cutoff, all sufficiently
+late samples admit a prime \(X^\lambda\le p\le X^\mu\) above the cutoff
+and a nonconstant affine equation modulo \(p\).  The good sites on
+which the equation cuts the fibre transversely span the same rational
+evaluation space in that degree as the rational trace of the fibre.
+\end{proposition}
+
+\begin{proof}
+Write \(w_p=(\log p)/p\).  Apply the prime number theorem for
+\(\theta(y)=\sum_{p\le y}\log p\).  For all sufficiently large \(x\)
+we have
+\[
+ \theta(4x/3)-\theta(x)
+   \ge (99/100)(4x/3)-(101/100)x \ge (4x/3)/5 .
+\]
+Thus each interval \((x,4x/3]\) contributes at least \(1/5\) in
+weight.  With \(U=(\mu-\lambda)\log X\), fit \(\lfloor3U\rfloor\) consecutive
+such intervals starting at \(X^\lambda\), using \(\log(4/3)\le1/3\).
+Their total weight is at least \(U/2\) once \(U\ge2\).
+Suppose the integral coordinates of a site and its parameter
+have polynomial height, and a fixed principal open describes the
+good reduction conditions after excluding finitely many primes.
+Multiply its defining form by the required denominators.  This gives
+a nonzero integer divisible by every prime of bad reduction in the
+range.  Its absolute value is at most \(X^C\) for a common constant
+\(C\), by induction using addition and multiplication by a coordinate.  Thus the weighted mean bad fraction, summed over the primes,
+is at most \(CX^{-\lambda}\log X\).  On curves one prime therefore keeps
+at least half the points.  Project the reduced components to the
+affine line with bounded fibres.  This leaves \(O(p)\) classes, so
+one class has size tending to infinity.  A proper fixed-degree cut
+on a curve lies in a bounded union of zero-dimensional supports,
+each containing at most one site.  The class spans, and a nonzero tangent vector at
+its reduction gives a transverse equation.
+\leanref{BeyondBox/MovingSupports/Supply}{79}{BeyondBox.MovingSupports.prime_mass}
+\leanref{BeyondBox/MovingSupports/Principal}{59}{BeyondBox.MovingSupports.principal_chart}
+\leanref{BeyondBox/MovingSupports/Interpolate}{110}{BeyondBox.MovingSupports.curve_select}
+
+In higher dimension fix \(K>0\).  Call a site heavy at \(p\) if at
+least \(L/(2Kp)\) \emph{other} good sites have the same good reduction.
+Write \(b_p\) for the heavy fraction.  We prove
+\[
+                  \sum_p w_pb_p=o(\log X).
+\]
+Fix \(n\ge1\) and let \(m=n^2\).  Take two blocks of \(m\) independent
+uniform samples with replacement.  Mark each first-block row if it
+has a good collision with a distinct original site in the second
+block.  Let \(c_p\) be the number of marks.  Conditional on a heavy
+first-block site, the probability of a mark is at least \(m/(4Kp)\)
+for all large \(X\).  Indeed if the single-draw hit probability is
+at least \(u\) with \(mu\le1\), the probability \(q\) of any hit
+satisfies \(q\ge mu(1-q)\), by counting the disjoint events of a
+unique hit.  Consequently
+\[
+ \frac{m^2}{4K}\sum_p w_pb_p
+             \le {\mathbb E}\sum_p c_p\log p .
+\]
+\leanref{BeyondBox/MovingSupports/Draws}{65}{BeyondBox.MovingSupports.hit_bound}
+\leanref{BeyondBox/MovingSupports/Score}{115}{BeyondBox.MovingSupports.score_average_lower}
+
+If the function field has transcendence degree at least two and
+is algebraic over the algebra generated by the affine coordinates,
+some two coordinates are algebraically independent.  Use the \(2m\)
+monomials in that pair with exponents in
+\([0,2n)\times[0,n)\), homogenized to degree \(3n\).  Any nonzero
+linear combination is nonzero at the generic point by independence
+and the distinct exponent pairs.  Its zero locus is covered by
+boundedly many lower-dimensional supports of bounded degree under
+the stated geometric estimates.
+The cleared rows are integral.  Escape bounds the probability of
+each nonzero linear test vanishing by \(1/(2m^2)\) for fixed \(n\)
+and all large \(X\).  Replace the rows of the identity matrix by the
+sampled rows in turn.  When the previous determinant is nonzero,
+the new determinant is a nonzero linear functional of the next row.
+The probability of singularity is thus at most \(1/m\).
+\leanref{BeyondBox/MovingSupports/Generic}{70}{BeyondBox.MovingSupports.independent_pair}
+\leanref{BeyondBox/MovingSupports/Generic}{49}{BeyondBox.MovingSupports.box_nonzero}
+\leanref{BeyondBox/MovingSupports/Determinant}{32}{BeyondBox.MovingSupports.singular_mass}
+
+Choose one constant \(C'\) bounding both the logarithmic cost of
+each distinct-site collision and the logarithmic size of homogeneous
+coordinates in units of \(\log X\).  The former follows by clearing
+a nonzero difference of affine coordinates.  If the determinant is
+nonzero, subtraction against the untouched second block gives one
+factor of \(p\) per mark, since good denominators are units at \(p\).
+Hence the score is at most
+\(\log((2m)!)+6mnC'\log X\).
+For every sample, including a singular one, it is at most
+\(m^2 C'\log X\) by summing over pairs across blocks.  Exact duplicate
+sites cost nothing by definition.  The expected score is therefore
+at most
+\[
+        \log((2m)!)+m(6n+1)C'\log X .
+\]
+First choosing \(n\) large and then \(X\) large proves the heavy
+fraction estimate.
+\leanref{BeyondBox/MovingSupports/Determinant}{74}{BeyondBox.MovingSupports.repeated_dvd}
+\leanref{BeyondBox/MovingSupports/Score}{201}{BeyondBox.MovingSupports.heavy_bound}
+
+Let \(H\) bound the dimension of the required restriction space
+and set \(K=32H^2\).  Some prime leaves \(M\ge L/2\) good light
+sites.  Their residue classes have size at most
+\(2M/(Kp)\), including the omitted diagonal.  If the restriction
+space has dimension \(k\), every rational hyperplane contains fewer
+than \(M/k\) evaluation vectors by escape.  Barthe's radial isotropy
+theorem supplies unit vectors \(u_x\), obtained by one invertible
+real linear map and individual rescalings, with
+\(\sum_xu_xu_x^{\mathsf T}=(M/k)I\).
+For this specialization the weights are \(k/M\).  Any nonempty
+subset of rank less than \(k\) lies in a rational hyperplane, so its
+total weight is strictly less than one and hence less than its rank.
+Full-rank proper subsets have total weight less than \(k\).
+These are the strict basis-polytope inequalities.  See
+S.~Artstein-Avidan, H.~Kaplan and M.~Sharir,
+\href{https://arxiv.org/abs/2005.04918}{On radial isotropic position},
+Section~2, Lemma~2.6 and Proposition~2.7.
+\leanref{BeyondBox/MovingSupports/Isotropy}{95}{BeyondBox.MovingSupports.UniformBarthe.specialize}
+
+Choose an affine equation uniformly, including the constant
+coefficient.  Distinct residue points have independent values.
+At each site the value and the derivative along one given nonzero
+tangent vector are independent and uniform.  Let \(V\) be the squared
+Frobenius deviation of the sum of the incident projectors from its
+mean, and \(B\) the number of incident sites with zero derivative.
+Only same-class covariance contributes, so
+\[
+ {\mathbb E}V\le\frac{2M^2}{Kp^2},
+ \qquad {\mathbb E}B\le\frac{M}{p^2}.
+\]
+Put \(t=M/(2Hp)\).  For \(p\ge8H\), the expectation of \(V+tB\)
+is less than \(t^2\).  Choose an equation attaining a value below
+this bound.  The deviation in any unit direction has magnitude less
+than \(t\) by Cauchy--Schwarz, and deleting the bad projectors costs
+less than \(t\) in that direction.  The expected quadratic mass was
+\(M/(kp)\ge2t\), so every unit direction retains positive mass.
+This excludes a zero equation and proves spanning.  Pulling each
+linear test back through the basis change gives the asserted
+interpolation on the rational trace.  The evaluation space contains
+a nonzero vector, so the retained set is nonempty and a nonvanishing
+derivative forces a nonzero linear coefficient.
+Thus one may first choose the
+number of sites, then its fixed geometric model and exceptional
+equations, and only then the prime for the required degree and cutoff.
+\leanref{BeyondBox/MovingSupports/Barthe}{135}{BeyondBox.MovingSupports.affine_select}
+\leanref{BeyondBox/MovingSupports/Endpoint}{192}{BeyondBox.MovingSupports.MovingChart.select}
+\leanref{BeyondBox/MovingSupports/Literal}{48}{BeyondBox.MovingSupports.MovingChart.span_selection}
+\end{proof}
+
+\begin{remark}
+The chart and family inputs record arithmetic representatives, good
+reduction, tangent directions, and uniform degree bounds.  The
+scheme-theoretic identifications require the given geometric model.
+For generic flatness, reduced and irreducible fibres, and fibre
+dimension see the Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0529}{0529},
+\href{https://stacks.math.columbia.edu/tag/0574}{0574},
+\href{https://stacks.math.columbia.edu/tag/0553}{0553} and
+\href{https://stacks.math.columbia.edu/tag/05F6}{05F6}.
+\end{remark}

@@ -1,0 +1,78 @@
+\begin{lemma}[A sum of $e$ polynomial values]\label{sp:jac}
+Fix $e\ge2$ and $K\ge0$. There is a bound $B$ such that over any
+field $F$ of characteristic zero or greater than $B$, for any
+$P\in F[X]$ of degree $e$, a nonzero polynomial in $e$ variables
+of total degree at most $B$ vanishes on every $u\in F^e$ admitting
+$f_i\in F[T]$ of degrees at most $K$ with $f_i(0)=u_i$,
+at least one nonconstant, and
+\[
+            \sum_i P(f_i(T))=\sum_i P(u_i).
+\]
+In particular one may take $F$ to be an algebraic closure.
+\end{lemma}
+\begin{proof}
+We use the Jacobian calculation of \src{Sparse_Varieties}, Lemma~7.
+For uniformity we give the quotient argument used in the Lean proof.
+
+\emph{The characteristic-zero obstruction.}
+Suppose $F$ has characteristic zero and the $u_i$ are algebraically
+independent over a subfield $E$ containing the coefficients of $P$.
+Choose $E$-derivations $\partial_j$ of $F$ with
+$\partial_j u_i=\delta_{ij}$. For example, extend $u$ to a
+transcendence basis and use separability. In Lean the same step lifts
+$u_i\mapsto u_i+\delta_{ij}\varepsilon$ through the dual numbers
+with $\varepsilon^2=0$ by formal smoothness.
+
+Apply $\partial_j$ coefficientwise. The matrix $(\partial_j f_i)$
+is the identity at $T=0$. Replace one column by $f'$ retaining a
+nonzero determinant. This is possible by Cramer's rule since $f'\ne0$.
+Call the resulting matrix $J$ and the replaced column $r$.
+Differentiating the identity gives
+\[
+                  (P'(f_i))_i J=w,\qquad w\in F^e,\quad w_r=0 .
+\]
+Put $a=\max_i\deg f_i>0$ and take $i$ attaining it. Replace row $i$
+of $J$ by $w$. The determinant is $P'(f_i)\det J$, of degree at least
+$(e-1)a$. Each nonzero term in its expansion uses the constant row
+outside column $r$, hence uses a derivative of degree at most $a-1$
+in some other row. Its degree is at most $(e-1)a-1$, a contradiction.
+
+\emph{Uniformity.}
+If the statement fails, choose for each $n\ge1$ a field $F_n$ of
+characteristic zero or greater than $n$, a polynomial $P_n$ of degree
+$e$, and the locus $S_n$ of starting tuples admitting the stated
+motions. No nonzero polynomial of degree at most $n$ vanishes on $S_n$.
+Consider the ring
+\[
+     R=\prod_{n,\,x\in S_n} F_n .
+\]
+Call a section negligible if, for some $d$ and every $n\ge d$, it
+vanishes off the zero set of some nonzero polynomial of degree at
+most $d$ in that slice. These sections form an ideal, by multiplying
+the exceptional polynomials for two sections. It is proper by the
+assumption on $S_n$. Take a quotient field $L$ by a maximal ideal
+containing it and write $\pi:R\to L$. Each fixed positive integer
+is invertible on all sufficiently late slices, so $L$ has
+characteristic zero. The image $E$ of the sections constant on each
+slice is a subfield. To obtain a reciprocal, take pointwise inverses
+with zero sent to zero and use $a^2 a^{-1}=a$ with this convention.
+
+The images $u_i$ of the coordinate sections $x_i$ are independent
+over $E$. Indeed, lift any relation coefficientwise to a family $Q_n$
+of bounded degree. Let $v(n,x)=Q_n(x)$, so $\pi(v)=0$.
+For each coefficient section $c$, put $h=c/v$ where $v\ne0$ and
+$h=0$ elsewhere. Then $c-vh$ is negligible. On a slice where $Q_n$
+is identically zero, $c$ is already zero and the exceptional
+polynomial can be taken to be one. Thus $\pi(c)=0$ for every
+coefficient, as required.
+
+Now assemble the $P_n$ and a choice of motions for all $(n,x)$ into
+polynomials over $R$. Their degrees are uniformly bounded, so their
+identities hold coefficientwise. In the quotient the leading
+coefficient of $P$ stays nonzero since it was a unit. At least one
+positive coefficient of the motions also stays nonzero. In fact,
+for the finite list of such coefficient sections $c$, the product
+$\prod_c(1-cc^{-1})$ is zero pointwise. If all their images were
+zero this product would map to one. This yields the forbidden
+characteristic-zero motion.
+\end{proof}

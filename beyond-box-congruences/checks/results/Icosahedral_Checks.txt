@@ -1,0 +1,4 @@
+Discriminants, involutions, sign twist and denominator identities pass.
+u=3, v=-47, quadratic discriminant -72707, quintic x**5 + 3*x**4 - 28*x**3 - 47*x**2 + 193*x - 123
+u=5, v=-61, quadratic discriminant 5060053, quintic x**5 + 5*x**4 - 40*x**3 - 61*x**2 + 243*x + 287
+Exceptional weight inequalities pass.

@@ -1,0 +1,105 @@
+\subsection{A descent argument using the square of the dimension}
+\label{sp:descent}
+
+We give the fixed-field argument used in the Lean proof of
+\src{Sparse_Varieties}, Lemma~4. It works for any set of field
+automorphisms acting coordinatewise on $K^n$. For a subspace $U$
+let $k(U)=\dim_K U$. Suppose the function $d$ on subspaces is bounded
+above, invariant under the given automorphisms, and satisfies
+\[
+              d(U)+d(V)\le d(U+V)+d(U\cap V).
+\]
+If $d$ is nonpositive on every subspace spanned by vectors fixed
+by all these automorphisms, then $d$ is nonpositive everywhere.
+
+Indeed, for $\varepsilon>0$ choose $U$ within strictly less than
+$\varepsilon$ of the supremum of
+$f(U)=d(U)+\varepsilon k(U)^2$.
+For any translate $V$ different from $U$ we have
+$k(U+V)=k(U)+a$, $k(U\cap V)=k(U)-a$, with $a\ge1$. Thus
+\[
+        f(U+V)+f(U\cap V)\ge2f(U)+2\varepsilon a^2.
+\]
+This contradicts the choice of $U$. So $U$ is stable.
+
+To check the field of definition, induct on support size for
+$x\in U$. Normalize a nonzero coordinate to one, obtaining $z$.
+If $z$ is fixed there is nothing more to prove. Otherwise
+$y=\sigma z-z$ is nonzero for some $\sigma$ and has smaller support.
+At a coordinate $j$ with $y_j\ne0$, the vector
+$z-(z_j/y_j)y$ also has smaller support than $x$. The induction
+hypothesis on both vectors gives the assertion. Consequently
+$d(U)\le0$, so every value of $d$ is at most
+$\varepsilon(n^2+1)$. Let $\varepsilon$ tend to zero.
+
+\subsection{Uniform approximation before restriction}\label{sp:approx}
+
+Here $d(U)=\mathfrak a(D_U)$, with $D_U$ the determinant of the
+tautological subbundle on a resolution of the Grassmannian graph.
+The height functional $\mathfrak a$ averages over all lifts,
+divides by $\log p$, and takes a common limit. It is nonnegative on
+effective classes. Saturation gives the effective difference
+$D_{U+V}+D_{U\cap V}-D_U-D_V$. For a common ample twist $H$,
+$k(U)H-D_U$ is nef, so $d$ is bounded above. Invariance follows by
+permuting lifts. The fixed-field test is supplied by the determinant
+estimate. These are the geometric links in the descent argument.
+
+We record the quantitative step, since the choice of a subspace
+of largest slope can depend on the polarization. Use real Cartier classes modulo linear equivalence on
+higher smooth models, compared by pullback. Heights are additive up
+to bounded error on these classes. The limiting functional vanishes
+on numerically trivial classes $Z$ by testing $H'\pm aZ$ for an ample
+$H'$ on the given model and arbitrarily large integers $a$. Thus
+numerical inequalities apply to the limit. Write $N$ for
+the dimension and $\Delta=H^{N-1}$. For $\tau>0$ put
+$\mathfrak b=\mathfrak a+\tau\Delta$. Let $m$ be the infimum of
+$\mathfrak b(A)$ over ample classes proportional to rational ones
+on any higher model with $A^N=1$. The mixed intersection inequality
+gives $m>0$. For every big class $X$, Fujita approximation gives
+\[
+                     \mathfrak b(X)\ge m\operatorname{vol}(X)^{1/N}.
+\]
+Indeed, for each positive $t<\operatorname{vol}(X)^{1/N}$ one can
+take $A$ as above with $X-tA$ pseudo-effective. Nef approximants
+can be perturbed to ample ones while retaining the strict margin.
+
+Given $0<\varepsilon<1$, choose $x>0$ with $Nx<1$ so small that
+\[
+ (1+Nx)^{1/N}\ge1+(1-\varepsilon/4)x,\qquad
+ (1-Nx)^{1/N}\ge1-(1+\varepsilon/4)x.
+\]
+This uses the derivative at zero. Choose $A$ with
+$\mathfrak b(A)\le m(1+\varepsilon x/4)$. For any nef $B$, set
+$s=A^{N-1}B$. If $s>0$, the binomial and algebraic Morse inequalities
+give $\operatorname{vol}(A\pm(x/s)B)\ge1\pm Nx$ respectively.
+The two preceding bounds imply
+$(1-\varepsilon/2)ms\le\mathfrak b(B)\le(1+\varepsilon/2)ms$.
+For $s=0$, $\operatorname{vol}(A-tB)\ge1$ for all $t>0$ forces
+$\mathfrak b(B)=0$. In particular the same $A$ satisfies
+\[
+       (1-\varepsilon)\mathfrak b(B)\le m A^{N-1}B
+                            \le (1+\varepsilon)\mathfrak b(B)
+       \qquad\text{for every nef }B .
+\]
+
+Apply the upper bound to $H$ and the lower bound to $k(U)H-D_U$,
+using $\mathfrak a(D_U)\le0$. For $k(U)>0$ the result is
+\[
+ \frac{m A^{N-1}D_U}{k(U)}
+ \le \tau\Delta H+\varepsilon(\mathfrak b(H)+\mathfrak a(H)).
+\]
+For the main class $L=X-Y$ with $X,Y$ nef we also have
+$m A^{N-1}L\le\mathfrak b(L)+\varepsilon(\mathfrak b(X)+\mathfrak b(Y))$.
+If $\mathfrak a(L)<0$, take $\tau$ and then $\varepsilon$ small
+enough to retain strict negativity after adding the slope allowance
+$r\sum_j(n_j+m_j)$ times the preceding upper bound. Restricting all
+Harder--Narasimhan filtrations to one sufficiently ample general
+complete intersection multiplies the intersections by one common
+positive factor. The Mehta--Ramanathan restriction input then gives
+a curve contradicting the inequality proved in Section~\ref{sp:marks}.
+
+The formalization separates the numerical proof from the classical
+volume and restriction results. See
+\href{https://arxiv.org/abs/math/0608260}{Boucksom, Favre and Jonsson}
+and Mehta and Ramanathan, \emph{Math.\ Ann.}\ \textbf{258} (1982),
+213--224, Theorem~6.1.

@@ -1,0 +1,196 @@
+\subsection*{Constructing bounded continued fractions for the centred statistic}
+
+Write $r_n=p_n/q_n$ for the convergents of $[0;a_1,a_2,\ldots]$,
+with $(p_{-1},q_{-1})=(1,0)$ and $(p_0,q_0)=(0,1)$.
+We give the common selection argument for C03 and C04, then specialize
+it to the test at the centre zero in C03.
+
+\begin{lemma}
+Give each allowed digit a positive rational conditional probability.
+At a node with current denominator $q$, let $C'$ be any of its
+child cylinders. Suppose that $0<s\le 1$, $K\ge 1$ and
+\[
+             \nu(C')\le K(q^2)^{1-s}|C'|
+\]
+at every node. Here $\nu(C')$ denotes the probability of the
+prefix and $|C'|$ its continued-fraction interval length.
+Then the addresses whose limiting values are within $r$ of any
+fixed point have Lebesgue outer measure at most $4Kr^s$.
+Consequently any set of values whose addresses have positive outer
+measure has Hausdorff dimension at least $s$.
+\leanref{BeyondBox/DigitPath/Frost}{114}{BeyondBox.DigitPath.Law.Density.frost}
+\leanref{BeyondBox/DigitPath/Dimension}{57}{BeyondBox.DigitPath.Law.Density.dimension}
+\end{lemma}
+
+\begin{proof}
+Partition $[0,1)$ successively into half-open intervals in digit order
+with these probabilities. The interval of addresses is distinct from
+the geometric cylinder. If $p,q$ are the current numerator and
+denominator and $b,d$ the preceding ones, the latter has chart
+\[
+        x\longmapsto (p+xb)/(q+xd),\qquad 0<x<1.
+\]
+The determinant has absolute value one. The chart is strictly
+monotone and the interval has length $1/(q(q+d))$.
+Child $j$ substitutes $1/(j+x)$, so siblings have disjoint
+interiors. At depth $n$,
+$2^n\le q(q+d)\le 2q^2$, by the recursion $q'=jq+d$.
+Thus the closed intervals have a unique common point $\alpha$,
+with $|\alpha-r_n|\le q_n^{-2}$.
+Separation from every rational of smaller denominator implies
+irrationality. Removing a digit effects the Gauss map, so the floor
+of the reciprocal at step $n$ recovers $a_{n+1}$.
+The recursion for the fractional part of the reciprocal agrees with
+Mathlib's continued fraction of $\alpha$.
+\leanref{BeyondBox/DigitPath/Cell}{102}{BeyondBox.DigitPath.Sound.volume_cell}
+\leanref{BeyondBox/DigitPath/Nested}{87}{BeyondBox.DigitPath.Law.Valid.approx}
+\leanref{BeyondBox/DigitPath/Standard}{48}{BeyondBox.DigitPath.Law.Valid.coefficients}
+
+For $0<r<1$ stop when $q_n^{-2}\le r$. Depth is uniformly bounded
+by the exponential estimate. A stopped interval meeting the test
+window lies in the concentric window of radius $2r$.
+Its parent satisfies $q^2<1/r$, hence the stopped address length is at
+most $Kr^{s-1}$ times its geometric length. Disjoint interiors bound
+the sum of the latter lengths by $4r$. For $r\ge1$ the result is
+immediate. Apply the estimate to a point of each nonempty member
+of any countable cover, using radii decreasing to its diameter.
+Subadditivity bounds the sum of diameter powers from below by the
+outer measure of the covered addresses divided by $4K$.
+\end{proof}
+
+For the alphabet $1,\ldots,B$ assign probabilities proportional
+to child lengths. The retained fraction is
+$Bq/((B+1)q+d)\ge B/(B+2)$.
+If $(B+2)/B\le 2^\xi$ from depth $k$ on, with $0\le\xi<1$,
+the ratio of address length to geometric length at depth $n+1$
+is at most $3^k(2^{n+1})^\xi\le 2\cdot3^{k+1}(q_n^2)^\xi$.
+The lemma applies with $s=1-\xi$, including variable alphabets.
+For $B=32$ use
+\[
+       s_0=1-\log_2(17/16)>0.91,\qquad K=6.
+\]
+The strict inequality follows from $(17/16)^{100}<2^9$.
+\leanref{BeyondBox/DigitPath/Length}{104}{BeyondBox.DigitPath.length_density}
+\leanref{BeyondBox/DigitPath/ThirtyTwo}{40}{BeyondBox.DigitPath.density32}
+
+\begin{lemma}
+Consider countably many tests, each decided at a prescribed finite
+depth from the rational convergent there. Let $c_i$ be the test's
+unconditional failure probability. Suppose finite sets $T_m$ satisfy
+\[
+       \sum_{i\in E} c_i\le 2^{-m}
+       \qquad(E\text{ finite},\ E\cap T_m=\varnothing).
+\]
+Almost every address fails only finitely many tests. Given effective
+finite sets, tests and transition probabilities, one can also select
+such a path deterministically.
+\leanref{BeyondBox/DigitPath/Almost}{54}{BeyondBox.DigitPath.Law.Tail.almost}
+\leanref{BeyondBox/DigitPath/Count}{78}{BeyondBox.DigitPath.Law.Tail.finite}
+\end{lemma}
+
+\begin{proof}
+Failure events are finite unions of address intervals. The probability
+of infinitely many failures is bounded by $2^{-m}$ for every $m$.
+For the deterministic choice, write $F_E(v)$ for the conditional
+expected number of failures in $E$ whose depths are at least the
+depth of $v$. Compute this by summing the masses of failing
+descendants and dividing by the mass of $v$. These are rational
+calculations on finite trees.
+
+At depth $n$, put $m=n+1+\sum_w b_w$, where $b_w$ is the reduced
+denominator of the mass of child $w$. Thus
+$2^{-m}/\nu(w)\le 2^{-n-1}$ for every child. Select the least digit
+minimizing $F_{T_m}(w)$. For any finite $E$, the omitted
+conditional charge at the selected child is at most $2^{-n-1}$.
+For any other finite $G$, the current failures in $G$ plus the
+chosen minimum are bounded by $F_{G\cup T_m}(v)$, since the
+children's weighted average is at least their minimum.
+Consequently past failures in $G$ plus future charge in $E$ stay
+bounded by $F_{T_0}(\mathrm{root})+2$ uniformly over $E,G,n$.
+Apply this to any finite collection of failures after their last
+depth. Their total number is bounded. No comparison of infinite
+real expectations is required.
+\leanref{BeyondBox/DigitPath/Count}{41}{BeyondBox.DigitPath.Law.Tail.bound}
+\end{proof}
+
+\begin{theorem}
+There is a family of dimension at least $s_0$, consisting of
+irrationals with all partial quotients after the integer part
+in $\{1,\ldots,32\}$, such that for every fixed $s>0$,
+\[
+ \#\{1\le m<n\le N:\ \|\alpha(n^2-m^2)\|\le sN^{-11/10}\}
+   =sN^{9/10}+O_{\alpha,s}(N^{9/10-1/500}).
+\]
+Here $\|x\|$ is distance to the nearest integer. The family
+contains a computable member.
+\leanref{BeyondBox/DigitPath/Main}{24}{BeyondBox.DigitPath.centre_zero}
+\leanref{BeyondBox/DigitPath/Statistic}{19}{BeyondBox.DigitPath.centredPairs_formula}
+\leanref{BeyondBox/DigitPath/Statistic}{33}{BeyondBox.DigitPath.CentreLaw.error}
+\end{theorem}
+
+\begin{proof}
+For a modulus $q\ge1$ take the finite list of units failing the
+positive-residue test. For each interval in the first
+$2\lfloor q^{0.645}\rfloor$ positions, each second length up to this
+bound and each $R$ from $\lfloor q^{0.2906}\rfloor$ to
+$\lfloor q^{0.2909}\rfloor$, compute the variance over the second
+translation with its nominal mean. Its terms involve only counts and
+rational arithmetic. Mark the unit when some variance has fifth power
+greater than $q$. Floors of rational powers are obtained by bounded
+integer searches. The exceptional estimate gives at most $q^{0.805}$
+entries for all sufficiently large $q$.
+\leanref{BeyondBox/DigitPath/RationalFlags}{64}{BeyondBox.DigitPath.exactList_eq}
+\leanref{BeyondBox/CommonFrequency/Center}{23}{BeyondBox.CommonFrequency.digit_test}
+
+Empty any list of size greater than
+$q^{0.81}$, which affects only finitely many moduli. For a retained
+numerator $a$ use the centres
+\[
+             (a/q+k)/j,\qquad -5\le k\le5,\quad
+             j\in\{\pm1,\pm2,\pm4\}.
+\]
+Test whether $r_q$, the convergent at \emph{depth} $q$, lies within
+$2/q^2$ of some such centre. Since $q_q\ge q$, failure places
+$\alpha$ within $3/q^2$ of a centre. The first lemma bounds
+the probability by
+\[
+  66 q^{0.81}\cdot 24(3/q^2)^{s_0}\le 5000q^{-1.01}.
+\]
+The tail after $(500000\cdot2^m)^{100}$ is at most $2^{-m}$
+by integral comparison. Apply the second lemma and the dimension
+bound to the family of values of paths that fail at most finitely
+many of the tests.
+\leanref{BeyondBox/DigitPath/Family}{31}{BeyondBox.DigitPath.family32_dimension}
+
+The selected path has rational approximations of error
+at most $2^{-m}$ from $m+1$ digits. This procedure need not be
+efficient.
+\leanref{BeyondBox/DigitPath/Risk}{21}{BeyondBox.DigitPath.charge32}
+\leanref{BeyondBox/DigitPath/Risk}{51}{BeyondBox.DigitPath.tail32}
+\leanref{BeyondBox/DigitPath/Plain}{18}{BeyondBox.DigitPath.centreCoefficient_error}
+
+If $jr_n$ reduces modulo one to $a/q$, then
+$q\le q_n\le4q$ and $r_n$ equals one of the listed centres
+whenever $a$ is marked. Indeed $r_n\in[0,1]$, so the indicated
+shifts suffice. Also $|r_q-r_n|\le2/q^2$. Thus every late
+convergent passes the variance test at all six signed dilates.
+\leanref{BeyondBox/DigitPath/Good}{54}{BeyondBox.DigitPath.eventually_pass}
+
+Choose the first $q_n\ge N^{1.551}$. The preceding denominator
+gives $q_n\le33N^{1.551}$ and every reduced denominator lies in
+$[N^{1.551}/4,33N^{1.551}]$. In this range the positive-residue
+test gives absolute error $O_s(N^{0.89})$ on every initial
+rectangle of sides at most $2N$, uniformly for radii
+$s'N^{-1.1}$, $s/2\le s'\le2s$. Meanwhile
+$|\alpha-r_n|\le N^{-3.102}$. These are the hypotheses of the
+six-dilate polygon transfer with $\sigma=1.1$, $\rho=0.01$ and
+$\nu=0.002$, proving the claimed power saving.
+\leanref{BeyondBox/DigitPath/Return}{41}{BeyondBox.DigitPath.approx32}
+\leanref{BeyondBox/ApproxPath/Transfer}{72}{BeyondBox.ApproxPath.ApproxTest.pair}
+\end{proof}
+
+The supporting Mathlib results are documented in
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/Translations.html}{Continued-fraction recursions},
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HausdorffDimension.html}{Hausdorff dimension}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SumIntegralComparisons.html}{Comparing sums and integrals}.

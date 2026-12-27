@@ -1,0 +1,87 @@
+\subsection{The strictly slack case of the fixed-rank parameter count}
+
+Let $f\in\Z[x]$ have simple complex roots and
+$\deg f\le n\le\deg f+1$, with $n\ge6$. Write $F$ for its degree-$n$
+homogenization. The count uses both primitive representatives of a
+rational direction. Omit $F=0$ and impose either sign convention.
+In the positive case assume $F$ takes a positive real value.
+For $\beta n=2$, suppose a single tuple has maximum degree $m$
+satisfying $m\beta<4c$. The real volume and lattice subdivision
+needed by the parameter estimate can be constructed as follows.
+
+Set $T=X^{\beta/2}$, $L=X^\delta$, and $P=TL^{1/4}$.
+Write $U$ for the real region $0<|F|\le1$ with the chosen sign,
+and $V$ for its area. Simplicity on the two real charts follows
+from separability and the degree condition, which allows at most a
+simple zero at infinity. The two-chart strip estimate
+\leanref{BeyondBox/GranvilleCount/Area}{46}{BeyondBox.GranvilleCount.RegularForm.tail} therefore gives
+\[
+  \operatorname{area}(U\setminus[-B,B]^2)\le C B^{2-n}
+  \qquad (B>0).
+\]
+In particular $V$ is finite. It is positive by continuity and
+dilating one allowed direction to a point where $0<|F|<1$.
+These assertions for both signs are proved in
+\leanref{BeyondBox/RankSlack/Geometry}{38}{BeyondBox.RankSlack.full_pos} and
+\leanref{BeyondBox/RankSlack/Geometry}{73}{BeyondBox.RankSlack.control}.
+
+For a candidate square part $s\ge1$, take the box of radius $P$
+and the level $0<|F|\le Xs^2$. Division of both coordinates by
+$Ts^{2/n}$ changes the box radius to $1/r$, with
+$r=s^{2/n}/L^{1/4}$. The physical area is $X^\beta A_s$, where
+\[
+ A_s=s^{4/n}\operatorname{area}\bigl(U\cap[-1/r,1/r]^2\bigr),
+ \qquad
+ |A_s-Vs^{4/n}|\le C' s^{4/n}\min(1,r^{n-2}).
+\]
+Here $C'$ also bounds $V$. The scale identity and uniform truncation
+bound are \leanref{BeyondBox/RankSlack/Level}{67}{BeyondBox.RankSlack.scaled_area} and
+\leanref{BeyondBox/RankSlack/Integrals}{63}{BeyondBox.RankSlack.scaled_bounds}.
+
+For each candidate and inversion index $1\le s,k\le L$, use
+$q=4(sk)^2$ and retain the primitive residue classes modulo $q$
+on which $(sk)^2\mid F$. This is precisely the divisibility test
+on the square part. The extra factor four allows reuse of the
+congruence tables for the discriminant count. There are at most
+$q^2\le16L^8$ classes. The single-translate lattice estimate used
+here is Theorem 1.3 of Barroero and Widmer,
+\emph{Counting lattice points and o-minimal structures},
+\url{https://arxiv.org/pdf/1210.5943#page=5}.
+Include translation as two parameters of the bounded semialgebraic
+family. For the lattice $d\Z^2$ its first minimum is $d$ and the two
+projection lengths have sum at most $4P$. Thus the discrepancy is
+$O(1+P/d)$ uniformly in the box radius, the level, and the translate.
+The Lean input \leanref{BeyondBox/RankSlack/Region}{32}{BeyondBox.RankSlack.BW} is exactly this
+specialization. On a retained class, a further content divisor
+$\ell$ coprime to $q$ combines by the Chinese remainder theorem
+into a translate of $q\ell\Z^2$. This establishes the ordinary
+cell conditions in \leanref{BeyondBox/RankSlack/Ordinary}{30}{BeyondBox.RankSlack.ordinary}.
+
+Let $\sigma_t$ denote the exact primitive square-part masses of
+\leanref{BeyondBox/RankStrata/Discrete}{57}{BeyondBox.RankStrata.make}. If $N$ classes are retained, their
+combined mass satisfies
+\[
+ \sum_{sk\mid t}\sigma_t
+   = N \sum_{(\ell,q)=1} \frac{\mu(\ell)}{(q\ell)^2}.
+\]
+Every class here uses the same real region. Consequently we can
+allocate $\sigma_t/N$ to each class when $sk\mid t$ and zero
+otherwise, without computing the true conditional distribution
+in each class. The allocation has the correct sum for each class
+and gives the required area integral when summed across classes.
+If $N=0$ the displayed identity and nonnegativity imply all those
+$\sigma_t$ vanish. This is the argument of
+\leanref{BeyondBox/RankSlack/Shares}{54}{BeyondBox.RankSlack.share_integral}.
+The decay, nonnegativity and nonempty support proved for these
+masses give valid strata with integral $V\sigma_t t^{4/n}$,
+using $4/n\le3/4$.
+
+Assigning each vector to its reduced residue now gives the grid
+in \leanref{BeyondBox/RankSlack/Cover}{25}{BeyondBox.RankSlack.cover}. The remaining height and
+tail argument is the slack estimate for primitive parameters.
+In particular the coefficient is
+$V\sum_{t\ge1}\sigma_t t^{4/n}>0$ before the passage to orbits.
+The construction \leanref{BeyondBox/RankSlack/Main}{33}{BeyondBox.RankSlack.slack} takes the
+geometric radical models under the truncated-height assumption
+and the single slack tuple's upper height and finite-exception
+conditions. The acceptance test may allow additional tuples.

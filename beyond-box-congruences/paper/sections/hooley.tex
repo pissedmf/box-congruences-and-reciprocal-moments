@@ -1,0 +1,188 @@
+\subsection{An upper estimate at every target center}
+
+Write $\mathcal B(x)=(\log\log(10x))^{5/2}$ for $x\ge1$.
+For a positive integer $w$ put
+\[
+ \Delta(w)=\sup_{s\in\R}\#\{d\mid w:s<\log d\le s+1\}.
+\]
+We use two published results as explicit hypotheses. The second gives
+a route to the transfer estimate that allows arbitrary nonnegative
+weights.
+
+\begin{sourceclaim}[Mean of the divisor maximum]
+For every integer $k\ge1$,
+$\sum_{w\le k}\Delta(w)\ll k\mathcal B(k)$.
+This is Theorem 1.1 of R. de la Bret\`eche and G. Tenenbaum,
+\emph{Note on the mean value of the Erd\H os--Hooley Delta-function},
+Acta Arith. \textbf{219} (2025), 379--394,
+\href{https://doi.org/10.4064/aa250107-13-2}{doi:10.4064/aa250107-13-2},
+with finitely many small $k$ absorbed in the constant.
+\leanref{BeyondBox/Hooley/Transfer}{25}{BeyondBox.Hooley.Mean}
+\end{sourceclaim}
+
+\begin{sourceclaim}[Upper bound for equidistributed sequences]
+Suppose $f\ge0$ and for each $\eps>0$ there exists $C_\eps>0$
+such that, for coprime $m,r\ge1$,
+\[
+ f(mr)\le f(m)\min(2^{\Omega(r)},C_\eps r^\eps).
+\]
+Fix $a\ge1$ and $0<\xi<1$. If $Y\ge2$ and $\chi$ is nonnegative
+on $[1,B]\cap\N$ with $B\le Y^a$ and
+\[
+ \left|\sum_{\substack{w\le B\\d\mid w}}\chi(w)-Y/d\right|
+ \le Y^{1-\xi}\qquad (1\le d\le Y^\xi),
+\]
+then
+\[
+ \sum_{w\le B}\chi(w)f(w)
+ \ll_{a,\xi,f}
+ Y\prod_{p\le Y}(1-1/p)\sum_{w\le Y}\frac{f(w)}w .
+\]
+The product runs over primes.
+\leanref{BeyondBox/Hooley/Transfer}{31}{BeyondBox.Hooley.CKPS}
+\end{sourceclaim}
+
+This input specializes Theorem 1.9 of S. Chan, P. Koymans,
+C. Pagano and E. Sofos, \emph{Averages of multiplicative functions along
+equidistributed sequences}, J. Number Theory \textbf{273} (2025), 1--36,
+\href{https://doi.org/10.1016/j.jnt.2025.01.005}{doi:10.1016/j.jnt.2025.01.005}.
+Use the density $h(d)=1/d$ of Example 1.8 and take both exponents in
+Definition 1.6 equal to $\xi$, with relative error zero. Any omitted
+fixed small primes change the product by a bounded factor.
+For the finite specialization take the sequence of positive integers,
+extend $\chi$ by zero outside $[1,B]$, and use this weight and mass $Y$
+at parameter $T=1$. At every $T>1$ take the indicator of $[1,T]$
+and mass $\lfloor T\rfloor$. Its divisibility counts have error at most
+one, and its total mass tends to infinity. The theorem's constant depends
+only on the fixed data and the uniform error bounds. The sequence form
+is \leanref{BeyondBox/Hooley/Main}{30}{BeyondBox.Hooley.Families} and the finite specialization is
+\leanref{BeyondBox/Hooley/Main}{44}{BeyondBox.Hooley.Families.finite}.
+
+\begin{lemma}
+Under the two inputs the preceding estimate with $f=\Delta$
+gives $\sum_{w\le B}\chi(w)\Delta(w)\ll_{a,\xi}Y\mathcal B(Y)$.
+\leanref{BeyondBox/Hooley/Transfer}{81}{BeyondBox.Hooley.transfer}
+\end{lemma}
+\begin{proof}
+Every divisor of $mr$ is a product of a divisor of $m$ and one of $r$.
+Each choice of the latter translates the unit interval in the logarithm,
+so $\Delta(mr)\le\Delta(m)\tau(r)$. The inequalities
+$\tau(r)\le2^{\Omega(r)}$ and $\tau(r)\ll_\eps r^\eps$
+verify the required growth condition. Abel's inequality and the first
+input give
+\[
+ \sum_{w\le Y}\Delta(w)/w
+ \ll\mathcal B(Y)\sum_{w\le Y}1/w .
+\]
+The last sum is bounded by $\prod_{p\le Y}(1-1/p)^{-1}$ since its
+expansion includes every positive integer up to $Y$.
+\end{proof}
+
+For later use put $D=N^s$ with $0<s\le1$. If $D\le Y\le N^4$,
+$B\le N^4$ and the divisibility counts have error at most $Y/D$
+for $d\le D$, the lemma applies with $a=4/s$ and $\xi=s/4$.
+Indeed $Y^{s/4}\le D$ and $B\le Y^{4/s}$. Also
+$\mathcal B(Y)\ll\mathcal B(N)$.
+\leanref{BeyondBox/Hooley/Scale}{26}{BeyondBox.Hooley.scaled_transfer}
+
+\begin{corollary}
+Fix $0<\xi<1$. For $\mathcal W\subset[1,N^3]\cap\N$ and $Y>0$
+assume $\#\{w\in\mathcal W:d\mid w\}=Y/d+O_A(YN^{-\xi})$
+for all $1\le d\le N^\xi$. Then
+$\sum_{w\in\mathcal W}\Delta(w)\ll_{\xi,A}Y\mathcal B(N)$.
+\leanref{BeyondBox/Hooley/Scale}{120}{BeyondBox.Hooley.transfer_delta}
+\end{corollary}
+\begin{proof}
+Take $D=N^{\xi/2}$. At $d=\lceil 2D\rceil\le3D$ the error is
+at most $Y/(2d)$ for large $N$. The count is therefore a positive
+integer at most $2Y/d$, which implies $D\le Y$. At $d=1$ the same
+hypothesis gives $Y\le2\#\mathcal W\le N^4$. The indicator of
+$\mathcal W$ now meets the scaled transfer conditions.
+\end{proof}
+
+\begin{theorem}
+Fix $\eta,\delta>0$ and $C\ge1$. For $q\le N^{2-\delta}$,
+$(a,q)=1$, $K\ge N^\eta$ and any integer $z$ one has
+\[
+ \sum_{z<r\le z+K}\#\{1\le i,j\le CN: aij\equiv r\bmod q\}
+ \ll_{\eta,\delta,C}\frac{K N^2}{q}\mathcal B(N).
+\]
+\leanref{BeyondBox/Hooley/Global}{41}{BeyondBox.Hooley.consecutive_all}
+\end{theorem}
+\begin{proof}
+Write $m=\lfloor CN\rfloor$, $B=m^2$. For $w\le B$ use the weight
+\[
+ \lambda_B(w)=1+\sum_{w\le k\le B}1/k .
+\]
+The restricted representations $ij=w$ have
+$0\le\log m-\log i\le\log B-\log w$. Grouping by the integer
+part of this difference shows that their number is at most
+$(1+\log B-\log w)\Delta(w)\le\lambda_B(w)\Delta(w)$.
+The last inequality follows on summing $\log(1+1/k)\le1/k$.
+\leanref{BeyondBox/Hooley/Restricted}{69}{BeyondBox.Hooley.fibre_le}
+
+Fix a half-open arc $I$ of length $0\le l\le1$ with $ql\ge N^\eta$.
+Let $\chi(w)=\lambda_B(w)$ if $aw/q\bmod1\in I$ and zero otherwise.
+By \leanref{BeyondBox/Arc/Progression}{39}{BeyondBox.Pairs.Arc.progression}, the number of multiples
+of $d$ up to $k\le B$ satisfying the arc condition differs from
+$kl/d$ by at most $E=4+3B/q+ql$. This includes $(d,q)>1$.
+Summing first over the initial intervals in $\lambda_B$ proves
+\[
+ \left|\sum_{\substack{w\le B\\d\mid w}}\chi(w)-\frac{2Bl}{d}\right|
+ \le E(2+\log B).
+\]
+\leanref{BeyondBox/Hooley/Weights}{87}{BeyondBox.Hooley.selected_progression}
+
+Take $s=\min(1,\eta/2,\delta/2)$. Then $qD^2\le B$, $D^2\le ql$
+and hence $E D^2\le8Bl$. Eventually $4(2+\log B)\le D$ and
+$D\le Y=2Bl\le N^4$. The scaled transfer yields
+$\sum_{w\le B}\chi(w)\Delta(w)\ll N^2l\mathcal B(N)$.
+This bounds the product count on $I$.
+\leanref{BeyondBox/Hooley/Rational}{110}{BeyondBox.Hooley.rational_arc}
+
+For $K\le q$ take $I=[(z+1)/q,(z+K+1)/q)$ modulo one.
+For $K\ge q$ a product occurs at most $1+K/q\le2K/q$ times.
+Both descriptions count the prescribed targets with multiplicity.
+For the finitely many remaining $N$, count at most $Km^2$ pairs
+with a target specified, use $q\le N^2$ and
+$\mathcal B(N)\ge\mathcal B(1)>0$, and increase the constant.
+\end{proof}
+
+\begin{corollary}
+Let $\alpha$ be irrational with irrationality exponent $\mu$.
+Fix $0<t<2/(\mu-1)$, $c>0$ and positive box parameters $A,B$.
+On every arc of length $p\ge cN^{-t}$, either list
+\[
+ \alpha ij\quad(1\le i\le AN,\ 1\le j\le BN),\qquad
+ \alpha(j^2-i^2)\quad(1\le i<j\le N)
+\]
+has $O_{\alpha,t,c,A,B}(N^2p\mathcal B(N))$ points, counting repetitions.
+\leanref{BeyondBox/Hooley/Main}{115}{BeyondBox.Hooley.both_lists}
+\end{corollary}
+\begin{proof}
+Use the square of side $CN$ with $C=\max(2,A,B)$, sending
+$(i,j)$ in the second list injectively to $(j-i,j+i)$.
+Choose $\mu<\kappa<1+2/t$ and $s>0$ satisfying
+$(\kappa-1)(t+2s)=2-s$. Dirichlet approximation at
+$Q=N^{2-s}$ gives a reduced $a/q$ with $q\le Q$
+and $|q\alpha-a|\le1/Q$. The exponent bound gives $Q\le q^{\kappa-1}$
+eventually, so $q\ge N^{t+2s}$. In particular
+$qp\ge cN^{2s}\ge N^s$ and
+\[
+ |\alpha-a/q|C^2N^2\le C^2N^s/q\le p/2
+\]
+for all sufficiently large $N$. An arc from $u$ to $u+p$,
+with either endpoint included or excluded, is covered after perturbation
+by the half-open arc from $u-p$ to $u+2p$. Apply the rational arc
+estimate with $\delta=\eta=s$ if $3p\le1$, and the size of the box
+otherwise. For bounded $N$, the size of the square suffices because
+$p\ge cN^{-t}$ and $\mathcal B(N)\ge\mathcal B(1)>0$.
+At $\mu=2$ the symmetric arc of radius $s_0N^{-11/10}$
+about zero therefore costs $O_{\alpha,s_0}(N^{9/10}\mathcal B(N))$
+for every fixed $s_0>0$. This gives only an upper bound.
+\leanref{BeyondBox/Hooley/Main}{133}{BeyondBox.Hooley.at_zero}
+\end{proof}
+
+The combined statement uses the exponent defined by reduced fractions
+via \leanref{BeyondBox/MovingObstruction/Reduced}{61}{BeyondBox.MovingObstruction.exponent_eq_reduced}.
+\leanref{BeyondBox/Hooley/Main}{164}{BeyondBox.Hooley.upper}

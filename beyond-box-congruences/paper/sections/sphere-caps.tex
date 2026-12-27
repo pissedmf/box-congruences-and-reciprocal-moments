@@ -1,0 +1,218 @@
+\subsection{Lattice points in spherical caps}
+
+For a positive definite rational quadratic form $Q$ in three variables,
+write $b(c)$ for the least positive integer clearing the coordinates of
+$c$, with $1/b(c)=0$ for irrational $c$. The Lean function
+\leanref{BeyondBox/SphereCaps/Denominator}{27}{BeyondBox.SphereCaps.den} uses zero for a missing denominator,
+so the usual totalized field division implements this convention.
+
+\begin{theorem}
+Assume the truncated height inequality, the uniform curve estimate,
+and the equal-norm resolution data
+specified below. For $c,z\in\R^3$, $R>0$, $r\geq 0$ and $\eps>0$,
+\[
+ \#\{x\in\Z^3: Q(x-c)=R^2,\ \|x-z\|_2\leq r\}
+ \ll_{Q,\eps}(1+r)^\eps\left(1+\frac{r^2}{b(c)R}\right).
+\]
+\end{theorem}
+\leanref{BeyondBox/SphereCaps/Main}{40}{BeyondBox.SphereCaps.spherical_caps}
+
+\paragraph{The curve input.}
+As specified in the synthesis, retain
+\leanref{BeyondBox/SphereCaps/Conditions}{32}{BeyondBox.SphereCaps.CurveBound} as an explicit hypothesis.
+On a level $Q(X-c)=u$ with $c\in\Q^3$ and $u>0$ rational, let
+$G$ have rational coefficients, degree at most $D$, and a nonzero
+value somewhere on the complex level. In any cube of radius $r$
+the common zeros in $\Z^3$ number $O_{D,\theta}((1+r)^\theta)$,
+for each $\theta>0$. Passing between balls and cubes in this
+assumption changes the constant by at most a fixed factor.
+
+\paragraph{The cone.}
+Use $t$ blocks of size three with one common scaling and equations
+$Q(v_i)=Q(v_j)$ for a fixed reference block $j$. Here are the algebraic
+checks behind the choice of model.
+
+For two nonempty principal opens on the complex affine cone, we may
+choose witnesses with nonzero common value. At an isotropic witness,
+add $s w_i$ to the $i$th block, choosing a real unit vector $w_i$ for
+$Q$ orthogonal to the block. There is room for this choice since one
+complex linear equation imposes at most two real conditions. The new
+common value is $s^2$, and a nonvanishing polynomial at zero stays
+nonzero for some $s\ne 0$.
+
+After rescaling, two witness tuples have the same common value.
+Write $B(v,w)=Q(v+w)-Q(v)-Q(w)$. To connect two blocks $v,w$, put
+$d=v-w$, so $B(v,d)=Q(d)$. If $Q(d)=0$, use the line $v-sd$.
+Otherwise take $b$ with $B(v,b)=0$ and $Q(b)\ne0$, and interpolate
+$u=(1-s)b+sd$. The reflection numerator
+\[
+          Q(u)v-B(v,u)u
+\]
+has norm $Q(u)^2 Q(v)$. Multiply it by
+$(1-s)/Q(b)+s/Q(d)$ to normalize the two ends, obtaining a polynomial
+path of norm $a(s)^2 Q(v)$ with $a(0)=a(1)=1$.
+Multiplying each path by the other blocks' factors synchronizes all
+norms. An extra common affine factor undoes the initial rescaling at
+the second endpoint. The two polynomials defining the opens restrict
+to nonzero univariate polynomials. They are simultaneously nonzero
+somewhere, proving primeness of the geometric vanishing ideal.
+\leanref{BeyondBox/SphereCaps/Reflection}{73}{BeyondBox.SphereCaps.Form.arc}
+\leanref{BeyondBox/SphereCaps/PrimeCone}{77}{BeyondBox.SphereCaps.Form.cone_prime}
+
+Nondegeneracy of the gradient over $\C$ follows by taking real and
+imaginary parts separately. A Jacobian relation is encoded by weights
+summing to zero whose products with the respective block gradients
+all vanish. The rows therefore lose rank exactly at tuples with at
+least two zero blocks. Along the diagonal every projective point
+passes the rank test.
+\leanref{BeyondBox/SphereCaps/Charts}{49}{BeyondBox.SphereCaps.Form.diagonal_regular}
+
+\paragraph{The external realization and the height comparison.}
+The remaining geometric input
+\leanref{BeyondBox/SphereCaps/Resolution}{68}{BeyondBox.SphereCaps.DiagonalData} supplies for every $t>6$ a
+smooth projective fixed pair with empty boundary, a compatible upstream
+presentation, a dominant projective chart for the birational inverse,
+divisor classes and the Weil height rules. Its class identities are
+specified in \leanref{BeyondBox/SphereCaps/Classes}{28}{BeyondBox.SphereCaps.Classes}. In geometric terms
+the nonzero isotropic blocks should admit the common value as a local
+coordinate, leaving a smooth factor times the cone on the vanishing
+blocks. Blowing up the vertex of the cone on $k$ blocks should give
+the tautological line bundle over its projectivization. The expected
+discrepancy is $3k-1-2(k-1)=k+1$. The input requires the resolution
+terms away from the diagonal to be effective divisors with orders
+obtained by summing these vertex contributions with nonnegative
+multiplicities and additional smooth discrepancies. The construction
+and gluing of the resolution, these geometric class identities and
+the identification of its heights remain external to the Lean proof.
+
+For background on these inputs see
+\href{https://arxiv.org/abs/math/0508332}{Koll\'ar, \emph{Resolution
+of singularities -- Seattle lecture}, Theorems 26--27}, the
+\href{https://stacks.math.columbia.edu/tag/0FUT}{Stacks Project on
+blowing up a smooth center},
+\href{https://www.math.utah.edu/~hacon/Kyoto2018-1.pdf}{Hacon,
+\emph{Birational geometry of algebraic varieties}, slide 5}, and
+\href{https://arxiv.org/abs/2008.08153}{Matsuzawa,
+\emph{Height functions associated with closed subschemes}, Theorem 4.33}.
+
+Let $H$ be the hyperplane class, $E$ the divisor of the last blowup,
+and $D$ the pullback of the hyperplane class under the difference
+map. From adjunction and the diagonal codimension the formal
+calculation gives
+\[
+ K_Y=-(t+2)H+(2t-3)E+F,\qquad H=D+E,\qquad F\geq0.
+\]
+The Weil rules supply nonnegative representatives generically for the
+components of $F$ and compare representatives of the same class up
+to bounded error. On the inverse chart the fixed homogeneous embedding
+coordinates evaluated at primitive entries give
+$h_A\leq(N+1)(h_H+1)$ for some integer $N$. Apply the empty-boundary
+height inequality with $\eta=1/(N+1)$. The common exceptional locus
+can be removed by a homogeneous section on the embedded target.
+Pull this section back by the fixed coordinate forms, and multiply by
+a chart equation and one coordinate difference. The principal-open
+argument proves the product is still nonzero somewhere on the cone.
+Thus off its zero set we have
+\[
+ (t-6)h(v)\leq(2t-3)h\big((v_i-v_j)_i\big)+O(1).
+\]
+The ratio $(t+2)/(2t-3)$ equals $1/2+7/(2(2t-3))$ and tends to
+$1/2$. Choosing $t>6+9/\xi$ gives slope $2+\xi$ uniformly in the level.
+\leanref{BeyondBox/SphereCaps/Ratio}{21}{BeyondBox.SphereCaps.ratio_limit}
+\leanref{BeyondBox/SphereCaps/Graph}{72}{BeyondBox.SphereCaps.Graph.lift}
+\leanref{BeyondBox/SphereCaps/Classes}{63}{BeyondBox.SphereCaps.Classes.generic_control}
+\leanref{BeyondBox/SphereCaps/Main}{24}{BeyondBox.SphereCaps.difference_of_data}
+
+\paragraph{Small caps and the reduction in degree.}
+For rational $c=w/b$ in lowest terms, the common value $R^2$ is
+rational as soon as the cap is nonempty. For an arbitrary ordered
+tuple of sites set $v_i=bx_i-w$, and let $g$ be the content of the
+whole tuple. Minimality implies $(b,g)=1$. Thus $bg$ divides every
+coordinate difference between blocks. For $r\geq1$, on the chosen
+open, comparison with the coordinate maximum yields
+\[
+ \log(bR/g)-O_Q(1)\leq h(v),\qquad
+ h\big((v_i-v_j)_i\big)\leq\log(2r/g).
+\]
+It follows that $bR\ll_{Q,\xi} r^{2+\xi}g^{-1-\xi}$. If
+$bR>C r^{2+\xi}$ for large enough fixed $C$, the whole Cartesian
+power therefore lies in the zero set of a fixed homogeneous form.
+This includes tuples with all entries equal. On the full complex
+product of the given level the pullback of this form is nonzero,
+by the nonzero-level deformation and a common rescaling. The
+one-block specialization argument of
+\leanref{BeyondBox/SphereBands/Tensor}{53}{BeyondBox.SphereBands.complex_tensor_kernel} produces a rational
+polynomial of bounded degree vanishing at all sites and nonzero on
+the sphere. The curve estimate applies.
+\leanref{BeyondBox/SphereCaps/Height}{86}{BeyondBox.SphereCaps.diff_height}
+\leanref{BeyondBox/SphereCaps/Small}{55}{BeyondBox.SphereCaps.DifferenceBound.small}
+
+\paragraph{Covering.}
+It suffices to count in coordinate cubes. Put $\theta=\xi=\eps/2$.
+If $r<1$ or $bR\leq 2C$, elementary box counting and norm comparison
+suffice. Otherwise, unless the small-cap estimate already applies,
+take $1\leq s\leq r$ with $2Cs^{2+\theta}=bR$. Separate the sites
+by a largest absolute gradient coordinate and its sign, giving six
+patches. Subdivide the other two coordinates into intervals of width
+$s/2$. Two sites in one cell differ by at most $s$ also in the
+omitted coordinate. Indeed at each site $x$, the other site $y$
+satisfies $\nabla Q(x-c)\cdot(y-x)=-Q(y-x)\leq0$. The two retained
+components together cost at most $s$ times the largest absolute
+derivative. Use the two supporting inequalities, one at each site.
+This gives at most $150(r/s)^2$ cubes of radius $s$.
+Summing the curve estimates gives
+\[
+ O\big((r/s)^2(1+s)^\theta\big)
+ = O_{Q,\eps}\big((1+r)^\eps r^2/(bR)\big).
+\]
+\leanref{BeyondBox/SphereCaps/Cover}{49}{BeyondBox.SphereCaps.Form.cover}
+\leanref{BeyondBox/SphereCaps/Rational}{32}{BeyondBox.SphereCaps.small_to_rational}
+
+\paragraph{Irrational centers.}
+Choose a $\Q$-linear retraction $f:\R\to\Q$ and an index $j$
+with $d=c_j-f(c_j)\ne 0$. For any rational $t$ the map
+\[
+ L_t(x)=f(x)+(t-f(c_j))f\big((x-f(x))/d\big)
+\]
+fixes $\Q$ and sends $c_j$ to $t$. In a difference of translated
+quadratic equations the constant term cancels. Applying $L_t$
+therefore preserves equality of the norms of any two sites after
+replacing $c$ by the rational vector $(L_t(c_i))_i$.
+By making $t$ large we can put the original sites on a rationally
+centered ellipsoid of radius greater than $r^2$. The rational estimate
+now gives $O_{Q,\eps}((1+r)^\eps)$.
+\leanref{BeyondBox/SphereCaps/Irrational}{95}{BeyondBox.SphereCaps.Form.large_rational}
+\leanref{BeyondBox/SphereCaps/Caps}{19}{BeyondBox.SphereCaps.of_rational}
+
+\paragraph{Consequences.}
+For $x\equiv a\bmod m$, substituting $x=a+my$ gives center $-a/m$
+of denominator $m/u$, where $u=\gcd(m,a_1,a_2,a_3)$. The bound is
+$O_{Q,\eps}((1+r/m)^\eps(1+u r^2/(m^2R)))$.
+\leanref{BeyondBox/SphereCaps/Residue}{39}{BeyondBox.SphereCaps.residue}
+
+For the origin-centered sphere this gives the estimate in
+\href{https://arxiv.org/abs/1105.0018}{Bourgain and Rudnick,
+\emph{Restriction of toral eigenfunctions to hypersurfaces and nodal
+sets}, Section 2.2}. It supplies the
+premise of \href{https://arxiv.org/abs/1611.00571}{Maffucci,
+\emph{Nodal intersections for random waves against a segment on the
+3-dimensional torus}, Conjecture 1.5 and Theorem 1.6}. The implication
+for the normalized variance is passed as an external result for the
+chosen variance function.
+\leanref{BeyondBox/SphereCaps/Main}{47}{BeyondBox.SphereCaps.round_corollaries}
+\leanref{BeyondBox/SphereCaps/Maffucci}{40}{BeyondBox.SphereCaps.random_wave}
+
+\paragraph{Critical-scale obstruction.}
+Let $M$ be the product of $j$ distinct primes congruent to one
+modulo four and $R=\sqrt{M^2+M}$. Then $0<R-M<1$. Each solution of
+$u^2+v^2=M$ gives a distinct point $(u,v,M)$ of squared distance
+$M+(R-M)^2<R$ from the north pole. The classical
+\href{https://web.maths.unsw.edu.au/~mikeh/webpapers/paper122.pdf}{two-square
+formula of Jacobi, recalled in \emph{The number of representations
+of a number by various forms}, Section 1} gives $4\cdot2^j$ ordered
+signed pairs, since every divisor of $M$ is one modulo four. Its
+squarefree specialization is the separate input
+\leanref{BeyondBox/SphereCaps/Critical}{26}{BeyondBox.SphereCaps.TwoSquares}. The infinitude of these primes
+in Mathlib gives arbitrarily large such counts.
+\leanref{BeyondBox/SphereCaps/Critical}{55}{BeyondBox.SphereCaps.critical_prime_product}
+\leanref{BeyondBox/SphereCaps/Critical}{77}{BeyondBox.SphereCaps.critical_unbounded}

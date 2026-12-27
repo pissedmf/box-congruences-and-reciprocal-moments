@@ -1,0 +1,163 @@
+\subsection{A fixed coefficient and variable target}
+\label{sec:variable-center}
+Fix an irrational real number $\alpha$. We retain multiplicities in either list
+\[
+  \alpha(j^2-i^2)\quad(1\le i<j\le N),\qquad
+  \alpha uv\quad(1\le u\le AN,\ 1\le v\le CN),
+\]
+where $A,C>0$ are fixed. Let $M_N$ be the list size. For a bounded interval $J$
+with endpoints $a<b$, choose either convention at each endpoint and put
+\[
+  p_J=\frac1{4+4\max(|a|,|b|)}.
+\]
+Let $C_N(y,p,J)$ count entries in $y+pJ$ modulo one. Each qualifying entry counts
+once. In particular, $p\le p_J$ ensures $p|J|<1$. This cutoff is eight times
+the $c_J$ used for the logarithmic law in the preceding subsection.
+
+Write $\mu$ for the irrationality exponent of $\alpha$ and set
+\[
+   t_c=\frac2{\mu-1},\qquad \delta_t=\frac{2(2+t)}{\mu}-2t,
+\]
+with $t_c=0$ for infinite exponent. Dirichlet approximation gives $\mu\ge2$.
+The development checks that reducing the approximating fractions leaves this
+exponent unchanged.
+
+\begin{theorem}[Moving targets]\label{thm:moving-targets}
+For almost every $y$ modulo one, simultaneously for every $0<t<t_c$,
+$0<\beta<\delta_t/(3-2/\mu)$ and every such $J$,
+\[
+  \sup_{N^{-t}\le p\le p_J}
+   \left|\frac{C_N(y,p,J)}{M_Np}-|J|\right|
+     \ll_{\alpha,y,t,\beta,J} N^{-\beta}.
+\]
+Constants may also depend on the fixed side lengths. For a fixed $t$ in this
+range the centers at which convergence fails for some interval have Hausdorff
+dimension at most $\max(0,1-\delta_t/t)$. If $0<t<\min(1,t_c)$, convergence for
+each interval is uniform in $y$.
+
+For $t>t_c$, every center fails the asymptotic at $p=N^{-t}$ for some
+symmetric interval $[-s,s]$ with $s>0$. This conclusion also holds for
+$t=t_c>0$ when $\liminf_q q^{2/t}\|q\alpha\|<\infty$, where $\|\cdot\|$ denotes
+distance to the nearest integer.
+\end{theorem}
+
+We give the Fourier estimate first. The proof below uses the same short
+rational approximation test as the fixed-scale argument. We apply it once
+at a fixed frequency and again to count frequencies with large contributions.
+
+\subsubsection*{A single estimate for frequency prefixes and block increments}
+Write $e(x)=\exp(2\pi i x)$, and let $S_h(n)$ be the sum of $e(hx)$ over the
+list at length $n$. Use $S_h(0)=0$. For $N=KL$ put
+$\Delta_k S_h=S_h((k+1)L)-S_h(kL)$.
+
+\begin{lemma}\label{lem:frequency-prefixes}
+Suppose $\mu<\infty$ and fix $0<\theta<1/\mu$. For $\eps>0$ and
+$1\le m\le N^6$ we have
+\begin{align*}
+ \sum_{h\le m}|S_h(N)|
+   &\ll_\eps N^\eps\bigl(Nm+N^{2-2\theta}m^{1-\theta}\bigr),\\
+ \sum_{h\le m}\sum_{0\le k<K}|\Delta_k S_h|^2
+   &\ll_\eps N^\eps\bigl(N^2m+N^{4-4\theta}m^{2-2\theta}\bigr).
+\end{align*}
+The second estimate holds uniformly over the factorizations $N=KL$.
+In particular $K=1$ gives the ordinary second moment. Constants throughout
+this argument may depend on the fixed coefficient, side lengths and $\theta$.
+\end{lemma}
+
+\begin{proof}
+Use $\gamma=2\alpha$ for differences and $\gamma=\alpha$ for products.
+There is $U\ge1$ such that
+\begin{equation}\label{eq:fixed-type}
+  1\le U d^{1-\theta}|\gamma d-z|^\theta
+     \qquad(d\in\N,\ d\ge1,\ z\in\Z).
+\end{equation}
+Indeed $1/\theta>\mu$ gives the assertion eventually for $\alpha$. Irrationality
+bounds the distance from zero for each remaining $d$. Replacing $d$ by $2d$
+costs at most a factor of two in $U$.
+
+For a positive integer $X$, let $R_h$ be the largest integer $E\ge1$ for which
+\[
+   1\le d\le X/E,\qquad \|\gamma h d\|\le 2/(XE)
+\]
+for some integer $d$. Set $R_h=0$ if there is none. Define
+\[
+ K_X(x)=1+\sum_{i=2}^X \1_{[-1/i,1/i)\bmod 1}(x),
+ \qquad
+ T_h(X)=X+\sum_{u=1}^X K_X(\gamma h u).
+\]
+The modulus $r$ of any geometric sum of at most $X$ terms with ratio $e(x)$
+is bounded by $K_X(x)$. Indeed $2r\|x\|\le1$ by
+$|e(x)-1|\ge4\|x\|$. If $r>1$, then $\lceil r\rceil\|x\|<1$ and the first
+$\lceil r\rceil-1$ indicators contribute.
+
+Let $B$ bound $1$, the harmonic sum through $X$, and the divisor counts of all
+positive integers up to $mX$. We claim
+\begin{align}
+ T_h(X)&\le 11BX(R_h+1),\label{eq:fixed-major}\\
+ \#\{h\le m:R_h\ge E\}
+   &\le64B\left(\frac m{E^2}+\1_{E\le W}\frac W E\right),
+   \quad W=16U m^{1-\theta}X^{1-2\theta}.\label{eq:fixed-tail}
+\end{align}
+Here and below $h$ ranges over positive integers.
+For \eqref{eq:fixed-major}, apply the short approximation test
+\leanref{BeyondBox/Arc/Short}{38}{Arc.short} to the rotation $\gamma h$ with $X$ trials and the arc
+$[-1/i,1/i)$. More than $9(R_h+1)X/i$ hits give discrepancy exceeding
+$7(R_h+1)X/i$. The test then supplies a denominator at most
+$i/(R_h+1)\le X/(R_h+1)$ with error at most $2/(X(R_h+1))$,
+contradicting maximality. Summing in $i$ proves the claim.
+
+For \eqref{eq:fixed-tail}, the trivial bound $m$ suffices for $E<8$.
+Otherwise each frequency in question supplies a product $v=hd\le mX/E$
+with $\|\gamma v\|\le2/(XE)$. There are at most $B$ possible frequencies
+per product. The existence of even one such product implies $2E\le W$,
+since \eqref{eq:fixed-type} gives the implication
+\[
+  1\le v\le mX/Z,\quad \|\gamma v\|\le8/(XZ)
+  \quad\Longrightarrow\quad Z\le 8^\theta U m^{1-\theta}X^{1-2\theta}
+   \le W/2 .
+\]
+Enlarge the arc to $[-4/(XE),4/(XE))$ and use $\lfloor mX/E\rfloor$
+trials of the rotation $\gamma$. The expected count is at most $8m/E^2$.
+If the excess were greater than $7W/E$, the short approximation test would
+supply a denominator satisfying the last display with $Z=W$, a contradiction.
+
+Sum \eqref{eq:fixed-tail} over $E\le X$ with weights $1$ and $2E+1$,
+respectively. For the second weight, the term from $W/E$ costs at most
+$3W\lfloor W\rfloor$. Thus \eqref{eq:fixed-major} gives
+\begin{align*}
+ \sum_{h\le m}T_h(X)&\le 715 B^3 X(m+W),\\
+ \sum_{h\le m}T_h(X)^2&\le 23353 B^4 X^2(m+W^2).
+\end{align*}
+The bound for $B$ at the largest $X$ suffices also at all shorter lengths.
+
+For differences, group pairs by $u=j-i$. At fixed gap the inner sum is
+geometric with ratio $e(2\alpha h u)$. The same argument works if both
+indices lie in any interval of $n$ successive integers. Thus this triangular
+sum has modulus at most $T_h(n)$. The single quadratic sum on the interval
+has squared modulus bounded by $2T_h(n)$, by expansion into the diagonal
+and two triangles. At a jump from $kL$ to $(k+1)L$ the new pairs form a
+triangle on the new interval and a cross term. The latter factors into a
+single sum on the old interval, conjugated, times a single sum on the new
+interval. Since $T_h$ is increasing,
+\[
+ |\Delta_k S_h|^2\le10 T_h(L)T_h(N),\qquad
+ \sum_{k<K}|\Delta_k S_h|^2
+ \le 5\bigl(K^2 T_h(L)^2+T_h(N)^2\bigr).
+\]
+Use the second estimate on $T_h$ twice, observing $KL=N$ and $1-2\theta\ge0$.
+
+For products choose an integer $D\ge\max(1,A,C)$ and take $X=DN$.
+The complete sum has modulus at most $T_h(X)$ by summing along rows.
+When the rectangle grows, add the new rows with the full new width,
+then account for the new columns restricted to the old rows.
+The sum of the two bounds is exactly the increment of
+\[
+ V(n)=\sum_{u\le An}K_X(\alpha h u)+\sum_{v\le Cn}K_X(\alpha h v).
+\]
+Consequently $\sum_{k<K}|\Delta_k S_h|\le V(N)\le 2T_h(X)$. Squaring gives
+the desired control of the sum of squares. Finally $mX\le X^7$ and the
+elementary divisor bound \leanref{BoxMoments/Pairing/Orient}{80}{BoxMoments.Pairing.divisor_subpower} gives
+$B\ll_\eps X^{\eps/4}$ for either list. Substitute $X=N$ or $DN$ and
+absorb the fixed powers of $D$. The Lean statements are
+\leanref{BeyondBox/Centers/First}{29}{Pairs.Centers.Admissible.first} and \leanref{BeyondBox/Centers/Level}{29}{Pairs.Centers.Admissible.level}.
+\end{proof}

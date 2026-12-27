@@ -1,0 +1,90 @@
+\subsection{A symmetric product formula with the zero depth fixed}
+\label{sp:discs}
+
+Here is a finite replacement for the last limiting argument in
+\src{Projected_Curves}, Sections 15--16. Write $m$ for the contact
+length, $r>0$ for a depth tending to zero after the original
+sequence limit, and $T$ for the rational function variable. Use
+the finite marks of that draft, including $0,\infty$. These are
+labelled points, so repetitions are harmless. Give them positive
+weights $w_i$ divided by $m$, with total bounded by a constant $C$
+and weight at least one on each of $0,\infty$. Keep also the signed
+orders $a_i$ of one rational function $f$, divided by $m$, so
+$\sum_i a_i=0$. Use the finite chart for points with absolute value
+at most one and the reciprocal chart for the others.
+
+Let $D_{ij}(t)$ be the common depth of $i,j$ clipped at $t$, in
+units of $r$. It is zero between charts, $t$ for coincident marks,
+and otherwise
+\[
+        D_{ij}(t)=\min\{t,\max(0,v(x_i-x_j)/r)\}
+\]
+in the chosen coordinates. By factoring the rational function, the
+change of its Gauss order on a disc of depth $rt$ around $i$,
+divided by $rm$, is
+$\Delta_i(t)=\sum_j a_jD_{ij}(t)$. The possible loss for $T$ itself
+is $D_{i\infty}(t)=\max(0,-v_{i,t}(T)/r)$.
+
+Add an arbitrary fixed $Q>0$ to the weight of the zero mark only,
+giving weights $w'_i$. Define
+\[
+ M_i(t)=\sum_j w'_jD_{ij}(t),\qquad
+               \rho=M_0(1),\qquad M_i(t_i)=\rho .
+\]
+The last equations determine unique depths by continuity and
+strict increase from the self term. In particular $t_0=1$ exactly.
+We have
+\[
+                 D_{ij}(t_i)=D_{ji}(t_j).
+\]
+Indeed if $t_i<t_j$ and the two paths were still together at $t_i$,
+the ultrametric inequality would make their entire clipped rows
+equal there, giving $M_j(t_i)=\rho$, a contradiction. Otherwise
+the common segment has already ended. By symmetry of the matrix
+and the common row sum, the weighted column sums are $\rho$. Hence
+\[
+ \sum_i w'_i\Delta_i(t_i)=0,\qquad
+ \sum_i w'_iD_{i\infty}(t_i)=\rho\le Q+C .
+\]
+
+Suppose the limiting normalized change at zero were greater than
+$x>\gamma\ge0$. First choose $Q$, then $\eta>0$, with
+$(Q+C)(\gamma+\eta)<Qx$. At any index with $\Delta_0(1)\ge x$
+some disc must satisfy
+\[
+               \Delta_i(t_i)+\gamma D_{i\infty}(t_i)<-\eta.
+\]
+Otherwise the weighted sum of the left hand side plus $\eta$
+is at most $(Q+C)(\gamma+\eta)$ and the zero term alone is at
+least $Qx$. The offending disc has mass in the original weights
+at most $Q+C$. For every fixed expression with signed orders bounded
+in absolute value by $C_f w_j$, its normalized change has absolute
+value at most $C_f(Q+C)$. This is why the selected sequence stays
+among the admissible discs.
+
+In the application one marks zeros and poles of the successive
+expressions in a countable list with summable weights divided by
+their degree bounds. A fixed expression is included eventually,
+with its own constant $C_f$. Take the iterated limit over indices
+and depths. Whenever every such sequence of discs supplies a
+valuation with the series bounds of Section~\ref{sp:series},
+the selected sequence contradicts the resulting coefficient lower
+bound. Thus $v_0(R_{ji})\le\gamma_j$ for each nonzero coefficient.
+No measure on the set of departure depths is needed.
+
+Finally scale the variable of $R$ by $t$ of order $-\lambda$
+so that both coordinates become integral and some coefficient of
+positive index is a unit. The coefficients were integral, so
+$\lambda\ge0$. Let $e_j$ be the degrees after reduction. A surviving
+coefficient gives $\lambda e_j\le\gamma_j$, with the inequality
+automatic at degree zero. Through order $e_1+e_2$ the equation
+$G(R(tU))$ has coefficient orders at least $1-\gamma_1-\gamma_2>0$.
+Reduction gives the exceptional pair of Section~\ref{sp:excess}.
+
+In Lean, \texttt{Discs.balance} proves the passage from
+arbitrary bounded-mass disc sequences to the upper bound.
+\texttt{Osculation.impossible} combines it with the series argument
+and the surviving witnesses. This implication takes the polynomial
+parameter and the valuation models with their bounds on the original
+series as inputs. The construction of those objects from the
+large family of coefficient tables is an additional step.

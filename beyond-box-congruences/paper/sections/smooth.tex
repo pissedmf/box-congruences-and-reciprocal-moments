@@ -1,0 +1,109 @@
+\subsection{A smoothness test and a grid bound}
+
+The smoothness test of \src{Sparse_Varieties}, Theorem~9, also gives
+a statement on projections. We give the proof used in the formalization.
+It avoids a degree estimate for the elimination of the path parameters.
+
+\begin{theorem}[Exceptional projections]\label{sp:smooth}
+Let $m=c+h$, $h\ge1$, and let $G_1,\ldots,G_c$ have degrees at most
+$d_1,\ldots,d_c$, all $d_i>0$, with $\sum_i d_i\ge m$. Work over an
+algebraically closed field. Assume the gradients are independent
+at every common zero. Assume also that the forms of degrees $d_i$
+in the $G_i$ have independent gradients at every common nonzero zero.
+
+Fix $K$. For characteristic zero or sufficiently large, let $S$ consist
+of the starting points of nonconstant polynomial paths of degree at
+most $K$ on the common zero set. Every projection of $S$ onto $h$
+coordinates satisfies a nonzero polynomial relation of degree at most
+$B$. Both $B$ and the characteristic threshold depend only on the
+degree bounds, $m$ and $K$. If $E\subset S$ is a finite set with at
+most $N\ge1$ values per coordinate, then
+\[
+                         |E|\le (B+1)^m N^{h-1}.
+\]
+\end{theorem}
+\begin{proof}
+Fix a projection $\pi$ and a path $f$ of exact degree $1\le a\le K$.
+Write $M=(\partial_jG_i(f))_{ij}$ over $F[T]$. Say the path admits
+a lift if there is an $m$ by $h$ matrix $J$ of polynomials of degrees
+at most $a$ satisfying
+\[
+                       MJ=0,\qquad \pi J(0)=I_h.
+\]
+These are the tangent equations for varying the projected starting
+point, keeping the path degree at most $a$.
+
+\emph{No lift exists.}
+There is a polynomial matrix $U$ with $MU=I_c$. Indeed the scalars
+$r$ for which $MV=rI_c$ has a polynomial solution form an ideal.
+This ideal contains the determinant of every square completion of $M$
+by the adjugate formula. At each $t$ there is a completion by constant
+rows with determinant nonzero at $t$, so a generator has no root and
+is a unit.
+
+For any $h$ by $m$ matrix $T_0$, block multiplication gives
+\begin{equation}\label{sp:completion}
+ \det\begin{pmatrix}M\\ T_0\end{pmatrix}
+ \det\begin{pmatrix}U&J\end{pmatrix}
+ =\det\begin{pmatrix} I_c&0\\T_0 U&T_0J\end{pmatrix}
+ =\det(T_0J).
+\end{equation}
+Taking $T_0=\pi$ shows $\det(U\ J)\ne0$. Since $f'$ is a nonzero
+vector in the kernel of $M$ for characteristic zero or greater than
+$K$, its expansion in the columns of $(U\ J)$ over $F(T)$ uses only
+columns of $J$. Replace a column of $J$ by $f'$ keeping the determinant
+nonzero. Equation~\eqref{sp:completion} still holds.
+
+Put $v=[T^a]f$. Taking top coefficients gives $G_i^{(d_i)}(v)=0$
+for the degree-$d_i$ parts. Row $i$ of $M$ has degree at most
+$a(d_i-1)$ and its coefficient there is $\nabla G_i^{(d_i)}(v)$.
+Since $v\ne0$, choose a constant $T_0$ completing these coefficient
+rows to an invertible matrix. The first determinant on the left of
+\eqref{sp:completion} has degree exactly $a\sum_i(d_i-1)\ge ah$.
+The right side has degree at most $ah-1$ because of the derivative
+column. This contradiction rules out a lift.
+
+\emph{Uniform critical values.}
+For each fixed $a$, consider the projected origins of paths of degree
+at most $a$ for which no lift exists. We claim that a nonzero
+polynomial of bounded degree vanishes on this set, even without the
+rank conditions. If this fails, repeat the quotient construction of
+Lemma~\ref{sp:jac} on these projected origins. Choose one witnessing
+path per site. The equations and the paths assemble because all
+degrees are bounded. Over the quotient field $L$ the projected
+origin is independent over the field $E$ of slice constants.
+Apply derivations dual to its coordinates to the coefficients of
+the path. The chain rule gives a lift over $L$.
+
+Lift the coefficients of this matrix back to the product ring,
+retaining the degree bound. The finitely many coefficients of
+$MJ$ and entries of $\pi J(0)-I_h$ all map to zero. They vanish
+simultaneously at some site by the product argument at the end of
+Lemma~\ref{sp:jac}. This contradicts the choice of path at that
+site. Multiplying the resulting relations for $1\le a\le K$ proves
+the assertion. For a geometrically integral variety of dimension
+$h$, some $h$ coordinates are algebraically independent. Choosing
+this projection cuts out a proper closed subset on the variety.
+
+\emph{Counting.}
+Project away the first coordinate. Each tail has at most $N$ extensions.
+Keep separately the tails having more than $B$ extensions. All tails
+inherit the relations on $h$ coordinates. The retained tails satisfy
+relations on every $h-1$ coordinates, since the leading coefficient
+in the first variable of the corresponding relation must vanish
+there. It is a nonzero polynomial of degree at most $B$. A relation
+on zero coordinates forces the set to be empty. Induction on the
+ambient dimension now gives at most
+\[
+  B(B+1)^{m-1}N^{h-1} + N(B+1)^{m-1}N^{h-2}
+     =(B+1)^m N^{h-1}
+\]
+points for $h\ge2$. For $h=1$ the retained tails are absent. In
+dimension zero there is at most one point. This proves the bound,
+allowing repeated coordinates in the projection tests.
+\end{proof}
+
+The projection and counting conclusions hold without an integrality
+assumption. The assertion about a proper closed subset uses the
+usual dimension interpretation of a transcendence basis. No height
+conjecture is used in Theorem~\ref{sp:smooth}.

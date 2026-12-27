@@ -1,0 +1,102 @@
+\paragraph{Supplying the transition moduli.}
+Let $\lambda$ count the irreducible factors of $T^3+AT+B$ and let
+$P=\prod_{p\le L}p$. Write $J,R,t$ for the scales of a transition
+block, with $J\ge t^2$ and $R\ge t^{500}$.
+
+\begin{proposition}
+Assume the integral cubic is separable and the one-variable means
+in \leanref{BeyondBox/CrossModuli/Labels}{44}{BeyondBox.CrossModuli.MeanData}. For each sufficiently
+large fixed $L$, every sufficiently large block admits
+$\gg_{A,B,L} JR(\log R)^{\lambda-1}$ distinct triples
+$(j,q,\theta)$ with $J\le j<2J$ and $R\le q<8R$.
+Here $jq$ is squarefree and prime to $P$,
+$\sum_{p\mid jq}1/p<1/100$, and $0\le\theta<q^2$ is a cubic
+root modulo $q^2$. For each integer root $z$ of the cubic,
+there is $b\mid q$ with $b^2> \lfloor t^{400}\rfloor$ and
+$(b^2,z-\theta)=1$.
+\end{proposition}
+
+\begin{proof}
+One coordinate records $j$, and the other $\lambda$ coordinates
+record the factors $q_i$ of $q$. Use the constant one for the
+prime count in the $j$ coordinate and the actual assigned projective
+root count $r_i(p)$ at $p^2$ for each affine label. On squarefree
+integers prime to $P$, set $w_i(n)=\prod_{p\mid n}r_i(p)$.
+Extend by zero elsewhere. The one-variable input is
+$\sum_{n<T}w_i(n)\sim c_i T$ with $c_i=c_i(L)>0$.
+
+This input is the mean-one case of D.~Loughran and L.~Matthiesen,
+\href{https://doi.org/10.4171/JEMS/1374}{\emph{Frobenian multiplicative
+functions and rational points in fibrations}},
+JEMS 26 (2024), Definitions~2.1, 2.6, 2.7 and Lemma~2.8, p.~4790.
+For each fixed $L\ge0$, take the exceptional set to include both the
+primes at most $L$ and the bad primes of the cubic. Elsewhere the
+linear labels have one root each. Any nonlinear label accounts for
+all remaining affine roots, as the cubic has at most one nonlinear
+factor. By simple lifting and the Frobenius factorization law each
+label counts fixed roots of Frobenius in a transitive action. The
+mean of this permutation character is one by orbit counting.
+If $L$ is small, some bad primes retain their original coefficients.
+These finitely many nonnegative values are bounded for the fixed
+cubic and the coefficients on higher prime powers vanish. Thus
+$w_i(n)\le C^{\omega(n)}\ll_\eps n^\eps$ for fixed $C$, and
+every modified Euler factor at one remains positive. The lemma
+gives the claimed asymptotic, with the strict endpoint obtained
+by replacing $T$ by $\lceil T\rceil-1$. This specialization is
+an explicit external input in Lean.
+
+Put $V_i(T)=\sum_{T\le n<2T}w_i(n)$. Subtraction gives
+$V_i(T)\sim c_i T$. Choose $U_i\ge1$ so that
+$c_i T/2\le V_i(T)\le 2c_i T$ for $T\ge U_i$.
+For the rest of the proof take $L$ large enough to exclude all
+bad primes. Removing a prescribed prime $p>L$ maps divisible
+terms injectively into the interval for $T/p$ and costs at most
+four in weight. Hence the fraction of mass hit by $p$ is at most
+$16/p$ if $T/p\ge U_i$. For all $T\ge U_i$ it is at most $D/p$
+for a common finite $D\ge16$, possibly depending on $L$.
+Indeed for $0<Y<U_i$ the sum $V_i(Y)$ is bounded by a finite prefix,
+and a nonempty interval forces $Y>1/2$.
+
+First take $L$ so large that $\sum_{m>L}(16/m)^2\le1/2000$.
+With this $L$ fixed, choose $N$ with
+$\sum_{m>N}(D/m)^2\le1/2000$. Increase all side thresholds to
+at least $(N+1)\max_i U_i$. Each hit fraction is now bounded by
+$R_p=16/p$ for $p\le N$ and $R_p=D/p$ otherwise, with
+$\sum_{p>L}R_p^2\le1/1000$.
+\leanref{BeyondBox/CrossModuli/Family}{43}{BeyondBox.CrossModuli.family}
+
+Use the product weight in one box. The cost of a prime is the
+number of ordered pairs of distinct coordinates it hits, plus
+$100/p$ times the number of coordinates hit. A rejected assignment
+has total cost at least one. Independence of the coordinates and
+the bound $\lambda+1\le4$ give mean cost per prime at most
+$16R_p^2+400R_p/p\le416R_p^2$. The finite sum over the primes
+occurring in the box costs less than half its weight. Thus at least
+half survives both restrictions.
+\leanref{BeyondBox/CrossModuli/Select}{46}{BeyondBox.CrossModuli.Family.lower}
+
+For a survivor the Chinese remainder theorem identifies the product
+weight with the number of projective roots at $q^2$ having the
+given affine labels. None can have an infinity component since
+the label at every $p\mid q$ differs from infinity.
+Simplicity at good primes gives a unique label on reduction, so
+$q,\theta$ determine the prime divisors of each $q_i$. As the
+$q_i$ are squarefree they are determined individually.
+\leanref{BeyondBox/CrossModuli/Seeds}{61}{BeyondBox.CrossModuli.seed_weight}
+\leanref{BeyondBox/CrossModuli/Recover}{65}{BeyondBox.CrossModuli.recover}
+
+For an integer root $z$ let $i$ be its label. Then $\lambda\ge2$.
+If $p\mid q$ and $p\mid z-\theta$, uniqueness of the lift at $p$
+forces equality modulo $p^2$, hence assignment to $i$. Therefore
+$b=q/q_i$ has the required coprimality. The balanced sides ensure
+$q_i\le R^{0.55}$, whence
+$b^2\ge R^{0.90}\ge t^{450}>t^{400}$.
+\leanref{BeyondBox/CrossModuli/Balanced}{71}{BeyondBox.CrossModuli.balanced}
+
+The dyadic boxes have side product $R$ for the affine coordinates
+and give $R\le q<2^\lambda R\le8R$. Each contributes
+$\gg_{A,B,L} JR$ distinct triples. Recovery of the factors separates
+the boxes, so the $\gg(\log R)^{\lambda-1}$ boxes of
+\leanref{BeyondBox/CrossBoxes/Main}{92}{BeyondBox.CrossBoxes.boxes} add without duplication.
+\leanref{BeyondBox/CrossModuli/Main}{73}{BeyondBox.CrossModuli.supply}
+\end{proof}

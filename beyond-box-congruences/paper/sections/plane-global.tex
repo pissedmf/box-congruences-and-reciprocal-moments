@@ -1,0 +1,171 @@
+\subsection{From the local plane bound to a contradiction on the frozen family}
+
+The area estimate in the synthesis uses a strict box estimate first.
+This step begins with the family of digit movements remaining after
+freezing, and ends with its exclusion by the local plane bound. It
+uses the two ordinary geometric inputs specified below and the
+projective resultant input of the local proof. In particular, no
+global bound on the dimension of the low image is assumed.
+
+Let $\mathcal C$ index the retained contacts, including the copy index.
+Write $m_c,b_c,l_c$ for the contact length, pole bound and first
+unfrozen exponent. Fix positive rational $\gamma_j$ with
+$\gamma_1+\gamma_2<1$ and positive $\delta,\zeta$ with $\zeta<1$.
+Use the uniform cutoffs $E,L$ of
+\leanref{BeyondBox/FibreFamily/Application}{43}{BeyondBox.FibreFamily.Laurent.local_bound} for these data and
+degree $d\ge1$. Work over an algebraically closed field $k$ of
+characteristic $\ell>E$. We have
+\[
+ E\le m_c,\qquad Lb_c<m_c,\qquad db_c<l_c\le m_c,\qquad
+ \zeta m_c\le l_c.
+\]
+Each initial test and gradient witness has Laurent order at most $b_c$.
+
+\begin{proposition}
+Suppose an affine family through the marked point has local dimension
+at least $n$ before $h$ further equations, all through that point.
+On the resulting locus let the digit coordinates $x_j$ vanish at the
+marked point with finite common zero set. Suppose the unfrozen jet
+coefficients are the linear forms $A_{cja}(x_j)$ and the Laurent
+contacts hold there. For each $j$ suppose the forms with
+$l_c\le a<\gamma_jm_c$ have zero common kernel.
+Then
+\[
+ n\le h+\delta\sum_{c\in\mathcal C}m_c .
+\]
+The exclusion of a strict surplus is
+\leanref{BeyondBox/PlaneGlobal/Main}{22}{BeyondBox.PlaneGlobal.exclude}.
+\end{proposition}
+
+\begin{proof}
+Adjoin the coefficient coordinates $y_{cja}$ for $0\le a\le2m_c$,
+using zero below $l_c$. Write $V$ for the image of the resulting
+tuple of digits and coefficients. Let $b_0$ denote the least number
+of polynomials vanishing at zero which cut $V$ to a finite set.
+Then $n\le h+b_0$. Indeed, pull the $b_0$ polynomials back. On each
+irreducible component of the cut through the marked point, every
+image coordinate is constant since it takes only finitely many
+values. Hence these coordinates all vanish and the component
+is a point by the finite fibre hypothesis. Krull's height theorem
+gives the claim. The prime ideal argument is in
+\leanref{BeyondBox/PlaneGlobal/Cut}{42}{BeyondBox.PlaneGlobal.finite_image_cut} and
+\leanref{BeyondBox/PlaneGlobal/Height}{22}{BeyondBox.PlaneGlobal.image_height}.
+
+Noether normalization of the coordinate ring of the closure of $V$
+gives an integral injection of a polynomial ring in $s$ variables.
+Fixing these variables at their values at zero leaves only finitely
+many possibilities for each coordinate, by a monic equation.
+Thus $b_0\le s$. Passing to a prime over the zero ideal of the
+polynomial ring and then to fractions gives a tuple $x$ satisfying
+all relations on $V$ of transcendence rank at least $b_0$.
+This is \leanref{BeyondBox/PlaneGlobal/Generic}{67}{BeyondBox.PlaneGlobal.generic}.
+
+Choose a positive integer $q$ divisible by every $m_c$ and every
+weight denominator. Give each digit in block $j$ weight
+$g_j=q\gamma_j$ and each coefficient weight
+$w_{cja}=\min(g_j,aq/m_c)$. In the polynomial family obtained by
+multiplying each coordinate by $t$ to its weight, any independent
+subtuple remains algebraically independent over $k(t)$. Clear
+denominators in a putative relation, then specialize at each
+nonzero scalar in $k$. The resulting diagonal changes are invertible,
+so all coefficient polynomials vanish identically.
+See \leanref{BeyondBox/PlaneGlobal/Freedom}{49}{BeyondBox.PlaneGlobal.free_curve}.
+
+Flat specialization gives an integral tuple of rank at least $b_0$
+after reduction, with the parameter $t$ of positive value.
+To check the relations explicitly, write $P=\sum_e c_e X^e$ and
+$H=\max_e w\cdot e$ over the support, taking zero for empty support.
+The scaled equation is
+\[
+ \sum_e c_e t^{H-w\cdot e}Y^e=0.
+\]
+Its degree in $Y$ is at most the degree of $P$. Its value at the
+scaled tuple is $t^H$ times the original value. This proves that
+after undoing the weights, all relations on $V$ hold in the
+generic field. See \leanref{BeyondBox/PlaneGlobal/Spread}{36}{BeyondBox.PlaneGlobal.spread_eval} and
+\leanref{BeyondBox/PlaneGlobal/Flat}{56}{BeyondBox.PlaneGlobal.specialize}.
+
+Write $X_j,U_{cja}$ for the scaled digits and coefficients.
+For $a\ge l_c$ their linear relation reads
+\[
+ A_{cja}(X_j)=t^{g_j-w_{cja}}U_{cja}.
+\]
+Consequently the reductions of the digits are killed by all the
+strictly low forms. Their common kernel remains zero over the
+residue extension. In fact, if one coordinate were nonzero, a
+$k$-linear functional on the residue field nonzero there would
+give a nonzero common kernel vector over $k$. Hence the digits
+reduce to zero. For $a>\gamma_jm_c$ the displayed exponent is
+zero, so these coefficient entries also reduce to zero.
+The frozen entries were zero already. Thus the rank of the
+special tuple is at most the sum of the ranks of the low
+subtuples, by subadditivity of the algebraic matroid rank.
+See \leanref{BeyondBox/PlaneGlobal/Linear}{47}{BeyondBox.PlaneGlobal.descend} and
+\leanref{BeyondBox/PlaneGlobal/Collapse}{76}{BeyondBox.PlaneGlobal.Cone.upper}.
+
+It remains to justify applying the local estimate to each of those
+subtuples. Fix a contact and suppress $c$. In the unscaled table
+replace the displacement by its terms through $2m$. After clearing
+the equation by the usual factor of order $(d+1)b_c$, the change
+in each cleared input is divisible by the local parameter to the
+power $b_c+2m+1$. This is sufficient modulo the power
+$m+(d+1)b_c$ since $db_c\le m$. Substitute formal indeterminates
+for the table entries. Each coefficient of the resulting power
+series is a polynomial of degree at most $d$ in the indeterminates,
+by coefficient convolution. Adjoin the linear equations for the
+frozen entries and scale every equation as above. The global
+point satisfies this system. These steps are proved in
+\leanref{BeyondBox/PlaneGlobal/Tail}{40}{BeyondBox.PlaneGlobal.LocalData.truncate},
+\leanref{BeyondBox/PlaneGlobal/Degree}{85}{BeyondBox.PlaneGlobal.LocalData.system_degree} and
+\leanref{BeyondBox/PlaneGlobal/Projection}{50}{BeyondBox.PlaneGlobal.Cone.accepts}.
+
+The global point need not be generic for the local system.
+Take a horizontal component and a normalized branch over a
+special component through the given point. Every polynomial
+relation on its generic residue tuple holds at the given residue
+tuple. In particular algebraically independent low coordinates
+there remain independent on the generic residue tuple. Normalize
+the value of $t$ to $1/q$, so the local scaling parameter
+$t^{q/m}$ has value $1/m$ and the caps $g_j$ have normalized
+weights $\gamma_j$. There are exactly $4m+2$ table variables.
+The Laurent equation, point and witnesses extend to this branch
+coefficient by coefficient and the unscaled motions are exactly
+the original ones. The local lemma therefore bounds the low rank
+there by $\delta m$. This passage is
+\leanref{BeyondBox/PlaneGlobal/Assemble}{25}{BeyondBox.PlaneGlobal.Cone.projected}.
+Summing and using $n\le h+b_0$ proves the proposition.
+\end{proof}
+
+\paragraph{Geometric inputs.}
+The Lean statement \leanref{BeyondBox/PlaneGlobal/Projection}{23}{BeyondBox.PlaneGlobal.Geometry} uses the
+following two general facts about affine families, independent of
+digit maps, weights and contacts.
+\begin{itemize}
+\item For a polynomial tuple $u$ over any extension of $k$,
+$k[t,u]$ defines an integral horizontal family. Evaluation at
+$t=0$ gives a nonempty special fibre. Over the local base at zero
+each special component has dimension equal to that of the generic
+fibre. A valuation at a divisor of the normalization gives the
+integral tuple and the generic residue point in
+\leanref{BeyondBox/PlaneGlobal/Flat}{28}{BeyondBox.PlaneGlobal.Flat}.
+\item For a system over $k[t]$ of degree at most $d$ in $N$ variables,
+take an integral solution in a valued extension with $t$ of strictly
+positive finite value, trivial on $k$. Its parameter is transcendental
+over $k$. Choose a generic component containing this solution over
+$k(t)$. Equations of its horizontal closure still vanish at the
+solution, so reduction lies on the special fibre. Choose a component
+there through the reduction and a normalized divisor above it.
+The ordinary degree bound $d^N$, the filtered Hilbert polynomials,
+density, completed series presentation and Gauss coordinate are
+as in the local proof. These data are
+\leanref{BeyondBox/PlaneGlobal/Model}{81}{BeyondBox.PlaneGlobal.Components}.
+\end{itemize}
+For dimension constancy see the Stacks Project, Lemma 33.19.2,
+\url{https://stacks.math.columbia.edu/tag/0B2H}. For finite
+normalization and the completed regular local ring see Lemmas
+33.27.1 and 10.160.10,
+\url{https://stacks.math.columbia.edu/tag/0BXR} and
+\url{https://stacks.math.columbia.edu/tag/0323}.
+The hypersurface degree comparison is the one in Hartshorne,
+\emph{Algebraic Geometry}, I.7, Theorem 7.7,
+\url{https://doi.org/10.1007/978-1-4757-3849-0}.

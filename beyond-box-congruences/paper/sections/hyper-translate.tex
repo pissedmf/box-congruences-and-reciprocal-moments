@@ -1,0 +1,196 @@
+\subsection{Translation moments for an initial segment of targets}
+
+For $q\ge2$, $(a,q)=1$ and $1\le H,K\le q$, let $A(x,y)$ be
+$1/K$ times the number of triples $1\le u,v\le H$, $1\le r\le K$
+with $a(x+u)(y+v)\equiv r\bmod q$. Set $\lambda=H^2/q$ and
+$D=A-\lambda$. Write $\mathbb E$ for the uniform translation average.
+In this subsection $\ll_* $ allows a factor $O_\eps(q^\eps)$ for
+each $\eps>0$, uniform in all remaining integer data. The box input
+(BH) bounds the number of solutions to $uv\equiv c\bmod m$, with
+$c$ a unit and $u,v$ in arbitrary translated intervals of lengths
+$U,V\le m$, by $O_\eps(m^\eps(1+UV/m))$.
+
+\begin{theorem}
+With the classical Weil--Estermann bound as input,
+\[
+ \mathbb E D^2 \ll_* H^2/(qK)+H^{10/3}/q^2+H^4/(q^2K^2).
+\]
+For prime $q>K$ this improves to $H^2/(qK)+H^4/q^{5/2}$
+with the same convention. Under (BH),
+\[
+ \mathbb E D^2\ll_* H^2/(qK)+H^3/q^2+H^4/(q^2K^2).
+\]
+\end{theorem}
+\begin{proof}
+For each $Q\mid q$, $Q>1$, use the conductor expansion of
+\leanref{BeyondBox/HyperCompletion/Expansion}{165}{BeyondBox.HyperCompletion.discrepancy_expansion}. With
+$I_Q(h)=\sum_{1\le u\le H} e_Q(hu)$ and
+$C_Q(n)=K^{-1}\sum_{r=1}^K\sum_{b\bmod Q}^{*}
+e_Q(-rb-\bar a n\bar b)$ the coefficient at $(h,k)$ is
+$I_Q(h)I_Q(k)C_Q(hk)/(qQ)$.
+Averages of periodic functions modulo $Q$ agree over the two
+translation domains. Apply Parseval before combining conductors by
+Cauchy--Schwarz. This costs at most $\tau(q)^2$ times the largest
+individual variance bound.
+
+The zero-product coefficient on the axes satisfies
+$|C_Q(0)|\le \tau(Q)\min(1,Q/K)$ by removal of complete periods
+and M\"obius inversion on the units. For $Q$ prime and $K<Q$ it is
+$-1$. Writing $B=\min(H,Q)$, the nonzero frequencies have
+$\sum |I_Q(h)|^2\le QB$. Thus the origin costs
+$\ll_* H^2/(qK)$ pointwise, and the rest of the axes cost
+$\ll_*H^2B/(q^2Q)$ in mean square.
+
+For $X\le |h|<2X$, $Y\le |k|<2Y$ in least absolute representatives,
+group by the nonzero \emph{integer} product $n=hk$. There are
+$O(\tau(|n|))$ pairs per product, with $|n|\le Q^2$. The completion
+estimates apply even if the interval of products spans several periods.
+They give a block sum of $|C_Q(hk)|^2$ bounded by
+$\ll_* XYQ/K+E_Q$, where $E_Q=Q^{3/2}$ classically and
+$E_Q=Q+Q^2/K^2$ under (BH). With $W_X=\min(B,Q/X)$ we have
+$XW_X\le Q$ and $XW_X^2\le BQ$. The corresponding bound for the
+mean square of this block is
+\[
+ \ll_* \frac{B^2Q}{q^2K}+\frac{B^4 E_Q}{q^2 Q^2}.
+\]
+Under (BH) use
+$B^4/Q\le H^3$. Classically the complete Kloosterman bound also gives
+$|C_Q(n)|\ll_*\sqrt Q$. For $Q\le H^{4/3}$ it gives
+$B^2Q\le H^{10/3}$ in place of $B^4/\sqrt Q$. Otherwise
+$B^4/\sqrt Q\le H^{10/3}$ directly. A prime modulus has the single
+conductor $Q=q$. The named classical input is equation (1.4) of
+\href{https://arxiv.org/pdf/2411.17823}{V.~Blomer, M.~S.~Risager
+and I.~E.~Shparlinski, \emph{Triple sums of Kloosterman sums and the
+discrepancy of modular inverses}}.
+
+See \leanref{BeyondBox/HyperTranslate/Main}{28}{BeyondBox.HyperTranslate.variance_weil} and
+\leanref{BeyondBox/HyperTranslate/Main}{42}{BeyondBox.HyperTranslate.variance_boxes}.
+\end{proof}
+
+\paragraph{Moments and persistence.}
+Along every sequence $q\to\infty$, $H=q^{7/11+o(1)}$,
+$K=q^{3/10+o(1)}$ with arbitrary unit multipliers, the upper exponents for $\mathbb E D^2$ are $4/33$ in
+general, $1/22$ for primes and $-3/110$ under (BH). These follow
+by taking the largest exponent among the displayed terms.
+Since $\lambda=q^{3/11+o(1)}$, under (BH) the proportion with
+$|D|\ge\eps\lambda$ is at most $q^{-63/110+o(1)}$ for fixed
+$\eps>0$, by division by $\eps^2\lambda^2$.
+See \leanref{BeyondBox/HyperTranslate/Main}{53}{BeyondBox.HyperTranslate.Standard.weil}
+and \leanref{BeyondBox/HyperTranslate/Main}{59}{BeyondBox.HyperTranslate.Standard.boxes}.
+
+\begin{lemma}
+Fix $0<b,c<1$ and quantify over all sequences $q\to\infty$,
+$H=q^{b+o(1)}$, $K=q^{c+o(1)}$ with $(a,q)=1$.
+Either of the hypotheses
+\[
+ \text{(F)}\quad \mathbb E D^4=o((H/q)^2\lambda^4),
+ \qquad
+ \text{(R)}\quad \sup_x\mathbb E_y D(x,y)^2=o((H/q)\lambda^2)
+\]
+implies $\|D\|_\infty=o(\lambda)$.
+\end{lemma}
+\begin{proof}
+Fix $0<t<1$ and let $d=\lfloor tH\rfloor$. If $D\ge4t\lambda$,
+increase the side to $H+d$ and move each starting point backwards
+by any integer from $0$ to $d$. For $D\le-4t\lambda$, decrease the
+side to $H-d$ and move forwards instead. The count is monotone
+under containment, and the main term changes by at most
+$3t\lambda$. The new discrepancies thus have magnitude at least
+$t\lambda$. The shifts are distinct modulo $q$ for large $q$.
+The fourth moment sum is at least $t^6 H^2\lambda^4$, and fixing
+the first starting point gives a row sum at least $t^3 H\lambda^2$.
+The changed lengths have the same logarithmic exponent, so each
+hypothesis rules out the corresponding lower bound.
+See \leanref{BeyondBox/HyperTranslate/Persistence}{136}{BeyondBox.HyperTranslate.persistence}.
+\end{proof}
+
+\paragraph{One fixed coordinate.}
+Let $H_1,H$ be the first and second lengths, with $K\le H_1\le q$,
+$1\le H\le q$. Replace $\lambda$ by $H_1H/q$ in the definition of
+$D$. At $K=q$ the discrepancy vanishes. Otherwise group the first
+coordinate by its gcd $g$ with $q$. Only $g\mid q$ with $g\le K$
+contribute. Write $Q=q/g$, $U=H_1/g$, $M=\lfloor K/g\rfloor$,
+and $\mathcal U=\{w:x<gw\le x+H_1,\ (w,Q)=1\}$.
+The exact row mean of $A$ is
+\[
+ \frac H{qK}\sum_{x<u\le x+H_1}(u,q)\lfloor K/(u,q)\rfloor .
+\]
+Its difference from $\lambda$ is $\ll_*\lambda/K+H/q$ since the
+rounding loss before normalization is at most
+$\sum_{g\mid q}\min(g,K)(H_1/g+1)\le(H_1+K)\tau(q)$.
+
+\begin{theorem}
+Under (BH) one has $\sup_x\mathbb E_y D(x,y)^2\ll_*
+\lambda+\lambda^2/K$.
+\end{theorem}
+\begin{proof}
+Set $S_g(t)=\sum_{w\in\mathcal U}e_Q(-t\overline{aw})$.
+For each fixed $w$ the number of $w'$ whose inverses have cyclic
+distance at most $2Y$ from $\overline{aw}$ is
+$\ll_*1+UY/Q$ by (BH) applied to $w'z\equiv\bar a\bmod Q$.
+Expanding the square and summing over $1\le t\le T$, equal inverses
+cost $O(TU)$ since the interval has length at most $Q$. A distance
+block $Y\le d<2Y$ costs per $w$ at most
+$\ll_*\min(T,Q/Y)(1+UY/Q)\ll_* T+U$. Hence
+$\sum_{1\le t\le T}|S_g(t)|^2\ll_* TU+U^2$, even for $T>Q$.
+
+Subtract the mean of this class. Orthogonality in the second coordinate
+and Parseval express its row variance as
+\[
+ \frac1{K^2Q^2}\sum_{k\bmod Q,\ k\ne0}
+ |I_Q(k)|^2\left|\sum_{r=1}^M S_g(kr)\right|^2 .
+\]
+Here each residue appears once, including the possible endpoint
+$Q/2$. On $X\le |k|<2X$, put $W=\min(H,Q/X)$. Cauchy--Schwarz
+in $r$, the divisor bound on representations of the integer $kr$,
+and the preceding second moment bound give
+\[
+ \ll_* \frac{MW^2}{K^2Q^2}(MXU+U^2)
+ \ll_* \frac{\lambda}{g^2}+\frac{\lambda^2}{Kg}.
+\]
+This uses $XW^2\le HQ$ and $W\le H$. The dyadic decomposition,
+the sum over divisors by Cauchy--Schwarz and the squared mean error
+give the claim. Moreover, if the expanded square is restricted to
+pairs with at most $D_0$ partners in either position, the factor
+$M$ outside the parentheses can be replaced by $D_0$. Apply
+$2|zz'|\le |z|^2+|z'|^2$ before summing.
+See \leanref{BeyondBox/HyperTranslate/AllRows}{70}{BeyondBox.HyperTranslate.row_variance} and
+\leanref{BeyondBox/HyperTranslate/RowBlock}{60}{BeyondBox.HyperTranslate.restricted_le}.
+\end{proof}
+
+\paragraph{The remaining signed block.}
+For $H=q^{b+o(1)}$ and $K=q^{1-(11/10)b+o(1)}$ with
+$7/11\le b\le20/31$, \leanref{BeyondBox/HyperTranslate/RowScale}{60}{BeyondBox.HyperTranslate.row_comparison}
+gives the row exponent $2b-1$ because $1-(11/10)b\ge2b-1$.
+The threshold $(H/q)\lambda^2$ has exponent $5b-3$.
+The gap $2-3b$ drops from $1/11$ to $2/31$.
+At $H_1,H=q^{20/31+o(1)}$, $K=q^{9/31+o(1)}$, the preceding
+estimate has exponent $9/31$ while (R) needs a saving at $7/31$.
+Fix $0<\eta<1/31$ and put $D_0=q^{2/31+\eta}$. In the displayed
+row variance expand the square. Keep only
+\[
+ g\le D_0,\quad q^{7/31-\eta}< X<q^{13/31+\eta}/g,\quad
+ |r-r'|>M/D_0,\quad (r,r')<D_0.
+\]
+All other terms are controlled under (BH). For $g>D_0$ use the
+divisor saving above. Otherwise $M\ge D_0$ eventually, and the lost
+pairs have degree at most
+$1+2M/D_0+\sum_{d\mid r,\ d\ge D_0}\lfloor M/d\rfloor
+\ll_*M/D_0$. At large $X$, using $W\le Q/X$ saves at least
+$q^{2/31+\eta+o(1)}$ in the block estimate.
+
+At small $X$, reduce the nonzero fraction $k/Q$ to $k'/Q'$.
+For each $w$ the sum over $r$ is bounded by
+$O(\min(M,Q'/|z|))$ where $z$ represents
+$k'\overline{aw}\bmod Q'$ and is nonzero.
+A block $Y\le |z|<2Y$ has $\ll_*1+UY/Q'$ possible $w$ by
+(BH) or by counting representatives for each $z$ when the interval
+is longer than $Q'$. Hence $|\sum_r S_g(kr)|\ll_*M+U$.
+Each frequency costs $\ll_*\lambda^2/K^2$, so a small block costs
+at most $q^{7/31-\eta+o(1)}$.
+
+The retained sum is real by interchange of the two indices.
+A bound $q^{7/31-\rho+o(1)}$ for its absolute value, including
+the normalization and frequency weight, with fixed $\rho>0$,
+would therefore imply (R) for squares. See \leanref{BeyondBox/HyperTranslate/SignedEffects}{46}{BeyondBox.HyperTranslate.row_of_signed}.
+The signed estimate and (F), (R) remain hypotheses.

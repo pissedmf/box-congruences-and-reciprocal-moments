@@ -1,0 +1,172 @@
+\subsection{A discrepancy bound on arbitrary sets of rows}
+
+The revised draft uses a shortest lattice vector. The proof here
+applies Dirichlet approximation at a scale depending on the observed
+discrepancy. It retains the transfer of prime factors used by
+D.~R.~Heath-Brown in \S5 of
+\href{https://arxiv.org/abs/0904.0714}{\emph{Pair correlation for
+fractional parts of $\alpha n^2$}}. We first work with half-open arcs,
+of arbitrary origin on the circle.
+
+\begin{lemma}\label{pa:tail}
+Let $C\ge\max(1,c)$ and put $\Delta=c/N$. For $A,B\ge0$, $k\ge0$ suppose
+\[
+ AB\le C^2 N^2,\qquad A+B\le 2CN e^{2k}.
+\]
+For any set $S$ of positive integers up to $A$ and integer $0\le n\le B$,
+uniformly in the rational window and for sufficiently large $N$,
+\[
+ \sum_{u\in S} R_u\le 8e^k|S|+K N e^{-\delta k/16},
+ \qquad R_u=\left|\sum_{v=1}^n B(uv)-n\Delta\right|.
+\]
+Here $B(uv)$ denotes the arc indicator and $K$ depends only on $C,\delta$.
+\end{lemma}
+
+\begin{proof}
+\paragraph{The short direction.}
+If $z/d$ is reduced and $|\theta d-z|\le1/d$, every translated
+block of $d$ consecutive multiples of $\theta$ has discrepancy at most
+three on an arc of length $\ell\le1$. Indeed absorb the initial
+translation into the arc. After scaling by $d$, compare
+$d(\theta i-m)$ with the integer $zi-dm$ for $1\le i\le d$.
+Each integer occurs for exactly one pair $(i,m)$, and the two
+expressions differ by at most one. Count integers in the interval
+enlarged or contracted by one at each end. For the lower bound,
+distinct surviving integers give distinct $i$ since the arc is half
+open. Bracketing $n$ between multiples of $d$ gives the discrepancy bound
+$3(n/d+1)+d\ell$.
+
+If $R_u>7E$, $E\ge1$, apply Dirichlet to $\theta=\beta u$ at
+$\lfloor E/\Delta\rfloor$. We obtain
+\[
+ d\le E/\Delta,\quad |\beta ud-z|\le\Delta/E,\quad (d,z)=1.
+\]
+The discrepancy bound forces $d\le n/E$. Group the rows with
+$R_u>8e^k$ according to
+\[
+ E=e^{k+i}\le R_u/8<3E,\qquad
+ F=e^j\le f=(u,z)<3F
+\]
+using the integer parts of $\log(R_u/8)-k$ and $\log f$.
+Put $D=EF$. Each such row yields a triple $(x,y,z')=(u/f,d,z/f)$ with
+\[
+ x\le A'=A/F,\quad y\le B'=B/E,\quad (xy,z')=1,\qquad
+ |\beta xy-z'|\le H=C/(ND).
+\]
+The triple and $f$ recover the row. Writing $V$ for the number
+of triples in this group, the group costs at most $72DV$. We have
+$A'B'\le C^2 N^2/D$ and $A'+B'\le 2CN D^2$. We prove
+\begin{equation}\label{pa:group}
+ DV\ll_{C,\delta} N D^{-\delta/16}.
+\end{equation}
+The sum in $i,j\ge0$ then factors as two geometric series, giving
+the lemma.
+
+\paragraph{The primitive count.}
+At fixed $x$, let $b=\beta xy-z'$. Distinct pairs have
+$|b_1y_2-b_2y_1|\ge1$ by integrality and primitivity. In the sector
+$B'|b|\le Hy$, the numbers $(B')^2 b/y$ belong to $[-B'H,B'H]$
+and are one-separated. In the other sector use $H^2 y/b$.
+This bounds the count at fixed $x$ by $4B'H+6$.
+Interchanging $x,y$ gives the corresponding vertical bound.
+
+Fix $20\le U\le W$. If $xy$ has a prime divisor with $U\le\log p<W$,
+choose one as a function of $xy$. Group by $P=e^{U+j}\le p<3P$
+with $j=\lfloor\log p-U\rfloor$. If $p\mid x$, send $(x,y)$ to
+$(x/p,py)$ and use the horizontal bound in sides $A'/P,3PB'$.
+The product still determines $p$, so the map is injective on this
+part. Otherwise transfer in the opposite direction. Summing yields
+$24(W+1)A'B'H+12(A'+B')e^{-U}$.
+
+For the other triples, restrict the shorter coordinate to integers
+avoiding every prime in this interval. Here is the upper sieve we use
+also below. For a finite prime set $\mathcal P$ with $\log p\le W$ put
+$\sigma=\sum_{p\in\mathcal P}1/p$. Suppose a set of integers has
+$M/d+O(R)$ multiples of every $d$, with absolute error at most $R$.
+For any $m\ge1$ count those divisible by $m$ whose quotient avoids
+$\mathcal P$. Even truncation at $j_0$ with $j_0\log2\ge3\sigma$
+bounds the answer by
+\[
+  2(M/m)e^{-\sigma}+R e^{j_0 W}.
+\]
+Indeed the truncated inclusion-exclusion main factor differs from
+$\prod(1-1/p)$ by at most $2^{-j_0}\prod(1+2/p)\le e^{-\sigma}$.
+The number of terms is at most $e^{j_0 W}$ by unique factorization.
+The progressions used are multiples of $m\prod_{p\in S}p$ even
+when $p\mid m$.
+
+Use the reciprocal-prime estimate stated below in the proof of
+Lemma~\ref{pa:random}. Here $\sigma=\log(W/U)+O(U^{-2})$.
+The fixed-coordinate bound and the sieve give in total
+\[
+ V\le (28+24W)A'B'H+12(A'+B')e^{-U}
+  +6\left(2e^2\min(A',B')U/W+e^{j_0W}\right).
+\]
+For $D\le L^{5/4}$ take $U=32D^{1/8}$, $W=100D^{3/4}$ and
+$j_0=2\lfloor10J\rfloor$. For large $N$, $j_0\log2\ge3(\log W+2)$
+and $D^{9/8}e^{j_0W}\le N$ since $W\le100L^{15/16}$.
+Use $e^{-U}\le D^{-4}$ and $\min(A',B')\le CN/\sqrt D$.
+After multiplication by $D$, all terms are $O_C(ND^{-1/8})$.
+
+\paragraph{Counting products.}
+In the remaining ranges enlarge the set of products to
+\[
+ \mathcal W=\{1\le w\le C^2N^2/D:\ \beta w\bmod1\in[-2H,2H)\},
+ \qquad M=4C^3N/D^2.
+\]
+For large $N$ each $w$ has at most one possible $z'$. Thus
+$V\le\sum_{w\in\mathcal W}\tau(w)$. For every $d\ge1$ the count of
+multiples of $d$ in $\mathcal W$ differs from $M/d$ by at most
+\[
+ 4+(3C^2+4C)N^{1-\delta}/D.
+\]
+In fact the denominator of $\beta d$ lies between $q/d$ and $q$.
+Apply the block bound with this exact rotation and round the length
+down. The same argument gives error $4+(3A_1+c)N^{1-\delta}$ for
+$w\le A_1N^2$ selected by the original arc.
+
+For clarity we state the precise external divisor estimate. For each
+$0<\eta<1$ and all sufficiently large $M$, a set of positive integers
+$w\le M^6$ with counts of multiples $M/d$ up to absolute error
+$M^{1-\eta}$ for every $d$ satisfies
+$\sum_w\tau(w)\ll_\eta M\log M$. This is the specialization of
+S.~Chan, P.~Koymans, C.~Pagano and E.~Sofos,
+\href{https://arxiv.org/abs/2402.08710}{\emph{Averages of multiplicative
+functions along equidistributed sequences}}, Theorem~1.9, used as
+\leanref{BeyondBox/Tail/Mean}{27}{Tail.Mean}. Use indicator weights on the positive integers,
+$c_a=a$, $h(d)=1/d$ as in their Example~1.8, any fixed level below
+one and $\xi=\eta$. The relative error can be taken zero. The
+$d=1$ count supplies diverging mass. The divisor function is
+submultiplicative, $\tau(n)\le2^{\Omega(n)}$ and
+$\tau(n)\ll_\eps n^\eps$. For the last inequality, each large
+prime satisfies $a+1\le 2^a\le p^{a\eps}$, and for each remaining
+prime $(a+1)p^{-a\eps}$ is bounded. The sieve product in that theorem
+is $O(1/\log M)$ by Mertens' theorem, and
+$\sum_{n\le M}\tau(n)/n\le(1+\log M)^2$. Uniformity also follows by
+applying the result to a single sequence of putative counterexamples
+with $M\to\infty$ and unbounded ratios, using the same weights and
+parameter throughout each interval of indices $[j,j+1)$.
+
+For $L^{5/4}<D\le N^{\delta/4}$ we have
+$N^{1-\delta/2}\le M\le N^2$, $w\le N^3\le M^6$ and the error
+is at most $M^{1-\delta/4}$ for large $N$.
+This gives $DV\ll NL/D\le ND^{-1/5}$.
+
+Finally a nonempty group has $D\le C^2N^{1-\delta}$. Indeed either
+$q\mid xy$, so $q\le C^2N^2/D$, or $1/q\le H$. With
+$D\ge N^{\delta/4}$ the bound for $d=1$ therefore gives
+$D|\mathcal W|\ll_C N^{1-\delta/4}$. Use the pointwise divisor
+bound with exponent $\delta/24$ and $D\le N^2$ to get
+\eqref{pa:group}.
+\end{proof}
+
+Take $T=e^{2k}$, $A=A_0N/T$, $B=B_0NT$ and $S$ all the rows.
+After dividing by $N$ the discrepancy from $cA_0B_0$ is bounded by
+\[
+ 8 A_0 e^{-k}+K e^{-\delta k/16}
+      +c(A_0/T+B_0T)/N .
+\]
+Thus take $N$ large for each fixed $k$, then let $k$ increase.
+In a fixed box one may also take $S$ of size $o(N)$. The same order
+of limits shows that these rows carry $o(N)$ points. Symmetry gives
+the statement for columns.

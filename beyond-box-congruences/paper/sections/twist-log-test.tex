@@ -1,0 +1,256 @@
+\subsection{A split-cubic test using four harmonic sums}
+
+\begin{proposition}
+For $E_d\colon dz^2=x^3-x$ and fixed $\alpha>0$, the count of
+positive squarefree integers $d\le X$ admitting a rational point $P$
+with
+\[
+   0<\widehat h(P)\le (1/8+\alpha)\log d
+\]
+is at least $c_\alpha\sqrt X(\log X)^4$ for all sufficiently large
+$X$, with $c_\alpha>0$.
+\end{proposition}
+
+The height in \leanref{BeyondBox/TwistLogTest/Main}{25}{BeyondBox.TwistLogTest.corrected_lower} is the
+canonical height defined by the projective duplication limit. The
+only external estimate used there is the uniform bound away from the
+lines on a smooth quartic surface, specialized below.
+\leanref{BeyondBox/TwistLogTest/Determinant}{53}{BeyondBox.TwistLogTest.SalbergerQuartic}
+The intermediate statement \leanref{BeyondBox/TwistLogTest/Lower}{85}{BeyondBox.TwistLogTest.split_lower}
+works for any height satisfying the uniform comparison of
+P.~Le Boudec, \emph{Height of rational points on quadratic twists of
+a given elliptic curve}, Lemma 3, \url{https://arxiv.org/pdf/1404.7738}.
+The comparison follows here from the one-step height defect and the
+convergence of the normalized iterates in the common $x$-coordinate.
+\leanref{BeyondBox/TwistLogTest/Canonical}{43}{BeyondBox.TwistLogTest.splitHeight_comparison}
+
+\begin{proof}
+Fix $W=(1000!)^2$. Choose an integer $n\ge40$ with $n\alpha\ge1$.
+Use a large integer parameter $y$ and put $U=y^{4n}$ and $Y=Wy$.
+Write
+\[
+    S=\sum_{\substack{r\le Y\\(r,W)=1}}\frac1r,
+    \qquad e(r)=\sum_{p\mid r}\frac1p .
+\]
+The terms $r=Wi+1$ with $0\le i<y$ give
+$S\ge W^{-1}\log(y+1)$. The terms divisible by $p$ have total
+weight at most $S/p$, by division by $p$. Consequently
+\[
+   \sum_{\substack{r\le Y\\(r,W)=1}}\frac{e(r)}r
+     \le S\sum_{j>1000} j^{-2} \le S/1000 .
+\]
+Choose four pairwise coprime numbers $m_k$ from this sum for
+$k\in\{0,4,6,12\}$, each with $e(m_k)\le 1/40$.
+The loss in a given choice is at most $40S/1000$ from this
+restriction and $3S/40$ from primes of earlier choices. Thus, for
+$m=\prod_k m_k$, the sum over ordered choices satisfies
+\[
+    \sum \frac1m \ge \left(\frac{\log(y+1)}{2W}\right)^4.
+\]
+No squarefreeness of the $m_k$ is required.
+\leanref{BeyondBox/TwistLogTest/Slots}{101}{BeyondBox.TwistLogTest.packs_mass}
+
+Fix a choice and put $H=U\lfloor\sqrt m\rfloor$ and
+$J=\lfloor H/m^2\rfloor$. We have $m\le y^8$ for $y\ge W$.
+In particular $104000000 Wm^4\le U$ for large $y$.
+Then $J\ge H/(2m^2)$, $10^6\cdot26WH\le J^2$ and
+$HJ/2\ge U^2/(16m)$. Use the grid
+\[
+ u=1+WH+Wi,\qquad b=WH+r_i+Wm^2j,\qquad
+ 0\le i<H,\quad 0\le j<J.
+\]
+The Chinese remainder theorem gives $0\le r_i<Wm^2$ making
+$b\equiv1\bmod W$ and $m_k^2\mid L_k=b+ku$ for every $k$.
+Both $u$ and $b$ are in $[WH,2WH]$.
+\leanref{BeyondBox/TwistLogTest/Grid}{85}{BeyondBox.TwistLogTest.exists_grid}
+\leanref{BeyondBox/TwistLogTest/Mesh}{19}{BeyondBox.TwistLogTest.width_box}
+
+Removing rows with $(u,m)>1$ loses at most
+$2He(m)\le H/5$ rows. If $p\mid(u,b)$ in a surviving row,
+then $p\nmid Wm$ and $p>1000$. The number of these pairs,
+summed over possible $p$, is at most
+\[
+ \sum_{1000<p\le2WH}(H/p+1)(J/p+1)
+ \le 2HJ/1000+4WH^2/J \le HJ/100.
+\]
+Here the first bound uses one progression in each variable, with the
+second progression allowed to depend on the row.
+The second uses $(H/p+1)(J/p+1)\le 2HJ/p^2+2H/J$.
+
+On the remaining primitive pairs the four $L_k$ are pairwise
+coprime and coprime to $6$. Indeed a common prime of two forms
+would divide a nonzero difference of offsets. All such primes
+divide $W$, and the residues $1,5,7,13$ are pairwise coprime.
+If $p^2\mid L_k/m_k^2$, the same residues and the choice of $W$
+force $p>1000$. Also $p\nmid m/m_k$, since all the other square
+parts divide the other forms. Along the row the quotient $L_k/m_k^2$
+has step $W(m/m_k)^2$, invertible modulo $p^2$. For each $k$ the
+number of further exclusions is therefore at most
+\[
+ H\sum_{1000<p\le\sqrt{26WH}}(J/p^2+1)
+ \le H(J/1000+\sqrt{26WH})\le HJ/100 .
+\]
+At least $HJ/2$ grid points remain.
+\leanref{BeyondBox/TwistLogTest/Bounds}{159}{BeyondBox.TwistLogTest.primitive_count}
+\leanref{BeyondBox/TwistLogTest/Square}{32}{BeyondBox.TwistLogTest.square_count}
+\leanref{BeyondBox/TwistLogTest/Square}{107}{BeyondBox.TwistLogTest.viable_count}
+
+Set $a=12u+2b$. Then $(a,b)=1$, $a>3b$, and
+\[
+   Q(a,b)=ab(a-b)(a+b)=6\prod_k L_k=m^2d,\qquad
+   d=6\prod_k (L_k/m_k^2).
+\]
+The integer $d$ is positive and squarefree. Each vector determines
+$u,b$ and all four $m_k$ uniquely, by uniqueness of the square part
+of each $L_k$. This gives at least
+\[
+   \frac{U^2}{16}\left(\frac{\log(y+1)}{2W}\right)^4
+\]
+distinct primitive vectors. From $U^2m\le4H^2$, $b\ge WH$,
+$a+b\le32WH$ and $H^2\le U^2m$, we have
+\[
+ U^4\le d\le(32WU)^4,\qquad U\le a\le y^{4(n+2)}.
+\]
+Thus $(a/b,m/b^2)$ lies on $E_d$. Its canonical height is
+$\tfrac12\log a+O(1)$, positive for large $y$ and at most
+$2(n+2)\log y+O(1)$, whereas $(1/8+\alpha)\log d$ is at least
+$(2n+16n\alpha)\log y$.
+\leanref{BeyondBox/TwistLogTest/Mesh}{84}{BeyondBox.TwistLogTest.samples_lower}
+\leanref{BeyondBox/TwistLogTest/Samples}{69}{BeyondBox.TwistLogTest.vector_inj}
+\leanref{BeyondBox/TwistLogTest/Lower}{24}{BeyondBox.TwistLogTest.sample_eligible}
+
+It remains to count repeated $d$. For fixed $m,m'$ the relevant
+pairs lie on
+\[
+  (m')^2Q(a,b)=m^2Q(a',b').
+\]
+The two partial derivatives of each binary quartic vanish
+simultaneously only at zero, so the surface is smooth.
+\leanref{BeyondBox/TwistLogTest/Determinant}{45}{BeyondBox.TwistLogTest.smooth_split}
+
+Here is a direct line test. Write $(c,d')=(a',b')$ for the second
+vector, and set
+\[
+ A=\frac a{a+b},\quad B=\frac a{a-b},\quad
+ C=\frac c{c+d'},\quad D=\frac c{c-d'}.
+\]
+A complex line through the point would have a second generator
+$(as,br,cS,d'R)$ with $r,s,R,S$ not all equal.
+Evaluating the quartic on the second generator plus $t$ times
+the original point and cancelling the nonzero leading coefficients
+gives two identical products of four monic linear factors.
+Their shifts form the same set,
+\[
+ \{r+x(s-r)\mid x\in\{0,A,1,B\}\}
+  =\{R+x(S-R)\mid x\in\{0,C,1,D\}\}.
+\]
+In particular $s\ne r$, since otherwise the sets would both be
+singletons. Applying $z\mapsto\operatorname{Re}((z-r)/(s-r))$
+gives an affine bijection from $\{0,C,1,D\}$ to $\{0,A,1,B\}$
+in increasing or decreasing order. In the increasing case this
+forces $A=C$, hence identical primitive vectors. In the decreasing
+case it forces $(B-A)C=B-1$, or
+$(a+b)d'=(a-b)c$. This is impossible when $a>3b$ and $c>3d'$.
+\leanref{BeyondBox/TwistLogTest/Line}{93}{BeyondBox.TwistLogTest.line_cross}
+\leanref{BeyondBox/TwistLogTest/Collisions}{24}{BeyondBox.TwistLogTest.Direction.avoids_of_ne}
+For the general description of lines on separated surfaces see
+S.~Boissi\`ere and A.~Sarti, \emph{Counting lines on surfaces},
+proof of Proposition 4.1,
+\url{https://www.numdam.org/item/ASNSP_2007_5_6_1_39_0/}.
+
+P.~Salberger, \emph{Counting rational points on projective
+varieties}, Theorem 0.5, \url{https://doi.org/10.1112/plms.12508},
+gives $O(T^{3/2}(\log T)^4+T)$ points of height at most $T$
+off the lines, uniformly in the coefficients.
+With $T=L^4$ this is $O(L^7)$, since $(\log(L^4))^4\le 16^4 L$. Positive primitive vector pairs
+represent distinct projective points. This explains the precise
+classical input used above.
+Taking $L=y^{n+2}$ and summing over $m,m'\le y^8$ costs
+$O(y^{7n+30})\le U^2$ for large $y$. Removing the first coordinates
+of all ordered unequal pairs leaves distinct twists.
+\leanref{BeyondBox/TwistLogTest/Determinant}{89}{BeyondBox.TwistLogTest.quartic_count}
+\leanref{BeyondBox/TwistLogTest/Collisions}{110}{BeyondBox.TwistLogTest.collisions_bound}
+
+Finally, take $y$ maximal with $(32Wy^{4n})^4\le X$.
+The next cutoff is $(32W(y+1)^{4n})^4$, so
+$\sqrt X\ll_{n,W} U^2$ and $\log X\ll_n\log(y+1)$ for large
+$y$. The stated lower bound follows.
+\leanref{BeyondBox/TwistLogTest/Lower}{34}{BeyondBox.TwistLogTest.count_samples}
+\leanref{BeyondBox/TwistLogTest/Interpolation}{58}{BeyondBox.TwistLogTest.interpolate}
+\end{proof}
+
+\begin{remark}
+The count uses positive height, with the threshold evaluated at $d$
+as in the synthesis. Division by $\sqrt X(\log X)^3$ gives a ratio tending
+to infinity. The comparison is with J.~Petit, \emph{On the number of
+quadratic twists with a rational point of almost minimal height},
+\url{https://arxiv.org/pdf/2004.02500v3}, page 3.
+There $\lambda_{A,B}$ counts factors of the cubic over $\Z$.
+The three distinct linear factors $X$, $X-1$ and $X+1$ also give
+the count over $\Q$. The proposed power is therefore three both in
+Conjecture 1 for $\alpha>0$ and in Theorem 1 for $0<\alpha<1/120$.
+The witness $\alpha=1/240$ lies inside both ranges.
+This comparison concerns the specified version and the moving threshold only.
+\leanref{BeyondBox/TwistLogTest/Exponent}{70}{BeyondBox.TwistLogTest.exponent_three}
+\leanref{BeyondBox/TwistLogTest/Exponent}{73}{BeyondBox.TwistLogTest.exponent_rational}
+\leanref{BeyondBox/TwistLogTest/Main}{31}{BeyondBox.TwistLogTest.cubic_ratio_diverges}
+\leanref{BeyondBox/TwistLogTest/Main}{56}{BeyondBox.TwistLogTest.split_counterexample}
+\end{remark}
+
+\begin{remark}
+The local calculations in the synthesis also explain the weight
+of a specified odd squarefree part. For odd $p$ and $e\ge1$, the
+primitive roots of $Q=0\bmod p^e$ are
+\[
+    (0,t),\quad (t,0),\quad (t,t),\quad (t,-t)
+    \quad (t\text{ a unit modulo }p^e).
+\]
+Only one factor can be divisible by $p$, so this gives exactly
+$4\varphi(p^e)$ residues. For $p=2$, the pair $(1,2)$ gives
+$4\nmid Q$. Write $\rho_e=4(1-1/p)/p^e$ for $e\ge1$ and odd $p$.
+The density for $p^2\mid Q$ including pairs with both coordinates
+divisible by $p$ is $\rho_2+1/p^2\le 5/p^2$. The exact valuation
+two has density $\delta_p=\rho_2-\rho_3$. Thus
+\[
+ \frac4p-\frac8{p^2}\le u_p=p\delta_p
+      =\frac{4(1-1/p)^2}{p}\le \frac4p .
+\]
+\leanref{BeyondBox/TwistLogTest/Residues}{168}{BeyondBox.TwistLogTest.split_residue_count}
+\leanref{BeyondBox/TwistLogTest/LocalWeight}{46}{BeyondBox.TwistLogTest.delta_eq}
+\leanref{BeyondBox/TwistLogTest/LocalWeight}{60}{BeyondBox.TwistLogTest.splitWeight_bounds}
+
+For $Y=Wy$, let $S$ again be the harmonic sum over $r\le Y$ coprime
+to $W$. Exclude the primes $1000<p\le Y$ successively. The mass
+retained at a step is at least the fraction $1-1/p$ of the previous
+mass, by division by $p$. At most the term $1$ remains, hence
+$S\prod_p(1-1/p)\le1$. Also
+$(1+u_p)(1-1/p)^4\ge 1-24/p^2$.
+The inverse-square estimate gives
+\[
+   \prod_p(1+u_p)\ge S^4/2.
+\]
+To truncate the expansion, a prime $p$ occurs with weighted frequency
+$u_p/(1+u_p)$. The mean of $\log m$ is thus at most
+$4\sum_{p\le Y}(\log p)/p$. Counting multiples of each prime and
+using $\prod_{p\mid j}p\le j$ gives
+\[
+  Y\sum_{p\le Y}\frac{\log p}{p}
+    \le\sum_{j\le Y}\log j+\sum_{p\le Y}\log p
+    \le Y\log Y+Y\log 4 ,
+\]
+where the last inequality uses Chebyshev's bound in Mathlib.
+This gives mean at most $5\log Y$ for $Y\ge256$. Markov's inequality
+retains at least half the mass at $m\le Y^{10}$, whence
+\[
+ \sum_{\substack{m\le Y^{10}\\m\ {\rm odd,\ squarefree}}}
+      \prod_{p\mid m}u_p
+ \ge \frac14\left(\frac{\log(y+1)}{W}\right)^4 .
+\]
+This verifies the needed lower estimate for the truncated weights
+without invoking a prime number asymptotic.
+\leanref{BeyondBox/TwistLogTest/Euler}{112}{BeyondBox.TwistLogTest.split_product_lower}
+\leanref{BeyondBox/TwistLogTest/EulerMean}{38}{BeyondBox.TwistLogTest.prime_log_sum}
+\leanref{BeyondBox/TwistLogTest/Markov}{44}{BeyondBox.TwistLogTest.weighted_mean}
+\leanref{BeyondBox/TwistLogTest/Markov}{70}{BeyondBox.TwistLogTest.weight_markov}
+\leanref{BeyondBox/TwistLogTest/EulerMean}{119}{BeyondBox.TwistLogTest.odd_squarefree_sum}
+\end{remark}

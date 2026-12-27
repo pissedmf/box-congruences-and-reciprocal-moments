@@ -1,0 +1,282 @@
+\subsection{Dyadic tails for the divisor measure}
+
+We prove the frequency estimate of C09 using prime counts in a
+different range for each band. This permits an application of a
+published Poisson approximation directly to primes at their exact
+locations. All frequency cutoffs below are on the scale of the
+normalized logarithm.
+
+\begin{proposition}
+Let $r$ be a positive integer, $M=r+1$ and $1<b<\log M$.
+For $L=\log X$, take $n$ uniform on the positive integers at most
+$X$ and let $\mu_n$ give equal weight to the centered positions
+$(\log d-(r/2)\log n)/L$ for $d\mid n^r$.
+Write $e(x)=\exp(2\pi i x)$,
+\[
+ A_R=\{t:R<|t|\le 2R\},\qquad
+ F_R(\mu,x)=\int_{A_R}\widehat\mu(t)e(tx)\,dt .
+\]
+For every $\eps>0$,
+\[
+ \lim_{k_0\to\infty}\limsup_{X\to\infty}
+ \PP\left\{\sum_{k\ge k_0,\ 2^k\le L^b}
+             \|F_{2^k}(\mu_n,\cdot)\|_\infty>\eps\right\}=0.
+\]
+\end{proposition}
+
+\begin{proof}
+We use the following two estimates. First, Kevin Ford,
+\emph{Joint Poisson distribution of prime factors in sets}, Theorem~1,
+\url{https://arxiv.org/pdf/2006.12650}, applied with singleton prime
+sets, compares the vector of divisibility indicators for any primes
+in a finite set $P$ below or equal to $\exp U\le X$ to independent
+Poisson counts $N_q$ of respective means $1/q$. Its total variation
+bound implies the one-sided error
+\[
+ D\left(\sum_{q\in P}q^{-2}+U/L\right)
+\]
+for an absolute $D$. Here $U\ge\log 2$, the denominators of the
+individual errors are at least one, and $u^{-u}\le u^{-1}$ for
+$u=L/U\ge1$. Second, Adam J. Harper,
+\emph{Almost sure large fluctuations of random multiplicative functions},
+Number Theory Result~2,
+\url{https://wrap.warwick.ac.uk/160749/7/WRAP-Almost-sure-large-fluctuations-random-multiplicative-functions-2021.pdf},
+gives the following bounds for $\log 100\le a\le a'$ with absolute
+$C\ge0,c>0$ and $t\ne0$. The sums are over primes with
+$a<\log q\le a'$.
+\[
+ \left|\sum_q q^{-1}-\log(a'/a)\right|\le C,\qquad
+ \left|\sum_q q^{-1}e(-t\log q)\right|
+ \le \frac{C}{|t|a}+C(1+|t|)\exp(-c\sqrt a).
+\]
+The untwisted assertion uses zero shifts and the twisted assertion
+absorbs $2\pi$ into the absolute constant. These two literature
+inputs are \leanref{BeyondBox/DivisorPoisson/Inputs}{53}{BeyondBox.DivisorPoisson.Ford} and
+\leanref{BeyondBox/DivisorPoisson/Inputs}{38}{BeyondBox.DivisorPoisson.Harper}.
+
+\paragraph{Parameter choices.}
+Fix $b<h<\log M$. Choose an even $m>0$ so large that
+\[
+ \frac{4}{\sqrt m}\le
+ \exp\left(-h\left(\frac{24h+1}{\log M-h}+24\right)-1\right).
+\]
+Choose $1<\theta<h/b$ and $\theta^{-1}<z<1$.
+Since $-\log z\le z^{-1}-1$, we have $\theta(z-1)<\log z$.
+Set $B=d\theta$ and $A=dh$ for an integer $d$ large enough that
+\[
+ B-C\ge1,\qquad e^A>2,\qquad
+ (B-C)(z-1)-d\log z\le -2(m+24).
+\]
+In particular $A>bB$.
+\leanref{BeyondBox/DivisorPoisson/Rates}{47}{BeyondBox.DivisorPoisson.rates_nonempty}
+
+\paragraph{Choice of primes.}
+Take $R=2^k\le L^b$, $J=\lfloor\log R/A\rfloor$.
+Of the indices $0\le j<J$ keep only those with
+$(m+24)j\ge J$. For a retained index choose
+\[
+ P_j=\{q\text{ prime}:a_j<\log q\le a'_j\},\qquad
+ a_j=L e^{-B(j+1)},\quad a'_j=L e^{-Bj}.
+\]
+All other $P_j$ are empty. The union $P$ is disjoint by blocks.
+Every selected prime has logarithm at most
+$U=L\exp(-BJ/(m+24))$ and greater than
+$L e^{-BJ}\ge \exp((A/b-B)J)$.
+Consequently the reciprocal mass $H_j=\sum_{q\in P_j}1/q$
+lies in $[B-C,B+C]$ on each retained block for sufficiently
+large $k$, uniformly in the allowed $X$. Also
+\[
+ \sum_{q\in P}q^{-2}\le J(B+C)\exp(-L e^{-BJ})\le e^{-J}.
+\]
+If $e^{Aj}<|u|\le mrR$, the twisted estimate with $t=u/L$
+has $|t|a_j>e^{(A-B)j-B}$, which tends to infinity uniformly
+in retained $j$. The factor $1+|t|$ is at most
+$1+mr\exp(A(J+1))$, while $\sqrt{a_j}$ grows at least
+exponentially in $J$. Thus, writing $\gamma=e^{-h(m+24)-1}$,
+\[
+ \left|\sum_{q\in P_j}q^{-1}e(-u\log q/L)\right|
+ \le H_j\gamma .
+\]
+\leanref{BeyondBox/DivisorPoisson/Twists}{65}{BeyondBox.DivisorPoisson.Rates.Regime.twists}
+
+\paragraph{One column of digits.}
+Write $\mathcal D=\{i-r/2:0\le i\le r\}$,
+$\phi_q(t)=M^{-1}\sum_{x\in\mathcal D}e(-tx\log q/L)$.
+For $\xi\in A_R^m$ define
+\[
+ H(j)=\operatorname{span}\{v\in\mathcal D^m:
+                  |v\cdot\xi|\le e^{Aj}\},
+ \qquad c_j=m-\dim H(j).
+\]
+The fraction of columns meeting the displayed inequality is at most
+$M^{-c_j}$ by an injective coordinate projection on $H(j)$.
+It is also at most $4/\sqrt m$. Indeed $2e^{Aj}<R$, so changing
+any one digit moves the scalar product by more than the admissible
+width. Apply the one-column covariance estimate of C08 with
+uniform digits and loss $1/2$ at each coordinate. The smaller
+bound is at most $\exp(-h(c_j+24)-1)$, using the rank bound when
+$c_j\ge(24h+1)/(\log M-h)$ and the choice of $m$ otherwise.
+Expanding $\prod_i\phi_q(\xi_i)$ as the column average and using
+$|v\cdot\xi|\le mrR$ gives on every retained block
+\[
+ \left|\sum_{q\in P_j}q^{-1}\prod_{i=1}^m\phi_q(\xi_i)\right|
+ \le H_j\bigl(e^{-h(c_j+24)-1}+\gamma\bigr)
+ \le H_j e^{-h(c_j+24)}.
+\]
+\leanref{BeyondBox/DivisorPoisson/Pressure}{62}{BeyondBox.DivisorPoisson.Rates.letter_average}
+
+\paragraph{A finite Poisson calculation.}
+Under the independent count model let $S_j=\sum_{q\in P_j}N_q$.
+For complex $u_q$ of modulus at most one the multinomial formula gives
+\[
+ \int_{\{S_j=n\}}\prod_{q\in P_j}u_q^{N_q}\,d\PP
+  =\frac{e^{-H_j}}{n!}
+    \left(\sum_{q\in P_j}\frac{u_q}{q}\right)^n .
+\]
+In particular $S_j$ has Poisson distribution with mean $H_j$.
+With $u_q=\prod_i\phi_q(\xi_i)$ the integral restricted to $S_j\ge d$
+therefore has modulus at most $\exp(-A(c_j+24))$. On a retained
+block the event $S_j<d$ has probability at most
+$z^{-d}\exp(H_j(z-1))\le e^{-2(m+24)}$.
+These calculations require only the finite discrete Poisson
+laws, without a continuous point process at an intermediate stage.
+\leanref{BeyondBox/DivisorPoisson/Poisson}{40}{BeyondBox.DivisorPoisson.counts_slice}
+\leanref{BeyondBox/DivisorPoisson/Occupancy}{25}{BeyondBox.DivisorPoisson.norm_enough}
+\leanref{BeyondBox/DivisorPoisson/Occupancy}{58}{BeyondBox.DivisorPoisson.low_occupancy}
+
+\paragraph{Moment of a band.}
+For each subset $s$ of retained indices take the event that exactly
+the blocks in $s$ have $S_j<d$ among the retained blocks.
+If $(m+24)|s|\ge J$ its probability is at most $\exp(-2J)$.
+Otherwise the number of omitted or deficient blocks combined is
+at most $3J/(m+24)$ for $J\ge m+24$.
+Let $\nu$ denote the original probability restricted to this
+event without renormalizing. The Fourier transform of the
+selected digits is $\Phi_N(t)=\prod_{q\in P}\phi_q(t)^{N_q}$.
+Independence and the calculation above show
+\[
+ \left|\int\prod_{i=1}^m\Phi_N(\xi_i)\,d\nu\right|
+ \le\exp\left(-A\left(\sum_{j<J}c_j+20J\right)\right).
+\]
+Here each skipped block loses at most $m+24$ from the sum of
+$c_j+24$. The geometric estimate in C08 bounds the frequency
+volume for each fixed profile $(H(j))_{j<J}$ by
+$K\exp(A\sum_{j<J}c_j)$, with at most $K(1+J)^m$ profiles.
+The band integral $F_R(N,x)=\int_{A_R}\Phi_N(t)e(tx)\,dt$ is
+real by conjugate symmetry. Expand its even moment, use Fubini,
+and take absolute values after averaging in $N$ to obtain
+\[
+ \int |F_R(N,x)|^m\,d\nu
+ \le K^2(1+J)^m e^{-20AJ}\le R^{-12}
+\]
+for all sufficiently large $k$, uniformly in $x$.
+\leanref{BeyondBox/DivisorPoisson/Integral}{83}{BeyondBox.DivisorPoisson.Rates.eventually_moment}
+
+\paragraph{Grid and transfer.}
+On $[-R,R]$ use a grid of mesh $R^{-3}$ and at most $3R^4$
+points. By Markov's inequality the $\nu$-measure of a grid
+value exceeding $R^{-1/m}$ in modulus at some point is at most
+$3R^4 R R^{-12}\le 3R^{-2}$. Sum over the at most $2^J$
+patterns, using $2^J\le R$ for these terms and $2^J\le e^J$
+for the rare patterns. The grid event thus costs at most
+$3/R+e^{-J}$ in the independent model.
+
+Transfer this grid event to prime divisibility indicators by Ford's
+estimate. The probability that $q^2\mid n$ for some $q\in P$
+is at most $\sum_{q\in P} q^{-2}$ by counting multiples.
+In the integer model the selected digit sum is supported on
+$[-r/2,r/2]$ since $\prod_{q\in P,\ q\mid n}q\le n$.
+A translation of size $v$ changes a band integral by at most
+$16\pi R^2 |v|$. For $|x|>R\ge r$ direct integration gives a
+bound $8/R$, using
+$|\int_{A_R}e(tu)\,dt|\le 4/|u|$ when $u\ne0$.
+It follows that the supremum of the selected band on the good
+event is bounded by $(9+16\pi)R^{-1/m}$.
+For squarefree selected factors the remaining prime powers
+supply independent centered digit laws in the full divisor
+measure. Averaging translates against these laws contracts
+each band supremum.
+\leanref{BeyondBox/DivisorPoisson/Extract}{58}{BeyondBox.DivisorPoisson.divFT_contract}
+\leanref{BeyondBox/DivisorPoisson/Arithmetic}{24}{BeyondBox.DivisorPoisson.grid_to_divisors}
+
+In conclusion the probability that the full band exceeds the
+last bound is at most
+\[
+ 3/R+2 e^{-J} +D\left(e^{-J}+e^{-BJ/(m+24)}\right).
+\]
+This is summable in $k$ because $J=\lfloor k\log 2/A\rfloor$.
+The deterministic bounds are also summable. Applying the union
+bound to all $k\ge k_0$ with $2^k\le L^b$ proves the proposition.
+\leanref{BeyondBox/DivisorPoisson/Tail}{97}{BeyondBox.DivisorPoisson.divisor_band_tail}
+\end{proof}
+
+\begin{lemma}
+Fix $1<b<\log M$. There are an integer $B>0$ and $\sigma>0$ with
+the following property. Take a rate-one Poisson process on the
+positive half-line. Given its points take independent uniform
+digits $D_s\in\mathcal D$. For any fixed $T>0$ let $\omega_R$
+be the conditional law of
+\[
+       \sum_{s<B\lfloor \log R/(bB)\rfloor} T e^{-s}D_s .
+\]
+Almost surely for all sufficiently large dyadic $R$ one has
+$\|F_R(\omega_R,\cdot)\|_\infty\le2R^{-\sigma}$.
+\end{lemma}
+\begin{proof}
+Use the representation by independent Poisson counts of mean $B$
+on the blocks of length $B$, with independent uniform positions
+$Y_{ji}$ relative to the left endpoint, supplied in random order.
+The standard identification with the Poisson
+point process follows, for example, from G\"unter Last and Mathew
+Penrose, \emph{Lectures on the Poisson Process}, Proposition~3.8,
+\url{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}.
+Changing the endpoint convention for a uniform position affects
+only a null set.
+\leanref{BeyondBox/DivisorPoisson/ProcessCounts}{31}{BeyondBox.DivisorPoisson.ProcessLaw}
+
+Use the preceding choice of parameters with $C=0$. To make the block
+length integral replace $d,B$ by $nd,\lceil nB\rceil$ with $n$
+large. The strict inequality $bB<A=dh$ persists. Rounding up only
+improves the bound at $z<1$. Use just the first
+$J=\lfloor \log R/A\rfloor$ blocks. This is allowed because a digit
+factor omitted from the Fourier transform can only increase the band
+supremum. As in the integer proof, omit indices with $(m+24)j<J$.
+In block $j$ keep the first $d$ positions if the count is at least $d$,
+and none otherwise. This further omission has the same contraction
+justification.
+\leanref{BeyondBox/DivisorPoisson/IntegerRates}{23}{BeyondBox.DivisorPoisson.integral_rate}
+\leanref{BeyondBox/DivisorPoisson/ProcessMarks}{83}{BeyondBox.DivisorPoisson.Rates.contract_blocks}
+
+For a fixed candidate set of deficient blocks the retained array has
+a deterministic shape. For any uniform position $Y$ on $[0,B]$
+and $v\ne0$, integration by parts gives
+\[
+ \left|\mathbb E e(-v e^{-Y})\right|
+    \le \frac{(B+2)e^B}{B|v|}.
+\]
+Indeed the derivative of $e^y e(-v e^{-y})$ is the same function
+plus $2\pi i v e(-v e^{-y})$. When $|u|>e^{Aj}$,
+$v=uTe^{-Bj}$ has modulus at least $T e^{(A-B)j}$. The displayed
+bound is therefore at most $\gamma$ for all sufficiently large $k$
+uniformly over retained $j$. The column estimate from the integer
+proof applies again, now to the uniform average at a single position.
+Each block with its $d$ independent positions gives the factor
+$\exp(-A(c_j+24))$.
+\leanref{BeyondBox/DivisorPoisson/UniformBlock}{23}{BeyondBox.DivisorPoisson.interval_phase}
+\leanref{BeyondBox/DivisorPoisson/Location}{61}{BeyondBox.DivisorPoisson.Rates.location_slot}
+
+Use the same count bound and the same profile volume calculation
+as before. For a fixed set of fewer than $J/(m+24)$ deficient
+blocks the grid failure probability for the specified array is
+at most $3R^{-2}$. For larger sets the chance that all specified
+blocks are deficient is at most $e^{-2J}$. This argument uses only
+the two marginal laws of the counts and positions, because we sum
+upper bounds over all patterns. The total exceptional probability
+is again at most $3/R+e^{-J}$. The retained sum has support radius
+at most $JdrT/2$, eventually at most $R/2$. The grid and
+off-support bounds thus apply. By Borel--Cantelli the full band
+is almost surely eventually bounded by
+$(9+16\pi)R^{-1/m}\le2R^{-1/(2m)}$.
+\leanref{BeyondBox/DivisorPoisson/ProcessAverage}{81}{BeyondBox.DivisorPoisson.Rates.eventually_process}
+\leanref{BeyondBox/DivisorPoisson/Process}{87}{BeyondBox.DivisorPoisson.poisson_band}
+\end{proof}

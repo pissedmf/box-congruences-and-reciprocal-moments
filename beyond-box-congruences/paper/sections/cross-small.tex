@@ -1,0 +1,55 @@
+\subsection*{Ruling out short resonances above the height transition}
+
+The Lean names here have prefix \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/CrossSmall}{\src{BeyondBox.CrossSmall}}.
+We use the common scale $H=t^{1000}$ and a good triple $(j,q,\theta)$.
+In particular
+\[
+ t^{1000}\leq q^2\leq64t^{1007},\qquad
+ j\leq 2t^4,\qquad W\geq t^{498}.
+\]
+Write $G(x,y)=x^3+Axy^2+By^3$. We have $q^2\mid G(\theta,1)$.
+For every integral root $a$ of $G(T,1)$, the balancing condition
+gives $b^2\mid q^2$ with $\gcd(b^2,a-\theta)=1$ and
+$b^2>\lfloor t^{400}\rfloor$. Thus if $q^2\mid x-\theta y$ and
+$0<y\leq t^{400}$, the cubic value is nonzero. Otherwise monicity
+forces $x=ay$ for an integral root $a$, and $b^2\mid y$ gives a
+contradiction. Also $q^2\mid G(x,y)$ by homogeneity. These two facts
+are \leanref{BeyondBox/TwistAsymptotic/Resonance}{75}{BeyondBox.TwistAsymptotic.separated_nonzero} and
+\leanref{BeyondBox/TwistAsymptotic/Resonance}{25}{BeyondBox.TwistAsymptotic.cubic_congruence}.
+
+Take $P$ a positive integer, $C=1024P^2$ and
+$t\geq\max(C,1+|A|+|B|)$. A resonance supplies integers $k,z$ with
+\[
+ 0<k\leq t^{58},\qquad
+ n^2\mid rz-k\theta'jv^2P,\qquad
+ |z|\leq \frac{4n^2t^{40}}{(W/(vP))^2}.
+\]
+If $n\leq qd$ this last bound is at most $256P^2t^{51}v^2d^2$.
+
+For the initial test and the three small-prime tests, assume
+$q\mid n$, $\theta'\equiv\theta\bmod q^2$, $n\leq qt^{20}$,
+$r\leq t^{20}$ and $0<v\leq t^{20}$. Take $x=rz$, $y=kjv^2P$.
+Then $q^2\mid x-\theta y$ and
+\[
+ |x|\leq256P^2t^{151}\leq t^{160},\qquad
+ 0<y\leq 2Pt^{102}\leq t^{160}.
+\]
+The nonzero multiple $G(x,y)$ of $q^2$ has absolute value at most
+$(1+|A|+|B|)t^{480}\leq t^{481}<q^2$, which is impossible.
+This proves \leanref{BeyondBox/CrossSmall/Short}{39}{not_resonant}.
+
+For an exceptional common prime $p$ with $M\leq p<2M$,
+$p\leq t^{270}$ and $(p,q)=1$, take $r=v=p$, $n=q$ and
+$\theta'=\theta$. Cancel $p$ modulo $q^2$ and put $x=z$ and
+$y=kjpP$. Then
+\[
+ q^2\mid x-\theta y,\qquad p\mid y,\qquad
+ |x|\leq Ct^{51}M^2,\qquad 0<y\leq Ct^{62}M\leq t^{333}.
+\]
+The same argument gives $G(x,y)\ne0$. For $g=\gcd(|x|,y)$ write
+$(x,y)=g(u,v)$ with $\gcd(u,v)=1$ and $v>0$. Squarefreeness of $q$
+makes $m=q/\gcd(q,g)$ coprime to $g$. Since $q^2\mid g^3G(u,v)$,
+we obtain $m^2\mid vG(u,v)$ with $q\leq gm$.
+The lemmas \leanref{BeyondBox/CrossSmall/Primitive}{47}{primitive_factor} and \leanref{BeyondBox/CrossSmall/Main}{25}{extract} retain both
+the primitive vector for the radical estimate and the two original
+coordinates for counting the possible primes and moduli.

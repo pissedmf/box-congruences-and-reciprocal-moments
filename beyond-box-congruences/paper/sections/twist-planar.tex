@@ -1,0 +1,114 @@
+\subsection*{Primitive counts in the quartic window}
+
+In the short range,
+one can work directly in the original two coordinates. We give the
+argument for the exact primitive density since dividing out the common
+content changes the lattice at primes of the modulus. Lean names in this
+part have prefix \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/TwistPlanar}{\src{BeyondBox.TwistPlanar}}.
+
+Put $Q(x,y)=y(x^3+Axy^2+By^3)$ with $A,B\in\Z$. For $0<\eta<1$
+let
+\[
+ W=\{p\in\R^2:\eta^2<Q(p)\leq 1,\quad
+                    \eta\|p\|_\infty\leq 1\},\qquad V=\operatorname{vol}(W).
+\]
+A projective root at modulus $u^2$ gives $u=dg$ with $(d,g)=1$
+and a residue $r$ modulo $g^2$. Its lattice is
+\[
+ \Lambda=\{(a,b)\in\Z^2:d^2\mid b,\quad g^2\mid a-rb\}.
+\]
+
+\begin{lemma}
+Count both signs of primitive vectors. Uniformly for all such lattices
+and $U>0$,
+\[
+ \#\{v\in\Lambda\cap UW:\gcd(v_1,v_2)=1\}
+ =\frac{U^2V}{u^2}\prod_p(1-p^{-2})\prod_{p\mid u}(1+p^{-1})^{-1}
+       +O_\eta\big((1+U)\log(2+U)\big).
+\]
+For fixed $\eta$ and all sufficiently large $X$, the absolute error for
+$0<U\leq X$ is at most $X^{\eta/10000}(1+U)$.
+\end{lemma}
+
+\begin{proof}
+We first impose the congruences $D\mid b$, $G\mid a-rb$ with any
+positive integral $D,G$. For $T>0$ put $Y=T/\eta$. Each horizontal or
+vertical line has at most ten marked points such that every interval
+whose endpoints differ in membership in $TW$ contains a mark.
+The ends of the coordinate interval contribute two. Each of the levels
+$\eta^2T^4,T^4$ contributes at most four polynomial roots by continuity
+and the degree bound. An identically attained level requires no marks
+since its truth value is constant. This handles the open lower edge and
+closed upper edge without changing the count. See \leanref{BeyondBox/TwistPlanar/Cuts}{107}{horizontal_cuts}
+and \leanref{BeyondBox/TwistPlanar/Cuts}{114}{vertical_cuts}.
+
+The rectangle $[0,G)\times[0,D)$ tiles the plane under translation
+by this lattice. Round down the second coordinate to a multiple $b$
+of $D$, then round down the first in the progression $rb+G\Z$.
+This also proves uniqueness. Move every lattice point by the same
+vector in the rectangle, first horizontally and then vertically.
+The horizontal move affects at most $1+2Y$ integral rows. In any
+one row the segments swept out by distinct points are disjoint,
+since their starting positions are separated by at least $G$ and
+the move has length less than $G$. A change requires a marked point,
+so at most ten points per row change. The vertical move has the
+same bound. The columns now have first coordinates in a single
+translate of $\Z$, and points in one column have separation at
+least $D$. Thus the change of count is at most $20(1+2Y)$.
+
+Integrating the translated count over the rectangle gives
+$\operatorname{vol}(TW)$, since the intersections with the translated
+tiles partition $TW$. Only finitely many tiles can meet the window.
+By quartic homogeneity and dilation the volume is $T^2V$.
+It follows that the discrepancy from $T^2V/(DG)$ has absolute value
+at most $20(1+2Y)$. See \leanref{BeyondBox/TwistPlanar/Crossing}{91}{count_shift} and \leanref{BeyondBox/TwistPlanar/Scaling}{70}{raw_discrepancy}.
+
+Now let $N=\lceil U/\eta\rceil$. Every vector of interest has $b\ne0$,
+so its content is at most $N$. Invert over common divisors $e\leq N$,
+writing $v=ew$. The new scale is $T=U/e$ and the moduli are
+\[
+ D=\frac{d^2}{\gcd(d^2,e)},\qquad
+ G=\frac{g^2}{\gcd(g^2,e)},\qquad DG=\frac{u^2}{\gcd(u^2,e)}.
+\]
+This gives \leanref{BeyondBox/TwistPlanar/Content}{104}{content_sum}. The coefficient after removing $U^2V/u^2$
+from the main term is the partial sum of
+$\mu(e)\gcd(u^2,e)/e^2$. The series is absolutely convergent, and
+extending it costs at most $U^2V/N\leq UV$ in the count, since
+$\sum_{e>N}e^{-2}\leq 1/N$. Its local factors are $1-p^{-2}$
+for $p\nmid u$ and $1-p^{-1}$ for $p\mid u$, yielding the asserted
+product by \leanref{BeyondBox/TwistPlanar/Euler}{99}{density_formula}. The remaining error is bounded by
+\[
+ 20\sum_{e=1}^N\left(1+\frac{2U}{e\eta}\right)
+ \leq 20\left(N+\frac{2U}{\eta}(1+\log N)\right).
+\]
+For $U\leq X$ use $N\leq 2X/\eta$ when $X\geq1$, and
+$\log X=o(X^{\eta/10000})$. See \leanref{BeyondBox/TwistPlanar/Main}{49}{primitive_discrepancy},
+\leanref{BeyondBox/TwistPlanar/TailCost}{89}{cost_eventually} and \leanref{BeyondBox/TwistPlanar/Main}{68}{planar}.
+\end{proof}
+
+\begin{lemma}
+For $q\geq1$ and $Y>0$, let $R(q)$ count the projective root labels
+at modulus $q^2$. Any finite set of primitive integral vectors $v$
+with $\|v\|_\infty\leq Y$ and $q^2\mid Q(v)$ has cardinality at most
+\[
+                 8R(q)(1+Y^2/q^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Assign the vectors to root lattices. In any one lattice, determinants
+of pairs are divisible by $q^2$. These two steps use
+\leanref{BeyondBox/TwistFrames/Roots}{96}{BeyondBox.TwistFrames.tag_spec} and
+\leanref{BeyondBox/TwistFrames/Roots}{107}{BeyondBox.TwistFrames.span_cross}. Cover the vectors by four
+charts according to the coordinate of larger absolute value and
+its sign. Use this coordinate as denominator. The slopes lie in
+$[-1,1]$, and distinct vectors in a chart have distinct slopes by
+primitivity and the prescribed sign. Thus each slope gap is at least
+$q^2/Y^2$ by the determinant divisibility. There are at most
+$1+2Y^2/q^2$ slopes per chart. Summing over charts and roots proves
+the claim by \leanref{BeyondBox/TwistPlanar/Crowd}{137}{single_class} and \leanref{BeyondBox/TwistPlanar/Crowd}{161}{crowd}.
+\end{proof}
+
+The estimates above supply the lattice and angular bounds for the
+short range. They do not use a saving in the first minimum for the
+extended conditional range.

@@ -1,0 +1,53 @@
+\subsection{Prime tests for the contribution above the transition}
+
+We use the sieve of \emph{Small Twists}, Section 13. Write
+$G(a,b)=a^3+Aab^2+Bb^3$, $f(U)=G(U,1)$ and
+$\Delta=4A^3+27B^2$.
+
+\begin{lemma}
+Let $p$ be a prime with $p\nmid\Delta$, $q>0$ and $\theta$ a fixed
+residue modulo $q^2$. At most three residues $y$ modulo $(pq)^2$
+lifting $\theta$ suffice to cover all primitive solutions of
+\[
+ a\equiv\theta b\pmod {q^2},\qquad (pq)^2\mid G(a,b)
+\]
+by the congruences $a\equiv yb\bmod (pq)^2$.
+\end{lemma}
+
+\begin{proof}
+As $G(a,b)\equiv a^3\bmod b$, primitivity makes $b$ invertible modulo
+$m=(pq)^2$. Take $y\equiv a/b\bmod m$. Then $m\mid f(y)$ and
+$y\equiv\theta\bmod q^2$.
+
+Reduction modulo $p$ separates these lifts. Indeed for two such roots
+$x,y$ congruent modulo $p$, the cubic discriminant identity gives
+\[
+ m\mid(y-x)\bigl(\Delta+(y-x)(y+2x)
+       (4A^2+3x(2Ax-3B))\bigr).
+\]
+This follows by expanding the difference of the two cubic values and
+using the identity in \leanref{BeyondBox/TwistRootBounds/Base}{64}{BeyondBox.TwistRootBounds.diff_disc}.
+Write $y-x=q^2k$ and cancel $q^2$. The parenthesis is prime to $p$,
+so $p^2\mid k$. This proves equality modulo $m$, including when
+$p\mid q$. The monic cubic has at most three roots in $\F_p$.
+See \leanref{BeyondBox/CrossPrime/Lifts}{43}{BeyondBox.CrossPrime.lifts}.
+\end{proof}
+
+\begin{lemma}
+Let $K\ge1$, $q^2\ge H$ and $p\ge M>0$. Among the rows
+$a\sim KH$, $u\sim W$ with $a\equiv\theta ju^2\bmod q^2$,
+at most $8KW/M$ satisfy $p\mid u$.
+\end{lemma}
+
+\begin{proof}
+The pair $(\lfloor a/q^2\rfloor,u/p)$ recovers $u$ and then the
+residue and quotient of $a$. The first coordinate has at most
+$\lceil2K\rceil\le4K$ possibilities. The second is positive and at
+most $2W/M$. This proves \leanref{BeyondBox/CrossPrime/Progression}{74}{BeyondBox.CrossPrime.progression}.
+For $t=H^{1/1000}\ge4K$ and $p>t^{20}$ take $M=t^{20}$ and use
+$8K\le t^6$ to obtain $W/t^{14}$ in
+\leanref{BeyondBox/CrossPrime/Main}{23}{BeyondBox.CrossPrime.large}. Finally if $p\mid P$ then the
+initial congruences $a\equiv1\bmod P$ and $P\mid u$ imply
+$G(a,ju^2)\equiv1\bmod p$, as used in
+\leanref{BeyondBox/CrossPrime/Progression}{23}{BeyondBox.CrossPrime.small}.
+\end{proof}

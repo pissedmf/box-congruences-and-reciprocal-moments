@@ -1,0 +1,94 @@
+\subsection{A converse for every center}
+
+\begin{theorem}
+Let $\alpha$ be irrational, let $\mu$ be its irrationality exponent,
+and set $t_c=2/(\mu-1)$ with $t_c=0$ for $\mu=\infty$.
+Assume $t>t_c$, or assume $t=t_c>0$ and
+$\liminf_{q\to\infty}q^{2/t}\|q\alpha\|<\infty$.
+For $w=n^2-m^2$ with $1\le m<n\le N$, or $w=uv$ with
+$1\le u\le AN$, $1\le v\le CN$ and $A,C>0$ fixed,
+for every center $y$ there is an $r>0$ for which the count in
+$y+N^{-t}[-r,r]$ modulo one, divided by the list size times $N^{-t}$,
+does not tend to $2r$.
+\end{theorem}
+
+\begin{proof}
+For each $N$ write $(w_{N,i})_{i\in S_N}$ for the chosen list.
+We use only the bound $|w_{N,i}|\le B N^2$ for a fixed $B>0$.
+Write $M_N=|S_N|$ and let $C_N(y,r)$ count the indices with
+$\|\alpha w_{N,i}-y\|\le r N^{-t}$, where $\|x\|$ denotes distance
+to the nearest integer. Fix a center $y$ and put $y_N=y$.
+We will find $s>0$ and a fixed $r\in\{s,2s,4s\}$ satisfying
+\[
+ \left|\frac{C_N(y_N,r)}{M_N N^{-t}}-2r\right|\ge\frac{2r}{3}
+ \qquad\text{for infinitely many }N.
+\]
+The ratio is taken as zero for an empty list.
+
+Dirichlet approximation supplies $a/q$ with $1\le q\le Q$ and
+$|\alpha-a/q|\le 1/((Q+1)q)<q^{-2}$.
+Irrationality forces these denominators to escape every finite set as
+$Q\to\infty$. Thus $\mu\ge2$.
+Allowing unreduced approximations gives the same supremum.
+Indeed, if $p>1$ and $|\alpha-a/n|<n^{-p}$ along unbounded $n$,
+reduce $a/n$ to $b/d$. Then $d\le n$,
+$|\alpha-b/d|<d^{-p}$ and $|d\alpha-b|<n^{1-p}$.
+Again $d$ escapes every finite set.
+\leanref{BeyondBox/MovingObstruction/Threshold}{42}{BeyondBox.MovingObstruction.two_le_exponent}
+\leanref{BeyondBox/MovingObstruction/Reduced}{61}{BeyondBox.MovingObstruction.exponent_eq_reduced}
+
+For $t>t_c$ choose an approximation exponent strictly above $1+2/t$.
+In the equality case use the given liminf. Either way there is an
+$L>0$ and an unbounded sequence of $q$ with
+$q^{2/t}|q\alpha-a|\le L$ for suitable integers $a$.
+This follows from
+\[
+ q^{2/t}|q\alpha-a|=q^{1+2/t}|\alpha-a/q|.
+\]
+Conversely, such a bounded subsequence for $t>0$ forces
+$\mu\ge1+2/t$, since one may decrease the exponent by any positive
+amount to absorb the constant. Hence the two stated cases describe
+exactly when this approximation condition holds.
+\leanref{BeyondBox/MovingObstruction/Threshold}{94}{BeyondBox.MovingObstruction.converseRange_iff}
+
+Choose $c>0$ so that $BLc^2\le1/100$, and put
+$N=\lfloor c q^{1/t}\rfloor$, $s=c^t/12$, $d=sN^{-t}$.
+Then $N\to\infty$, $qd\to1/12$, and eventually
+$1/16\le qd\le1/8$. Every frequency $w$ in the list satisfies
+\[
+ |q\alpha w-aw|\le Lq^{-2/t} B N^2\le1/100.
+\]
+\leanref{BeyondBox/MovingObstruction/Scale}{69}{BeyondBox.MovingObstruction.grids_recur}
+
+Fix any center $y$. Suppose there is a point in the window of
+radius $d$. Compare it with any point in the window of radius $4d$.
+Choose lifts relative to $y$ and multiply both by $q$, obtaining
+$u,v$ with $|u|\le qd$ and $|v|\le4qd$. A lift $q(\alpha w-y-z)$
+is within $1/100$ of $aw-qz-qy\in\Z-qy$. The two lattice points are at distance at most
+$5qd+2/100<1$, so coincide. Consequently
+$|v|\le qd+2/100<2qd$.
+The counts at $2d$ and $4d$ agree, including their endpoints.
+\leanref{BeyondBox/MovingObstruction/Geometry}{77}{BeyondBox.MovingObstruction.Grid.dichotomy}
+
+If the smallest window is empty the claimed discrepancy holds there.
+Otherwise the common normalized count at the other two windows
+cannot lie within relative error strictly less than $1/3$ of both
+$4s$ and $8s$, since the first bound would force it below
+$16s/3$ and the second above that value. One of the three tests therefore
+fails infinitely often.
+\leanref{BeyondBox/MovingObstruction/Discrepancy}{62}{BeyondBox.MovingObstruction.recurrent_discrepancy}
+
+Take $B=1$ or $B=AC$, respectively. The lists have sizes
+$N(N-1)/2$ and $\lfloor AN\rfloor\lfloor CN\rfloor$, so both are
+eventually nonempty. As $N^{-t}$
+tends to zero it eventually lies below the cutoff for the resulting
+interval. Hence the supremum in the assertion cannot tend to zero.
+\leanref{BeyondBox/MovingObstruction/Concrete}{39}{BeyondBox.MovingObstruction.difference_failure}
+\leanref{BeyondBox/MovingObstruction/Concrete}{48}{BeyondBox.MovingObstruction.product_failure}
+\leanref{BeyondBox/MovingObstruction/Main}{48}{BeyondBox.MovingObstruction.centers_converse}
+\end{proof}
+
+The formal argument uses the Mathlib proofs of
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/DiophantineApproximation/Basic.html}{Dirichlet approximation}
+and the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Transcendental/Liouville/LiouvilleWith.html}{Liouville approximation inequalities}.

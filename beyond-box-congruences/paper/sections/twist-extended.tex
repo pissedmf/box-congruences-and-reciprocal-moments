@@ -1,0 +1,87 @@
+\paragraph{First minima and the extended one-point count.}
+Keep the integral cubic, nonzero discriminant, and coefficient $K_E$
+of the short one-point construction. Assume the truncated height
+inequality (V), in the form of the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean}{OpenAI truncated height statement},
+and the fixed binary geometric data of
+\leanref{BeyondBox/TwistLong/Presentation}{41}{BeyondBox.TwistLong.Presentation}.
+
+\begin{proposition}
+For every fixed $\alpha>0$ and $\eps>0$,
+$N_\alpha(X)=O(X^{1/2+\eps})$. Suppose also that the branch fields
+have the degree-one counts and Euler products in
+\leanref{BeyondBox/TwistEuler/Dedekind}{29}{BeyondBox.TwistEuler.Dedekind}. Then for $0<\alpha\le1/8$
+the normalized direction count tends to $jK_EP_E(4\alpha)$.
+With the additional Kummer, parameter, and group data in
+\leanref{BeyondBox/TwistProjection/Main}{25}{BeyondBox.TwistProjection.PairData}, this gives
+\[
+ N_\alpha(X)\sim K_EP_E(4\alpha)\sqrt X(\log X)^\ell.
+\]
+\end{proposition}
+
+\begin{proof}
+The positive squarefree label $d$ of a rational direction $x$ is
+determined by the positive quartic value at its primitive
+representative, since that value is $d$ times the square of its
+full square part. Thus the map $(d,x)\mapsto x$ embeds the labelled
+parameters into the rational arguments of the homogenized cubic in
+degree four. It preserves the height and the absolute polynomial
+value. The radical density inequality for these arguments therefore
+pulls back to the labelled parameters, with unchanged constants.
+The quartic upper bound gives the first assertion.
+\leanref{BeyondBox/TwistExtended/Upper}{50}{BeyondBox.TwistExtended.parameter_density}
+\leanref{BeyondBox/TwistExtended/Upper}{64}{BeyondBox.TwistExtended.actual_upper}
+
+For the longer sieve use $k\le X^{\eta/20}$, $u=mk$ and the actual
+sup-norm first minimum $\lambda$ of the lattice at the projective
+root $r$ modulo $u^2$. The primitive planar result gives the required
+error $X^{\eta/10000}(1+U_m/\lambda)$ for each root, while the
+normalized masses and lifts are unchanged. The retained rows satisfy
+$u\le\sqrt X$. A triple $(u,k,r)$ recovers its row because $m=u/k$
+and the reduction of $r$ at $m$ determines the profile.
+
+It remains to exclude zero values of $Q$ in the argument with first
+minima. Suppose $w\ne0$ lies in the lattice and $Q(w)=0$. Then $w$
+is parallel to a primitive rational branch vector $z_i$. This includes
+the branch at infinity when its second coordinate vanishes. A
+B\'ezout relation for the coordinates of $z_i$ gives $w=c z_i$
+with integral $c$. Fix a good prime power $p^h\parallel m$ assigned
+to a label different from $i$. Reduction of the lattice at $p^h$
+and the branch lattice of $z_i$ give distinct projective roots
+at $p^{2h}$. The vector $w$ lies in both lattices. If one root
+is at infinity, the two congruences force both coordinates of $w$
+to vanish modulo $p^{2h}$. Otherwise the affine residues differ
+by a unit modulo $p$, by uniqueness of lifting at a good prime.
+Subtracting the two congruences again forces both coordinates to
+vanish modulo $p^{2h}$. Multiplication over these primes gives
+\[
+  \left(\frac{m}{m_0m_i}\right)^2\mid w_1,\qquad
+  \left(\frac{m}{m_0m_i}\right)^2\mid w_2.
+\]
+Thus if $H(w)\le\lambda$ the row is exceptional, since
+$m^2\le\lambda(m_0m_i)^2$. This proves the required exclusion
+for every ordinary row. The directional sieve handles the exceptional
+ones by the strict linear face inequality.
+\leanref{BeyondBox/TwistExtended/Intersection}{35}{BeyondBox.TwistExtended.intersection}
+\leanref{BeyondBox/TwistExtended/Exclude}{36}{BeyondBox.TwistExtended.ordinary_nonzero}
+\leanref{BeyondBox/TwistExtended/Regular}{27}{BeyondBox.TwistExtended.regular_rows}
+
+For the remaining shortest vectors use the square part of $|Q|$
+on primitive vectors with nonzero value and weight zero elsewhere.
+This treats both signs and prevents nonprimitive multiples from
+entering the height estimate. On discarded rows the vectors are
+primitive with positive value, so this same weight equals their
+actual square part. Each vector occurs at most $\tau(|Q|)^2$ times
+as in the short construction. Applying the minimum and square-part
+bounds and then the directional limit proves the second assertion
+with the same local constant. Finally the projected independent-pair
+estimate and the integral free-line argument give the passage to
+distinct twists.
+\leanref{BeyondBox/TwistExtended/Discard}{26}{BeyondBox.TwistExtended.long_data}
+\leanref{BeyondBox/TwistExtended/Main}{38}{BeyondBox.TwistExtended.extended_directional}
+\leanref{BeyondBox/TwistExtended/Main}{47}{BeyondBox.TwistExtended.actual_extended_one_point}
+\end{proof}
+
+The binary and Kummer presentations, local parameter data and
+integral Mordell--Weil coordinates remain explicit inputs to this
+implication. The formal statement of (V) is itself a hypothesis.

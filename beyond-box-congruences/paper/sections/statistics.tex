@@ -1,0 +1,63 @@
+Set $h=10^{-4}$ and $\lambda=hJ$. Use the $9998$ disjoint bins
+$L^{jh}\le\log p<L^{(j+1)h}$ with $1\le j\le9998$.
+Write $w=mr$ with $m$ the full part supported on these bins.
+For a fixed box $u,v\le CN$ the following conditions on $w=uv$
+fail for only $o(N)$ selected pairs.
+\[
+  m\text{ squarefree},\qquad
+  n_j=\#\{p\mid m:p\text{ in bin }j\}\ge1.999\lambda,\qquad
+  \Omega(r)\le6\lambda .
+\]
+We give the details since a statement about the number of products
+would not suffice for this step.
+
+\paragraph{One coordinate.}
+Take $C\ge2$ and $M_0=\lfloor CN\rfloor$. For a set of primes
+$\mathcal P$ up to $M_0$, put $d(n)=\#\{p\in\mathcal P:p\mid n\}$,
+$\sigma=\sum_{\mathcal P}1/p$. Then
+\[
+ \sum_{n\le M_0}d(n)\ge M_0\sigma-|\mathcal P|,\quad
+ \sum_{n\le M_0}d(n)^2\le M_0(\sigma^2+\sigma).
+\]
+For the second inequality count multiples of each pair, using $1/p$
+on the diagonal. Thus the sum of $(d(n)-\sigma)^2$ is at most
+$3M_0\sigma$. Moreover $\sum_{n\le M_0}(\Omega(n)-\omega(n))\le2M_0$.
+Indeed sum the exponents of the primes in $M_0!$ using
+$v_p(M_0!)\le M_0/(p-1)$ and subtract the first lower bound for
+all primes, using $\sum_{n\ge2}1/(n(n-1))=1$.
+
+For all primes up to $M_0$, the union of the bins and each individual
+bin the sums $\sigma$ are respectively $10000\lambda+O(1)$,
+$9998\lambda+O(1)$ and $\lambda+O(1)$. The bounds just proved
+show that all but $O(M_0/\lambda)$ integers have
+$\Omega(n)\le10000.5\lambda$, at least $9997.5\lambda$ distinct bin
+primes and at least $0.9995\lambda$ distinct primes in each bin.
+The number of sets tested is fixed. Lemma~\ref{pa:tail} removes the
+exceptional integers from either coordinate at total cost $o(N)$ pairs.
+
+\paragraph{Products.}
+On the remaining pairs $\Omega(w)\le20001\lambda$. The number of
+selected products with a repeated prime from the bins is at most
+\[
+ O_C\left(N e^{-e^\lambda}\sum_{\text{bins}}\frac1p
+       + N^{1-\delta}\exp(e^{9999\lambda})\right)
+\]
+by counting multiples of each $p^2$. Even after multiplication by the
+upper bound $\exp(20001\lambda)$ on the number of divisors this is
+$o(N)$. For squarefree $m$ the two coordinate counts add, so $m$ has
+at least $19995\lambda$ prime factors, which gives all three claims.
+We keep products passing the total, union, individual and squarefree
+tests, independently of the particular factorization that gave them.
+
+For a fixed retained $m$, apply the upper sieve of
+Lemma~\ref{pa:tail} to the quotient $w/m$ with the union of the
+bins. Here $\sigma=9998\lambda+O(1)$,
+$W=e^{9999\lambda}$ and $j_0=2\lfloor10J\rfloor$.
+The number of \emph{distinct} eligible $w\le C^2N^2$ is
+\[
+ \ll (N/m)e^{-9998\lambda}=(N/m)L^{-1+2h}.
+\]
+In fact $\log m\le20001\lambda W$ and $\lambda W=o(L)$, so the
+sieve error $O_C(N^{1-\delta}e^{j_0W})$ is absorbed uniformly.
+The identity $d\mid w/m$ if and only if $md\mid w$ remains valid
+for primes already present in $m$.

@@ -1,0 +1,61 @@
+\subsection*{Retaining the first minimum in the primitive count}
+
+For the extended range,
+let $W$ be the region $\eta^2<Q(p)\leq1$, $\eta\|p\|_\infty\leq1$
+of area $V$, where $Q(x,y)=y(x^3+Axy^2+By^3)$. The root lattice
+$\Lambda$ has congruences $d^2\mid b$, $g^2\mid a-rb$ with
+$dg=u$ and $(d,g)=1$. Write $\lambda$ for its first minimum in the
+sup norm. We have $1\leq\lambda\leq u$ by
+\leanref{BeyondBox/TwistLong/Minima}{78}{BeyondBox.TwistLong.one_le} and
+\leanref{BeyondBox/TwistLong/Minima}{86}{BeyondBox.TwistLong.lam_upper}. The following argument is formalized in
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/TwistMinimum}{\src{BeyondBox.TwistMinimum}}.
+
+\begin{lemma}
+For each fixed $0<\eta<1$, all sufficiently large $X$, all $u\leq X$
+and all $0<U\leq X$, the primitive count in $\Lambda\cap UW$ with
+both signs differs from
+\[
+ \frac{U^2 V}{u^2}\prod_p(1-p^{-2})\prod_{p\mid u}(1+p^{-1})^{-1}
+\]
+by at most $X^{\eta/10000}(1+U/\lambda)$.
+\end{lemma}
+\begin{proof}
+Consider first any lattice with $D\mid b$, $G\mid a-rb$ and minimum at
+least $L>0$. Put $\Delta=DG$. A shortest vector $v$ has coprime
+coordinates in the basis $(G,0),(rD,D)$ and hence extends to a basis
+$v,w$ by B\'ezout. By translating $w$ by a multiple of $v$ we can
+make its coordinate along the largest component of $v$ at most
+$H(v)/2$ in absolute value. The determinant equation gives
+\[
+ H(v)H(w)\leq\Delta+H(v)^2/2\leq\Delta+H(v)H(w)/2.
+\]
+Thus $H(w)\leq 2\Delta/L$. In basis coordinates the preimage of $TW$
+lies in the square of radius $4T/(\eta L)$ by the inverse matrix
+formula. Its area is $T^2V/\Delta$. Along any coordinate line there
+are at most twelve marks witnessing membership changes, eight from
+the two quartic levels and four from the original square. The unit
+translation argument gives an error at most
+$24(1+8T/(\eta L))$. See \leanref{BeyondBox/TwistMinimum/Reduction}{68}{short_basis} and \leanref{BeyondBox/TwistMinimum/Transform}{105}{raw}.
+
+In the content inversion at $e$ put $h=\gcd(e,u^2)$.
+The new moduli are $d^2/\gcd(d^2,e)$ and $g^2/\gcd(g^2,e)$.
+Multiplying a point of this reduced lattice by $h$ returns it to
+$\Lambda$, so we may take $L=\lambda/h$, $T=U/e$ and
+$\Delta=u^2/h$. If $T/\eta\geq L$ the error is at most
+$(216/\eta)(U/\lambda)(h/e)$. Otherwise there are no points, and
+the main term alone is at most $V(U/\lambda)(h/e)$ since
+$T\lambda\leq u^2$. This is \leanref{BeyondBox/TwistMinimum/Local}{95}{local_error}.
+
+Take the extended cutoff $N=\lceil U\lambda/\eta\rceil$.
+It includes every possible content, and the Euler tail costs
+at most $U^2V/N\leq VU/\lambda$. The injection
+$e\mapsto(h,e/h)$ gives
+\[
+ \sum_{e\leq N}\frac{\gcd(e,u^2)}{e}
+ \leq \tau(u^2)(1+\log N).
+\]
+Since $N\leq X^4$ for large $X$, the divisor bound and logarithmic
+growth absorb this factor and all fixed constants. See
+\leanref{BeyondBox/TwistMinimum/Weight}{22}{sum_weight}, \leanref{BeyondBox/TwistMinimum/Weight}{66}{weight_eventually}, \leanref{BeyondBox/TwistMinimum/Main}{35}{primitive} and
+\leanref{BeyondBox/TwistMinimum/Main}{63}{planar}.
+\end{proof}

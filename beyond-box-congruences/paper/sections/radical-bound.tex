@@ -1,0 +1,252 @@
+\subsection{Counting small radicals with two simultaneous cutoffs}
+
+This is the comparison on the line in the chapter \emph{From small
+radicals to distinct fields} of \emph{Beyond Box Congruences}.
+It applies to twists and to reduced branch forms. Fix $n\geq3$.
+For $j=1$ use integers $v$ represented by $(v,1)$
+and a separable integral polynomial of degree $n$. For $j=2$ use
+primitive integral pairs and a separable binary form of degree $n$.
+One may retain both signs or choose one representative of each
+direction. Let $H(v)$ be the larger absolute coordinate and
+$F(v)$ the absolute value of the form, omitting zeros. Put
+\[
+ \sigma(v)=\log\operatorname{rad} F(v)-(n-j)\log H(v),\qquad
+ W(v)=H(v)^n/\operatorname{rad} F(v).
+\]
+Thus $\sigma(v)=j\log H(v)-\log W(v)$. We have
+$\log F(v)\leq n\log H(v)+D$ for some fixed $D\geq0$.
+Indeed each monomial has absolute value at most $H(v)^n$ before
+multiplication by its coefficient.
+
+\begin{theorem}
+Assume the truncated height inequality and the geometric data below.
+For every $\eps>0$,
+\[
+ W(v)\ll_{\eps}H(v)^{j+\eps},\qquad
+ \#\{v:\log H(v)\leq h,\ \sigma(v)\leq b\}
+       \ll_{\eps}\exp(b+\eps h)\qquad(h,b\geq 0).
+\]
+The constants may depend on the fixed inputs. The second estimate
+allows arguments of arbitrarily different heights in one set.
+\end{theorem}
+
+\begin{proof}
+On the line let $r$ count the distinct geometric boundary points.
+For integers the roots and infinity give $r=n+1$. In the binary case
+$r=n$, since padding by one adds infinity and padding is unnecessary
+when the leading coefficient is nonzero in degree $n$. These counts
+use separability of the affine polynomial. Thus $r-2=n-j$.
+
+Use compatible fixed pairs in the sense of
+\leanref{BoxMoments/Vojta/Specialization}{30}{BoxMoments.Vojta.Presentation}. For the line require the ample
+class to be the hyperplane class and the log canonical class to be
+$r-2$ times that class. The height machine compares their representatives
+to $\log H$ and $(n-j)\log H$, respectively, up to bounded errors.
+Indeed the absolute logarithmic height of the slope of a primitive
+pair is $\log H$. Our convention sends a direction at infinity to
+slope zero, in which case both logarithmic heights vanish. Outside
+the omitted primes assume that a boundary contact implies vanishing
+of the form after reduction. The contact count is therefore at most
+$\log\operatorname{rad} F(v)$.
+
+On the line and on every product below, use a fixed inverse chart on a
+principal affine open, excluding infinity. We can also exclude slope
+zero so that our convention at infinity cannot introduce extraneous
+lifts. By \leanref{BoxMoments/Birational/Chart}{61}{BoxMoments.Birational.Chart.generic}, each proper
+closed exception upstairs can be avoided by requiring a nonzero
+polynomial downstairs to be nonvanishing. This follows by clearing
+the fixed denominator of a nonzero function on the inverse chart.
+On the line the exceptional arguments are consequently finite.
+The height inequality with rational coefficient in $(0,\eps)$
+now gives $\sigma(v)\geq-\eps\log H(v)-O(1)$, including the exceptional
+arguments after increasing the constant.
+
+For a fixed integer $s\geq3$ take the product of $s$ lines.
+At each common boundary point on the small diagonal blow up the point
+and include the exceptional divisor in the boundary. In the chart
+$t=z_1,u_i=z_i/z_1$ for $i>1$, the pulled-back diagonal ideal is
+$t(u_2-1,\ldots,u_s-1)$. Its saturation by $t$ is the ideal
+$(u_2-1,\ldots,u_s-1)$, since setting all ratios to one has that
+kernel and leaves $t$ a nonzero divisor. The reduced boundary equation
+$t\prod_{i>1}u_i$ restricts to $t$. The Jacobian of $t,u_i-1$ is the
+identity, giving transversality in this chart. The local computations are in
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/RadicalBound/Transform.lean}{\src{RadicalBound.Transform}}. Blow up this strict diagonal and omit the second exceptional divisor $E$ from the boundary.
+The two ordinary Jacobian orders are $s-1$ and $s-2$.
+At a generic exceptional point each branch through the center pulls
+back to a parameter times a unit. Hence the first boundary contributes
+$1-s$ to the relative order. The first log canonical coefficient is
+$(s-1)+1-s=0$. No boundary branch contains the second center, giving
+the second coefficient $s-2$.
+
+In \leanref{BeyondBox/RadicalBound/Blowup}{25}{RadicalBound.BlowupPresentation} assume the ordinary local
+charts and the corresponding pullback identification for the log
+canonical class in terms of the two relative orders. The tensor and
+metric rules in \leanref{BoxMoments/Birational/Divisors}{33}{BoxMoments.Birational.Theory} then compare its
+height with
+\[
+ (n-j)\sum_i\log H(v_i)+(s-2)h_E
+\]
+up to a bounded error. The ample embedding on the inverse chart
+has coordinates regular on a principal open, hence of the form
+$P(t)/d(t)^k$ in the rational slopes $t_i$. Each such coordinate
+has logarithmic height at most $C\sum_i h(t_i)+O(1)$, by the
+height bounds for addition, multiplication and inversion. The
+projective height of a tuple of these coordinates is at most the
+sum of their individual heights, by retaining coordinates in the
+tensor product of the pairs $[x:1]$. Thus $h_A\leq C'\sum_i\log H(v_i)
++O(1)$ even for independent denominators.
+
+Assume boundary contacts on the chosen spread imply modular vanishing
+at one or more coordinates. The contact count is at most
+$\sum_i\log\operatorname{rad}F(v_i)$. Outside the boundary the
+two-by-two determinants of primitive representatives generate the
+diagonal ideal. Use the corresponding integral generator relations
+and the compact metric comparisons of
+\leanref{BoxMoments/Birational/Generators}{88}{BoxMoments.Birational.Generators} for the section of $E$.
+If the arguments reduce to one projective point at a good prime $p$
+avoiding all $F(v_i)$, every determinant is divisible by $p$. The
+effective metric comparison gives $h_E\geq\log p-O(1)$.
+
+As above a nonzero polynomial $G$ in $s$ variables suffices to
+avoid the exception on the chosen inverse chart.
+The truncated inequality with rational coefficient small enough
+relative to the ample slope now gives, for fixed $\gamma>0$,
+\[
+ (s-2)\log p\leq\sum_i \sigma(v_i)+\gamma\sum_i\log H(v_i)+O(1).
+\]
+The polynomial $G$ and the constant are fixed before $p,h,b$.
+Explicitly, on a shell $R\leq H(v)<2R$, $W(v)\geq Y$, the same
+argument before using the prime gives
+\[
+ (s-2)h_E\leq s(j\log R-\log Y)+s\gamma\log R+O(1),
+\]
+since $\sigma(v)\leq j\log(2R)-\log Y$. This is
+\leanref{BeyondBox/RadicalBound/Shell}{24}{RadicalBound.Diagonal.shell}.
+These deductions use the Jacobian and effective metric results in
+\emph{Box congruences and reciprocal moments}. The geometric
+presentations, including identification with the required Weil heights,
+are hypotheses. The Lean argument does not construct the schemes or
+metrics.
+
+Take $\gamma=\eps/2$ and choose $s$ with
+$2j+s\gamma\leq(s-2)\eps$. Each $\sigma(v_i)$ is at most both $b$
+and $jh+D$. Consequently
+\[
+ \sum_i \sigma(v_i)\leq(s-2)b+2(jh+D).
+\]
+For a sufficiently large fixed $K>D$, also chosen to exclude every
+bad prime, no such tuple exists when $\log p>K+b+\eps h$.
+
+Put $m_0=\lceil\exp(K+b+\eps h)\rceil$. Choose a positive integer
+$d$ with $d\eps\geq n$. Every value in the count satisfies
+$0<F(v)\leq m_0^d$. Apply \leanref{BoxMoments/Support/Primes}{58}{BoxMoments.Support.good_prime}
+to any finite subfamily. Among $2d+1$ primes of size between $m_0$
+and $2^{2d+1}m_0$ each value is divisible by at most $d$.
+Thus a single prime leaves at least half the subfamily away from
+the boundary.
+
+For this prime there are at most $p+1$ residue classes. Within one
+class the Cartesian power of the retained arguments lies in the zero
+locus of $G$. The rational slope has multiplicity at most four on
+primitive pairs, since fixing the sign and whether the denominator
+vanishes makes it injective. Here the zero denominator is assigned
+slope zero and can be excluded from the principal open.
+By interpolation a class contains at most $4\deg G$ arguments.
+Summing over the classes and doubling gives $O(m_0)=O(\exp(b+\eps h))$.
+The argument applies to each finite subfamily, which also establishes
+finiteness.
+\end{proof}
+
+Taking $h=\log H$ and $b=\log(1+H^j/Y)$ bounds the count with
+$H(v)\leq H$ and $W(v)\geq Y$ by $O_\eps(H^\eps(1+H^j/Y))$ for
+every $H\geq1$ and $Y>0$. Replacing $H$ by $2H$ gives the dyadic
+estimate. With $h=\log(2R)$, $b=\log\max(1,R^j/Y)$ and the
+prime exponent $\eps/2$, this gives a prime of size
+$R^{\eps/2}\max(1,R^j/Y)$, as in
+\leanref{BeyondBox/RadicalBound/Shell}{64}{RadicalBound.Growth.shell_prime}.
+
+\begin{corollary}
+Suppose $F(v)=k(v)q(v)^2$ with both factors positive integers and
+$n>2j>0$. For fixed $\delta>0$ and $\alpha>j\delta$ each of the sets
+\[
+ \{v:k(v)\leq T^n,\ H(v)>T^{1+\delta}\},\qquad
+ \{v:H(v)\leq T^{1+\delta},\ q(v)>T^\alpha\}
+\]
+has cardinality $O(T^{j-\kappa})$ for some $\kappa>0$ and $T\geq1$.
+\end{corollary}
+\begin{proof}
+The radical divides $kq$. Using $\log F\leq n\log H+D$ gives both
+\[
+ \sigma\leq j\log H-\log q+D,\qquad
+ \sigma\leq \tfrac12\log k-(n/2-j)\log H+D/2.
+\]
+In particular, when $k\leq X$,
+\[
+ W\geq e^{-D}\max(q,H^{n/2}X^{-1/2}).
+\]
+As $n/2-j\geq1/2$, the pointwise result with exponent $1/4$
+implies $\log H\leq2\log k+O(1)$. The first set therefore has
+$\log H\leq2n\log T+O(1)$ and
+$\sigma\leq(j-\delta(n/2-j))\log T+O(1)$.
+The second has $\sigma\leq(j-(\alpha-j\delta))\log T+O(1)$.
+The more precise bounds in the synthesis also follow. On
+$R\leq H<2R$ use $h=\log(2R)$ and
+$b=D/2+\log(1+T^{n/2}R^{j-n/2})$. This bounds the contribution with
+$k\leq T^n$ by $O_\eps(R^\eps(1+T^{n/2}R^{j-n/2}))$.
+For the second set with $\alpha\leq j(1+\delta)$ use
+$h=(1+\delta)\log T$, $b=D+(j(1+\delta)-\alpha)\log T$
+and exponent $\eps/(1+\delta)$. The count is
+$O_\eps(T^{j(1+\delta)-\alpha+\eps})$. See
+\leanref{BeyondBox/RadicalBound/Quantitative}{63}{RadicalBound.Density.kernel_shell} and
+\leanref{BeyondBox/RadicalBound/Quantitative}{103}{RadicalBound.Density.square_tail}.
+In each case write the bounds as $\log H\leq B+M\log T$ and
+$\sigma\leq D'+(j-\lambda)\log T$ with nonnegative constants $B,M,D'$
+and $\lambda>0$. Put $a=\min(j,\lambda)$ and apply the theorem
+with $b=D'+(j-a)\log T$ and $\eps=a/(2(M+1))$. This saves $a/2$
+in the exponent. In particular $\alpha=1/100$, $\delta=1/400$ work
+for $j=1,2$.
+\end{proof}
+
+For twists take $k$ to be the absolute signed squarefree kernel. The
+integral form uses $n=\deg f$. In the rational case put
+$n=2(\lfloor(\deg f-1)/2\rfloor+1)$ and pad the coefficients of $f$
+to degree $n$. The value at $(a,b)$ for $b\ne0$ is $b^nf(a/b)$.
+Only the coefficient of degree $n$ survives at $(1,0)$, so infinity
+is omitted in odd degree. The constructions
+\leanref{BeyondBox/RadicalBound/Family}{32}{RadicalBound.integralFamily} and \leanref{BeyondBox/RadicalBound/Family}{68}{RadicalBound.rationalFamily}
+supply the resulting growth, pointwise and counting estimates to the
+argument-counting theorem. Its volume and congruence hypotheses remain
+separate.
+
+For specialization fields, \leanref{BeyondBox/RadicalBound/Branch}{42}{RadicalBound.Branch.estimates}
+transfers the two estimates directly. The construction
+\leanref{BeyondBox/RadicalBound/Specialization}{105}{RadicalBound.Branch.fromForm} uses the projective residue labels
+and the same fixed charts to give the full geometric comparison.
+If several signed tuples lift to the same point, the inverse chart
+recovers their rational slopes. Hence the sum of their logarithmic
+heights is the same. The supremum of the exceptional heights over
+these lifts still satisfies the canonical upper comparison and
+dominates each of the local lower bounds.
+
+For the signed parameters and the fixed-pair hypothesis (V), use
+\leanref{BeyondBox/RadicalBound/Application}{76}{RadicalBound.integral_of_fixed} and
+\leanref{BeyondBox/RadicalBound/Application}{83}{RadicalBound.rational_of_fixed}. Both include finiteness and
+cardinality bounds for the two tails with $T=X^{1/n}$.
+The reusable logarithmic estimate is
+\leanref{BeyondBox/RadicalBound/Blowup}{129}{RadicalBound.Presented.estimates}. The intermediate comparisons
+are separated in \leanref{BeyondBox/RadicalBound/Source}{55}{RadicalBound.Models.estimates},
+\leanref{BeyondBox/RadicalBound/Source}{61}{RadicalBound.Models.radical} and \leanref{BeyondBox/RadicalBound/Source}{71}{RadicalBound.Models.truncate}.
+The variable cutoffs are treated in \leanref{BeyondBox/RadicalBound/Truncate}{69}{RadicalBound.Density.high_tail}
+and \leanref{BeyondBox/RadicalBound/Truncate}{91}{RadicalBound.Density.large_squares}.
+The versions \leanref{BeyondBox/RadicalBound/Application}{92}{RadicalBound.integral_estimates} and
+\leanref{BeyondBox/RadicalBound/Application}{101}{RadicalBound.rational_estimates} obtain those fixed-pair
+inequalities from the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean}{OpenAI truncated height statement}
+taken as a hypothesis. For the background on exceptional heights see
+J.~H.~Silverman, \href{https://arxiv.org/abs/math/0407415}{\emph{Generalized
+Greatest Common Divisors, Divisibility Sequences, and Vojta's Conjecture
+for Blowups}}, and Y.~Matsuzawa,
+\href{https://arxiv.org/abs/2008.08153}{\emph{Height functions associated
+with closed subschemes}}. The finite arithmetic uses Mathlib's
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html}{Bertrand theorem}
+and \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Nullstellensatz.html}{finite-grid interpolation theorem}.

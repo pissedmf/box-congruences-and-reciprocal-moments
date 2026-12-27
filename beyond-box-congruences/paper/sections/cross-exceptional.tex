@@ -1,0 +1,87 @@
+\subsection{Counting the exceptional common primes together}
+
+Write $H=t^{1000}$, $W^2J=H$, $t^{500}\le R$ and
+$R^2\le t^{1007}$. Fix $K\ge1$ and a positive integer $P$. We use
+the signed quartic $Q(x,y)=yG(x,y)$ with
+$G(x,y)=x^3+Axy^2+By^3$ and $4A^3+27B^2\ne0$.
+Assume (V) and the line and diagonal presentation used for the radical
+estimate for $Q$. All thresholds below may depend on these fixed data.
+
+\begin{lemma}
+For all sufficiently large $t$, uniformly over the admissible scales
+and all finite families of valid entries, the exceptional common primes
+$p\le t^{270}$ admit a cover by groups indexed by $j$ and dyadic $M$.
+For $U=t^{62}M^2$ each group has size at most
+\[
+  a_{j,M}^3 \frac{W}{M}\left(U+\frac{U^2}{R}\right),
+  \qquad \sum_{j,M} a_{j,M}^3 \le t J .
+\]
+Here the size counts entries, each consisting of a triple
+$(j,q,\theta)$ and a row $(a,u)$.
+\end{lemma}
+
+\begin{proof}
+Use $D=t^{1/32}$, $C=1024P^2$ and $a_{j,M}=D^4$.
+For a prime $p$ dividing both $a$ and $u$ put
+$M=2^{\lfloor\log_2 p\rfloor}$. Validity supplies coprimality of $p$
+to $jq$ and the short resonance. The extraction lemma
+\leanref{BeyondBox/CrossSmall/Main}{25}{BeyondBox.CrossSmall.extract} gives $z=(z_1,z_2)$ with
+\[
+  |z_1|\le Ct^{51}M^2,\qquad 0<z_2\le Ct^{62}M,\qquad
+  p\mid z_2,\qquad q^2\mid G(z),\qquad G(z)\ne0 .
+\]
+It also gives $z=gv$ with $g\ge1$, $v$ primitive and $v_2>0$, and
+$m\ge1$ with $q\le gm$ and $m^2\mid Q(v)$.
+Thus $g\le CU$, $\|v\|_\infty\le CU/g$ and the largest integer
+whose square divides $Q(v)$ is at least $R/g$.
+
+For primitive vectors of norm at most $B_0\le Ct^{1000}$ with
+nonzero quartic value divisible by $d^2$ for some integer $d\ge Y>0$,
+\leanref{BeyondBox/CrossExceptional/Radical}{46}{BeyondBox.CrossExceptional.box_eventually} gives the bound
+$D(1+B_0^2/Y)$. Indeed the underlying box estimate allows an
+arbitrarily small power of $B_0$ and both signs of $Q$.
+If the box is nonempty then $B_0\ge1$. Replacing $Y$ by $\max(1,Y)$
+preserves the counted vectors, so the estimate also applies when
+$g>R$. Taking $B_0=CU/g$ and $Y=R/g$ bounds the vectors at fixed
+$g$ by
+\[
+  D\left(1+\frac{C^2U^2}{gR}\right)
+  \le D^4\left(1+\frac{U^2}{gR}\right).
+\]
+This is \leanref{BeyondBox/CrossExceptional/Vectors}{95}{BeyondBox.CrossExceptional.vector_cost}.
+
+Now fix $g$ and $v$, hence $z$. Both $z_2$ and $|G(z)|$ are positive
+integers of size at most $t^{4000}$ for large $t$, since
+$CU\le t^{1000}$ and $1+|A|+|B|\le t$. Enumerate divisors $p$ of
+$z_2$, divisors $q$ of $|G(z)|$, then the roots $\theta$ modulo $q^2$.
+The divisor and root estimates give at most $D$ choices at each
+step by using exponent $1/256000$ before absorbing constants.
+The affine root is included by the index $(1,\theta)$ of the
+projective root set. For each admissible triple with $p\ge M$,
+the progression bound \leanref{BeyondBox/CrossPrime/Progression}{74}{BeyondBox.CrossPrime.progression}
+gives at most $8KW/M\le DW/M$ rows with $p\mid u$. Thus the cost at
+fixed $(g,v)$ is at most $D^4W/M$. This counts $p$ with $q$ and
+$\theta$ and avoids a further factor of $M$.
+See \leanref{BeyondBox/CrossExceptional/Fibres}{103}{BeyondBox.CrossExceptional.fibre_card} and
+\leanref{BeyondBox/CrossExceptional/Fibres}{112}{BeyondBox.CrossExceptional.fibre_mem}.
+
+There are at most $D^4U$ common factors to sum over, with reciprocal
+sum at most $1+\log(t^{1000})\le D^2$. The latter is the usual
+harmonic estimate from
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Bounds.html}{Mathlib, Bounds on harmonic numbers}.
+Combining the three bounds gives the claimed group size by
+\leanref{BeyondBox/TwistAsymptotic/Exceptional}{42}{BeyondBox.TwistAsymptotic.ExceptionalGroup.combined}.
+There are at most $2J$ integers $j$ and at most $D^2$ dyadic bins.
+Consequently the sum of cubed coefficients is at most
+$2JD^{14}\le JD^{32}=tJ$. The finite cover with these bounds is
+\leanref{BeyondBox/CrossExceptional/Main}{59}{BeyondBox.CrossExceptional.groups_eventually}.
+\end{proof}
+
+To see the saving, use $M\le t^{270}$ and $R\ge t^{500}$ to obtain
+\[
+ \frac{U+U^2/R}{RM}
+ \le t^{62-500}M+t^{124-1000}M^3 \le 2t^{-66}.
+\]
+Since $JRW=(R^2/H)H^2/(WR)$ and $R^2/H\le t^7$, the sum over the
+cover fits the bound $2H^2/(WRt^4)$ used in
+\leanref{BeyondBox/TwistAsymptotic/Late}{50}{BeyondBox.TwistAsymptotic.LateLoss.exceptional_le}.

@@ -1,0 +1,139 @@
+\subsection{The sparse multiplication table for the billiard gap law}
+
+Write $c=1-(1+\log\log 2)/\log 2$,
+$X=2^i$ and $d_i=i^{-c}(\log i)^{-3/2}$. All constants below are
+independent of $i$. We control the product of the prime factors below
+each cutoff while retaining the coprime pair count needed in the metric
+argument.
+
+\begin{proposition}
+There exist $T,K\ge 1$ such that, for arbitrarily small fixed
+$\xi>0$, the following holds for all sufficiently large $i$. Write
+$t_j=T2^j$ and choose $m$ with $t_m\le \xi\log X<t_{m+1}$.
+There is a set $B_i$ with at least $\delta(Xd_i)^2$ ordered
+coprime pairs for some fixed $\delta>0$. Each $n\in B_i$ equals
+$vw$ for positive integers $v,w\in[\sqrt X,1.1\sqrt X]$. For each $0\le l\le m$
+there is a set $\mathcal A_l$ of positive integers such that every
+$n\in B_i$ has a divisor $a\in\mathcal A_l$ with every prime divisor
+of $n/a$ exceeding $\exp(t_l)$. With $u=m-l$ the sets satisfy
+\[
+ \log a\le K(1+u)t_l,\qquad
+ \frac1{t_l}\sum_{a\in\mathcal A_l}\frac1a
+ \ll \frac{2^{-cl}(1+u)^2}{(1+l)^{3/2}}(1/\log2)^{u/20}.
+\]
+The constants in the pair count and the sum bound may depend on
+the fixed range parameters.
+\end{proposition}
+
+\begin{proof}
+Two established estimates suffice. We use the reciprocal-prime estimate
+of P.~Dusart, \emph{Estimates of some functions over primes without
+R.H.}, \href{https://arxiv.org/pdf/1002.0442}{Theorem 6.10}, in its
+left-limit form for primes below $\exp(t)$, $t\ge20$, with error at
+most $t^{-2}$. We also use L.~Addario-Berry and B.~Reed,
+\emph{Ballot theorems for random walks with finite variance},
+\href{https://problab.ca/louigi/papers/ballot.pdf}{Theorem 1}.
+For independent $Z_j$ of Poisson law of mean one, write
+$W_j=j-\sum_{k\le j}Z_k$, with $W_0=0$. For each sign of this walk
+the probability of staying nonnegative and ending at $h\ge0$ in $r$
+steps is $O((h+1)(1+r)^{-3/2})$. Indeed, prepend $+1$ and use the
+strict ballot bound at $h+1$. The cost of that first step is a fixed
+positive constant. For $W$ the first step of a strictly positive path
+must equal $+1$, giving the matching lower bound at $h=0$. The
+increments have mean zero, variance one and lattice span one.
+Time reversal identifies a nonnegative return from $h$ with the
+opposite sign started at zero. The strict inequalities are
+recorded in \leanref{BeyondBox/BilliardTable/Ballot}{34}{BeyondBox.BilliardTable.StrictBallot}. Their use here
+is justified by \leanref{BeyondBox/BilliardTable/Ballot}{128}{BeyondBox.BilliardTable.strict_to_ballot}.
+
+Put $D_r=(1+r)^{-3/2}$. For nonnegative bridges from zero to zero,
+cut at time $j$ with $r=m-j$. The unconditioned mass with $W_j=h$
+is at most a constant times $(h+1)^2 D_jD_r$. The unrestricted
+Poisson generating function at $1/100$ also gives the bound
+\[
+  O\big((h+1)D_j\exp(r/8000-h/100)\big).
+\]
+Consequently the total weighted cost
+\[
+  \sum_{j=0}^m\left(2^{-W_j}+
+      \exp(W_j/200-(m-j)/4000)\right)
+\]
+integrated over the bridge event is $O(D_m)$. For the first term use
+$D_jD_r\le 4D_m(D_j+D_r)$ and sum the geometric tail in $h$.
+For the second use $D_j\le D_m(1+r)^2$ and sum the remaining
+exponential tails in $r,h$. Markov's inequality leaves mass
+$\gg D_m$ of paths satisfying simultaneously
+\[
+  W_m=0,\quad 0\le W_j\le C+(m-j)/20,\quad
+  \sum_{j=0}^m2^{-W_j}\le C
+\]
+for a fixed $C\ge1$. See \leanref{BeyondBox/BilliardTable/Bridge}{108}{BeyondBox.BilliardTable.excursions}.
+
+Use primes with $t_j\le\log p<t_{j+1}$ for $1\le j\le m$.
+The extra factor two in the cutoff keeps the cofactor strictly above
+the sieve threshold. The reciprocal sum $S_j$ in bin $j$ is
+$\log 2+O(t_j^{-2})$. Conditional on an admissible word, draw
+$Z_j$ primes in this bin, independently with probabilities $1/(pS_j)$.
+Uniformly through any initial $l$ bins,
+\[
+  \prod_{j\le l} S_j^{Z_j}\asymp (\log 2)^{l-W_l}
+\]
+since $Z_j\le j$. In each bin forbid any prescribed set of at most
+$j$ primes. The chance of hitting a forbidden or a previously drawn
+prime is $O(\sum_j j^2/t_j^2)$, at most $1/8$ on choosing $T$
+large enough.
+
+For each fixed subset of the $m$ labelled positions, count the
+subsets whose logarithmic sums differ from its sum by at most two.
+The identical subset contributes one. For highest differing bin $j$
+there are at most $2^{j-W_j}$ choices since all higher positions
+agree. Redraw one differing label. The allowed logarithms occupy
+an interval of length four, whose reciprocal-prime mass is
+$O(1/t_j)$ by the same estimate of Dusart. The expected count is
+therefore $O(1+\sum_j2^{-W_j}/T)=O(1)$.
+Outside an event of probability at most $1/4$ the total count of
+ordered pairs is $O(2^m)$. At a maximal set of logarithmic sums
+separated by at least one, assign each subset to a centre within
+distance one. Subsets with a common centre give a counted pair.
+Cauchy--Schwarz yields $\gg 2^m$ centres, hence that many separated
+divisors of the product when the labels are all distinct.
+See \leanref{BeyondBox/BilliardTable/Packing}{97}{BeyondBox.BilliardTable.energy_bound} and \leanref{BeyondBox/BilliardTable/Packing}{113}{BeyondBox.BilliardTable.pack}.
+
+Each squarefree product determines its counts. The fibre over it
+consists of precisely $\prod_j Z_j!$ labellings, cancelling the
+Poisson factorials. The resulting products have reciprocal mass
+$\gg(e\log2)^m D_m$, uniformly under the stated exclusions.
+Forbid the first product's prime factors in the second draw.
+This gives ordered coprime reciprocal mass
+$\gg((e\log2)^m D_m)^2$ by \leanref{BeyondBox/BilliardTable/Pool}{181}{BeyondBox.BilliardTable.pool_pair}.
+For a prefix of length $l$, group counts by $W_l=h$ and use the
+forward ballot estimate. The mass at height $h$ is
+$O((e\log2)^lD_l(h+1)(1/\log2)^h)$. Sum through $C+u/20$
+and use $(e\log2)/2=2^{-c}$ to obtain the claimed reciprocal
+bound. The height bound follows by summing $Z_jt_{j+1}$ with
+$Z_j\le1+W_{j-1}$. At $l=m$ choose $\xi$ sufficiently small that
+$a\le X^{1/6}$ for every product.
+
+For each separated divisor $d\mid a$ attach two distinct primes $p,q$
+with $dp,(a/d)q\in[\sqrt X,1.1\sqrt X]$. Both primes exceed
+$\exp(t_{m+1})$ when $\xi$ is small. Each window starting at $y$
+has $\gg y/\log X$ primes even after three deletions. Indeed the
+logarithmic interval $[\log y,\log y+1/20)$ has reciprocal mass
+$\gg1/\log y$ by Dusart, uniformly for $\log y\ge(\log X)/3$.
+The small factor $a$ is determined by $apq$. An ordering of $p,q$
+fixes $d$ by logarithmic separation, so multiplicity is at most two.
+For coprime $a,a'$ exclude the first two attached primes in the
+second selection. The number of resulting ordered coprime pairs is
+\[
+ \gg\left(
+   \frac{X\,2^m}{(\log X)^2}(e\log 2)^m D_m
+ \right)^2\asymp (Xd_i)^2,
+\]
+since $2^m\asymp\log X$ and $m\asymp\log i$.
+The bound $|B_i|\ge\sqrt{\delta}\,Xd_i$ follows immediately.
+Each prefix through bin $l$ leaves only primes with logarithm at least
+$t_{l+1}$, so the stated cofactor condition still holds after attaching
+these primes.
+See \leanref{BeyondBox/BilliardTable/Coprime}{28}{BeyondBox.BilliardTable.pair_lower}, \leanref{BeyondBox/BilliardTable/Coverage}{148}{BeyondBox.BilliardTable.supply}
+and \leanref{BeyondBox/BilliardTable/Main}{22}{BeyondBox.BilliardTable.tables_of_strict}.
+\end{proof}

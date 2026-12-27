@@ -1,0 +1,159 @@
+\subsection{Labelled factors and the observation of a prime product}
+
+\begin{sourceclaim}
+The labelled-factor theorem, its variation formula and the joint law concern ordered tuples in real intervals. The analytic
+input is attributed to S.~D.~Hughes, \emph{Two-point Chowla and
+multiplicative functions at shifted primes}, Theorems 12 and 36,
+\url{https://arxiv.org/abs/2612.15815v1}. First we give a reduction with explicit choices of
+searches, sieve parameters and costs. We then construct those choices
+and prove the uniform bounds from the named analytic inputs in
+\leanref{BeyondBox/LocalAssembly/Balanced}{45}{LocalAssembly.balanced} and the accompanying results.
+\end{sourceclaim}
+
+\paragraph{Normalization at a prime.}
+Let $k\geq 1$ and write the last coordinate separately. If
+$p\nmid qs$, every solution of $q\prod a_i+s=0$ in $\F_p$ has
+nonzero coordinates. Choose the first $k-1$ entries arbitrarily in
+$\F_p^\times$ and solve for the last entry by division. This is a
+bijection, giving $(p-1)^{k-1}$ excluded tuples, including the case
+$k=1$. For $p\mid s$ and $p\nmid q$ the survivors are the unit tuples.
+For $p\mid q$ and $p\nmid s$ every tuple survives. Dividing the three
+surviving proportions by $1-1/p$ gives the three Euler factors.
+For $p\nmid qs$ the factor may be written
+\[
+ 1+\frac{1-(1-1/p)^{k-1}}{p-1}.
+\]
+Its logarithm belongs to $[0,(k-1)/(p(p-1))]$, so the absolute
+logarithmic tail above $N\geq1$ is at most $(k-1)/N$.
+See \leanref{BeyondBox/LocalTitchmarsh/Factors}{163}{normalized_density}, \leanref{BeyondBox/LocalTitchmarsh/Euler}{115}{product_tail} and \leanref{BeyondBox/LocalTitchmarsh/EqualSeries}{37}{series_eq}.
+
+Write $\Sigma_Q=\sum_{Q\leq q<2Q}\mathcal S(q)$.
+Expanding $\prod_{p\mid q}(1+1/(p-1))$ by subsets of primes and counting
+multiples gives a mean at most
+$\prod_{p\leq 2Q}(1+1/(p(p-1)))\leq e$ on $[1,2Q]$.
+Thus $V\Sigma_Q\leq C QV$ with $C$ depending only on $k,s$.
+When at least one modulus is coprime to $s$, the progression
+$1\bmod |s|$ supplies a lower bound for long blocks. For short blocks
+one admissible modulus suffices. This proves $QV\leq C V\Sigma_Q$
+after enlarging the same constant.
+See \leanref{BeyondBox/LocalTitchmarsh/Accounting}{31}{block_upper} and \leanref{BeyondBox/LocalTitchmarsh/Accounting}{39}{block_lower}.
+
+\begin{proposition}
+Set $P=QV$, $T=V\Sigma_Q$ and let $B$ denote the product of the
+binomial failure probabilities. Let $F$ be the primary failure set
+and $D\subseteq F$ the double failure set. Use two kernels whose row
+sums are the indicators of $F^c$ and $F\setminus D$, respectively.
+Suppose $0\leq B,z\leq 1$ and set $e_0=PBz$.
+Assume the two success discrepancies are at most $e_0$, that
+$(\mu+\nu)(D)\leq e_0$ and $|\nu(F)-BT|\leq e_0$.
+On $F$ assume either $\nu(x)\leq z\mu(x)$ or
+$\mu(x)\leq r(x)$ for a nonnegative function with
+$\sum_{x\in F}r(x)\leq e_0$. Then
+\begin{align*}
+ |\mu(1)-\nu(1)| &\leq 3e_0,\\
+ \left|\|\mathcal R_*\mu-\mathcal R_*\nu\|_1-2BT\right|
+    &\leq (13+2C)e_0 .
+\end{align*}
+If $P\leq CT$, $8Cz\leq1$ and $|\nu(1)-T|\leq Pz$, both masses are
+positive and the probability variation distance differs from $B$
+by at most $(18+2C)CBz$.
+\end{proposition}
+\begin{proof}
+Apply the constant test to the reserve success kernel and add the
+double failures to get $|\mu(F)-\nu(F)|\leq2e_0$. The primary kernel
+bounds the complementary difference by $e_0$. On failure the record
+reveals the whole tuple. Its contribution to the norm is exactly
+\[
+ \mu(F)+\nu(F)-2\sum_{x\in F}\min\{\mu(x),\nu(x)\}.
+\]
+The overlap is at most $z\mu(F)+e_0$ and
+$\mu(F)\leq BT+3e_0$. The success alphabet is disjoint, so the
+stated constants follow. For normalization, $\nu(1)\geq T-Pz$ and
+$\mu(1)\geq T-Pz-3e_0$. Passing from the common divisor $\nu(1)$
+to the respective masses changes the norm by at most
+$|\mu(1)-\nu(1)|/\nu(1)$. Substitution and division by two prove
+the assertion. See \leanref{BeyondBox/LocalTitchmarsh/Accounting}{82}{Budget.comparison} and \leanref{BeyondBox/LocalTitchmarsh/Accounting}{96}{Budget.probability}.
+\end{proof}
+
+\paragraph{Controlling the exceptional terms.}
+At a prime the pointwise ratio is bounded by comparing the Euler
+weight with the prime logarithm. The elementary inequality
+$(p/(p-1))^2\leq p/(p-2)$ for odd primes telescopes after inserting
+the missing odd integers. The product up to $w$ is $O(\sqrt w)$.
+Taking $w$ a sufficiently large multiple of $1+\log(n|s|)$ makes the
+remaining Euler product bounded, so the ratio is $O(L^{-1/2})$.
+This suffices for $z$ of order $L^{-\eta/4}$.
+
+For proper powers, let $d_j(n)$ count ordered $j$-factorizations,
+including the extra modulus. Refining two factorizations into one
+square array and iterating gives
+$d_j(n)^{2^t}\leq d_{j^{2^t}}(n)$.
+The elementary hyperbola bound for integers up to $X'$ bounds the
+right side by $X'(1+\log X')^{j^{2^t}}$. Use a common upper bound
+$X'$ for the product and its shift. The Chebyshev estimate for
+$\psi(X')-\theta(X')$ in Mathlib and the $2^t$-th root bound give
+$O((X')^{1/2+\eps})$ by first choosing $t$ and then $X'$.
+The charge is paid once on the original tuples and works for every
+partition. See \leanref{BeyondBox/LocalTitchmarsh/PowerSaving}{72}{higher_prime_powers_eventually} and
+\leanref{BeyondBox/LocalTitchmarsh/Powers}{63}{record_stability}.
+
+\paragraph{Interface with the two comparisons.}
+The analytic data supply a sum of chart errors and a repeated-prime
+correction for each of the two searches.
+The reference calculation uses the geometric law on columns of
+exponents and an independent sign in each coordinate. The selected
+prime bands are disjoint from the small Euler cutoff.
+On the remaining columns the probability that each list has fewer
+than $K$ occupied bands is compared with the fair-coin product $B$.
+The error from the individual band probabilities multiplies $B$,
+while truncation and one-dimensional sieve errors enter separately.
+Summing over $q$ gives \leanref{BeyondBox/LocalTitchmarsh/Failure}{76}{failure_mass}. Moduli sharing a prime
+with the shift have identically zero reference weight.
+For the intersection of the two failure events, \leanref{BeyondBox/LocalTitchmarsh/Exceptions}{69}{Exceptional.mass}
+applies the sieve with a distinguished large coordinate and charges
+nonprime values to the preceding power estimate.
+The constructor \leanref{BeyondBox/LocalTitchmarsh/Matching}{80}{assemble} takes these bounds, the identifications
+of the failure sets, and a family of faithful refined atlases.
+The required numerical inequalities on all of these costs remain
+explicit conditions on that construction.
+
+\paragraph{Matching records.}
+For each record couple the smaller of its two normalized masses
+using the two conditional tuple laws. Couple the residual marginals
+by their normalized product if any mass remains. The unmatched mass
+is at most the variation distance. On the common part a failure
+reveals identical tuples. A common success has the same modulus,
+band list, residual tuple and cell. Reinserting $K$ primes preserves
+the sign in both tuples. A narrow cell bounds the relative change,
+as recorded by \leanref{BeyondBox/LocalTitchmarsh/Matching}{140}{Searches.coupling}.
+
+\paragraph{From records to subboxes.}
+Choose one subbox for each $q$. In each potentially changed coordinate
+cut at the two subinterval endpoints. Three cells suffice, including
+empty cells and choices of open or closed endpoints. The other
+coordinates are known exactly. The deleted primes exceed the observed
+cutoff, and adding back their number recovers the sign. Consequently
+the complete joint test is constant on each record. Grouping records
+by modulus, subbox membership and label contracts the absolute norm.
+For unbounded exponents first test a finite set of atoms, raise the
+computational cap above their entries, and sum the independent
+unobserved columns to one. The sieve costs do not increase with the
+cap. Nonnegative partial sums then give the full absolute sum.
+A finite induction over moduli takes the supremum independently at
+each modulus, without requiring that any supremum be attained.
+See \leanref{BeyondBox/LocalTitchmarsh/Rectangles}{102}{LocalInput.marginal}, \leanref{BeyondBox/LocalTitchmarsh/Local}{67}{joint_classes} and \leanref{BeyondBox/LocalTitchmarsh/Local}{23}{sum_choice_sup}.
+
+Finally each list has length comparable to $\log L$. Counting indices
+$j=4n+r$ shows that their combined length times $\log 2$ differs from
+$(S-k\rho-3k\eta)\log L$ by a bounded amount.
+The top binomial term and the sum of all $K$ terms bound $B$ from
+below and above by constant multiples of
+$L^{-S+k\rho+3k\eta}(\log L)^{4k(K-1)}$.
+Thus $3k\eta<\eps$ absorbs the secondary logarithm. Taking $\rho=0$
+gives the scalar exponent. In the balanced triple $L=3\log Y$ and
+$S=3/2$. The error is measured against the outer volume even when
+the chosen boxes are very small.
+
+The quantitative endpoints are \leanref{BeyondBox/LocalTitchmarsh/Labelled}{67}{Input.labelled_factors},
+\leanref{BeyondBox/LocalTitchmarsh/Labelled}{75}{Input.weighted_primes}, \leanref{BeyondBox/LocalTitchmarsh/Labelled}{84}{Input.joint_law},
+\leanref{BeyondBox/LocalTitchmarsh/Asymptotic}{53}{localized_family} and \leanref{BeyondBox/LocalTitchmarsh/Balanced}{58}{balanced_asymptotic}.

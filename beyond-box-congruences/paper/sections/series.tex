@@ -1,0 +1,62 @@
+\subsection{An algebraic replacement for the power series argument}
+\label{sp:series}
+
+We record a proof of the transfer in \src{Projected_Curves},
+Section~14, which works with formal series. This is a later step
+in the argument than the determinant. We spell out exactly what it
+requires.
+
+Write $v$ for a real additive valuation, with $v(0)=+\infty$.
+Call a formal power series bounded if the orders of its coefficients
+are bounded below. Write $v(H)\ge b$ to mean that every coefficient
+of $H$ has order at least $b$. Suppose $w\in F[[u]]$,
+$w(0)=0$, $[u]w=1$, and
+\[
+                Z_j=R_j(w),\qquad B(Z)w=A(Z),\qquad B(Z(0))\ne0 ,
+\]
+where $R_j,A,B$ are polynomials, some $R_j$ is nonconstant, and
+the $Z_j$ are bounded. Then $w$ is bounded. Moreover for every
+polynomial $P$ and every real $b$,
+\[
+                 v(P(w))\ge b\quad\Longrightarrow\quad
+                 v(P_i)\ge b \text{ for every coefficient }P_i .
+\]
+
+For the first assertion put $f=B(Z)$, so that both $f$ and $fw$
+have a common lower bound $a$. A nonconstant $R_j$ gives
+$w^d=\sum_{i<d}U_i w^i$ with $d\ge1$ and bounded $U_i$. Choose
+$q\le0$ below all their coefficient orders. Then
+\[
+                    v(f^d w^n)\ge da+nq\qquad(n\ge0).
+\]
+For $n\le d$ use $f^{d-n}(fw)^n$. For $n=d+k$ the recurrence
+replaces the power by terms of index $k+i<n$ and costs at most
+one step of $q$. If $g=f^d$, the constant term now gives
+$v(g(0))+n v(w(0))\ge da+nq$, so $v(w(0))\ge q$. The same
+reasoning applies to any series satisfying the power bounds with
+this $g$. By the binomial theorem these bounds persist after
+subtracting the constant term, and dividing the resulting series
+by $u$ just shifts the coefficients of each product by $n$.
+Iterating proves the first assertion with lower bound $q$.
+
+For the second assertion we can extend to an algebraically closed
+valued field. Choose $t$ of nonnegative order such that $w(tu)$
+is integral with a nonzero coefficient after reduction. If $w$
+is integral take $t=1$. Otherwise some $w_i$ has negative order.
+Making this entry integral already forces $v(t)\ge-v(w_i)/i>0$,
+so boundedness leaves only finitely many indices to normalize.
+Take the largest of the required orders $-v(w_j)/j$ for those
+indices. Normalize a nonzero $P$ by dividing by a coefficient of
+least order. Its reduction evaluated on the reduced $w(tu)$ cannot
+vanish. In fact the latter has positive $u$-adic order, and the
+reduced polynomial is a power of the variable times a polynomial
+with nonzero constant term. Thus some coefficient of $P(w(tu))$
+attains the least order of a coefficient of $P$. Rescaling has
+preserved the proposed lower bound. This proves the assertion.
+The formal proofs are \texttt{Series.Powers.bounded},
+\texttt{Series.polynomial} and \texttt{Series.Parameter.transfer}.
+
+In particular, if $v(Z_j)\ge-\gamma_j b$ and $b\ge0$, the same
+bound applies to every coefficient of $R_j$. If at a distinguished
+valuation $v_0$ the inputs satisfy $v_0(Z_j)\ge0$ and $v_0(G(Z))\ge1$,
+the corresponding bounds hold for $R_j$ and $G(R)$.

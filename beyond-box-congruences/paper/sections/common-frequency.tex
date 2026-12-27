@@ -1,0 +1,305 @@
+\subsection{A single frequency for all target pairs}
+
+Fix $1\le r_0\le K\le H\le q$ with $HK\le q$. In a window
+$(z,z+H]$ choose any subinterval $I$, $L\le H$ and $r_0\le R\le K$.
+Write $e_m(x)=\exp(2\pi i x/m)$ and let
+\[
+ A(y)=\frac1R\sum_{u\in I}\sum_{v=1}^L\sum_{j=1}^R
+       \mathbf{1}_{au(y+v)\equiv j\bmod q},\qquad
+ V_z(a)=\max_{I,L,R}\frac1q\sum_{y\bmod q}
+       \left|A(y)-\frac{|I|L}{q}\right|^2 .
+\]
+Here $a$ ranges over the units modulo $q$. The maximum lies outside the sum over $y$. A natural starting point $z$
+suffices, since adding multiples of $q$ preserves all the counts.
+Let $D\ge1$ dominate $\tau(n)$ and $1+4\log(1+n)$ for
+$1\le n\le10q^2+1$ and suppose $H^2K\le Dq r_0^2$.
+The arithmetic part of this loss can be taken to be $q^\eps$ for every
+fixed $\eps>0$ and sufficiently large $q$.
+\leanref{BeyondBox/CommonFrequency/Loss}{44}{BeyondBox.CommonFrequency.loss_eventually}
+
+\begin{theorem}
+For every modulus,
+\[
+ \sum_{a\in(\Z/q\Z)^\times}V_z(a)\le 88 D^{10}q .
+\]
+The corresponding total for the largest absolute signed block with
+the two filters below is at most $80D^{12}q$.
+\end{theorem}
+\begin{proof}
+Group rows by $g=(u,q)$ and put $Q=q/g$, $Z=\lfloor z/g\rfloor$,
+$U=\lfloor(z+H)/g\rfloor-Z$, $M=\lfloor K/g\rfloor$.
+Write $u=g(Z+w)$, $1\le w\le U$. The admissible targets are $gj$,
+$j\le R/g$, and the second coordinate satisfies
+$y+v\equiv\bar a j\overline{Z+w}\bmod Q$. Let $\mathcal S$ denote
+the resulting pairs $(j,w)$, including the unit condition on $Z+w$.
+The rounding error in replacing the number of available
+$j$ by $R/g$ contributes at most
+$L\min(g,R)(H/g+1)/q\le2H^2/q$ to the mean before division by $R$.
+\leanref{BeyondBox/CommonFrequency/Strata}{87}{BeyondBox.CommonFrequency.row_split}
+\leanref{BeyondBox/CommonFrequency/Bias}{75}{BeyondBox.CommonFrequency.bias_le}
+
+With $J_L(k)=\sum_{v=1}^L e_Q(kv)$, the contribution of a single
+stratum before division by $R$ has variance about its own mean equal to
+\[
+ \frac1{Q^2}\sum_{k\ne0\bmod Q}|J_L(k)|^2
+ \left|\sum_{(j,w)\in\mathcal S}
+        e_Q(-k\bar a j\overline{Z+w})\right|^2 .
+\]
+Indeed, expand the congruence and sum the square over $y$. The same
+frequency survives in both copies, for every pair $j,j'$.
+\leanref{BeyondBox/CommonFrequency/Fourier}{70}{BeyondBox.CommonFrequency.weighted_parseval}
+\leanref{BeyondBox/CommonFrequency/Period}{66}{BeyondBox.CommonFrequency.class_energy}
+
+We give the maximal argument using Fourier completion.
+On a cyclic group of order $b=q+1$ the normalized coefficients of
+any interval are majorized by $c(0)=1$ and
+$c(i)=1/i+1/(b-i)$ for $0<i<b$. Their total is at most
+$1+4\log(1+b)$. Complete each interval in $w,j$ and apply weighted
+Cauchy to each transform. This gives a common envelope of weighted
+full squares with total coefficient cost at most $D^4$. The twists
+have absolute value one. Average over all $\bar a\bmod Q$ after
+extending from units. Orthogonality in this variable forces
+\[
+ j(Z+w')\equiv j'(Z+w)\pmod T,\qquad T=Q/(k,Q).
+\]
+Only now discard the remaining twists.
+\leanref{BeyondBox/CommonFrequency/Maximal}{116}{BeyondBox.CommonFrequency.maximal_sum}
+\leanref{BeyondBox/CommonFrequency/Phase}{52}{BeyondBox.CommonFrequency.phase_collision}
+
+For $j\ge j'$ the integer $b'=jw'+j'(U-w)$ lies in $[0,2jU]$
+and is fixed modulo $T$. For fixed $b'$, coprimality after dividing
+by $(j,j')$ fixes $w$ modulo $j/(j,j')$. Thus the two quotients
+$\lfloor b'/T\rfloor$ and $\lfloor w/(j/(j,j'))\rfloor$
+determine the pair. Using $M\le U$ and
+$\sum_{j'\le j}(j,j')\le j\tau(j)$, the number of collisions is at
+most $2MD(2U+4U^2M/T)$. Since $UM\le2Q$, this is at most
+$20DUM(k,Q)$. The maximal square therefore costs at most
+$20D^5 QUM(k,Q)$ on summing over the reduced multiplier.
+\leanref{BeyondBox/CommonFrequency/Lines}{42}{BeyondBox.CommonFrequency.lines_card}
+\leanref{BeyondBox/CommonFrequency/Aggregate}{100}{BeyondBox.CommonFrequency.translated_collisions}
+
+For $1\le k<Q$, put $\omega(k)=Q/k+Q/(Q-k)$.
+The elementary geometric bound gives $|J_L(k)|^2\le H\omega(k)$
+and $\sum_k(k,Q)\omega(k)\le D^2Q$ by summing over divisors of $Q$.
+Each inverse multiplier lifts at most $g$ times. The cost before
+division by $R^2$ is at most $20D^7HgUM\le40D^7H^2K$ per stratum.
+Use $(x+y)^2\le2x^2+2y^2$ for the rounding error, Cauchy over
+the divisors, and $H^2\le Dqr_0$. This proves the stated total.
+The formal statement allows independent choices of every interval
+and length for each multiplier, so it applies to maximizers.
+\leanref{BeyondBox/CommonFrequency/Translated}{56}{BeyondBox.CommonFrequency.variance_translated}
+\leanref{BeyondBox/CommonFrequency/Average}{79}{BeyondBox.CommonFrequency.unconditional}
+
+For the signed version restrict the expanded square to
+$|j-j'|>\Delta$ and $(j,j')<G$, where $\Delta\ge0$ and $G$ is real. Its normalization is $R^2Q^2$.
+One may select any subset of the nonzero frequencies. Fourier
+expand the first filter on the group of order $4M+2$ by subtracting
+a centered interval from one. For $M>0$ the total coefficient cost is
+at most $2D$. Expand the second filter as
+$\sum_{d\mid j,\,d\mid j'}c_d$ with
+$c_d=\sum_{e\mid d}\mu(e)\mathbf{1}_{d/e<G}$.
+This gives ordinary twisted squares on multiples of $d$.
+Each surviving collision costs at most
+$\sum_{d\mid j}\tau(d)\le D^2$. The three additional powers of $D$
+and the factor two now follow by the same argument. Sum over
+$g$ to bound the maximum over $g$.
+\leanref{BeyondBox/CommonFrequency/Mirror}{41}{BeyondBox.CommonFrequency.target_pairs}
+\leanref{BeyondBox/CommonFrequency/Mirror}{23}{BeyondBox.CommonFrequency.correlation_real}
+\leanref{BeyondBox/CommonFrequency/Meet}{69}{BeyondBox.CommonFrequency.combined_filter}
+\leanref{BeyondBox/CommonFrequency/SignedFlags}{80}{BeyondBox.CommonFrequency.signed_uniform}
+\end{proof}
+
+\subsection{Averages over arbitrary subsets}
+
+Use two explicit inputs. The translated box input is
+\[
+ \#\{1\le w\le U,\ 1\le v\le X:(Z+w)v\equiv t\bmod T\}
+ \le D(1+UX/T)
+\]
+for $1<T\mid q$, $U,X\le T$ and any unit $t\bmod T$. Only the
+first interval is translated. At $Z=0$ this follows for $U,X\le q$
+from the divisor bound. There are at most $1+UX/T$ choices of the
+positive product, each with at most $D$ divisors. For $U>T$ and a unit
+target, each $v$ has at most $2U/T$ partners for any $Z$.
+The box input also follows from the existing product theorem on two
+coordinates under its stated hypotheses. Embed $(v,w)$ as $(Z+w,v)$ in its integer sites with
+side lengths $U,X$. The volume factor $(UX)^\eta$ costs at most
+$q^{2\eta}$. Taking $\eta$ small absorbs this and the fixed constant
+in any prescribed power of $q$.
+\leanref{BeyondBox/CommonFrequency/Boxes}{126}{BeyondBox.CommonFrequency.rectangle_bound}
+\leanref{BoxMoments/Counting/Products}{129}{BoxMoments.modular_hyperbola}
+\leanref{BeyondBox/CommonFrequency/Bridge}{74}{BeyondBox.CommonFrequency.products_eventually}
+
+The character input is
+\[
+ \left|\sum_{j=1}^X\chi(j)\right|\le D\sqrt X
+ \qquad (T\mid q,\ X\le T,\ \chi\bmod T\text{ nonprincipal}).
+\]
+The analytic justification under Dirichlet GRH is external to Lean.
+Granville and Soundararajan, \emph{Large character sums}, Theorem~2,
+\url{https://arxiv.org/pdf/math/9903196}, bound this sum for large
+$T$ by a constant times the number of $y$-smooth integers up to $X$,
+where $y=(\log T)^2(\log\log T)^{20}$. For fixed $0<\xi<1/2$,
+majorize their indicator by $(X/n)^{1/2+\xi}$ on the smooth numbers
+$n\le X$ and extend the sum to all smooth numbers. The result is
+\[
+ X^{1/2+\xi}\prod_{p\le y}(1-p^{-1/2-\xi})^{-1}
+ \le X^{1/2+\xi}\exp(O_\xi(y^{1/2-\xi})).
+\]
+Here $y^{1/2-\xi}=o(\log T)$, so $D=q^\eps$ suffices for all large
+$q$ by taking $\xi<\eps/2$ and absorbing small $T$.
+\leanref{BeyondBox/CommonFrequency/Operator}{27}{BeyondBox.CommonFrequency.CharBound}
+
+\begin{theorem}
+For $\mathcal A$ a set of $A$ units and $C=1032D^{11}$,
+\[
+ \sum_{a\in\mathcal A} V_z(a)\le C(A+\sqrt{qA})
+\]
+under the character input and, if $z\ne0$, the translated box input.
+\end{theorem}
+\begin{proof}
+Write $k=d\ell$, $d=(k,Q)$, $T=Q/d>1$. Define
+\[
+ f(t)=\max_{\mathcal S}
+ \left|\sum_{(j,w)\in\mathcal S}e_T(tj\overline{Z+w})\right|^2,
+\]
+where the maximum uses any subinterval in $w$ and a prefix in $j$,
+with $(Z+w,Q)=1$. The collision estimate at modulus $T$
+gives
+\[
+ \sum_{t\bmod T} f(t)\le4D^5UM(T+2UM)
+     \le P_0,\qquad P_0=20D^5 QUM .
+\]
+At a unit $t$, the geometric bound for the $j$-sum involves the
+two least positive representatives of $\pm t\overline{Z+w}$.
+For each sign the number at most $X$ is at most $2D(1+UX/T)$
+by the unit rectangle bound. Partial summation against
+$\min(M,T/j)$ costs at most $2D(M+U\sum_{j\le T}1/j)$ per sign.
+Thus $f(t)\le W=64D^4U^2$. Only this pointwise step needs a
+translated box bound when $z\ne0$.
+\leanref{BeyondBox/CommonFrequency/Peak}{70}{BeyondBox.CommonFrequency.peak_profile}
+\leanref{BeyondBox/CommonFrequency/Cap}{36}{BeyondBox.CommonFrequency.peak_cap}
+
+Put $p(j)=\mathbf{1}_{(j,T)=1}\sum_{a\in\mathcal A}f(\bar a j)$.
+The sign can be dropped because $f(-t)=f(t)$. For an arbitrary subset use multiplicative characters modulo $T$.
+The multiplicity of each inverse modulo $T$ is at most $q/T$,
+so the sum of squared multiplicities is at most $qA/T$.
+By multiplicative Parseval the squared Fourier norms of the inverse
+multiplicity function and of $f$ restricted to the units are at most
+$\varphi(T)qA/T$ and $\varphi(T)WP_0$ respectively. Separate the
+principal character, use the character input on the rest, and apply
+Cauchy. This gives
+\[
+ \sum_{j\le X}p(j)\le
+ \frac{P_0AX}{\varphi(T)}+D\sqrt{XWP_0qA/T}.
+\]
+\leanref{BeyondBox/CommonFrequency/Mix}{61}{BeyondBox.CommonFrequency.mixing}
+\leanref{BeyondBox/CommonFrequency/Mix}{97}{BeyondBox.CommonFrequency.inverse_multiplicity}
+
+For $m_j=\min(H,T/j)$, the two signs and the geometric bound
+cost at most $4\sum_{j\le T}m_j^2 p(j)$. A prefix bound
+$c_0+c_1 X+c_2\sqrt X$ for $p$ transfers by summation by parts to
+\[
+ \sum_{j\le T}m_j^2 p(j)
+   \le H^2c_0+
+   (HTc_1+H\sqrt{HT}c_2)\sum_{j\le T}1/j .
+\]
+Indeed $1/\sqrt{j}$ has prefix sums at least $\sqrt X$, and
+$m_j^2\le HT/j$ and $m_j^2/\sqrt j\le H\sqrt{HT}/j$.
+Using $T/\varphi(T)\le D$, the resulting bound before division
+by $Q^2R^2$ is
+\[
+ 4D^2H(P_0 A+\sqrt{HWP_0qA}).
+\]
+The scale condition, $M\le K/g$ and $U\le 2H/g$ when $M>0$ give
+\[
+ HUM\le 2DQr_0^2,\qquad (HU)^3M\le8D^3Q^3r_0^4 .
+\]
+For the second inequality use $H^2\le Dqr_0$ twice and
+$H^2K\le Dq r_0^2$ once. Thus the cost is
+at most $512D^8Q^2r_0^2$ times the required factor
+$A+\sqrt{qA}$. Summing over $d$ and $g$, Cauchy over strata and
+the mean correction give $C$ as stated.
+\leanref{BeyondBox/CommonFrequency/Prefix}{56}{BeyondBox.CommonFrequency.mixed_prefix}
+\leanref{BeyondBox/CommonFrequency/Collapse}{30}{BeyondBox.CommonFrequency.scale_class}
+\leanref{BeyondBox/CommonFrequency/Strong}{44}{BeyondBox.CommonFrequency.subset_average}
+\end{proof}
+
+\subsection{Persistence, two translations and finite rational tests}
+
+Let $\lambda=H^2/q$. Suppose a discrepancy has absolute value at least
+$s\lambda$ with $0<s\le1$. Take $x=sH/8$ and $j=\lfloor x\rfloor$.
+For an excess, enlarge the length to $L+j$ and subtract $0,\dots,j$
+from the start. For a deficit positivity implies $L\ge sH$, so use
+length $L-j$ and add $0,\dots,j$ to the start. All the resulting
+translations are distinct, their number is at least $x$, and the
+expected count changes by at most $s\lambda/8$. The variance test at
+this one new length, allowed up to $2H$, therefore costs at least
+\[
+     \frac{49}{512}s^3\frac{H}{q}\lambda^2 .
+\]
+Using the inclusive range handles even $x<1$.
+\leanref{BeyondBox/CommonFrequency/Persistence}{66}{BeyondBox.CommonFrequency.persistence}
+\leanref{BeyondBox/CommonFrequency/Exceptional}{69}{BeyondBox.CommonFrequency.cubic}
+
+Apply the estimates with $2H$ in place of $H$. At a variance threshold
+$B_0>C$, the number $n$ of failures in a fixed window satisfies
+$nB_0\le88D^{10}q$ unconditionally. In the subset case apply the estimate to the
+failures themselves to obtain
+\[
+ n(B_0-C)\le C\sqrt{qn},\qquad
+ n\le C^2q/(B_0-C)^2 .
+\]
+A first interval of length at most $H$ whose starting point modulo
+$q$ is $w$ lies in the doubled window beginning at
+$H\lfloor w/H\rfloor$. This cover costs at most $q/H+1$ windows.
+\leanref{BeyondBox/CommonFrequency/Exceptional}{28}{BeyondBox.CommonFrequency.flagged_size}
+\leanref{BeyondBox/CommonFrequency/Excluded}{39}{BeyondBox.CommonFrequency.flagged_subset}
+\leanref{BeyondBox/CommonFrequency/Cover}{49}{BeyondBox.CommonFrequency.both_translations}
+
+Set $P=q^{1/31}$, $H=P^{20+o(1)}$, $K=P^{9+o(1)}$ and
+$r_0=\lceil K/2\rceil$. In the cases stated above we may use
+$D=P^{o(1)}$, since $(2H)^2 K/(qr_0^2)=P^{o(1)}$.
+At $B_0=P^{7-\theta}$ with $0<\theta<7$ the exceptional count in the subset case is
+$P^{17+2\theta+o(1)}$ at most. For $0<\theta<3/2$ the union over first windows
+costs $P^{28+2\theta+o(1)}$ under both inputs, and the discrepancy
+outside the union is $O(\lambda P^{-\theta/3+o(1)})$ for all first
+and second translations. The formal power statements use any
+$\eps>0$ in place of the final $o(1)$, uniformly for side exponents
+in sufficiently small two-sided ranges. The exceptional set bound
+alone gives no assertion about which multipliers occur as convergents
+of a fixed irrational. The general exponent $11/10$ problem and the
+wider Truelsen conjecture (Conjecture 1.2) remain open in the paper.
+\leanref{BeyondBox/CommonFrequency/Allowances}{29}{BeyondBox.CommonFrequency.controlled_eventually}
+\leanref{BeyondBox/CommonFrequency/Rates}{31}{BeyondBox.CommonFrequency.Controlled.subset_size}
+\leanref{BeyondBox/CommonFrequency/Uniform}{64}{BeyondBox.CommonFrequency.uniform_eventually}
+\leanref{BeyondBox/CommonFrequency/Translated}{68}{BeyondBox.CommonFrequency.TwoTranslations.integer}
+
+For the construction by continued fractions, a narrow power range
+suffices. Test the first window at zero of length
+$2\lfloor q^{0.645}\rfloor$ with
+$\lfloor q^{0.2906}\rfloor\le R\le \lfloor q^{0.2909}\rfloor$
+and variance threshold $q^{1/5}$. With $D=q^{0.0001}$ the scale inequality follows from
+$2(0.645)+0.2909<1.0001+2(0.2906)$. The number of failures is at
+most $q^{0.802}$ for all sufficiently large $q$.
+\leanref{BeyondBox/CommonFrequency/Scales}{66}{BeyondBox.CommonFrequency.blacklist_size_small}
+
+Suppose $N^{1.551}/4\le q\le33N^{1.551}$ and $s/2\le t\le2s$ for
+fixed $s>0$. Then $2N\le\lfloor q^{0.645}\rfloor$, and
+$R=\lfloor tqN^{-1.1}\rfloor$ lies in the variance test range
+for all sufficiently large $N$. For positive initial rectangles
+of side lengths $u,v\le2N$, apply persistence with
+$x=N^{0.99}/8$ and discrepancy $N^{1.99}/q$. The retained discrepancy
+is at least half this size. Thus a failure would force
+$32q^{3.2}\ge N^{4.97}$, impossible since $1.551\cdot3.2<4.97$.
+Multiply back by $R$ and use $uv/q\le16N^{0.89}$ for the rounding
+cost. For every unit $a$ passing the test,
+\[
+ \left|\#\{1\le i\le u,\ 1\le j\le v,\ 1\le k\le R:
+             aij\equiv k\bmod q\}-tN^{-1.1}uv\right|
+      \le(2s+16)N^{0.89}.
+\]
+This is the positive-residue input to the centered construction.
+\leanref{BeyondBox/CommonFrequency/Range}{36}{BeyondBox.CommonFrequency.test_range}
+\leanref{BeyondBox/CommonFrequency/Initial}{26}{BeyondBox.CommonFrequency.rectangle_small}
+\leanref{BeyondBox/CommonFrequency/Center}{23}{BeyondBox.CommonFrequency.digit_test}

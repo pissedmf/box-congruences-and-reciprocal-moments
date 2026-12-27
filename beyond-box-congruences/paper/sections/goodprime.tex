@@ -1,0 +1,77 @@
+\section{Finding a replacement prime by polynomial division}\label{sec:prime}
+
+Here is a finite version of the prime selection in
+\src{Sparse_Varieties}, Section~18. This proof uses only valuations of
+ordinary integers. Its main convenience is that even many exceptional
+primes do not affect the exponent in the upper bound.
+
+\begin{lemma}[Selection on an interval]\label{lem:assigned}
+Let $f\in\Z[X]$ be monic of degree $d$. Fix $r\in\Z$ and a prime $p$.
+For $S\subset\{0,\ldots,L-1\}$ suppose $0\le w_i\le B$ are integers
+and $p^{w_i}\mid f(r+i)$ for $i\in S$. Then
+\[
+             \sum_{i\in S} w_i \le d\big(B+2v_p(L!)\big).
+\]
+\end{lemma}
+\begin{proof}
+A constant monic polynomial is one. Otherwise, for nonempty $S$ take
+$t$ with $w_t$ maximal. Write
+\[
+ f(X)-f(r+t)=(X-r-t)g(X)
+\]
+with $g$ monic of degree $d-1$. At each $i\ne t$ in $S$, assign
+$g$ the exponent $\max(0,w_i-v_p(i-t))$. The divisibility follows
+from $w_i\le w_t$, even when $g(r+i)=0$. Each distance from $t$
+occurs at most twice and lies between $1$ and $L$. The discarded
+exponents therefore sum to at most $B+2v_p(L!)$. Induction proves
+the assertion.
+\end{proof}
+
+\begin{theorem}[A prime avoiding prescribed exceptions]\label{thm:prime}
+Take integers $1\le d\le D$, $0\le c<a$, $b\ge0$ and
+$M\ge\max(4,16D^2)$. Let $f$ be monic integral of degree $d$
+with all lower coefficients at most $M^b$ in absolute value.
+For any set $T$ of at most $M^c$ positive integers there is a prime
+$p\notin T$ at which $f$ has a root and
+\[
+        M^a<p\le M^{2D(1+a+b+32Da)} .
+\]
+\end{theorem}
+\begin{proof}
+Put $Y=M^a$, $L=M^{1+a+b+32Da}$, $U=L^{2D}$. For
+$2L\le x<3L$, the lower terms have absolute sum at most
+$dM^b x^{d-1}\le Lx^{d-1}$, so $L\le f(x)\le U$.
+Consequently the log product of these $L$ values is at least $L\log L$.
+By Lemma~\ref{lem:assigned}, using $B=\lfloor\log_p U\rfloor$,
+the contribution from $p$ is at most
+$d(\log U+2v_p(L!)\log p)$.
+
+For $p\le Y$ use $Y\le 2p\,v_p(Y!)$ and
+$(p-1)v_p(L!)\le L$. Together these give
+$Yv_p(L!)\le4L v_p(Y!)$. Thus
+\[
+      \sum_{p\le Y} v_p(L!)\log p
+      \le (4L/Y)\log(Y!)\le4L\log Y.
+\]
+For $Y<p\le U$ use $Yv_p(L!)\le L$. If all prime divisors greater
+than $Y$ belong to $T$, the log product is at most
+\[
+ d\left((Y+|T|)\log U+8L\log Y+
+                       2|T|L(\log U)/Y\right).
+\]
+The three terms, including the factor $d$, are each at most
+$L(\log L)/4$. Indeed $16D^2Y\le L$, $32D\log Y\le\log L$
+and $16D^2|T|\le Y$. This is a contradiction.
+\end{proof}
+
+\capline{What must be supplied by the height argument}
+Suppose an algebraic model is given over
+$(\Z[X]/(f))[1/N]$ with $1\le N\le M^{M^3}$.
+At most $M^4$ primes divide $N$ since $2^{\#\{p:p\mid N\}}\le N$
+and $M\le2^M$. Take $c=4$ and $a>\max(4,2D_*)$ in
+Theorem~\ref{thm:prime}, where $D_*$ bounds the block degrees in total.
+Evaluation at the root and extension through the localization give a
+homomorphism to $\F_p$. Equations remain zero and units remain nonzero.
+Here $D,b$ must be uniform in the test degree. The threshold on $M$
+may depend on that degree. This distinction is essential when the
+model inverts one test for every site and every separated pair.

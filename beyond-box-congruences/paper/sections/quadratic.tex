@@ -1,0 +1,74 @@
+\subsection{General domains, endpoints and the two conjectures}
+
+By inclusion-exclusion the same limit holds on every bounded
+half-open rectangle and therefore on every finite signed combination
+of their indicators. We use the elementary definition of Jordan
+content in the open quadrant. The set lies in $(0,C]^2$, and for
+each $\varepsilon>0$ its indicator can be bracketed on the entire
+quadrant by rectangular step functions with integrals above
+$\operatorname{area}(D)-\varepsilon$ and below
+$\operatorname{area}(D)+\varepsilon$, respectively.
+One may take the steps as signed sums of anchored rectangles.
+Indeed take inner and outer grid approximants and use the four-corner
+identity on each grid cell. For the usual boundary formulation of
+Jordan measurability the total area of cells touching the boundary
+tends to zero. To see this, enclose the compact null boundary in an
+open set of arbitrarily small area and take the mesh below the
+distance from the boundary to its complement, divided by two.
+The axes carry no points in the count. Positivity and the two
+bounds on integrals now give the asserted limit.
+
+For either endpoint convention one can replace the arc $[u,u+c/N)$
+by the two half-open arcs with initial points $u\pm\eta/N$ and
+lengths $(c\mp2\eta)/N$, with $0<2\eta<c$.
+The inclusion still holds between the perturbed tests and the
+original one if the phase changes by at most $\eta/(2N)$.
+Taking $\eta$ arbitrarily small proves uniformity also for these
+conventions. This proves Theorem~\ref{pa:rp}.
+
+For Truelsen's
+\href{https://arxiv.org/abs/0908.4389}{Conjecture~2.2}, put
+$\delta=(1-\lambda)/(2+\lambda)$. Its lower and upper exponents
+are exactly $1+\delta$ and $2-\delta$. For $N>2\zeta$ the interval
+$|r|\le\zeta q/N$ contains at most one representative of any given
+residue. The number of positive factorizations of $w$ in the
+rectangle of sides $bN,N$ is $\tau_{bN,N}(w)$. The count for the
+closed centered arc is therefore exactly
+\[
+ \sum_{|r|\le\zeta q/N}\ \sum_{aw\equiv r\bmod q}\tau_{bN,N}(w).
+\]
+Its ratio to $2\zeta bN$ tends to one, uniformly in the stated
+window. The type condition on $a/q$ is unnecessary. This does not
+address Conjecture~1.2 in its full range.
+
+For the triangle in Corollary~\ref{pa:hb}, divide $0<x\le1$ into
+$m$ strips $(i/m,(i+1)/m]$. On a strip the admissible vertical
+interval $(x,2-x]$ contains the interval at its right endpoint and
+lies inside the interval at its left endpoint. The inner and outer
+areas are $1-1/m$ and $1+1/m$. Scaling one or both coordinates
+scales these areas by the reciprocal product, including for the
+preimages used in the parity count. In the centered case at $s=0$,
+irrationality excludes every pair. This is the normalization of
+\href{https://arxiv.org/abs/0904.0714}{Heath-Brown's Conjecture~1}.
+
+\paragraph{What is checked.}
+The Lean statements \leanref{BeyondBox/Limit/Jordan}{72}{Limit.product}, \leanref{BeyondBox/Limit/Truelsen}{67}{Limit.Restricted.truelsen},
+\leanref{BeyondBox/Limit/Quadratic}{37}{Limit.quadratic}, \leanref{BeyondBox/Limit/HeathBrown}{67}{Limit.below_three} and
+\leanref{BeyondBox/Limit/Conjecture}{57}{Limit.conjecture_one} use the two published estimates specified
+in the proofs of Lemmas~\ref{pa:tail} and~\ref{pa:random}. The last
+statement uses the approximation inequality of Heath-Brown's
+equation~(1) directly. For the exponent formulation the supremum
+is taken in the extended reals. In the definition using all denominators,
+reduction can only improve an inequality with positive exponent.
+For irrational $\alpha$ the reduced denominators of any infinite
+sequence of increasingly accurate approximants are unbounded.
+Thus the definition agrees with the one using reduced fractions.
+
+The source sequence comprises \src{Quadratic_Pair_Correlation},
+\src{Pair_Correlation_Audit} and \src{Quadratic_Pair_Correlation_Revised}.
+The second records the internal review. The proofs of the row bound,
+the Fourier comparison and the cutoff argument above describe the
+route used in the formal development. The links between the two
+explicit inputs and their published sources, and the identification of
+the formal statements with the named conjectures, remain matters
+for mathematical review.

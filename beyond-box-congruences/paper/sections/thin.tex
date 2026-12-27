@@ -1,0 +1,189 @@
+\subsection{Thinning the arc}\label{pa:thinning}
+
+Here we develop the argument of \src{Thinner_Quadratic_Windows}.
+Put $J=\log\log N$. In addition to the two mean estimates used for
+Theorem~\ref{pa:rp} we use the ordinary integer form of Shiu's bound.
+For $0\le f\le\tau$, $f(1)=1$, submultiplicative on coprime factors,
+uniformly for $Y\ge2$ and $a\in\{1,2\}$, it reads
+\begin{equation}\label{pa:shiu}
+ \sum_{n\le Y}f(n)\ll Y(\log Y)^{a-1}
+    \exp\left(\sum_{p\le Y}\frac{f(p)-a}p\right).
+\end{equation}
+For the uniformity see Nair and Tenenbaum,
+\href{https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf}
+{\emph{Short sums of certain arithmetic functions}}, introduction,
+(a)--(c). The divisor bound and $\tau(p^j)\le2^j$ supply common growth
+constants. Sum the interval bound at modulus one over dyadic intervals
+above $\sqrt Y$, majorizing the nonnegative prime sum by its value at $Y$.
+The remaining $O(\sqrt Y\log Y)$ is absorbed by $Y/\log Y$.
+Mertens' formula gives the two normalizations. In Lean this specialization
+is the additional input \leanref{BeyondBox/Thin/Shiu}{50}{Thin.Shiu}. In the estimate on siftable
+sequences the weight is still the single function $\tau$.
+
+\begin{theorem}\label{pa:thin}
+For fixed $0<\rho<1/2$, replace the arc length by $c/(NH)$ and
+normalization by $H/N$, uniformly for $1\le H\le(\log N)^{1/2-\rho}$.
+The limits in Theorem~\ref{pa:rp} and the quadratic pair law for
+irrationality exponent below three are unchanged. In particular for
+each $s>0$, eventually for every such $H$ there are $1\le i<j\le N$ and
+$z\in\mathbb Z$ with $|\alpha(j^2-i^2)-z|<s/(NH)$.
+\end{theorem}
+
+\begin{proof}
+Choose $0<\lambda\le\min(\rho,\delta)/128$, decreasing the rational
+window exponent $\delta$ when necessary. Write
+\[
+ U=100J/\lambda,\qquad V=\exp((1-4\lambda)J).
+\]
+We allow $H\le\exp((1/2-8\lambda)J)$. Eligibility means
+$U\le\log p<V$.
+
+\paragraph{A sharper row estimate.}
+With the notation of Lemma~\ref{pa:tail}, now $\Delta=c/(NH)$,
+the hypotheses $AB\le C^2N^2$ and either $A+B\le2CN e^J$ or
+$k\ge(1+2\lambda)J$ give
+\begin{equation}\label{pa:thinrows}
+ \sum_{u\in S}R_u\le8e^k|S|+
+ O_{C,\delta,\lambda}\big(J^2(N/H)e^{-\lambda k}\big).
+\end{equation}
+To see this, make the same groups with $D=EF$ and sides $A',B'$.
+The primitive triples now have error at most $G=C/(HND)$.
+We need $O(J^2 N/(HD^{1+\lambda}))$ triples in a group.
+For $\log D\le(1+2\lambda)J$ the side sum condition applies
+(at equality one may use the next case). The elementary bound
+$4A'B'G+6\min(A',B')$ suffices when the shorter side is at most
+$N e^{-8J}$. Otherwise apply the primitive prime transfer, with two
+changes. Use the \emph{least} eligible prime of the product. In the
+interval $U+i\le\log p<U+i+1$, the shortened coordinate avoids primes
+of logarithm in $[U,U+i)$. Thus, in counting possible shortened
+coordinates, the upper sieve gives a factor $O(U/(U+i))$.
+The sum of these factors is $O(UJ)$. If no prime is eligible, apply
+the same sieve on the shorter side with factor $O(U/V)$. The depth
+condition holds since $J V=o(\log N)$ and each sieved side is at least
+$Ne^{-8J-V}$. The two bounds together give
+\[
+ \ll (A'B'G+(A'+B')e^{-U})UJ
+       +(A'B'G+\min(A',B'))U/V .
+\]
+Here $A'B'G\le C^3N/(HD^2)$ and $\min(A',B')\le CN/\sqrt D$.
+The inequality $HD^{1/2+\lambda}\le V$ in this range gives the claim.
+
+For $\log D\ge(1+2\lambda)J$, put $b=H^{1/3}$ and use the preceding
+large-product argument with $N'=Nb$, $D'=Db^2$, $\delta'=\delta/2$.
+The rational window holds at these parameters for all large $N$.
+This preserves $(N')^2/D'=N^2/D$ and gives $C/(N'D')=G$.
+Up to $D'\le (N')^{\delta'/4}$ the ordinary divisor estimate costs
+$O(N'\log N'/(D')^2)$, sufficient since
+$(\log N)D^\lambda\le D$. Above that threshold the power bound
+$O(N'/(D')^{1+\delta'/16})$ suffices, since
+$b^2D^\lambda\le(D')^{\delta'/16}$ for large $N$. Summing the two
+geometric series proves~\eqref{pa:thinrows}.
+
+\paragraph{Classification by two first primes.}
+Use sides of area $O(N^2)$, each between $Ne^{-J}$ and $CN e^{J/2}$.
+A coordinate of length $A$ with no eligible prime has at most $O(AU/V)$
+possibilities. One with $\tau(u)>e^{10J}$ has $O(Ae^{-9J})$
+possibilities by the mean divisor bound. In both cases
+\eqref{pa:thinrows} with $k=\lambda J$ shows that the pairs lost
+are $o(N/H)$. In particular the remaining products have
+$\tau(w)\le e^{20J}$.
+
+Divide $[\log U,\log V)$ into a fixed number $n>2500/\lambda$ of
+equal intervals. Classify a pair by the interval $[y,z)$ of the larger
+of its two first eligible primes, measured on the $\log\log$ scale.
+Write $Q=(J-z)/10000$. Then $Q\ge\lambda J/2500$,
+$z-y\le Q$ and eventually $\log U\le Q$.
+Use the 9,998 consecutive intervals of length $Q$ from $z+Q$ to
+$z+9999Q$ as movable bins. Let $R$ consist of these primes together
+with the eligible primes below $y$ on the same scale.
+Require the following properties of $w$:
+\begin{itemize}
+\item no square of a movable prime divides $w$, and $\tau(w)\le e^{20J}$,
+\item at least $1.999Q$ distinct primes of $w$ in each movable bin,
+\item at most $e^{32Q}$ divisors of $w$ coprime to all primes in $R$.
+\end{itemize}
+Together with class membership these are the retention rules. The
+movable primes do not affect which class was selected. The primes
+below $y$ must all go to one side, so for each product there are at
+most $2e^{32Q}$ assignments outside the movable bins.
+
+\paragraph{Cost of the rules.}
+For each coordinate separately enforce $0.9995Q$ distinct primes per
+bin and at most $e^{16Q}$ divisors avoiding $R$.
+Remove its least eligible prime $p$, transferring it to the opposite
+coordinate. In the $i$th logarithmic interval as above the shortened
+coordinate has length at most $Y=Ae^{-U-i}$ and avoids the preceding
+primes. If the original coordinate failed a bin condition, the
+shortened one does too. If the original failed the divisor condition,
+the shortened count exceeds $e^{16Q}/2$. Apply~\eqref{pa:shiu} with
+the avoidance indicator times respectively
+$\exp(-t\omega_{\rm bin})$ for small fixed $t>0$, and the number of
+divisors avoiding $R$. Mertens' formula gives bin mass $Q+O(1)$
+and mass of $R$ at least $J-8Q$. The avoided interval lies below the
+movable bins. In the second weight, excluding a prime in $R$ still
+saves one further unit in its prime value. Markov's inequality thus
+bounds the exceptional shortened coordinates by
+\[
+ \ll Y\frac{U}{U+i}e^{-c_0 Q}
+\]
+with $c_0>0$ absolute. In the first case use
+$0.9995t+e^{-t}-1<0$. In the second use $\log Y\ll e^J$.
+Apply~\eqref{pa:thinrows} to the shortened rows with
+$k=10J/\lambda$. The enlarged second side costs only a constant
+factor in area. Summing the principal terms uses
+$\sum_i U/(U+i)\ll UJ$. The factor $e^k$ multiplying the number
+of rows is absorbed by $e^{-U}$, and the error per interval
+is $O(J^2(N/H)e^{-10J})$. There are at most $1+e^J$ intervals.
+The transfer has multiplicity at most $40J$ since $2^{\omega(w)}
+\le\tau(w)\le e^{20J}$. This proves an $o(N/H)$ loss.
+Finally, products divisible by a movable prime square cost
+$o(N/H)$ by the progression bound with modulus $p^2$, summing
+$p^{-2}$ for $p\ge e^U$ and paying at most $e^{20J}$ assignments.
+Here $p^2\le\exp(2e^{J-Q})=N^{o(1)}$, so the progression errors
+are negligible. The bin and divisor conditions on the two
+coordinates now imply those on the product.
+
+\paragraph{Moving both edges.}
+For the arc sample $w\le e^{A+B}N^2$ sum over retained ordered
+factorizations $w=ij$, writing $x=\log(i/N)$, $y'=\log(j/N)$.
+The finite-frequency estimate above applies on each class with
+bin length $Q$, the same 9,998 bins and at most $2e^{32Q}$
+complementary assignments. The upper sieve on the sample has
+main scale $N/H$ and the same power margin as before.
+
+In particular let $P_F(a)$ be the sum of $F(x+a)$ over these
+factorizations. For each fixed smooth compactly supported $F$ and
+fixed $b$, the estimate after summing over classes gives
+\[
+  |P_F(a+b)-P_F(a)|\ll (N/H)\exp(-46\lambda J/2500)
+\]
+uniformly in $a$. Use the translation-invariant Fourier bound for
+the shifted test, retaining the phase in the integral. This is the
+estimate proved in \leanref{BeyondBox/Strips/Variation}{45}{Thin.Partition.control}.
+
+Choose a smooth decreasing step $S$ equal to one up to zero and
+zero from $\xi>0$ onwards. Since $x+y'\le A+B$, the expression
+\[
+ S(x-A)+S(y'-B)-1
+\]
+lies between the indicators of the rectangles with logarithmic sides
+$(A,B)$ and $(A+\xi,B+\xi)$. Change the sides to $(A-h,B+h)$ with
+$h=\lfloor J/2\rfloor$. By symmetry the change in the sum is
+\[
+ \sum_{j=0}^{h-1}\big(P_F(-A+j)-P_F(-B-h+j)\big),
+ \qquad F(t)=S(t+1)-S(t).
+\]
+Each difference uses at most $h$ unit translations and one fixed
+translation by $A-B$. Thus the whole change is $o(N/H)$.
+Apply the same comparison in reverse with sides decreased by $\xi$.
+The long rectangle has its asserted main term directly from
+\eqref{pa:thinrows} at $k=\lambda J$, since
+$H e^{\lambda J-h}=o(1)$. Let $\xi$ tend to zero.
+
+The finite rectangle approximation and the difference-of-squares
+bijection work as before. In passing to an irrational rotation the
+power margin in the approximation absorbs $H$ and gives error
+$o(1/(NH))$ on all products of size $O(N^2)$. A centered arc
+of radius $s/(2NH)$ has positive count for all sufficiently large
+$N$, proving the strict gap assertion.
+\end{proof}

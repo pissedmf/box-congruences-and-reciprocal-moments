@@ -1,0 +1,64 @@
+\subsection*{Small twists. Primitive directions from the surviving rows}
+
+For the cubic $G(a,b)=a^3+Aab^2+Bb^3$ choose
+\[
+ K=32(|A|+|B|+1),\qquad c=(32K^3)^{-1},\qquad
+ \delta=K^3c/128.
+\]
+Let $H,J$ be dyadic and $W,R>0$ satisfy $W^2J=H$ and
+$R^2cX=H^3J$. Write $v\sim V$ for $V\le v<2V$.
+
+\begin{lemma}
+Suppose a surviving row has $a\sim KH$, $u\sim W$, $j\sim J$,
+$R\le q<8R$, $b=ju^2$, and $j$ squarefree. Suppose also that
+\[
+ 0\le\theta<q^2,\qquad G(\theta,1)\equiv0\pmod{q^2},\qquad
+ a\equiv\theta b\pmod{q^2},\qquad (q,b)=(j,a)=1.
+\]
+The exclusions remove every prime common to $a,u$, and, on primitive
+pairs $(a,b)$, every prime $p$ with $(pq)^2\mid G(a,b)$.
+Then $G(a,b)=eq^2$ for a positive squarefree $e$, and $d=je$
+is squarefree with $\delta X\le d\le X$. The surviving rows
+give distinct rational directions $a/b$.
+\end{lemma}
+
+\begin{proof}
+Put $t=H^{1/1000}$. In the regular census, any common prime of $a,u$
+up to $t^{270}$ lies in the exceptional class. The exceptional and
+large common prime exclusions thus give $(a,u)=1$. Since $(a,j)=1$,
+the pair $(a,b)$ is primitive. This justifies applying both the census
+test up to $t^5$ and the large square exclusion above $t^5$.
+\leanref{BeyondBox/CrossOutput/Divisibility}{26}{BeyondBox.CrossOutput.survives}
+\leanref{BeyondBox/CrossOutput/Primitive}{21}{BeyondBox.CrossOutput.primitive}
+
+We have $b\le8H$, so $b,4|A|b,4|B|b$ are all at most $a$.
+Each of $|Aab^2|,|Bb^3|$ is at most $a^3/4$. Consequently
+\[
+ K^3 H^3/2\le G(a,b)\le16K^3H^3 .
+\]
+Homogeneity gives $G(a,b)\equiv b^3G(\theta,1)\pmod{q^2}$.
+Thus $e=G(a,b)/q^2$ is a positive integer, and the square
+exclusions give squarefreeness even at primes dividing $q$.
+A common prime of $j,e$ would divide $b$ and $G(a,b)$, hence $a$,
+contrary to primitivity. This proves squarefreeness of $d$.
+Using the ranges for $j,q$ gives
+\[
+ \delta X=\frac{K^3H^3J}{128R^2}
+ \le \frac{jG(a,b)}{q^2}
+ \le\frac{32K^3H^3J}{R^2}=X.
+\]
+\leanref{BeyondBox/CrossOutput/Bounds}{39}{BeyondBox.CrossOutput.G_bounds}
+\leanref{BeyondBox/CrossOutput/Divisibility}{20}{BeyondBox.CrossOutput.G_dvd}
+\leanref{BeyondBox/CrossOutput/Primitive}{27}{BeyondBox.CrossOutput.numerator}
+\leanref{BeyondBox/CrossOutput/Main}{60}{BeyondBox.CrossOutput.fits}
+
+The direction determines the primitive positive pair $(a,b)$.
+The decompositions $b=ju^2$ and $G(a,b)=eq^2$ then recover $j,u,e,q$
+by uniqueness of squarefree parts. Since $(b,q)=1$, cancellation
+of $b$ modulo $q^2$ determines the selected representative $\theta$.
+The half-open windows for $a,j$ determine the dyadic indices.
+\leanref{BeyondBox/TwistAsymptotic/Candidate}{113}{BeyondBox.TwistAsymptotic.Candidate.x_injective}
+\leanref{BeyondBox/TwistAsymptotic/Band}{50}{BeyondBox.TwistAsymptotic.Candidate.Fits.unique}
+\leanref{BeyondBox/CrossOutput/Primitive}{62}{BeyondBox.CrossOutput.recover}
+\leanref{BeyondBox/CrossOutput/Main}{79}{BeyondBox.CrossOutput.output}
+\end{proof}

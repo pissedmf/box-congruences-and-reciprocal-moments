@@ -1,0 +1,242 @@
+\subsection{Derivations from the special fibre and finite contact estimates}
+
+Write $p$ for the positive characteristic of a finite site. Take the
+chosen root $r$ of the scaling parameter $s=r^q$. Use the valuation
+$v(s)=1/m$ throughout, including in the coefficient field $A$. Thus in
+the notation of the local assertion the valuation is already divided by
+$m$. The variable $T$ has Gauss value zero. We write $L$ for the residue
+field of $A$ and allow the residue of $A(T)$ to be larger.
+
+\paragraph{Geometric input.}
+Start with an irreducible component of the generic solution set in the
+table coordinates and its horizontal closure over the local base. Work
+at a normalized branch above the generic point of a special component.
+Write $U$ for the generic table and $n$ for the transcendence degree of
+the field generated over $k$ by the reduced entries. The following
+classical facts describe the input to the calculation.
+\begin{itemize}
+\item The generic component has dimension $n$. Its projective degree
+is at most $d^{4m+2}$. Indeed, there are at most $4m+2$ affine variables,
+and the coefficient conditions obtained by clearing the Laurent poles
+have degree at most $d$ in these variables. In projective space follow
+the chosen affine component through successive intersections with the
+homogenized equations. A cut containing the current irreducible variety
+can be skipped. A proper nonempty cut drops dimension by one and each
+resulting component has degree at most $d$ times the previous degree.
+For the last inequality, multiplication by a nonzero form of degree $e$
+in the homogeneous coordinate domain subtracts the Hilbert polynomial
+translated by $-e$ from the original polynomial. The coordinate ring of
+each component is a quotient. Comparison in dimension one less gives
+the factor $e$. This proof also works over $k(r)$. The eventual Hilbert
+polynomials of the spaces of polynomials of degree at most $t$ on the
+component and on affine $n$-space therefore have degree $n$ and leading
+coefficients in ratio at most $d^{4m+2}$. Dehomogenizing sections
+identifies these filtered spaces with the graded coordinate pieces.
+\item The completed local field is $A=L((\tau))$ with the usual
+positive multiple of the order filtration and the stated constant
+term reduction. The generic field $k(r)(U)$ is dense in $A$. In fact
+the normal local ring at the chosen divisor is a discrete valuation
+ring, its completion has this series description, and completion is
+dense on passing to fractions. A coefficient field can be made
+compatible with the perfect ground field. In characteristic $p$ a
+$p^a$-th power series has no positive terms of degree below $p^a$,
+so every element of $k$ is constant in any such expansion.
+\end{itemize}
+For these inputs see the Stacks Project, dimension over a valuation ring
+(\url{https://stacks.math.columbia.edu/tag/0B2H}, Lemma 33.19.2),
+finite normalization
+(\url{https://stacks.math.columbia.edu/tag/0BXR}, Lemma 33.27.1),
+complete regular local rings
+(\url{https://stacks.math.columbia.edu/tag/0323}, Lemma 10.160.10),
+and Hilbert polynomials
+(\url{https://stacks.math.columbia.edu/tag/089X}, Lemmas 33.35.14 and
+33.35.16). See also Hartshorne, \emph{Algebraic Geometry}, I.7,
+especially Theorem 7.7,
+\url{https://doi.org/10.1007/978-1-4757-3849-0}.
+The construction of schemes, branches and completions from a system
+of equations is external to the Lean proof. Its inputs are the
+filtered Hilbert polynomial comparison, density, the valued series
+presentation and the Gauss rational function field, expressed in
+\leanref{BeyondBox/FibreFamily/Special}{40}{BeyondBox.FibreFamily.Special} and
+\leanref{BeyondBox/FibreFamily/RationalField}{22}{BeyondBox.FibreFamily.GaussField}.
+
+\begin{proposition}
+Let $\delta>0$ and $N\ge1$ be such that $8\le\delta N$. Suppose
+$m\ge3N$, $d\ge1$, $p\ge d^{12N}$ and the reduced low-coordinate
+image has dimension $>\delta m$. Then one block admits at least
+$\lfloor\delta m/4\rfloor+2$ linearly independent residue variations
+by derivations preserving the valuation filtration and fixing $r,T$.
+\end{proposition}
+\begin{proof}
+Extend an independent subset of the low residues to a coordinate
+transcendence basis $z$ using the algebraic matroid. When several
+indices have the same reduction, choose a low representative whenever
+possible. Denote the corresponding lifts by $x$. Every nonzero
+polynomial in $x$ over $k$ has nonzero reduction. Consequently every
+nonzero element of $k(x)$ has value zero. For a nonzero polynomial
+in $r$ over $k(x)$ factor out its lowest power of $r$. The remaining
+factor is a unit whose reduction belongs to $k(z)$. This proves that
+$r$ is transcendental over $k(x)$ and that the residue field of
+$P=k(x)(r)$ is exactly $k(z)$. In particular $x$ is algebraically
+independent over $k(r)$.
+
+Here is a direct degree argument. Use any finite $P$-independent
+family $u_1,\ldots,u_h$ in $k(r)(U)$ and take a common denominator $c$
+so each $c u_i$ is a polynomial in $U$ of degree at most $b_0$. The
+linear map
+\[
+ (f_1,\ldots,f_h) \longmapsto \sum_i f_i(x)c u_i
+\]
+injects $h$ copies of the space of polynomials of degree at most $t$
+in $n$ variables into the space of sections of degree at most $t+b_0$
+on the generic component. Comparison of leading coefficients gives
+$h\le d^{4m+2}$. By density lift any independent residue family in $L$
+over $k(z)$ to elements of $k(r)(U)$. A dependence over $P$ can be
+scaled so all coefficients are integral with one a unit. Reducing it
+contradicts independence. Hence
+\[
+ [L:k(z)]\le [k(r)(U):P]\le d^{4m+2}.
+\]
+This argument bounds the residue degree on the normalized branch
+directly. See \leanref{BeyondBox/FibreFamily/Hilbert}{45}{BeyondBox.FibreFamily.Hilbert.projection},
+\leanref{BeyondBox/FibreFamily/Rank}{23}{BeyondBox.FibreFamily.residue_degree} and
+\leanref{BeyondBox/FibreFamily/Component}{69}{BeyondBox.FibreFamily.Component.precise_branch}.
+
+Let $I$ consist of the selected low indices in the larger block, so
+$2|I|>\delta m$. Start with coordinate partials on $k(z)$. Use the
+dual numbers to prescribe their values on the polynomial algebra,
+localize, and extend across the finite separable part. At a purely
+inseparable simple step the minimal polynomial is $X^{p^a}-c$.
+If one of the partials $B_0$ moves $c$, replace each other $B$ by
+$B-(Bc/B_0c)B_0$ and delete the coordinate of $B_0$. Otherwise keep
+all the partials. The remaining operators preserve the defining ideal
+when the new generator is fixed, hence descend to the extension.
+The retained coordinates still have the identity matrix of partials.
+Each nontrivial step costs a factor at least $p$ in the degree.
+Induction therefore gives a subset $J\subset I$ with
+\[
+ p^{|I|-|J|}\le [L:k(z)].
+\]
+This is \leanref{BeyondBox/FibreFamily/Pure}{94}{BeyondBox.FibreFamily.many_partials}.
+
+Differentiate the coefficients of each Laurent series over $L$.
+Support can only shrink. The finite convolution at each exponent
+gives the product rule. Extension to $A(T)$ with $T$ fixed preserves
+the full filtration, by the Gauss minimum formula and the quotient
+rule. The low columns of the reduced displacement polynomial still
+give the identity matrix because the scaling factor there is one.
+First fix $r$ on these displacements by eliminating one direction
+whose value on $r$ has smallest valuation among the nonzero values.
+The ratios used in elimination are integral and the remaining rows
+stay independent. At this point the fixed Laurent base has zero
+derivative, so the rows transfer to the actual coordinates.
+This order of operations avoids taking the residue of any potentially
+polar derivative of the base point.
+
+Put $a=\lfloor m/N\rfloor$. We have $a\ge3$,
+$4m+2\le12Na$ and $8a\le\delta m$. It follows that $|I|-|J|\le a$
+and $|J|\ge\lfloor\delta m/4\rfloor+3$. This proves the assertion
+after the single elimination, as in
+\leanref{BeyondBox/FibreFamily/Sharp}{68}{BeyondBox.FibreFamily.Special.independent}.
+\end{proof}
+
+\paragraph{Contact and the original equation.}
+Work in the original formal series and
+clear poles by setting $b$ equal to the common pole bound,
+$B=(d+1)b$, $F(t,X)=t^B G(t,t^{-b}X)$ and $f_j(t)=t^b z_j^0(t)$.
+The finite input is the original divisibility by $t^{m+B}$ at
+$f+t^b y$, together with a gradient witness of order at most $B$
+at $f$. The latter is the original witness since differentiating
+$F$ in $X_j$ adds $db$ to its order. If the displacements start at
+$l>db$, the arguments differ by a multiple of $t^{b+l}$, so this
+gradient witness survives. Truncate the original Laurent coefficients
+above $2m$. In cleared coordinates the base is kept through degree
+$b+2m$ and the equation coefficient of $X^e$ through degree
+$(d-|e|)b+b+2m$. Since $db<l\le m$, each cutoff gives at least the
+precision needed for both divisibility tests. Reduce in the quotient
+by $t^{m+B}$ for the contact and by $t^{B+1}$ for the gradient.
+The polynomial images agree coefficient by coefficient. Formal
+partial differentiation in $X$ commutes with these coefficient
+maps, so both tests transfer. For the comparison with actual Laurent series use
+\leanref{BeyondBox/FibreFamily/LaurentData}{62}{BeyondBox.FibreFamily.Laurent.Data.formal}, followed by
+\leanref{BeyondBox/FibreFamily/FromFormal}{75}{BeyondBox.FibreFamily.Formal.raw}.
+After $t=sT$ use
+$s^{-B} F(sT,s^bX)$ and $s^{-b}f_j(sT)$.
+The coefficient of $T^i$ in a moving displacement is
+\[
+ r^{\max(0,iq-c_j)} U_{ji},\qquad c_j v(r)=\gamma_j.
+\]
+It has valuation at least $\max(0,i/m-\gamma_j)$, as do all its
+allowed derivatives. These identities and the pole-cleared orders
+are checked by \leanref{BeyondBox/FibreFamily/Raw}{56}{BeyondBox.FibreFamily.Raw.contact} and
+\leanref{BeyondBox/FibreFamily/Raw}{72}{BeyondBox.FibreFamily.Raw.control}.
+
+For a sequence with $p\to\infty$, $b/m\to0$ and
+$\gamma_1+\gamma_2<1$, the determinant margin
+$(m-b)/m-\gamma_1-\gamma_2$ is eventually bounded below by half the
+weight gap. After orienting the larger block first, one may spend
+one redundant direction in the existing root-fixing interface.
+The sequence uses $a=\lfloor m/N\rfloor$ and has Laurent width
+$b+2m\le6Na$. This supplies \leanref{BeyondBox/FibreFamily/Sequence}{108}{BeyondBox.FibreFamily.Sequence.source}.
+The passage from this source to a polynomial curve in
+\leanref{BeyondBox/FibreFamily/Sequence}{127}{BeyondBox.FibreFamily.Sequence.curve} retains the separate
+projective projection hypothesis of the eliminant argument.
+
+For every fixed derivative number $h$ and $\eta>0$, divide by $h!$,
+a unit at all sufficiently large sites. In the numerator of the
+$j$th coordinate with denominator $T^b$, discard terms of degree
+above $(\gamma_j+\eta)m$. Each discarded coefficient has valuation
+at least $\eta-b/m\ge\eta/2$ eventually. Each retained coefficient
+has valuation at least $-b/m$. The resulting representatives give
+\leanref{BeyondBox/FibreFamily/Approximation}{90}{BeyondBox.FibreFamily.Sequence.jet_approx}.
+The finitely supported limiting polynomial for $G$ has every
+coefficient killed by the chosen direction. The $h$th divided
+derivative of its evaluation has representatives
+\[
+ \frac{p_h(T)}{T^B},\qquad T^{m+B}\mid p_h,\qquad
+ \deg p_h\le (4d+3)m,\qquad v([T^i]p_h)\ge-B/m.
+\]
+Indeed the evaluated numerator starts at order $m+B$ and coefficient
+differentiation preserves divisibility. The coefficient polynomials
+of the cleared equation have degree at most $B+2m$ and each cleared
+coordinate has degree at most $b+2m$. Multiplication gives the stated
+bound using $b\le m$. This is
+\leanref{BeyondBox/FibreFamily/Limit}{83}{BeyondBox.FibreFamily.Sequence.equation_jet}. No exact vanishing
+of the original equation in the first limit field is required.
+
+\paragraph{Nonvanishing tests.}
+Use an integer polynomial $P$ of total degree $h$ in the two point
+coordinates and the coefficient data of $G$. Clear the original
+test by $t^{Bh}$. The initial nonvanishing requirement says that
+its numerator has a first nonzero coefficient at some $i\le Bh+b$.
+For any valuation extending the coefficient filtration and giving
+$T$ value $\rho/m$ with $\rho>0$, this unique leading term gives
+exact order $(i-Bh)(1+\rho)/m$. A telescoping subtraction of the
+moved and unmoved products gives a change of order at least
+\[
+ l\rho/m - h B (1+\rho)/m .
+\]
+If $l\ge\zeta m$ with $\zeta>0$, this strictly exceeds the initial
+order for each fixed $P,\rho$ at all sufficiently large sites.
+The absolute value of the resulting exact order is at most
+$(Bh+b)(1+\rho)/m$, which tends to zero. See
+\leanref{BeyondBox/FibreFamily/Visible}{54}{BeyondBox.FibreFamily.Sequence.survives}.
+To compare the initial tests before and after truncation, work
+modulo $t^{Bh+b+1}$. The same cutoffs suffice as soon as $Bh\le2m$.
+The finite form, including the interchanged orientation, is
+\leanref{BeyondBox/FibreFamily/Threshold}{37}{BeyondBox.FibreFamily.truncation_threshold}.
+For each degree cap use a product of two witnesses, one for each
+orientation, as in the valuation argument. The product itself
+is the chosen integer test of order at most $b$. If $E$ is the cap
+threshold supplied by that argument, take
+\[
+ L_0=\max\left\{E,\max_{P}(d+1)\deg P\right\},
+\]
+where $P$ ranges over these finite lists for both caps at most $E$,
+with empty maximum interpreted as zero. Then $L_0b<m$ suffices for
+every required Laurent test by
+\leanref{BeyondBox/FibreFamily/LaurentTests}{73}{BeyondBox.FibreFamily.Laurent.Data.raw_passes}.
+Together with the valuation obstruction, this gives the bound
+$\delta m$ on the reduced low-coordinate transcendence degree
+at each such divisor. The combined statement is
+\leanref{BeyondBox/FibreFamily/Application}{43}{BeyondBox.FibreFamily.Laurent.local_bound}.

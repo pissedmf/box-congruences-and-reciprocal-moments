@@ -1,0 +1,46 @@
+\subsection{The two large-prime exclusions}
+
+Fix a nonsingular cubic $G(a,b)=a^3+Aab^2+Bb^3$ and write $Q=bG$.
+Use the fixed geometric presentations and the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean#L261}
+{OpenAI statement of the truncated Vojta inequality} as inputs.
+Set $H=t^{1000}$, $C=8K$ and $D=t^{1/8}$. For all sufficiently large $t$,
+the radical estimate \leanref{BeyondBox/CrossExceptional/Radical}{46}{BeyondBox.CrossExceptional.box_eventually}
+bounds the number of primitive vectors of height at most $U\le CH$
+with nonzero quartic value and square part at least $Y>0$
+by $D(1+U^2/Y)$. We may also take $\tau(n)\le D$ for
+$1\le n\le (CH)^3$ and $4C^2D^3\le t$.
+See \leanref{BeyondBox/CrossLarge/Cost}{36}{BeyondBox.CrossLarge.cost_eventually}.
+
+Consider any finite set of valid rows with labels $(j,q,\theta)$.
+Write $b=ju^2$, $g=\gcd(a,b)$ and $w=(a,b)/g$.
+The squarefree decomposition of $b>0$ recovers $j,u$.
+Given $a,b$, the modulus $q$ divides $G(a,b)$, which is positive and
+at most $(CH)^3$. The congruence $a\equiv\theta b\bmod q^2$ determines
+$\theta$ since $(q,b)=1$ and $0\le\theta<q^2$.
+If $g$ is a fixed function of a divisor of $w_2$, each $w$ therefore
+accounts for at most $D^2$ rows.
+See \leanref{BeyondBox/CrossLarge/Fibres}{78}{BeyondBox.CrossLarge.reduced_fibre}.
+
+On primitive rows with $(pq)^2\mid G(a,b)$ for some prime $p>t^5$,
+the square part of $Q$ is at least $uq p\ge WRt^5$. Taking $g=1$
+in the preceding argument gives at most $t(1+H^2/(WRt^5))$ rows.
+
+Now suppose $p>L=t^{270}$ divides $a,u$. Since $g$ is coprime to $q$,
+we have $q^2\mid G(w)$. The square part of $Q(w)$ is at least $R$.
+Also $g^3q^2\le G(a,b)$ and $q\ge t^{500}$, so
+$g\le CH/t^{300}$. Use $n=\lfloor CH/t^{300}\rfloor$.
+If $p^2\mid g$, put $g=\lceil L^2\rceil+i$.
+Otherwise write $g=p(i+1)$. In this case $p^2\mid b$ forces $p\mid w_2$.
+In each case $0\le i<n$, and for fixed $i$ the preceding $D^2$ bound
+applies. The corresponding lower bounds for $g$ are
+$V_i=L^2+i$ and $V_i=L(i+1)$. In either case the charge at $i$ is at most
+\[
+ D^3\left(1+\frac{C^2H^2}{V_i^2 R}\right).
+\]
+For $x\ge1$, $x^{-2}\le 2/x-2/(x+1)$, giving
+$\sum_{i<n} V_i^{-2}\le 2/L^2$ for each choice.
+Summing both contributions gives at most
+$t(H/t^{300}+H^2/(t^{540}R))$ rows, uniformly in the auxiliary primorial.
+See \leanref{BeyondBox/CrossLarge/Ranges}{33}{BeyondBox.CrossLarge.common_stratum},
+\leanref{BeyondBox/CrossLarge/Count}{47}{BeyondBox.CrossLarge.charged_box} and \leanref{BeyondBox/CrossLarge/Main}{85}{BeyondBox.CrossLarge.losses}.

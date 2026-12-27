@@ -1,0 +1,53 @@
+\begin{corollary}\label{pa:block}
+Let $M\asymp N$, $(a,q)=1$, $q\le N^{2-\delta}$,
+$0<\rho<1/2$, $\eta>0$. Uniformly for arbitrary integers $r_0$ and
+$K\ge\max(N^\eta,q/(N(\log N)^{1/2-\rho}))$ one has
+\[
+ T=\sum_{r_0<r\le r_0+K}
+ \#\{1\le u\le M,\ 1\le v\le N:auv\equiv r\pmod q\}
+ \sim KMN/q .
+\]
+\end{corollary}
+
+\begin{proof}
+Write $\theta=\min(\delta,1/8,\eta/8)$ and $B=(\log N)^{1/2-\rho}$.
+For $q\ge N^{1+\theta}$ put $d=\lfloor KNB/q\rfloor$ and
+$H=dq/(KN)$. Thus $d\ge1$ and $B/2\le H\le B$. Partition
+$[(r_0+1)/q,(r_0+K+1)/q)$ into $d$ consecutive half-open pieces of
+length $1/(HN)$. The sum of their projected indicators at $auv/q$
+counts every integer lift in the original interval. Indeed an
+interval $[x,y)$ contains $\lceil y\rceil-\lceil x\rceil$ integers,
+so after translating by $-auv/q$ these differences telescope,
+even when $K>q$. Theorem~\ref{pa:thin} applies to each piece.
+A fixed finite grid with mesh depending only on the error tolerance in the compact range
+of $M/N$ gives uniformity by monotonicity. The errors sum to
+$o(dN/H)=o(KMN/q)$.
+
+For the smaller moduli we give an alternative elementary completion.
+Let $e_q(t)=\exp(2\pi it/q)$, $L=4\log(1+q)$ and
+$J_D(h)=\sum_{j=1}^D e_q(hj)$. Orthogonality gives
+\[
+ qT-KMN=\sum_{h=1}^{q-1}e_q(hr_0)J_K(h)
+                   \sum_{u=1}^M J_N(-ahu).
+\]
+For $0<h<q$ put $W(h)=q/h+q/(q-h)$. The geometric sum formula and
+$\sin x\ge2x/\pi$ for $0\le x\le\pi/2$ give $|J_D(h)|\le W(h)$.
+If $d\mid q$, then $\sum_{0<h<q,\ d\mid h}dW(h)\le qL$ by reflection
+and the harmonic bound. Consequently
+$\sum_{0<h<q}(h,q)W(h)\le\tau(q)qL$ by summing over divisors.
+For a fixed $h$, take $d=(q,h)$. The residues of $-ahu$ are multiples
+of $d$, each occurring at most $(M/q+1)d$ times by the period $q/d$.
+The residue zero contributes at most $(M/q+1)dN$. Thus
+\[
+ |qT-KMN|\le(M/q+1)(N\tau(q)+qL)qL .
+\]
+This includes $q=1$. For $q\le N^{1+\theta}$ use
+$\tau(q)\ll_\theta N^\theta$, $L\ll N^\theta$ and $K\ge N^{8\theta}$.
+The relative error tends to zero, as asserted.
+\end{proof}
+
+The formal endpoints are \leanref{BeyondBox/Windows/Jordan}{70}{Thin.product}, \leanref{BeyondBox/Windows/Quadratic}{57}{Thin.quadratic},
+\leanref{BeyondBox/Windows/Gap}{45}{Thin.minimum} and \leanref{BeyondBox/Targets/Consecutive}{29}{Targets.consecutive}. At $H=\sqrt{\log N}$
+this argument loses the simultaneous savings in the comparison with
+a long rectangle and in the cost of coordinates without an eligible
+prime. We leave that scale open.

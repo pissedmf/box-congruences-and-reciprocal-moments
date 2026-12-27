@@ -1,0 +1,161 @@
+\subsection*{Local conditions and repeated remainders in the quintic family}
+
+The quintic and the branch square are those of Hashimoto and Tsunogai,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1324-21.pdf}
+{RIMS K\^oky\^uroku 1324 (2003), Theorem 4, p.~214}.
+Write $u=U/D$, $v=V/D^3$ and $R=D^9F(u,v)$. Unless otherwise indicated
+the theorem names below belong to \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/SquareAlgebra}{\src{BeyondBox.SquareAlgebra}}.
+
+\paragraph{The real box and the local charts.}
+At the normalized centre $(1,0,2)$ the quintic alternates signs at
+$-4,-2,0,1,2,3$ and the negative branch value is $7096$.
+Continuity and five applications of the intermediate value theorem give
+one product box with five distinct real roots and
+$7000H^9<-R<7200H^9$.
+The five roots exhaust the complex roots after any embedding.
+See \leanref{BeyondBox/SquareAlgebra/Box}{87}{good_box} and \leanref{BeyondBox/SquareAlgebra/Reality}{61}{splitting_totallyReal}.
+
+The reduction at two is $g_2+1$ where $g_2=X^5+X^4+X^2+X$.
+Every nonzero polynomial of degree at most two over $\F_2$ divides
+$g_2^2$ by inspection of its three coefficients.
+A common divisor with $g_2+1$ divides
+$(g_2+1)(1-g_2)+g_2^2=1$. This proves irreducibility in degree five.
+At three the factors are $X-1,X+1,X^3+X^2-1$, and the last has
+no root. These tests are \leanref{BeyondBox/SquareAlgebra/Local}{32}{small_pattern}.
+
+If $p\mid D$ then $R=-V^2(4U^3+27V)$ in the residue field.
+The two integral charts reduce to $Y^2(Y^3+UY^2+V)$ and
+$V(X^2-3X+9)+U^3$.
+In both cases the relevant factor and its derivative have a
+polynomial combination equal to $V(4U^3+27V)$.
+Thus the cubic gives three simple nonzero roots and the quadratic gives
+two simple roots over the algebraic closure when $R$ is a unit.
+For $p\mid R$ the condition $p\nmid DJ$ gives a unit $V$-derivative.
+The cubic in $V$ has at most three roots, and the first-order expansion
+in the square-zero ideal $p\Z/p^2\Z$ gives a unique lift of each simple
+root. In $-R=nq^2$ with coprime squarefree $n,q$, the exact depths are
+one for $p\mid n$ and two for $p\mid q$.
+See \leanref{BeyondBox/SquareAlgebra/Denominator}{84}{denominator_simple}, \leanref{BeyondBox/SquareAlgebra/Lift}{31}{roots_card_eq} and \leanref{BeyondBox/SquareAlgebra/Local}{67}{local_case}.
+These are the residue data for the separate inertia calculation.
+
+\paragraph{A free logarithmic frame.}
+Set $t=2U+15D$, $w=V+90D^3$, $d=D$, and write $C$ for eight
+times the branch polynomial in these coordinates. For the two explicit
+columns in the centered coordinates, direct polynomial multiplication gives
+\[
+ L_1\times L_2=-27\nabla C,\qquad
+ (d,t,3w)\cdot\nabla C=9C .
+\]
+Both columns annihilate $C$, and the Euler determinant is
+$-243C=-1944R$. On $d=1$ project a column $(a,b,c)$ to
+$(b-ta,c-3wa,-9a)$. The third entry records the logarithmic
+derivative of the equation. The cross product of the two projected
+columns is $243(C_t,C_w,-C)$. On $t=1$ the corresponding product
+is $-243(C_d,C_w,-C)$.
+
+Whenever the normal row has a right inverse and $243$ is a unit,
+Cramer's rule gives a basis of its kernel over the local ring.
+This argument also applies on the smooth boundary, where a partial
+derivative is a unit. On the overlap put $z=1/t$. The coordinate change
+is $(t,w)\mapsto(z,z^3w)$, the logarithmic derivative changes by
+$-9\,dt/t$, and each column acquires the factor $z^2$ after applying
+this change. The dual frame therefore has weight two.
+The algebraic statements are \leanref{BeyondBox/SquareAlgebra/Charts}{48}{log_frame_D}, \leanref{BeyondBox/SquareAlgebra/Charts}{54}{log_frame_T},
+\leanref{BeyondBox/SquareAlgebra/Charts}{75}{on_overlap}.
+At good primes, primitivity excludes the vertex, and the unit
+$V$-derivative excludes a singular branch point
+(\leanref{BeyondBox/SquareAlgebra/Regular}{96}{regular_mod}).
+
+\paragraph{Repetition conditional on the height inputs.}
+Fix $\kappa<2$, $C_0>0$ and an integer $s$ with $(2-\kappa)s>10$.
+Consider tuples of $s$ points with one common $n$ and
+$q_i\le C_0H^\kappa$. On a prime component with dominant projection
+to any $s$ of the $2s$ affine coordinates, those coordinates are
+algebraically independent. The derivations from
+\leanref{BeyondBox/Jacobian/Partial}{35}{BeyondBox.Jacobian.partials} give independent differentials.
+Away from the branch the dual frame spans the raw differentials.
+Consequently it has an independent spanning subfamily of size $e\ge s$.
+See \leanref{BeyondBox/SquareAlgebra/Differentials}{107}{selected_log_forms}.
+
+The determinant of this family is nonzero on some $e$ derivations.
+Under a monomial boundary pullback the logarithmic derivative of the
+equation is regular, by the product rule. Decomposing the resulting
+tangent vectors in the two frames proves regularity of the determinant
+after multiplying the prescribed weight-two factors.
+The statements are \leanref{BeyondBox/SquareAlgebra/Pullback}{41}{Tangent.monomial}, \leanref{BeyondBox/SquareAlgebra/LocalForms}{38}{integral_forms} and
+\leanref{BeyondBox/SquareAlgebra/Wedge}{64}{top_wedge_of_independent}. The arithmetic height for a primitive
+point is one third the log sup norm of
+$(D^3,D^2U,DU^2,U^3,V)$. The lower branch bound excludes a fixed
+neighbourhood of the origin in normalized coordinates and gives a lower
+bound $\log H-O(1)$ for this height.
+
+The geometric input in \leanref{BeyondBox/SquareAlgebra/Atlas}{35}{Atlas} supplies a metrized realization of
+the section on a positive tensor power and the local comparisons for
+a fixed resolution. The section estimate
+\leanref{BoxMoments/Sections/Metric}{39}{BoxMoments.Sections.Realization.lower} uses the product formula.
+The finite pole terms vanish at good reductions and the remaining
+terms are bounded by the local comparisons. These give the lower
+bound $2e\log H-O(1)$ on a dense open.
+For a finite set $P$ of primes meeting the branch values,
+\[
+ \prod_{p\in P}p\mid n\prod_i q_i,\qquad
+ \sum_{p\in P}\log p\le (9+s\kappa)\log H+
+        \log 7200+s\log C_0 .
+\]
+Thus the common remainder is charged once. Choosing the reciprocal
+integer error in the truncated height inequality small enough costs
+at most $\tfrac12\log H+O(1)$, contradicting the strict slope for
+large $H$. The resolution, metric realization, local comparisons and
+truncated inequality remain inputs. The proof also accepts their
+combined form \leanref{BeyondBox/SquareAlgebra/Model}{83}{Models}.
+
+To descend, a nonprime ideal containing $ab$ and containing neither
+factor splits into the two strict cuts by $a$ and $b$.
+On a prime component with a dominant projection, the excluded open
+gives a strict cut by its equation. On a nondominant component use
+an existing projected relation. Noetherian induction multiplies these
+relations while retaining a uniform threshold. Applying this to all
+coordinate projections yields a fixed support of transcendence degree
+less than $s$, since any transcendence basis chosen from the coordinates
+cannot contain $s$ members. In particular the projections to $u$ alone
+and $v$ alone satisfy fixed nonzero equations on the whole Cartesian
+power. Grid interpolation bounds each coordinate set by its equation's
+total degree. A reduced fraction with positive denominator determines
+$(D,U)$, and $v$ determines $V$. This proves the conditional bound
+\leanref{BeyondBox/SquareAlgebra/Multiplicity}{23}{uniform_repetitions}.
+
+\paragraph{The order of index 847.}
+For $(D,U,V)=(7,19,-13193)$ put $n=31\cdot2585830103$.
+The scaled quintic for $y=7x$ is
+\[
+ g(y)=y^5+19y^4-1288y^3-13193y^2+397593y-1681925 .
+\]
+Its mod-two irreducibility gives degree five. Direct substitution gives
+$-R=11^2 n$ and scaling the resultant gives discriminant $(847n)^2$.
+Set $a=(y^3-4y^2-y+2)/11$ and
+$b=(y^4+40y^3+21y^2+2y)/77$.
+Monic integer equations certify integrality of $a$ and
+$(y^4-2y^3+2y)/7$, and $b$ is twice the latter minus $3ya$.
+The traces of the powers through degree eight are obtained by reducing
+products in the power basis. The matrix from $(1,y,y^2,a,b)$ to
+the powers is upper triangular with diagonal $(1,1,1,11,77)$.
+The displayed lattice thus has discriminant $n^2$.
+
+For maximality take respectively
+\[
+ X_{31}=y^3+11y^2+6y+8,\qquad
+ X_{2585830103}=y^3+155788839y^2+73493298y-727027752 .
+\]
+Reduction modulo $g$ shows $X_p^2\in p\Z[y]$, but
+$p^2\nmid\operatorname{Tr}(X_p^2)$.
+For every integer of the field $v$, multiplication by $X_pv$ becomes
+square-zero modulo $p$ and hence has trace zero there. If the integral
+trace determinant were a unit at $p$, this would force $X_p$ to lie in
+$p$ times the ring of integers, contradicting the trace test.
+Thus both prime factors of $n$ divide the field discriminant.
+The square of the remaining lattice index divides the squarefree
+integer $n$, so this lattice is the full ring of integers.
+The power order has index $847=7\cdot11^2$ and eleven does not divide
+the field discriminant. See \leanref{BeyondBox/SquareAlgebra/TracePrime}{42}{ramified_criterion},
+\leanref{BeyondBox/SquareAlgebra/Field}{48}{Example.explicit_basis}, \leanref{BeyondBox/SquareAlgebra/Field}{52}{Example.field_discriminant} and
+\leanref{BeyondBox/SquareAlgebra/Index}{76}{Example.eleven}.

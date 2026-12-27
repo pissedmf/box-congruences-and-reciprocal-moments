@@ -1,0 +1,213 @@
+\subsection{Two invariants and a single polynomial path}
+\label{sp:jet}
+
+The following version of the argument in \src{Projected_Curves},
+Sections 8--12, allows the full Laurent windows of the jets. It uses
+a square of monomials and a one-variable interpolation for the second
+invariant. We state the hypotheses on the limiting directions so that
+one can isolate the geometric work required to produce them.
+
+Use an ultrafilter on indices $i$ and fields $F_i$ with normalized
+additive orders $v_i$, ground subfields $A_i$ and a variable $T_i$.
+The residue characteristics tend to infinity, allowing characteristic
+zero. In the product take sequences of limiting order at least zero,
+then quotient by those of strictly positive limiting order. Here
+the first condition means eventual order above each fixed negative
+threshold. The second means eventual order at least a fixed positive
+number. The quotient $K$ is a characteristic-zero field. In fact a
+nonzero class has eventual order smaller than each positive number,
+so its termwise inverse, defined arbitrarily at zero, represents an
+inverse. Every fixed positive integer has order zero eventually.
+
+Fix nonnegative integers $l_i,u_i$. An element has cost at most $a$
+if it has a representative in the $A_i$-span of
+$T_i^{-al_i},\ldots,T_i^{au_i}$ eventually. Costs take the maximum
+under sums and add under products as upper bounds. Rational numbers
+have cost zero. Suppose that we have the following data.
+\begin{itemize}
+\item A pair $X,Y\in K$ and a set of derivations closed under brackets,
+including $D$ with $DX\ne0$. For each allowed $B$ suppose
+$(DX)BY=(BX)DY$. Put $\partial=(DX)^{-1}D$.
+\item At index $i$ take $r_i+1$ integral elements with reductions
+given by polynomials of strictly increasing degrees in a common
+transcendental over the residue field of $A_i$. Assume $r_i>0$ and
+$l_i+u_i\le C r_i$ eventually, with a fixed integer $C$.
+\item For every fixed positive integer $W$ and every sequence of
+choices of a neighboring pair $x,y$ and $0\le j\le W$, the class of
+$x+jy$ occurs as $BX$ for an allowed $B$. Include the last element
+itself. For these $B$ require all $B^kX,B^kY$, including $k=0$,
+to have cost at most one.
+\end{itemize}
+
+If $I\in K$ and $I(BX)^W$ has cost at most $a$ for all these choices,
+then
+\[
+                         aC<W\quad\Longrightarrow\quad I=0 .
+\]
+Indeed choose one worst candidate at each index. For a candidate
+the thresholds at which its approximation by the given space fails
+form an upper set. These finitely many upper sets are nested, so one
+contains all the others. The chosen sequence admits an approximation
+of order at least some fixed $\eta>0$, hence so do all candidates
+at the same indices. If $I\ne0$, divide the whole approximating space
+by its representative, whose order is less than $\eta$ eventually.
+Integral members of this space now reduce onto the indicated pure
+powers. Its reduced dimension is at most its original dimension.
+To check this, lift an independent family and in a putative dependence
+divide all coefficients by one of least order before reducing.
+
+Over the residue field, polarization via $j=0,\ldots,W$ recovers
+$x^{W-b}y^b$ for $0\le b<W$ for each consecutive pair. Together with
+the last pure power these have $Wr_i+1$ distinct degrees. They are
+independent, whereas the original dimension is at most
+$a(l_i+u_i)+1$. This proves the assertion. See \texttt{Size.Table.vanish}.
+
+\capline{Where the hypotheses come from}
+At a contact of length $M_0$ the source construction works with
+orders divided by $M_0$. The field variable is $T$. Take the upper
+Laurent cap $2M_0$ and the lower pole allowance $b=o(M_0)$.
+A family of independent first variations of size at least $cM_0$
+therefore suffices for some fixed $C$. Here one initially allows
+derivations preserving the valuation filtration and the coefficient
+field, fixing $T$ and the ground constants. To fix one more base
+element $r$ in the coefficient field, choose a derivation $D_j$ from
+this family with $D_j r$ of least order. If this derivative is
+nonzero, subtract $(D_i r/D_j r)D_j$ from each remaining $D_i$.
+These multipliers are integral. Reduction gives a shear with one
+column omitted, hence preserves independence of the remaining family.
+If all derivatives vanish on $r$ just omit one. Passing to increasing
+degrees can be done by repeatedly selecting a polynomial of least
+degree in the current span, then restricting to the kernel of that
+coefficient. The reduced field scalars lift to integral coefficient
+scalars. The resulting operators kill $r$ and preserve the filtration.
+
+Write $f_j=f^0_j+T^b U_j$ for a pair with poles cleared and $G_*$ for
+a cleared equation. Assume
+\[
+ T^{b+n+e}\mid G_*(f),\qquad
+ \min_j\operatorname{ord}_T(\partial_j G_*)(f)\le e,
+ \qquad v([T^k]U_j)\ge k/M_0-\gamma_j .
+\]
+The coefficients of $f^0_j$ and of $G_*$ are fixed by all the
+operators under consideration. Put $n=M_0-O(b)$ and suppose
+$\gamma_1+\gamma_2<1$. Differentiation gives two gradient pairings
+divisible by $T^{n+e}$ after cancelling $T^b$. The determinant of
+the two columns of variations of $U$ is divisible by $T^n$ by
+eliminating with the selected gradient entry. Each coefficient of
+index $k$ of the determinant has order at least
+$k/M_0-\gamma_1-\gamma_2$. Thus its value at the Gauss point
+has order bounded below by a fixed positive number. This proves
+rank one in the quotient.
+
+The filtered operators descend because they preserve both the ring
+and the ideal defining $K$. They are closed under brackets, preserve
+the entire Laurent window and act coefficientwise on its elements.
+In particular the cost hypothesis holds with no positive truncation
+margin. See \texttt{Size.Source.curve}. This starts with the cleared
+contacts and independent variations. Producing these variations in
+a special fibre of large dimension requires the separate degree and
+differential arguments of Section~7 of the draft.
+
+\capline{The first invariant}
+For $g=X,Y$ we have $Bg=(BX)\partial g$. The same property for
+$\partial g$ follows by expanding $[B,D]g$ and differentiating the
+normalizing factor $(DX)^{-1}$. It is also closed under multiplication.
+Take $n=4C+3$, $M=n^2$ and the $M$ monomials $X^bY^c$ with
+$0\le b,c<n$. On this list the Wronskian for $B$ is the Wronskian
+for $\partial$ times $(BX)^{M(M-1)/2}$. Indeed row $k$ is a
+combination of rows through $k$ with diagonal entry $(BX)^k$, by
+induction using the preceding derivative identity. The Leibniz rule
+bounds its cost by $2nM$. Since $2nMC<M(M-1)/2$, the Wronskian
+for $\partial$ vanishes.
+
+For clarity, suppose a vector annihilates the first $s$ rows of
+this matrix and has at most $s$ possible nonzero entries. Normalize
+a nonzero entry to one. Differentiating the first $s-1$ equations
+and subtracting the next equations shows that the derivative vector
+annihilates the first $s-1$ rows and has one fewer possible entry.
+Repeat if that vector is nonzero. The process gives a nonzero
+constant vector annihilating the first row. Thus a nonzero relation
+of degree at most $2n$ holds over $\ker\partial$. The linear algebra
+can be done in the subfield generated by the $D$-derivatives of
+$X,Y$, including order zero. This field is stable under $\partial$
+by the quotient rule. The selected coefficients are therefore ratios
+of elements of finite cost. This observation keeps the rational degrees
+in $T_i$ bounded by a constant times the contact length.
+
+\capline{A path on all bounded relations}
+In fact for any fixed degree $d$ there is a single polynomial path
+over $\overline K$ from $(X,Y)$ with nonconstant first component
+on every relation of degree at most $d$ with coefficients in
+$\ker\partial$. For $J\ge1$ let $\xi$ be the Taylor pair through
+order $J$ for $\partial$, so its first coordinate is $X+t$.
+The Taylor pair for $B$ is $\xi(v(t))$ modulo $t^{J+1}$, where
+$v$ is the Taylor polynomial of $X$ for $B$ minus $X$.
+Indeed the truncated Taylor operation respects multiplication by
+the Leibniz identity. The chain rule follows by induction on the order
+using $Bg=(BX)\partial g$ also for $\partial g$. At each step
+differentiate, use the identity one order lower and compare the
+constant terms. Here $v_1=BX$, and $v_1=0$ forces $v=0$.
+
+Put $m=\lfloor J/(d+1)\rfloor$ and $N=J!$. For any jet pair $f$ put
+\[
+ u_z(t)=\sum_{i=1}^{J} z_i^i t^i,\qquad
+ H_{jh}(f,z)=[t^h]f_j(u_z(t))\quad (m<h\le J).
+\]
+These are ordinary homogeneous forms of degree $h$ in $z$,
+linear in the coefficients of $f$. Suppose that at $f=\xi$ they
+have no common projective zero. Form $J$ rational linear combinations
+of the forms $H_{jh}^{N/h}$ which still have no common projective
+zero there. Indeed, common vanishing at a fixed point imposes $J$
+independent conditions on the rows of the matrix of combinations.
+Varying the point adds at most $J-1$ dimensions. Rational matrices
+are Zariski dense in characteristic zero.
+
+The ordinary resultant $P(f)$ of the combinations has $P(\xi)\ne0$
+and has degree at most
+\[
+                   A=J\,\frac{N}{m+1}\,N^{J-1}
+\]
+in the jet entries. The input \texttt{Eliminant.Family.Projection}
+records the preceding projection step and the usual properties of
+this resultant. For the multidegree and linear change of variables
+see L.~Bus\'e and A.~Karasoulou,
+\href{https://arxiv.org/pdf/1407.2799}{\emph{Resultant of an
+equivariant polynomial system with respect to the symmetric group}},
+p.~6. No hypothesis on the character of a nonlinear change is needed.
+
+For $v_1=a\ne0$, $P(\xi\circ v)$ remains nonzero. Indeed
+$v(u_z)$ is still nonzero through order $J$ if $z\ne0$, by its first
+nonzero coefficient. Through this order it is $u_w$ for some
+$w\ne0$, by root extraction. Now replace $v$ by
+$at+b(v-at)$ with $b$ arbitrary. The resultant is a polynomial in
+$b$ without zeros over $\overline K$, hence constant. This reduces
+the computation to $v=at$. Choose $q^N=a$. Then $u_z$ is replaced
+by $a u_z$ by multiplying $z_i$ by $q^{N/i}$. The ordinary diagonal
+change law raises the determinant to $N^J$, giving
+\[
+               P(\xi\circ v)=a^W P(\xi),\qquad
+               W=N^{J-1}\sum_{i=1}^J N/i .
+\]
+The diagonal formula covers $v=0$ as well. The statements over
+$\overline K$ descend since $P$ has rational coefficients.
+
+For $J=2^s$ the sum of reciprocals is at least $s/2$ by dyadic
+blocks, whereas $J/(m+1)<d+1$. Choose $s=2C(d+1)+1$.
+Then $AC<W$. Every allowed test direction gives cost at most $A$
+on its Taylor pair, contradicting $P(\xi)\ne0$ by the first bound.
+Consequently some $z\ne0$ kills the high coefficients of both
+components. Truncating $\xi(u_z)$ to degree $m$ gives the required
+path. Its first component is nonconstant, and each of the stated
+relations holds through order $J$ by the Taylor homomorphism.
+It holds identically because $dm\le J$.
+See \texttt{Size.Table.parametrizes} and
+\texttt{Size.Table.parametrized\_curve}.
+
+The hypotheses on the field, the directions and the table are
+substantive. The polynomial path has been obtained on the relations
+over $\ker\partial$. The original contact equation need only hold
+through the prescribed order. Passing to the normalization of the
+curve of relations, producing an inverse regular at the moving point,
+and controlling the coefficients at other valuations are separate
+steps. The next two arguments describe the order estimates used
+after that passage.

@@ -1,0 +1,224 @@
+\subsection*{The prescribed square in the weighted quintic family}
+
+The short-coordinate saving in the combined paper is $1/8$ up to
+arbitrarily small losses. Write $\alpha_1=7/16$, $\alpha_2=3/8$,
+$\alpha_3=\kappa-13/16$, and $q=p_1p_2p_3$ with the three primes in
+the stated dyadic intervals and congruent to $2\bmod 15$.
+For $3/2<\kappa<25/16$, put
+\[
+ \Delta=25/8-2\kappa,\qquad
+ 0<\lambda<\min(1/100,\Delta/5),\qquad
+ 1\le m\le H^\lambda,\quad (m,q)=1 .
+\]
+In any one residue triple modulo $m$, the desired sum of the product
+weight over $q^2\mid R(D,U,V)$ and $(q,DJ)=1$ is
+\[
+ \frac{H^5}{m^3q^2}\bigl(c_W+O(H^{-\lambda})\bigr).
+\]
+Here $c_W$ is the product of the three integrals. The argument also
+works with $5/4<\kappa<3/2$ and $2\lambda\le3-2\kappa$, omitting the
+prime-square cancellation step. The constants below may depend on the
+fixed weights.
+
+\paragraph{Translated covers.}
+Write $F(u,v)=F_0(u)+F_1(u)v+F_2(u)v^2-27v^3$ for the cubic
+$R(1,u,v)$ defined in the preceding branch calculation. Work over an
+algebraically closed field $k$ of sufficiently large characteristic.
+A rational root of $F$ over $k(u)$ would be a polynomial root by the
+constant leading coefficient. Comparing degrees forces degree at most
+three. Substituting $a u^3+b u^2+c u+d$ and comparing coefficients
+from the top down gives only the candidates
+\[
+ (a,b,c,d)=(0,2,58,236),\quad (0,-2,-2,4),\quad
+ (-4/27,-10/3,-14/3,0).
+\]
+The first two fail at the coefficient of $u^4$, the last at $u^5$.
+These comparisons, including all branches, give
+\leanref{BeyondBox/CubicFourier/Irreducible}{33}{BeyondBox.CubicFourier.generic_irreducible}.
+
+For distinct translates $(b_i,c_i)$ in $\F_p^2$, the four slopes of
+$A_0 B_0$ lie outside $\F_p$, by quadratic reciprocity for $5$
+and the absence of a primitive cube root of unity. Thus
+$U=\gamma(D+b_i)-c_i$ is private to its translate. Equal slopes would
+otherwise give $\gamma\in\F_p$, and different slopes give at most one
+exceptional specialization of $D$ per pair. Exclude also $D+b_i=0$.
+For a good fixed $D$, or with $D$ transcendental, take the coefficient
+field containing $D$ and the four slopes and work over its rational
+function field in $U$. Affine substitution
+$u=(U+c_i)/(D+b_i)$ preserves irreducibility. The discriminant is
+$2^{12} A_0(u)^5 B_0(u)^3$. Multiplying any nonempty set of
+discriminants leaves a private linear factor of odd order. Hence
+their square classes are independent.
+
+For clarity, in a common splitting field let $\chi_i$ be the sign of
+the permutation on the three roots in slot $i$. The square of their
+Vandermonde is the corresponding discriminant divided by $27^4$.
+A trivial product of signs would make the corresponding product of
+Vandermondes fixed by the Galois group, contradicting independence.
+Every prescribed pattern $e_i\in\{1,-1\}$ therefore occurs. Indeed
+the average of $\prod_i(\chi_i+e_i)$ equals $\prod_i e_i$ by character
+orthogonality. Choose the pattern negative at only one index and cube
+the resulting permutation. This gives a transposition at that index
+and the identity elsewhere. Conjugation and individual transitivity
+now move any chosen root independently. This proves transitivity on
+every set of simultaneous choices. Over the simple-root open the
+finite \'etale cover is therefore geometrically integral.
+
+\paragraph{Two-dimensional stationary phase.}
+Set
+\[
+ G_p(x;c)={\bf1}_{p\nmid DJ}
+      \sum_{R(x,v)=0\bmod p^2} e_{p^2}(cv),\qquad x=(D,U).
+\]
+Each sum has at most three terms. Four distinct translates with
+signs $(+,-,-,+)$ define the phase $\Phi=v_1-v_2-v_3+v_4$ on the
+simultaneous cover. To test its Hessian, take $D=T$, $U=Tu$ and lift
+the three simple branches at $u=0$ in the variables $T^{-1},u$.
+Indeed, rescale $v_i=T^3w_i$ and divide each equation by $T^9$.
+At $T^{-1}=0$ the result is $F(u,w_i)=0$, with invertible derivative
+in $w_i$ at each root over $u=0$. Formal implicit lifting permits any
+choice in each slot. Three equal leading branches and one different
+give $\Phi=T^3 f(u)+O(T^2)$ for a signed root difference $f$.
+With $\partial_U=T^{-1}\partial_u$ and
+$\partial_D=\partial_T-uT^{-1}\partial_u$ the leading Hessian
+determinant is $T^2(6ff''-4(f')^2)$.
+
+Here a test at $u=0$ suffices. If the expression vanished for all
+three pairwise differences, apply it to two consecutive differences
+and their sum. For values $a,b$, first derivatives $c,d$ and second
+derivatives $r,s$, eliminating $r,s$ gives $4(bc-ad)^2=0$.
+Thus the three first derivatives would be $A x+B$ at the respective
+roots $x$ of $F(0,x)$. Then
+$F_u+(Ax+B)F_v-3AF$ at $u=0$ is a quadratic vanishing at those
+three points. Its coefficients in descending order are
+\[
+ -6480A-81B+1386,\quad 56800A+12960B+36240,\quad
+ -72000A-28400B-109600 .
+\]
+The combination with multipliers $-34000,-8910,-3969$ gives
+$64980000$, a contradiction for sufficiently large $p$.
+This is \leanref{BeyondBox/CubicFourier/Orthogonality}{240}{BeyondBox.CubicFourier.hessian_test}.
+
+Consequently the gradient has invertible differential on a nonempty
+open. Every curve in any one fibre is contained in the Hessian zero
+locus and is an irreducible component of that locus, since the surface
+is integral. Each contracted component contributes just one target.
+All defining equations have bounded degree after introducing one
+inverse for the excluded denominators. Affine B\'ezout bounds the
+sum of component degrees uniformly, both for the Hessian locus and
+for any fibre. The isolated points are bounded in number. A curve
+has $O(p)$ rational points by slicing in any nonconstant coordinate.
+Equivalently, every two-coordinate projection of a curve obeys a
+polynomial relation of bounded degree, and every one-coordinate
+projection of the isolated points does too. Relations over an extension
+give relations over $\F_p$ by taking a nonzero coefficient functional.
+
+Over $x_0\bmod p$ vary the lift by $p z$. The simple Hensel roots
+change by $p\nabla v_i\cdot z$. In the complete Fourier coefficient
+of the product of the four $G_p$'s, orthogonality in $z$ contributes
+$p^2$ exactly when $c\nabla\Phi+\ell=0\bmod p$ and zero otherwise.
+For unit $c$ the preceding fibre bounds thus give $O(p^2)$ off
+$O(1)$ exceptional classes $\ell\bmod p$, and $O(p^3)$ everywhere.
+Here \leanref{BeyondBox/CubicFourier/Kernel}{236}{BeyondBox.CubicFourier.rootPacket_realizes} and
+\leanref{BeyondBox/CubicFourier/Orthogonality}{162}{BeyondBox.CubicFourier.Packet.fourier} implement the lifting
+and orthogonality.
+
+\paragraph{Two arithmetic differencing steps.}
+Write $L=H/m$. For a product weight on a box of side $O(L)$, the
+one-dimensional discrete Fourier transform at signed representative
+$n\bmod p^2$ is $\ll L(1+|n|L/p^2)^{-2}$. Indeed the sum of absolute
+second differences is $O(L^{-1})$, and Fourier transformation multiplies
+a first difference by $e_{p^2}(n)-1$. For $p\le L\le p^2$ the sum of
+the one-dimensional bounds is $O(p^2)$ and that in a fixed residue
+class modulo $p$ is $O(L)$. Affine substitution with unit multiplier
+permutes the classes and introduces unit phases. Hence after inversion
+and division by $L^2$ the fourfold sum is
+\[
+ \ll \frac{p^2 p^4+p^3 L^2}{p^4 L^2}
+ = \frac{p^2}{L^2}+\frac1p.
+\]
+The product weights used here include all products of a bounded
+number of translated copies.
+
+Translate the whole weighted sum by each $b z$, $z\in[0,T)^2\cap\Z^2$,
+where $b$ is a period of one bounded factor and $bT\le L$.
+Average and apply Cauchy--Schwarz on the enlarged support of
+$O(L^2)$ points. For normalized sums the square is bounded by a
+constant times the average over the $T^4$ ordered pairs of shifts
+of the absolute twofold correlations of the remaining factors and
+weights. Apply this with $b=p_1^2,p_2^2$ successively and
+$T_i=\lfloor L/p_i^2\rfloor$. The first diagonal costs $T_1^{-2}$.
+Off it, the first difference is nonzero modulo $p_3$ since the
+shift ranges are shorter than $p_3$. For each second shift at most
+three partners make the corners collide. The second difference
+must vanish or equal the first up to sign modulo $p_3$.
+This costs $O(T_2^{-2})$ at the second stage. Two square roots
+and the completed bound therefore give
+\[
+ T_1^{-1}+T_2^{-1/2}
+ +(p_3^2/L^2+1/p_3)^{1/4}\ll H^{-1/8+\lambda}.
+\]
+This establishes the saving in the combined paper. The arithmetic
+step is \leanref{BeyondBox/CubicFourier/Step}{67}{BeyondBox.CubicFourier.step} and both applications are
+combined in \leanref{BeyondBox/CubicFourier/Loss}{128}{BeyondBox.CubicFourier.twice}.
+
+\paragraph{Zero mode and final summation.}
+Put $r_i=G_{p_i}(\,\cdot\,;0)$, of period $p_i$ by unique lifting.
+Telescope
+\[
+ r_1r_2r_3-1=(r_1-1)+r_1(r_2-1)+r_1r_2(r_3-1).
+\]
+Use two steps on each term, padding with factors of period one and
+taking $T=\lfloor H^{1/16}\rfloor$. At the remaining prime $p$,
+for all but $O(1)$ rows $D$, the product of any nonempty subset
+of the four distinct root counts sums to $p+O(\sqrt p)$ over
+$U\bmod p$. It counts points on the integral cover just proved.
+The degree is at most $3^4$, and branch points occur among the at
+most sixteen finite intercepts and infinity. For $p>81$ ramification
+is tame. Riemann--Hurwitz bounds the genus, and deleting the fibres
+over these points costs $O(1)$ points. The Hasse--Weil inequality
+now applies. Centering cancels all main terms by inclusion-exclusion.
+Periodizing each weight modulo $p$ gives total absolute mass $O(L)$,
+supremum $O(L/p)$ and oscillation $O(1)$ by first variation.
+One thus obtains a terminal bound
+$O(p^{-1/2}+p/L+1/p)$, including the exceptional rows.
+All three terms are $O(H^{-1/8})$, so the zero-mode error after
+differencing is $O(H^{-1/32})$.
+
+In $V=a_3+m z$ the admissible classes of $z\bmod q^2$ correspond by
+CRT to triples of local roots. One-dimensional Poisson summation
+contributes $H^3/(m q^2)$ and the Fourier weights
+$\widehat W_3(hH^3/(m q^2))$ times a unit phase and the three local
+sums with arguments $h$ times fixed local units. The zero term
+has normalized main term $c_W$ with additional Riemann error
+$O(L^{-1})$. Write $B=H^{2\kappa-3+\lambda}$, $P=H^{3/8}$ and
+$\delta=H^{-1/8+\lambda}$. For $|h|=n+1$ the Fourier weight is
+\[
+ \ll \frac{B^2}{(B+n)(B+n+1)}.
+\]
+When $B\ge1$ the terms with $|h|<P$ save $\delta$. Use the
+bounded local sums for frequencies $|h|\ge P$.
+Telescoping the majorant gives $O(B\delta+B^2/P)=O(H^{-\lambda})$.
+For $\kappa<3/2$ all nonzero frequencies together are already
+$O(B)=O(H^{-\lambda})$. Multiplication by $L^2H^3/(m q^2)$
+gives the asserted scale.
+
+\paragraph{Inputs and verification boundary.}
+The Lean estimate retains explicit data for the geometric models
+of the row curves, the bounded-degree component decomposition of
+the gradient fibres, and the regularity and Poisson data of the
+individual weights. We treat these requirements in stages below. A finite
+Fourier expansion handles the weights directly. The arguments for the
+row curves and the gradient fibres specify the geometric theorems used
+in each count.
+
+For the affine degree bounds see J.~Heintz, \emph{Definability and
+fast quantifier elimination in algebraically closed fields},
+Theoretical Computer Science 24 (1983), Theorem~1,
+\url{https://www.sciencedirect.com/science/article/pii/0304397583900026}.
+For the curve estimate see B.~Poonen, \emph{Rational Points on
+Varieties}, Corollary~7.2.1,
+\url{https://math.mit.edu/~poonen/papers/Qpoints.pdf}.
+For Poisson summation see A.~Sutherland, MIT 18.785 Lecture~17
+(2017), Theorem~17.8,
+\url{https://math.mit.edu/classes/18.785/2017fa/LectureNotes17.pdf}.

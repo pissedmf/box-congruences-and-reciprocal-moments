@@ -1,0 +1,297 @@
+\subsection*{Degree, permutation index and the counting function}
+
+We count closed points with their
+residue fields.  In the formalization a point $x$ has an actual number
+field $K_x$ of degree $n$.  An ordering of the embeddings into an
+algebraic closure identifies the action on them with a subgroup of
+$S_n$.  Admission to the count means that some conjugate of this
+subgroup lies in $G$.  Write $D(x)=|\operatorname{disc} K_x|$ and
+$M_G(X)=\#\{x\text{ admitted}:D(x)\le X\}$.  In particular, different
+points with isomorphic residue fields count separately.
+See \leanref{BeyondBox/NewPoints/Closed}{26}{BeyondBox.NewPoints.closedSet}.
+
+For $\sigma\in S_n$, put
+\[
+ I(\sigma)=n-\#\{\text{cycles, including fixed points}\},\qquad
+ b(G)=\max_{\sigma\in G\setminus\{1\}}
+       \frac{1-1/\operatorname{ord}(\sigma)}{I(\sigma)}.
+\]
+If the nontrivial cycles have lengths $j_i$, then
+$I(\sigma)=\sum_i(j_i-1)$, so this index is positive away from the
+identity.  Index one forces a transposition, giving ratio $1/2$.
+Larger indices give ratios less than $1/2$.  A transposition attains
+the bound for $S_n$.  In $A_3$ every nonidentity element has order
+three and index two, giving $1/3$.  Evaluating at an element attaining
+the maximum also gives $b(G)<1/\min_{\sigma\ne1} I(\sigma)$.
+These calculations use the actual finite permutations and their
+cycle types.  See \leanref{BeyondBox/NewPoints/Actions}{37}{BeyondBox.NewPoints.b_symmetric},
+\leanref{BeyondBox/NewPoints/Actions}{53}{BeyondBox.NewPoints.b_alternating_three} and
+\leanref{BeyondBox/NewPoints/Index}{129}{BeyondBox.NewPoints.b_lt_a}.
+
+\subsection*{Combining the geometric comparisons}
+
+The geometric inputs are explicit.  The single-site strata and
+their height models give a cutoff
+$0\le h(x)\le C(1+\log D(x))$ under (V), for the normalized height
+of the descent of the exterior product of the canonical bundles.
+The moving support system has bounded degree decompositions for
+proper cuts.  On one smooth affine family after shrinking, the
+reduction charts, the incidence blowups, the resolved fixed pairs
+and the finite-cover height data are required as in the local and global
+comparisons.  The prime selection uses the radial position input
+in the moving-support argument.  To bound the support parameter, take the span of the
+Veronese rows of the sample.  A proper subspace of the geometric
+span would cut out a lower-dimensional cover containing the
+sample, contradicting escape.  A basis drawn from the sample
+has polynomially bounded integral representatives.  If each
+entry is at most $X^L$ in absolute value and the rank is $m$,
+every maximal minor has absolute value at most $m! X^{mL}$.
+Pass to one rank and a generic parameter sequence.  The fixed
+projection on the resulting parameter variety therefore has
+height at most $C_1\log X+O(1)$ with $C_1=mL$ fixed before
+taking powers.  See \leanref{BeyondBox/NewPoints/Path}{151}{BeyondBox.NewPoints.Veronese.select}.
+These are requirements on the geometric realization of the
+comparison.  In particular the formalization does not construct
+those models for an arbitrary curve from smoothness and genus.
+See \leanref{BeyondBox/NewPoints/Transfer}{45}{BeyondBox.NewPoints.CurveData} and
+\leanref{BeyondBox/NewPoints/Transfer}{62}{BeyondBox.NewPoints.Inputs}.
+
+\begin{lemma}
+Suppose that, along a sequence $X\to\infty$, finite sets of
+admitted points of discriminant at most $X$ have size $\gg X^\gamma$,
+where $\gamma>0$.  Suppose the sets escape every bounded-degree
+collection of lower-dimensional components in a support of fixed
+positive dimension $r$ and bounded degree.  If
+$h(x)\ge \alpha\log X$ throughout, with $\alpha\ge0$, then
+\[
+                    \gamma+(r/n)\alpha\le b(G).
+\]
+\end{lemma}
+\begin{proof}
+Choose the support family and affine charts.  Removing proper
+bounded cuts costs $o(1)$ of the population.  Fix
+$0<\lambda<\mu<\gamma$.  For each fixed product length $s\ge2$
+the fixed-pair comparisons use a prime $X^\lambda\le p\le X^\mu$
+and a transverse hyperplane.  The exceptional locus is determined
+after the model has been fixed.  Its equations have bounded degree
+for that model, without any uniform bound in $s$.
+
+There are two separate uses of nonvanishing.  A good geometric tuple
+can first be replaced one coordinate at a time by sampled rational
+points, since each forbidden slice is covered by boundedly many
+proper components.  This avoids an assumption of density of the
+rational trace of every individual fibre.  Next take a test
+polynomial of degree at most $D$ in each site and in the dual
+coordinates.  For a nonzero residue vector $w$ of the transverse
+hyperplane use the grid of lifts
+\[
+           w_i^{(0)}+p j,\qquad 0\le j\le D,\qquad
+           0\le w_i^{(0)}<p .
+\]
+Every lift is nonzero, is at most $p(D+1)$ in each coordinate
+and preserves the residue vector.  Vanishing for all grid choices
+forces vanishing as a polynomial in the dual coordinates.  Then
+vanishing on all site tuples from the spanning subset implies
+vanishing on the entire product by successive one-site interpolation.
+This contradicts the first nonvanishing.  In Lean these are
+\leanref{BeyondBox/NewPoints/Selection}{53}{BeyondBox.NewPoints.Sample.trace_nonempty},
+\leanref{BeyondBox/NewPoints/Grid}{52}{BeyondBox.NewPoints.lift_grid} and
+\leanref{BeyondBox/NewPoints/Grid}{93}{BeyondBox.NewPoints.lift_tuple}.
+
+At such a tuple the $rs$ coordinate projections retain at least
+$sr\alpha\log X/n$ up to a bounded error.  The auxiliary incidence
+divisor adds at least $(s-1)\lambda\log X$ up to a bounded error.
+Using the independent discriminant charge at the $s$ sites gives
+\[
+ \left((s-1)\lambda+\frac{sr}{n}\alpha\right)\log X
+ \le
+ \left(s b(G)+1+(d+1)C_1+(N+1)\mu\right)\log X+O_s(1).
+\]
+Here $d$ is the parameter dimension and $N$ the affine ambient
+dimension.  First compare coefficients at fixed $s$.  If
+$\lambda+(r/n)\alpha>b(G)$, choose a single integer $s$ larger
+than the fixed cost $1+(d+1)C_1+(N+1)\mu+\lambda$ divided by the
+positive difference.  This contradicts the coefficient inequality.
+Taking $\lambda$ arbitrarily close to $\gamma$ proves the lemma.
+See \leanref{BeyondBox/NewPoints/Transfer}{76}{BeyondBox.NewPoints.CurveData.independent} and
+\leanref{BeyondBox/NewPoints/Counting}{142}{BeyondBox.NewPoints.positive_height_bound}.
+\end{proof}
+
+\begin{proposition}
+Given the comparison inputs above, $M_G(X)\ll X^{b(G)+\eps}$.
+With the finite canonical pencil and its height comparison the
+exponent can be replaced by
+\[
+                 \frac{b(G)n(n+1)}{n(n+1)+1}+\eps .
+\]
+With the Abel data and the uniform projective estimate the exponent
+can instead be replaced by
+\[
+                 \frac{b(G)n}{n+g-1}+\eps .
+\]
+The bounds hold for all $X\ge2$, with a common implied constant
+for the finitely many groups in fixed degree once the corresponding
+inputs have been supplied.
+\end{proposition}
+\begin{proof}
+For a proposed exponent $\beta\ge0$, failure with arbitrarily
+large constants gives finite sets of size at least $X^\gamma$ for
+some $\gamma>\beta$ along an unbounded sequence.  Indeed, in a
+counterexample with cutoff $Y_i\ge2$ and implied constant
+$(i+2)^\gamma$, replace the cutoff by $X_i=(i+2)Y_i$.  This works
+even before finiteness of the full point set has been established.
+The moving-support argument now fixes a dimension $r>0$, a degree
+bound and a positive fraction escaping lower-dimensional components.
+
+It suffices to find a threshold $t_r\ge0$ with
+\[
+    b(G)\le\beta+(r/n)t_r
+\]
+such that on every support of the chosen dimension and bounded
+degree the points below $t_r\log X$ have count
+$O_\delta(X^{\beta+\delta})$.  Choose $0<\delta<\gamma-\beta$.
+Deleting all these points preserves at least half the population for
+large $X$ and preserves escape.  Apply the lemma with
+$\alpha=t_r$, contradicting $\gamma>\beta$.  This version keeps
+the height contribution without taking limits of height intervals.
+The main bound uses $t_r=0$ and nonnegativity of the normalized
+height.  For the pencil use $t_r=\beta/(n+1)$.  Bounded fibres and
+integer homogeneous coordinates of size $O(X^{t_r})$ give the
+required low-height estimate by counting vectors in a box.  The
+balance condition follows from $r\ge1$ for the displayed elementary
+exponent.  See \leanref{BeyondBox/NewPoints/Counting}{42}{BeyondBox.NewPoints.failure_sequence},
+\leanref{BeyondBox/NewPoints/Selection}{192}{BeyondBox.NewPoints.count_of_low} and
+\leanref{BeyondBox/NewPoints/Pencil}{108}{BeyondBox.NewPoints.elementary_bound}.
+
+For the Abel estimate put $k=2g-2$ and embed by $q$ times the
+canonical descent.  The geometric input includes bounded fibres
+of the map to effective divisors, bounded degree of the intersections
+with the Abel fibres, and the divisor comparison on each complete
+linear system.  Incidence with a canonical divisor of degree $k$
+gives $k$ hyperplane sections counted with multiplicity, hence
+the ambient class restricts to $qk$ times a hyperplane.
+On a positive-dimensional subvariety of dimension $j\le r$ a
+finite linear projection to $\PP^j$ gives the effectivity of
+$K+(j+1)H/(qk)$ on a resolution by its differential determinant.
+Using these geometric facts, the uniform estimate applies with the
+fixed rational threshold $(r+1)/(qk)$ to each intersection.
+At $h\le t_r\log X$ the multiplicative height is at most
+$C X^{q t_r}$ with $C\ge2$.  The number of Abel images is at most
+a fixed power of $1+\log X$ up to a fixed factor by the
+Mordell--Weil lattice estimate and height comparison.  Indeed, each
+free coordinate has square at most a fixed multiple of $1+h$.
+Counting lattice vectors with a finite torsion label suffices.
+See \leanref{BeyondBox/NewPoints/Lattice}{35}{BeyondBox.NewPoints.AbelLattice.bound} and
+\leanref{BeyondBox/NewPoints/Lattice}{104}{BeyondBox.NewPoints.Projection.effective}.
+Both this factor and the projective epsilon loss can be absorbed
+in $X^\delta$ for every $\delta>0$.  Taking
+$t_r=\beta k/(r+1)$ gives the low-height estimate, since
+\[
+              q t_r\frac{r+1}{qk}=\beta.
+\]
+The inequality $2r/(r+1)\ge1$ gives the balance at
+$\beta=b(G)n/(n+g-1)$.  See \leanref{BeyondBox/NewPoints/Abel}{102}{BeyondBox.NewPoints.Abel.on_fibre},
+\leanref{BeyondBox/NewPoints/Abel}{152}{BeyondBox.NewPoints.Abel.low} and
+\leanref{BeyondBox/NewPoints/Abel}{215}{BeyondBox.NewPoints.refined_bound}.
+
+Bounds on all finite subsets imply finiteness of the full count,
+since an infinite set would have finite subsets of arbitrarily
+large cardinality.  The admitted subtype maps injectively into
+the original points.  The three estimates are
+\leanref{BeyondBox/NewPoints/Closed}{64}{BeyondBox.NewPoints.closed_points},
+\leanref{BeyondBox/NewPoints/Closed}{70}{BeyondBox.NewPoints.closed_elementary} and
+\leanref{BeyondBox/NewPoints/Closed}{77}{BeyondBox.NewPoints.closed_refined}.
+\end{proof}
+
+The normalization used in the paper can also be read directly.
+An interval of population $X^{\gamma+o(1)}$ and uniform heights
+$(\alpha+o(1))\log X$ survives selection with the same exponents.
+Apply the product argument with exponents $\gamma-\delta$ and
+$\max(0,\alpha-\delta)$ for every sufficiently small $\delta>0$.
+The pencil gives $\gamma\le(n+1)\alpha$, and the Abel estimate
+gives $\gamma\le(r+1)\alpha/(2g-2)$.  Combining the latter with
+$\gamma+(r/n)\alpha\le b(G)$ yields
+\[
+ \gamma\le\frac{b(G)n(r+1)}{n(r+1)+r(2g-2)}
+        \le\frac{b(G)n}{n+g-1}.
+\]
+See \leanref{BeyondBox/NewPoints/Interval}{103}{BeyondBox.NewPoints.Interval.slope},
+\leanref{BeyondBox/NewPoints/Abel}{198}{BeyondBox.NewPoints.eliminate_height} and
+\leanref{BeyondBox/NewPoints/Interval}{185}{BeyondBox.NewPoints.dimension_bound}.
+
+\subsection*{Passing to residue fields}
+
+Choose one label for each isomorphism class of fields.  Intersecting
+any field family with the image of the point set under its residue
+label map gives a numerator bounded by the number of points.
+A denominator $\gg X^{b(G)+\delta}$ thus gives a ratio
+$O_\eps(X^{-\delta+\eps})$, tending to zero when $\delta>0$.
+The local restrictions may be arbitrary provided this lower bound
+is available.  For $n\ge3$ the lower bound
+$\gg X^{1/2+1/(n-1)}$ for $S_n$ fields applies also to all fields
+by inclusion.  For $n=2$ one uses the separate linear lower bound
+for quadratic fields.  Together with $b(S_n)=1/2$ this gives the
+two rates $X^{-1/(n-1)+\eps}$ and $X^{-1/2+\eps}$ up to constants.
+See \leanref{BeyondBox/NewPoints/Density}{93}{BeyondBox.NewPoints.fields_rare},
+\leanref{BeyondBox/NewPoints/Closed}{124}{BeyondBox.NewPoints.degree_density} and
+\leanref{BeyondBox/NewPoints/Closed}{136}{BeyondBox.NewPoints.quadratic_density}.
+
+The degree-$n$ lower bound for $n\ge3$ is an external input
+from Bhargava, Shankar and Wang,
+\href{https://arxiv.org/abs/2207.05592}{\emph{Squarefree values of
+polynomial discriminants II}}, Theorem 3.  The uniform projective
+estimate is the proposed conditional estimate of Barreto and Price,
+\href{https://hexagonmath.org/pdf/2612.02325v1}{\emph{Concentration
+of rational points, Hypothesis K, and the weak Manin conjecture}},
+version 1, Lemma 2.2, Theorem 3.1 and Corollary 1.4.  It remains a
+separate input in the formalized refinement.  For the all-fields
+question see Khawaja and Siksek,
+\href{https://arxiv.org/abs/2511.15635}{\emph{New algebraic points
+on curves}}, Conjecture 3.
+
+\subsection*{The degree-six function field in the symmetric example}
+
+For the degree-six example write $q=x^2+x$ and
+$F_t=(q+1)^3+(1-t^2)q^2$.  The following verification concerns
+the generic field and its group.  The specialization asymptotic and
+local mass calculations require separate arguments.
+
+\begin{lemma}
+For every field $K$ of characteristic zero, $F_t$ is irreducible
+over $K(t)$ and adjoining a root gives a Galois extension of degree
+six with group $S_3$.
+\end{lemma}
+\begin{proof}
+The identity
+\[
+ qF_t'=(2x+1)(q+1)^2(q-2)+2(2x+1)F_t
+\]
+reduces the monic derivative resultant to the resultants with $q$,
+$q+1$, $q-2$ and $2x+1$.  The first three follow by substituting
+$q=0,-1,2$ and squaring.  The last equals $31-4t^2$ by evaluating
+at $-1/2$ and multiplying by $2^6$.  Therefore
+\[
+       \operatorname{disc} F_t=(t^2-1)^4(4t^2-31)^3 .
+\]
+In particular $F_0$ is separable and coprime to $q$.  Regard
+$F_0-q^2t^2$ as a polynomial in $t$ over $K[x]$.  Its coefficients
+are primitive and any irreducible factor of $F_0$ is an Eisenstein
+prime.  Interchanging the two variables and applying Gauss's lemma
+gives irreducibility over $K(t)$.
+
+For three distinct coordinates $a,b,c$ the shape $(a-b)/(b-c)$
+is invariant under affine renormalization.  Apply a permutation
+to the entries of $(x,0,-1)$ and take the shape.  This defines
+an action preserving $(q+1)^3/q^2$ and hence the root equation.
+A permutation fixing the generating root would give a polynomial
+of degree at most two vanishing there by clearing the denominator.
+The degree-six minimal polynomial forces that polynomial to be zero.
+The transformation would then fix every shape, whereas the six
+permutations act faithfully already at the shape $2$.  The six
+distinct substitutions therefore exhaust the automorphisms, and
+their number equals the degree.  The same argument applies to any
+irreducible specialization.  See
+\leanref{BeyondBox/NewPoints/Sextic}{139}{BeyondBox.NewPoints.Sextic.discr_fibre},
+\leanref{BeyondBox/NewPoints/Generic}{108}{BeyondBox.NewPoints.Sextic.irreducible} and
+\leanref{BeyondBox/NewPoints/Galois}{99}{BeyondBox.NewPoints.Sextic.symmetric_cover}.
+\end{proof}

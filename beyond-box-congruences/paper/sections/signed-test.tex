@@ -1,0 +1,237 @@
+\subsection*{Primitive averages at nearby fractions}
+
+Use the initial-interval discrepancy
+\[
+ E_q(a;M,N,K)=\frac{q}{MNK}
+    \#\{(u,v,j)\in[1,M]\times[1,N]\times[1,K] : auv\equiv j\pmod q\}-1.
+\]
+Write $\mathcal P_q$ for the real part of the normalized full-conductor
+character sum in the multiplier estimates. The initial-interval conjecture
+$\mathcal T$ asks for $E_q=o(1)$ uniformly for units $a$ when
+$N/C\le M\le CN$, $q\le N^{2-\delta}$ and $K\ge N^\eta$, for every fixed
+$C\ge1$ and $\delta,\eta>0$. This is
+\href{https://arxiv.org/pdf/0908.4389#page=2}{J.~L.~Truelsen, \emph{Divisor
+problems and the pair correlation for the fractional parts of $n^2\alpha$},
+Conjecture 1.2}, with the progression parameter inverted.
+\leanref{BeyondBox/SignedTest/Base}{115}{BeyondBox.SignedTest.Truelsen}
+
+\subsubsection*{A discrete lattice estimate}
+
+\begin{lemma}
+Let $\phi\colon\Z^2\to G$ be onto a finite abelian group of order $h$.
+In coordinates scaled by $1/U,1/L$, suppose each nonzero point of
+$\ker\phi$ has maximum norm at least $\lambda>0$. The number $C_0$ of
+kernel points in any translate of $(0,U]\times(0,L]$ satisfies
+\[
+ \left|C_0-\frac{UL}{h}\right|\le1000(1+\lambda^{-1}).
+\]
+\end{lemma}
+\leanref{BeyondBox/SignedTest/Planar}{27}{BeyondBox.SignedTest.planar}
+
+\begin{proof}
+Put $u=\min(\lambda,1)$, let $B_t$ be the centered closed box of scaled
+radius $t$ in $\Z^2$, and let $A_t=\phi(B_t)$. The map is injective on
+$B_{u/3}$. Write $J=|B_{u/3}|$ and $r=\max(u/3,1/U,1/L)$. Then
+\[
+ J\ge\max(1,uU/3)\max(1,uL/3)\ge ruUL/3.
+\]
+If $A_{t+3r}\ne G$ and $t\ge0$, then $A_{t+r}\ne G$. The images of the
+signed coordinate vectors generate $G$. Thus some element of $A_{t+r}$
+leaves $A_{t+r}$ upon adding the image of a signed coordinate vector.
+The new element lies in $A_{t+2r}$. Its translate of $A_{u/3}$ is disjoint
+from $A_t$ and contained in $A_{t+3r}$. The resulting growth by at least
+$J$ gives, for $t\ge u/3$,
+\[
+ A_t\ne G\quad\Longrightarrow\quad 12|A_t|\ge tuUL.
+\]
+For $t<4r$ this follows from the bound on $J$. Above that range one
+subtracts $3r$ and applies the growth estimate.
+\leanref{BeyondBox/SignedTest/Growth}{129}{BeyondBox.SignedTest.Plane.image_large}
+
+Take $s=\min(1,24h/(uUL))$. The bound on $J$ gives $s\ge u/3$, and
+$s<1$ forces $A_s=G$. For each element of $A_s$ choose a representative
+in $B_s$. Translating kernel points into their distinct cosets gives
+\[
+ |A_s|C_0\le ((1+2s)U+1)((1+2s)L+1).
+\]
+If $A_s=G$, translating in the opposite direction also gives the lower
+bound by counting ordinary integer points in the rectangle with each side
+moved inward by scaled distance $s$. For $s<1/3$, one has $sU,sL\ge1$,
+so $hC_0\ge (1-3s)^2UL$. For $s\ge1/3$, $uUL\le72h$ already suffices
+for the lower bound. On expanding the upper bound, use $uU,uL\le3|A_s|$
+and $suUL\le24|A_s|$. When $A_s\ne G$, we have $s=1$ and
+$uUL\le12|A_s|$. These inequalities give $u|C_0-UL/h|\le250$.
+\end{proof}
+
+\subsubsection*{The quarter-power sieve}
+
+\begin{proposition}
+Fix $\alpha>0$, $U\le N^2$, $W=U/q\ge N^\alpha$ and $N^\alpha\le L<q$.
+Write $S=LW$. For $(a,q)=1$ count
+\[
+ U<Q\le2U,\qquad 0<m\le L,\qquad m\equiv aQ\pmod q,\qquad (m,Q)=1.
+\]
+There are $\gg S/\log N$ distinct $Q$ with all prime factors at least
+$S^{1/4}$.
+\end{proposition}
+\leanref{BeyondBox/SignedTest/Abundance}{77}{BeyondBox.SignedTest.nearby_fractions}
+
+\begin{proof}
+Before imposing coprimality or factorization, write $\mathcal A_d$ for
+the count with $d\mid Q$. The map $(Q,m)\mapsto(Q,m-aQ)$ with entries
+reduced modulo $d,q$ respectively is onto. Denote its shortest nonzero
+scaled kernel length by $\lambda_d$. For $0<t\le1$, the congruence
+without $d\mid Q$ has at most
+\[
+ 4St^2+2(W+L)t
+\]
+nonzero points in $B_t$. There are at most $2tL$ nonzero choices of $m$,
+each with at most $2tW+1$ points by spacing. On $m=0$ one counts the
+nonzero multiples of $q$. As $L<q$, each such point has $Q\ne0$.
+If $\tau(n)\le H$ up to $U$, the number of indices with $\lambda_d\le t$
+is bounded by $H$ times this expression. Every vector can account only
+for divisors of $|Q|$.
+\leanref{BeyondBox/SignedTest/Remainder}{101}{BeyondBox.SignedTest.short_distribution}
+
+For $U\le 2^k$ and $0<T\le1$, summing reciprocals first above $T$, then
+on the dyadic intervals below $T$, gives
+\[
+ \sum_{d\le D}|\mathcal A_d-S/d|
+ \le1000\left(D+D/T+16HST+4kH(W+L)\right).
+\]
+Indeed no $\lambda_d$ is smaller than $T/2^k$. The quadratic term in
+the distribution gives a convergent geometric sum, and the linear term
+is paid at most $k$ times. For a direct power saving take
+\[
+ D=S^{3/4},\qquad z=S^{1/4},\qquad H=N^{\alpha/48},
+ \qquad T=H^{-6},\qquad k=\lfloor H\rfloor.
+\]
+For large $N$ the elementary divisor bound in the underlying library
+permits this $H$ uniformly up to $N^3$, and $N^2\le2^k$. Since
+$N^\alpha\le S\le U\le N^2$, we have $DH^{12}\le S$ and
+$H^6\le\min(L,W,z)$. Hence the remainder is at most $S/H^3$ eventually.
+\leanref{BeyondBox/SignedTest/Remainder}{129}{BeyondBox.SignedTest.remainder_sum}
+\leanref{BeyondBox/SignedTest/Window}{51}{BeyondBox.SignedTest.Window.margins}
+
+The linear sieve input is
+\href{https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf#page=3}
+{K.~Ford, \emph{Sieve Methods}, Part 6, Theorem LS}, with the functions
+on the first page. We use local density $1/p$ and the Mertens product
+normalization. The parameter is
+$\log D/\log z=3$, where the lower sieve function equals
+$2e^\gamma\log(2)/3$. After accounting for the error, the main term
+is at least $(4\log 2/3)S/\log S$. The remainder can be bounded above
+by the sum over all $d\le D$ already estimated.
+\leanref{BeyondBox/SignedTest/Sieve}{24}{BeyondBox.SignedTest.list_lower}
+
+To impose $(Q,m)=1$, consider a common prime. One
+dividing $q$ removes at most $2(L/z)(W+1)$ points, and there are at most
+$\tau(q)$ such primes. For primes outside $q$ fix $m$. Each of its prime
+divisors $p\ge z$ then restricts $Q$ to one class modulo $pq$, leaving at most
+$W/z+1$ possibilities. Thus the total cost is at most
+\[
+ H\big(2(L/z)(W+1)+L(W/z+1)\big).
+\]
+\leanref{BeyondBox/SignedTest/Pruning}{139}{BeyondBox.SignedTest.pruning}
+
+This cost is also at most $S/H^3$ eventually. Since
+$\log S\le2\log N$, the positive main term dominates both error terms.
+Finally $L<q$ forces uniqueness of $m$ given $Q$.
+\end{proof}
+
+\subsubsection*{The signed reduction}
+
+Fix $0<b<1/20$, $C\ge1$, $0<\varepsilon<1/10$ and
+$0<c<\varepsilon/(2C)$. Put $r=N^{b/2}$. Test all initial data with
+\[
+ N/C\le M\le CN,\qquad qr^4\le N^2,\qquad K\ge r^{20},\qquad
+ KN<qr,\qquad (a,q)=1 .
+\]
+For $\sigma\in\{1,-1\}$ take the preceding family with $U=N^2/r^2$,
+$L=cK/r^2$ and coefficient $-\sigma a$. Define
+\[
+ A=\frac{aQ+\sigma m}{q},\qquad
+ R_Q=\left\lfloor(1+\sigma\varepsilon)\frac{KQ}{q}\right\rfloor.
+\]
+Here $(m,Q)=1$ is equivalent to $(q,Q)=(A,Q)=1$, since $qA=aQ+\sigma m$.
+Denote the resulting set of pairs $(A,Q)$ by $\mathcal G_\sigma$.
+The change of coordinates is bijective since $m=-\sigma(aQ-Aq)$.
+\leanref{BeyondBox/SignedTest/Fractions}{39}{BeyondBox.SignedTest.mem_nearby}
+
+\begin{theorem}
+The assertion $\mathcal T$ is equivalent to
+\[
+ \frac1{|\mathcal G_\sigma|}\sum_{(A,Q)\in\mathcal G_\sigma}
+ \mathcal P_Q(A;M,N,R_Q)=o(1)
+\]
+for all fixed parameters above and each sign, uniformly in the test
+data. Equivalently, for every $e>0$ the average multiplied by $\sigma$
+is eventually at most $e$.
+\end{theorem}
+\leanref{BeyondBox/SignedTest/Main}{92}{BeyondBox.SignedTest.quarter_test}
+\leanref{BeyondBox/SignedTest/Main}{96}{BeyondBox.SignedTest.quarter_test_absolute}
+
+\begin{proof}
+For all large $N$, $U/q\ge r^2$, $L\ge r^{14}$, $L<q$, and $S\ge r^{16}$.
+The preceding sieve applies with $\alpha=b$ and shows in particular that
+the test sets are nonempty. Every prime factor of $Q$ is at least $r^4$.
+Moreover
+\[
+ Qr\le N^2,\qquad
+ R_Q\ge \frac{KQ}{2q}\ge\frac{Kr^2}{2}\ge K.
+\]
+Write $B_b$ for the uniform divisor bound, for instance $2^j$ with
+$jb/2>2$. The full-conductor approximation from the multiplier estimates
+gives uniformly
+\[
+ \left|\mathcal P_Q-\sum_{f\mid Q}\mu(Q/f)E_f(A;M,N,R_Q)\right|\le1/r .
+\]
+Under $\mathcal T$, all the discrepancy terms are uniformly small by
+taking $\delta=b/2$ and $\eta=10b$. This gives even the pointwise estimate
+on the family.
+\leanref{BeyondBox/SignedTest/Step}{118}{BeyondBox.SignedTest.Scale.compare}
+
+Conversely use the one-sided tests. For fixed $b,C$ prove $E_q=o(1)$
+by induction on $j\ge0$ in the range
+\[
+ N/C\le M\le CN,\quad qr^4\le N^2,\quad K\ge r^{20},
+ \quad q\le Kr^j,\quad (a,q)=1 .
+\]
+If $qr\le KN$, the end estimate with subpower factor $N^{b/4}$ gives
+$|E_q|\le3C N^{-b/4}$. Indeed, after multiplying $N+K+N^2/q$ by $qr$,
+each term is bounded by $KN^2$. This proves the base case $j=0$ and
+reduces every further step to the test data.
+\leanref{BeyondBox/SignedTest/End}{73}{BeyondBox.SignedTest.end_of_small_ratio}
+
+At step $j+1$, fix $0<\lambda\le1$. Suppose $\sigma E_q\ge\lambda$.
+Take $\varepsilon=\lambda/20$ and $c=\varepsilon/(4C)$.
+For $\sigma=1$, every original solution with target index $t$ maps to
+the lifted solution with index $t'=(Qt+muv)/q$. The integral quotient
+$(t-auv)/q$ is preserved, giving both integrality and injectivity.
+The upper endpoint follows from $mMN\le\varepsilon KQ$. For $\sigma=-1$
+apply the same injection in the opposite direction, using
+$t=(qt'+muv)/Q$. Both maps keep the target positive. The ratio of the
+lifted main term to the original lies between $1-2\varepsilon$ and
+$1+\varepsilon$, even after rounding since $KQ/q\ge r^2$. Hence every lift satisfies
+$\sigma E_Q\ge\lambda/2$.
+\leanref{BeyondBox/SignedTest/Lift}{105}{BeyondBox.SignedTest.persist}
+
+For each proper divisor $f\mid Q$, one has $fr^4\le Q$ and therefore
+\[
+ fr^4\le N^2,\qquad f\le R_Qr^j .
+\]
+The second inequality follows from $R_Q\ge KQ/(2q)$,
+$q\le Kr^{j+1}$ and $2r\le r^4$. The signed test at tolerance $\lambda/8$ supplies at least one member
+with $\sigma\mathcal P_Q\le\lambda/8$. Taking $1/r\le\lambda/16$ and
+retaining the exact coefficient $\mu(1)=1$, the proper divisors contribute
+in absolute value at least $5\lambda/16$. Thus at least one satisfies
+$|E_f|>\lambda/(4B_b)$, contradicting the uniform induction hypothesis
+at that fixed tolerance.
+\leanref{BeyondBox/SignedTest/Escape}{26}{BeyondBox.SignedTest.proper_failure}
+
+Finally, for given $\delta,\eta>0$ choose
+$b=\min(1/40,\delta/20,\eta/20)$ and $jb/2>2$.
+The resulting induction range covers every datum in $\mathcal T$.
+\leanref{BeyondBox/SignedTest/Step}{69}{BeyondBox.SignedTest.Scale.descend}
+\leanref{BeyondBox/SignedTest/Tests}{133}{BeyondBox.SignedTest.all_stages}
+\end{proof}

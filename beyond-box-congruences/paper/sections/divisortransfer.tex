@@ -1,0 +1,58 @@
+\begin{proof}
+Write $f(z)=\1_{z=a}-\1_{z\in(\Z/q\Z)^\times}/\varphi(q)$.
+Let $D(x,y;X,Y)$ sum $f(uv)$ over integer intervals starting at $x,y$
+of lengths $X,Y$. A complete period contributes zero. A nonunit multiplier
+gives no contribution, while a unit permutes the residues. Thus we may
+reduce both lengths modulo $q$.
+
+The sum of $|f(uv)|$ on a whole rectangle is at most $B(1+XY/q)$ with
+$B=q^{o(1)}$. The positive count uses Corollary~\ref{bc:separate} for
+short sides. If a side has length at least $q$, every row parallel to it
+has at most twice that length divided by $q$ hits. For the main term use
+$q=\sum_{d\mid q}\varphi(d)\le\tau(q)\varphi(q)$.
+
+Let $\lambda=XY/q$, $s=\sqrt\lambda$ and $Z=q^{1/(2r+2)}$.
+Write $L\ge1$ for the subpower loss in the moment input. We claim
+\[
+ |D(x,y;X,Y)|\le (4B+2L)(1+Zs).
+\]
+After removing periods assume $X,Y\le q$. The variation bound suffices if
+$s\le Z$. Otherwise translate by integers $0\le i\le \rho X$,
+$0\le j\le \rho Y$ with $\rho=Z/s<1$. The four boundary strips cost at
+most $4B(1+\rho\lambda)=4B(1+Zs)$. If the claim fails, every translated
+absolute discrepancy exceeds $2LZs$. The shifts give at least $\rho^2XY$
+distinct pairs modulo $q$. Since
+\[
+ \rho^2XY(Zs)^{2r}=q^2\lambda^r,\qquad (2L)^{2r}>L,
+\]
+this contradicts the moment input.
+
+For the last step let $g(u)=\lfloor N/u\rfloor$ on positive integers.
+Split into blocks $2^i\le u<2^{i+1}$, extending by zero beyond $N$.
+In a block of width $X$ let $\ell\le g\le b$, and sum above level
+$\ell$ and up to $g$. Write $P=X(b-\ell)/q$. At any depth $k\ge0$
+we bound the absolute discrepancy by $4B+2L$ times
+\[
+ (k+1)(2^k+Z\sqrt P)+2^{-k}P.
+\]
+At depth zero use variation on the enclosing rectangle. A single column
+is itself a rectangle. Otherwise bisect the columns. Let $v$ be the
+height of the first column of the right half. Remove the full rectangle
+between $\ell$ and $v$ on the left half. The two remaining staircases
+have normalized areas $P_1=X(b-v)/(2q)$ and $P_2=X(v-\ell)/(2q)$.
+The removed rectangle costs at most $1+Z\sqrt{P_2}$ in the same units.
+The induction follows from $P_1+P_2=P/2$ and
+$\sqrt{P_1}+\sqrt{P_2}\le\sqrt P$.
+
+Initially $P\le N/q$. Choose $2^k\le\sqrt{N/q}<2^{k+1}$.
+Summing over the blocks gives at most
+\[
+ 16(4B+2L)(1+\log N)^2\, Z\sqrt{N/q}.
+\]
+Each product $n$ occurs $\tau(n)$ times. The two terms of $f$ therefore
+give exactly the displayed difference, and the losses are $O_\eps(N^\eps)$.
+\end{proof}
+The entry point \leanref{BeyondBox/DivisorTransfer/Main}{52}{DivisorTransfer.transfer_of_strict} uses the
+two-factor case of BC and the independent translation hypothesis
+\leanref{BeyondBox/DivisorTransfer/Discrepancy}{46}{DivisorTransfer.MomentInput}. The exponent in this implication
+does not follow from an uncentered maximum alone.

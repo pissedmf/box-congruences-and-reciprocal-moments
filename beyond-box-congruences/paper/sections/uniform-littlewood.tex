@@ -1,0 +1,263 @@
+\subsection{Supported denominators and the worst shift}
+
+Write $w_S(n)=(\prod_{p\in S,\ p\mid n} p^{v_p(n)})^{-1}$ and
+$\|t\|=\operatorname{dist}(t,\Z)$. The mixed minimum and its two
+worst-shift versions are
+\[
+ U_S(Q,x,\gamma)=\min_{1\le n\le Q}Qw_S(n)\|nx-\gamma\|,
+ \qquad W_S(Q,x)=\sup_\gamma U_S(Q,x,\gamma),
+\]
+\[
+ V_S(Q,x)=\sup_\gamma
+   \min_{\substack{1\le n\le Q\\p\mid n\Rightarrow p\in S\ \text{for prime }p}}
+       (Q/n)\|nx-\gamma\|.
+\]
+We have $W_S\le V_S$ since $w_S(n)=1/n$ on supported integers.
+These comparisons are in \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/UniformLittlewood/Base.lean}{\src{BeyondBox.UniformLittlewood.Base}}
+and \leanref{BeyondBox/UniformLittlewood/Base}{21}{BeyondBox.UniformLittlewood.Supported}.
+
+\begin{proposition}
+For $S$ finite of size $d+1$, every $x$ satisfies
+$V_S(Q,x)\ge 1/(8(4\log Q)^d)$ for $Q\ge e$.
+At each $x$ satisfying the supported upper estimate
+$V_S(Q,x)\ll(\log\log Q/\log Q)^d$ eventually,
+\[
+ \lim_{Q\to\infty}\frac{\log V_S(Q,x)}{\log\log Q}=-d.
+\]
+\end{proposition}
+
+\begin{proof}
+For the lower estimate write $n=vr^i$ using any one allowed prime $r$.
+If $H=\lfloor\log_2\lfloor Q\rfloor\rfloor+1$, at most $(H+1)^d$
+values of $v$ occur, by the range of each remaining exponent.
+The sum over $i$ for fixed $v$ is at most twice the largest term.
+Hence the total sum of supported $n\le Q$ is at most $2QD$, where
+$D=(4\log Q)^d$ since $H+1\le4\log Q$.
+The balls about $nx$ of radii $n/(8DQ)$ on the unit circle
+have total length at most $1/2$. An uncovered target gives the
+claimed lower bound. Taking logarithms and using
+$\log t/t\to0$ for $t=\log\log Q$ proves the limit in
+\leanref{BeyondBox/UniformLittlewood/LogRate}{208}{BeyondBox.UniformLittlewood.supported_exponent}.
+\end{proof}
+
+\subsection{Sparse heights}
+
+\begin{theorem}
+Let $S$ contain $d+1$ primes, $d\ge1$, and put $Q_j=2^{3^j}$.
+Every open interval of positive length contains a set of Hausdorff
+dimension one on which, for all sufficiently large $j$,
+\[
+ U_S(Q_j,x,0)\ge
+ \frac{c_d}{(\log Q_j)^d\log\log Q_j},
+ \qquad c_d=\frac{1}{4096\cdot 4^d\cdot64(d+4)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $p\in S$ and write each denominator as $v p^i m$, with
+$v$ supported on $S\setminus\{p\}$ and $m$ coprime to $S$.
+At height $Q_j$, there are at most $D_j=(3^j+1)^d$ values of $v$.
+Use the threshold
+\[
+ \delta_j=\frac{1}{4096\,D_j\,16(d+4)(j+1)} .
+\]
+A smaller value forces $x$ to lie within $\delta_j/(Q_jm)$
+of a rational centre $a/(vp^im)$.
+Assign this exclusion to $k=\lfloor\log_2(Q_jm)\rfloor$.
+The bands $3^j\le k\le 2\cdot3^j$ are disjoint, so each $k$ uses
+at most one $j$. After multiplication by $2^k$, the radius is at
+most $\delta_j$. Two distinct centres for the same $v$ have
+scaled separation at least $1/2$ by the common-denominator bound
+\leanref{BeyondBox/PowerProbability/Separation}{58}{BeyondBox.PowerProbability.separation}.
+Indeed $m<2^{k+1}/Q_j$ throughout the slice.
+The resulting forbidden set at scale $k$ is denoted by $P_k$.
+
+At a binary depth $n\ge 8(d+4)$ consider a window of
+$L=8(d+4)(\lfloor\log_2 n\rfloor+1)$ scales, and set $B=2^L$.
+Divide each surviving interval into $B$ children, then each child
+into $B'$ grandchildren using the next window width, so $B'\ge B$.
+If $k=n+t$ is active with $0\le t<L$, then
+\[
+ 4096 D_j L\le B,\qquad 4096 D_j L\delta_j\le1 .
+\]
+For the first inequality put $r=\lfloor\log_2 n\rfloor+1$.
+Then $3^j+1\le(n+1)^2\le 2^{2r}$ and $L\le2^{L/2}$.
+For the second use $n\le2\cdot3^j$ to get $L\le16(d+4)(j+1)$.
+These bounds permit windows crossing either end of a band.
+
+Write $M=BB'$, $q=2^t$. In coordinates multiplied by $2^k$ the
+ancestor has length $q$ and the tiles have length $q/M$.
+For one $v$, choose a witnessing centre for each marked tile.
+There are at most $15q$ distinct choices by spacing, since the
+centres lie within $1+q/M$ of the ancestor.
+The tile indices attached to one centre lie within
+$1+M\delta_j/q$ of one real index, so there are at most
+$5+2M\delta_j/q$ of them. The count is therefore at most
+$80(q+M\delta_j)$ per $v$.
+Summing over $v,t$ gives at most $M/16$ marked grandchildren
+by the two inequalities above. This is
+\leanref{BeyondBox/UniformLittlewood/Window}{46}{BeyondBox.UniformLittlewood.marks_window}.
+
+Keep children unmarked by the preceding window and with at most
+$B'/4$ marked children of their own. Each requirement discards
+at most $B/4$ children. The first requirement is empty initially.
+Retain alternate children in the ordered list of survivors,
+using exactly $D=B/4$ of them.
+Every path has a common point by nested closed intervals,
+and that point avoids the exclusions of each window two steps later.
+
+To compute dimension, fix $0<s<1$ and start sufficiently late
+that $D\ge B^s$ at every step. Use digits obtained by dividing
+$[0,1)$ into $D$ equal pieces at this step, with the usual rescaling
+of each piece to $[0,1)$. Choose a path point $y(x)$ for each input
+$x$. If the current digits differ by $a\ge1$, the input difference
+at that step is at most $2a/D$. The output difference, scaled
+by the parent length, is at least $a/B$ by the alternate ranks.
+Thus the input difference is at most eight times the $s$-th power
+of the scaled output difference. If the digits agree, the same
+inequality passes to the parent using $D\ge B^s$.
+After $m$ equal digits an additive remainder $2^{-m}$ suffices,
+as each radix is at least two. Letting $m\to\infty$ proves
+injectivity and gives an $s$-H\"older inverse onto $[0,1)$.
+The image has dimension at least $s$. Arbitrarily late initial
+cells fit in the prescribed interval, and $s$ is arbitrary.
+Finally $3^j+1\le4\log Q_j$ and $j+1\le4\log\log Q_j$ for $j\ge5$.
+This proves \leanref{BeyondBox/UniformLittlewood/Dimension}{170}{BeyondBox.UniformLittlewood.sparseHeights}.
+\end{proof}
+
+\begin{proposition}
+There exists $x$ such that
+\[
+ \limsup_Q U_{\{2\}}(Q,x,0)>0\qquad\text{and}\qquad
+ \inf_{m\ge1} m w_{\{2\}}(m)\|mx\|=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Repeat the sparse construction with $S=\{2\}$.
+Now there is a single family of centres per slice, so one can
+take the fixed width $L=16$ and threshold $2^{-16}$.
+Indeed $4096\cdot16=2^{16}$, so both window inequalities hold.
+Start with $[0,1]$ and take the leftmost surviving child at
+each step. A common point $x$ on this path satisfies
+$U_{\{2\}}(Q_j,x,0)\ge2^{-16}$ at every stage.
+The minimum is bounded above by one by taking the largest
+power of two at most $Q$.
+
+The open gaps between $2\cdot3^j$ and $3^{j+1}$ in the
+binary depth contain arbitrarily long strings of whole windows.
+Whenever the current and previous windows both lie in a gap,
+there is no exclusion and the chosen child is the leftmost
+of all $2^{16}$ children. For any $m$ there is thus a depth
+$n$ at which $m$ consecutive such choices begin. The left
+endpoint there is $a/2^n$ with $a$ integral, and
+$0\le 2^n x-a\le2^{-16m}$. Taking denominator $2^n$, whose
+mixed weight is $2^{-n}$, proves the zero infimum.
+See \leanref{BeyondBox/UniformLittlewood/Ordinary}{156}{BeyondBox.UniformLittlewood.distinct_quantifiers}.
+\end{proof}
+
+\subsection{A uniform bound from the number of available products}
+
+\begin{proposition}
+Suppose $\|kx\|\ge c k^{-\tau}$ for $k\ge1$, where $c>0$ and
+$\tau\ge1$. Let $A$ be the supported integers in $[X/2,X]$ and
+$K=\#A>0$. For every $\eps>0$,
+\[
+ W_S(X^2,x)\ll_{c,\tau,\eps} K^{-1}X^{1-1/(2\tau)+\eps}.
+\]
+The constant is independent of $S$.
+\end{proposition}
+
+\begin{proof}
+We can take $0<c\le1$. Put $a_0=1-1/(2\tau)+\eps$,
+$B=X^{1/\tau}$ and $W=X/c$. For $1\le H\le X$ and
+$e(t)=\exp(2\pi i t)$ define
+\[
+ F_h=\sum_{a,b\in A}e(h(abx-\gamma)),\qquad
+ T=\{1,\dots,H\}\times A,\qquad m(h,b)=hb .
+\]
+Multiplying by phases that make $F_h$ nonnegative and absorbing
+$e(-h\gamma)$ into their coefficients gives
+\[
+ \sum_{h\le H}|F_h|=
+ \left|\sum_{a\in A}\sum_{u\in T} z_u e(a m(u)x)\right|,
+ \qquad |z_u|\le1 .
+\]
+Cauchy--Schwarz over $a$, extending the resulting sum of squares
+to $0\le a<N=\lfloor X\rfloor+1$, and expansion give
+\[
+ \Big(\sum_{h\le H}|F_h|\Big)^2
+ \le K\sum_{v,u\in T} D_N\big((m(u)-m(v))x\big),\qquad
+ D_N(t)=\left|\sum_{a=0}^{N-1}e(at)\right|.
+\]
+This is the application of \leanref{BeyondBox/UniformLittlewood/Bilinear}{54}{BeyondBox.UniformLittlewood.trig_bound}.
+
+We bound the sum over $u$ with $m(v)x$ replaced by any $y$.
+For $m=m(u)$ write $t=mx-y$ and let $t_0$ be its representative
+of least absolute value. Sort $u$ by the triple
+\[
+  \big(\lfloor m/B\rfloor,\ \mathbf 1_{t_0\ge0},\
+                    i=\lfloor W|t_0|\rfloor\big).
+\]
+Two entries with this triple have equal products. Otherwise
+$0<|m-m'|<B$ implies
+$\|(m-m')x\|\ge c/X=1/W$, whereas the signed bins put
+the representatives less than $1/W$ apart.
+Each triple thus occurs at most $d(m)$ times, where $d(m)$
+counts divisors, since $h$ determines $b$. For
+$\delta=\min(1,\eps/2)$ we use
+$d(m)\ll_\delta m^\delta\le X^{2\delta}$, proved in
+\leanref{BeyondBox/Tail/Divisor}{44}{BeyondBox.Pairs.Tail.pointwise}.
+
+The geometric sum gives $D_N(t)|t_0|\le1$ by the chord bound
+$|e(t)-1|\ge4|t_0|$. Together with $D_N(t)\le N\le2W$
+this gives $D_N(t)\le2W/(1+i)$.
+There are at most $2HX^{1-1/\tau}$ first coordinates and
+$i\le\lfloor W\rfloor$. Summing the reciprocal weights and
+using $\log(2+W)\ll_{c,\delta}X^\delta$ yields
+\[
+ \sum_{u\in T}D_N(m(u)x-y)
+   \ll_{c,\delta} H X^{2-1/\tau+3\delta}
+   \ll_{c,\delta} H X^{2a_0}.
+\]
+As $\#T=HK$, we obtain
+$\sum_{h\le H}|F_h|\le C HK X^{a_0}$
+for a constant $C\ge1$, uniformly in $\gamma$.
+See \leanref{BeyondBox/UniformLittlewood/RowCost}{154}{BeyondBox.UniformLittlewood.row_bound} and
+\leanref{BeyondBox/UniformLittlewood/Bilinear}{132}{BeyondBox.UniformLittlewood.average_bound}.
+
+Put $Y=K/(12 C X^{a_0})$, so $0<Y\le X$.
+If $Y<2$ every pair has distance less than $1/Y$.
+Otherwise, if all distances were at least $1/Y$,
+Vaaler's Corollary~21 would give
+\[
+ K^2\le6\sum_{h\le\lfloor Y\rfloor}|F_h|\le K^2/2,
+\]
+a contradiction. This use of the interval estimate is implemented
+by \leanref{BeyondBox/Vendor/Interval}{345}{card_le_six_mul_sum_fourierChar_of_dist_ge} in
+\href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/blob/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/Vendor/Interval.lean}{\src{BeyondBox.Vendor.Interval}}.
+The hit supplies a supported $ab\in[X^2/4,X^2]$.
+Its cost is at most $4/Y$, proving
+\leanref{BeyondBox/UniformLittlewood/Effective}{109}{BeyondBox.UniformLittlewood.deterministic}.
+\end{proof}
+
+For $\tau\ge1$ and $\eps>0$ the power of $X$ in the numerator
+is at least $1/2$. For finite $S$ of size $d+1$, the sum of
+supported integers up to $X$ bounds $KX/2$ from above.
+Consequently $K\le4(4\log X)^d$, in particular $K\le16\log X$
+for two primes. Any fixed positive multiple of the displayed
+upper bound stays at least as large as that multiple once $X$
+is large and $K>0$. This limitation of the estimate, recorded in
+\leanref{BeyondBox/UniformLittlewood/Limitation}{72}{BeyondBox.UniformLittlewood.finite_supply}, leaves the
+homogeneous problem for every real coefficient with $S=\{2,3\}$
+open here. The worst-shift metric statement genuinely needs exceptions.
+At $x=0$ the shift $1/2$ costs at least $1/2$ for every denominator
+because $Qw_S(n)\ge1$. See
+\leanref{BeyondBox/UniformLittlewood/Limitation}{94}{BeyondBox.UniformLittlewood.zero_exception}.
+
+The interval estimate is Corollary~21, equation~(8.5), in
+J.~D.~Vaaler, \emph{Some extremal functions in Fourier analysis},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{12} (1985),
+\url{https://doi.org/10.1090/S0273-0979-1985-15349-2}.
+The existing Lean development adapts the
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/Analysis/SpecialFunctions/BeurlingSelbergVaaler.html}{Cslib Frontier formalization}.

@@ -1,0 +1,153 @@
+\subsection*{Uniform construction for the localized Titchmarsh theorem}
+
+\begin{theorem}
+Assume the marked prime estimate with its progression estimate, the
+Mertens product bound and the summatory Liouville estimate in
+\leanref{BeyondBox/LocalAssembly/Uniform}{24}{BeyondBox.LocalAssembly.Inputs}. Fix an integer $k\geq1$, a nonzero integer $s$, real $D$,
+$\eps>0$ and $0<\alpha_i\leq1/2$. For an integer $Q\geq1$ and positive
+$M_i$, put
+\[
+ X_0=Q\prod_i M_i,\qquad L=\log X_0,\qquad
+ V=\prod_i |I_i|,\qquad S=\sum_i\alpha_i.
+\]
+Suppose $\log M_i\geq L^{\alpha_i}$ and
+$I_i\subseteq[M_i,2M_i]$ has length at least $M_iL^{-D}$.
+The two labelled-factor estimates of the synthesis hold with error
+$O(QVL^{-S+\eps})$. The summed absolute error in the joint law of
+the signs and the valuations through $\exp(L^\rho)$ is
+$O(QVL^{-S+k\rho+\eps})$ for $0\leq\rho<\min_i\alpha_i$.
+The variation and coupling conclusions hold for
+$0<\eta<1/16$ with $\rho+8\eta\leq\alpha_i$ for every $i$,
+provided an admissible modulus occurs.
+\end{theorem}
+
+\begin{proof}
+Here are the choices that make the finite comparisons simultaneous.
+Use the actual modulus as an extra coordinate, with no bands.
+Set $P=QV$, $a=2^{k+1}$ and $Y=\lceil4aX_0\rceil$.
+All products lie between $X_0$ and $aX_0$. Once
+$2|s|\leq X_0$, all shifted products lie in
+$(X_0/4,2aX_0]$, covered by $k+4$ successive intervals of ratio two.
+For large $L$ the starts have logarithms in $[L/2,2L]$ and
+$L\leq\log Y\leq6L/5$.
+This gives the common domain of the marked estimate and the two sieves.
+See \leanref{BeyondBox/LocalAssembly/Envelope}{165}{BeyondBox.LocalAssembly.Envelope.comparable}.
+
+The two band ranges in coordinate $i$ have consecutive endpoints
+\[
+ L^{\rho+\eta},\qquad L^{\alpha_i-2\eta},\qquad L^{\alpha_i-\eta}.
+\]
+Only complete dyadic log bands are used. They all lie below $\log Y$,
+so the finite prime sets agree with the prime sets used by the sieves.
+Within each range the lists are distinguished by the index modulo four.
+A band in both ranges would satisfy
+$2^{j+1}\leq L^{\alpha_i-2\eta}\leq2^j$.
+Therefore all eight lists on one coordinate are disjoint.
+An occupied band means exactly that at least one of its primes divides
+the entry. Thus the primary failure event $F$ tests the first four lists
+per coordinate and the double failure event $G$ tests all eight.
+The reserve record has total row mass $\mathbf 1_{F\setminus G}$.
+The integer count of complete bands in the first four lists gives
+the same fair-coin product $B$ in both calculations.
+See \leanref{BeyondBox/LocalAssembly/Bands}{98}{BeyondBox.LocalAssembly.first_iff},
+\leanref{BeyondBox/LocalAssembly/Bands}{106}{BeyondBox.LocalAssembly.both_iff} and
+\leanref{BeyondBox/LocalAssembly/Setup}{90}{BeyondBox.LocalAssembly.Setup.fair}.
+
+Fix a desired mesh exponent $\delta\geq0$, and take
+\[
+ f=\lceil\delta\rceil+1,\qquad
+ r=\lceil10+k(D+2)\rceil.
+\]
+The marked comparison gives one suppression count $K$ for all large
+$L$ and every allowed partition with at most $L^f$ cells.
+The three cells for each simultaneous choice of subboxes meet this
+bound, as does the mesh with at most $2L^\delta+1$ cells.
+The same comparison bounds both success discrepancies by $15Y/L^r$.
+The three cell names are fixed even when the subbox changes, so the
+label alphabet is common to the family of tests. Every deleted prime
+exceeds $\exp(L^\rho)$, and the count $K$ recovers the lost sign.
+This proves the required decoding property.
+See \leanref{BeyondBox/LocalAssembly/Partitions}{69}{BeyondBox.LocalAssembly.Setup.decode}.
+
+Write $N_i$ for the number of integers in $I_i$. Since
+$(D+1)\log L\leq L^\eta/2$ eventually,
+$M_iL^{-D}\geq2\sqrt{M_i}$ and $N_i\geq\sqrt{M_i}$.
+One of $Q,M_1,\ldots,M_k$ has logarithm at least $L/(k+1)$.
+The corresponding integer length has logarithm at least $L/(2k+2)$.
+Interchange this coordinate with the modulus in the second sieve.
+Every other tested length has logarithm at least
+$L^{\alpha_i-\eta}L^\eta/2$. An untested modulus has length at least
+one, including $Q=1$. After the interchange a genuine reserve family
+still exists because $k\geq1$. The interchange preserves the product
+of all integer lengths and the primary fair-coin probability.
+The second sieve now gives
+\[
+  \sum_{t\in G}(\mu(t)+\nu(t))
+     \leq e^{3L/4}+2^kPB L^{-\eta/2}.
+\]
+Here $\mu$ is the shifted von Mangoldt mass and $\nu$ is the integer
+reference mass. The term $e^{3L/4}$ also covers the prime-power cost
+in the overlap and in the change of arithmetic weight.
+See \leanref{BeyondBox/LocalAssembly/Geometry}{113}{BeyondBox.LocalAssembly.both_bound} and
+\leanref{BeyondBox/LocalAssembly/Scale}{83}{BeyondBox.LocalAssembly.overlap_power}.
+
+For the reference on a subbox take $R=11+2k$,
+$H_i=2|I_i|$ and logarithmic prime cutoff $L^{\alpha_i-2\eta}$
+for coordinate $i$. Keep both the primes through $\exp(L^\rho)$ and
+the initial primes through $\lceil L^{R+4}\rceil$ before projecting
+to the observation. These sets are disjoint from the active primary
+bands for large $L$. This also handles $\rho=0$.
+For a subinterval of nonempty carrier its endpoints lie between the
+outer endpoints, and the logarithm of the lower integer cut is at least
+$\log M_i-1$. An empty carrier gives zero volume and zero count even
+when its endpoints are unrestricted. The one-unit endpoint error
+and $L^{R+1}\leq |I_i|$ imply the volume discrepancy is at most
+$k2^k V L^{-(R+1)}$. The truncated Euler comparison bounds the singular
+series by $2L$. Consequently each admissible modulus has reference
+cost at most $(1+2k)2^k V L^{-R}$ for all subboxes.
+The primary comparison keeps $B$ as a factor of its main error.
+Summing with the actual singular series gives
+\[
+  \left|\nu(F)-BV\sum_q\mathfrak S(q)\right|
+    \leq (1+k)2^k(1+C)\,PB L^{-\eta/3},
+\]
+where $C$ is the fixed block constant. Inadmissible moduli contribute
+zero to both reference terms.
+See \leanref{BeyondBox/LocalAssembly/Prices}{94}{BeyondBox.LocalAssembly.rounded_bound} and
+\leanref{BeyondBox/LocalAssembly/First}{106}{BeyondBox.LocalAssembly.Setup.first_bound}.
+
+Finally $X_0\leq PL^{kD}$, and the fair-coin lower estimate gives
+\[
+ X_0 L^{-10-k(D+2)}\leq PB L^{-\eta},\qquad
+ L^{-10-2k}\leq B L^{-\eta}.
+\]
+All fixed constants in the preceding comparisons fit into the common
+error scale $PBz$ with $z=L^{-\eta/4}$. The numerical normalization
+condition $8Cz\leq1$ holds eventually. Thus the finite comparison
+yields absolute variation error at most $(18+2C)CBz$ around $B$,
+and the coupling misses the required relation with probability at
+most $B+(18+2C)CBz$. This is
+\leanref{BeyondBox/LocalAssembly/Synthesis}{48}{BeyondBox.LocalAssembly.records}.
+The simultaneous subbox tests and projection to all uncapped atoms
+give the absolute discrepancy bound $(14+4C)PB$. Choose $\eta$ small
+enough that $3k\eta<\eps$ and use the order of $B$.
+Setting $\rho=0$ gives the two scalar bounds. Taking three equal sides,
+$Q=s=1$ and $\alpha_i=1/2$ yields the error
+$O(Y_0^3(\log Y_0)^{-3/2+\eps})$ on $(Y_0,2Y_0]^3$.
+The remaining endpoints are \leanref{BeyondBox/LocalAssembly/Synthesis}{67}{BeyondBox.LocalAssembly.joint_law},
+\leanref{BeyondBox/LocalAssembly/Synthesis}{94}{BeyondBox.LocalAssembly.labelled_factors} and
+\leanref{BeyondBox/LocalAssembly/Balanced}{45}{BeyondBox.LocalAssembly.balanced}.
+\end{proof}
+
+The analytic inputs are stated separately from this construction.
+They refer to S.~D.~Hughes, \emph{Two-point Chowla and multiplicative
+functions at shifted primes}, Theorems 12 and 36
+(\url{https://arxiv.org/pdf/2612.15815v1}),
+R.~C.~Vaughan, \emph{The Bombieri--Vinogradov theorem}, Section 1
+(\url{https://personal.science.psu.edu/rcv4/Bombieri.pdf}),
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some
+functions of prime numbers}, Theorems 7 and 8
+(\url{https://doi.org/10.1215/ijm/1255631807}), and
+P.~Humphries, \emph{The distribution of weighted sums of the Liouville
+function and P\'olya's conjecture}, Theorem 2.1
+(\url{https://arxiv.org/pdf/1108.1524}).

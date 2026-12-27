@@ -1,0 +1,303 @@
+\subsection{Distinct quadratic twists with several small points}
+
+Let $f(x)=x^3+a_2x^2+a_4x+a_6$ have integral coefficients and nonzero
+discriminant. For $r\ge 2$ and $c>0$, let $R_r(X,c)$ count squarefree
+integers $d$ with $0<|d|\le X$ for which $dy^2=f(x)$ has $r$ rational
+points, independent modulo torsion, of canonical height at most $c\log X$.
+The positive convention also requires $d>0$. Each integer is counted once.
+In the Lean count the change $x'=9x+3a_2$, $y'=27y$ puts the model in
+short form. Choosing $\sqrt d$ identifies the points with geometric points
+of that elliptic curve. The simultaneous change of sign does not affect
+independence or the height. The canonical height is evaluated by the
+duplication limit used in the Kummer argument.
+See \leanref{BeyondBox/TwistRank/Geometric}{80}{BeyondBox.TwistRank.R}.
+
+An admissible certificate consists of a separable $F\in\Q[t]$ of degree
+$2g+2$, with $g\ge r$, and $r$ reduced nonconstant fractions $A_i/B_i$
+of degrees $m_i\ge 2$. In the positive convention $F$ must be positive
+at some rational argument. Write $f(A,B)$ for the homogenized cubic.
+Require linearly independent $L_i\in\Q[t]$ with
+\[
+ J_i=A_i'B_i-A_iB_i', \qquad
+ f(A_i,B_i)B_i L_i^2=FJ_i^2.
+\]
+These are the identities for the odd maps with coordinates
+$(A_i/B_i,wJ_i/(B_i^2L_i))$ on $w^2=F$ and pulled-back differentials
+$L_i\,dt/w$. Substitution at $F(t)=d u^2$ gives points of the twist
+with ordinates $uJ_i/(B_i^2L_i)$ at regular parameters.
+Put $m=\max_i m_i$ and
+\[
+ b=\max \min\{1/(g+1),4c/m\},
+\]
+where the maximum runs over these certificates and is zero for an empty
+collection. For any positive threshold there are only finitely many
+possible pairs $(g,m)$ reaching it. Thus a nonempty collection attains
+a positive maximum. See
+\leanref{BeyondBox/TwistRank/Spectrum}{102}{BeyondBox.TwistRank.beta_attained}.
+
+\begin{theorem}
+Assume the truncated height inequality and the fixed geometric and
+parameter inputs described below. For either sign convention, if $b>0$
+then some $a,\delta>0$ satisfy
+\[
+ R_r(X,c)=aX^b+O(X^{b-\delta}).
+\]
+If $b=0$, the count is $O_\eps(X^\eps)$ for every $\eps>0$.
+In all cases it is $O(X^{\min\{2c,1/(r+1)\}})$.
+With the three-cycle data for an irreducible cubic, the denominator
+$r+1$ can be replaced by $\max\{r+1,\lceil 3r/2\rceil\}$.
+\end{theorem}
+
+The conditional endpoints are
+\leanref{BeyondBox/TwistRank/Fixed}{79}{BeyondBox.TwistRank.FixedInputs.all_ranks},
+\leanref{BeyondBox/TwistRank/Fixed}{87}{BeyondBox.TwistRank.FixedInputs.upper} and
+\leanref{BeyondBox/TwistRank/Fixed}{92}{BeyondBox.TwistRank.FixedInputs.irreducible}.
+The inputs specify the fixed Kummer models, curve normalizations and
+Jacobian data in the support argument, transport to the common charts,
+degree-pairing and bounded height errors for specialization, the resolved
+coincidence surfaces and their exceptional curves, and the local and
+real parameter data used by the slack and binding estimates. In particular,
+passing from geometric maps to all the indicated polynomial certificates
+and realizing the local counting regions for a general curve are external
+steps. No existence of such input packages for every curve follows from
+the Lean theorem. The assertion concerns the stated height cutoff.
+
+\paragraph{Intrinsic degree constraints.}
+The inequality $g\ge r$ also follows directly from the map identities.
+For one map write $J=A'B-AB'$. If $J=0$, coprimality implies that
+$A\mid A'$ and $B\mid B'$, contradicting nonconstancy in characteristic
+zero. Reducing the fraction $J/L$ shows that its denominator squared
+divides $F$, hence is constant. Thus $F\mid f(A,B)B$ and $2g+2\le4m_i$.
+For the differential bound put $p=\deg A$, $q=\deg B$. The derivative
+gives $\deg J<p+q$. When $p>q$ the degree of $f(A,B)B$ is $3p+q$.
+When $p\le q$ replace $A$ by $D=A-\lambda B$ with
+$\deg D=s<q$. This preserves $J$. Expanding about $\lambda$, the
+degree of $f(A,B)B$ is $4q$ if $f(\lambda)\ne0$ and $s+3q$ otherwise,
+since $f'(\lambda)\ne0$ in the latter case. In either case
+$2\deg J+2<\deg(f(A,B)B)$, so $\deg L<g$. The $r$ independent
+coefficient vectors lie in $\Q^g$.
+See \leanref{BeyondBox/TwistRank/Pullback}{93}{BeyondBox.TwistRank.Model.four_degree} and
+\leanref{BeyondBox/TwistRank/Differentials}{75}{BeyondBox.TwistRank.genus_bound}.
+
+\paragraph{Projective equivalence and coincidences.}
+For a matrix $M$ with rows giving affine linear forms $N,D$, and
+weight $n$, put $T_M F=D^nF(N/D)$. Coordinates with infinity branched
+are allowed at this stage. Squarefreeness of the binary form means that
+$F\ne0$ has degree at most $n$ and admits no factorization
+$F=U^2V$ with $k>0$, $\deg U\le k$ and $\deg V\le n-2k$.
+Indeed this excludes ordinary repeated factors and tests infinity by
+taking $U=1$. Applying the adjugate substitution to a putative such
+factorization of $T_M F$ gives one of $\det(M)^n F$ of the same
+weights. Thus the transformed form is still squarefree of degree
+$n$ or $n-1$. This argument uses polynomial identities obtained on
+the cofinite affine chart.
+
+Two nonzero integer values with equal signed squarefree kernels have
+product a square. For a graph arising from two degree-one projections,
+a generic lift to the product double cover gives
+$u^2=F\cdot(T_M G)v^2$ in $\Q[t]$, with $v\ne0$. Reducing $u/(Fv)$ gives
+$F A^2=(T_M G) B^2$ with coprime $A,B$. Squarefreeness forces both
+$A,B$ to be constant. Thus $T_M G=s^2F$ with $s\in\Q^\times$.
+The even weights must coincide since the affine degrees agree.
+Conversely, such an equivalence preserves the kernel at regular
+rational arguments because all denominator factors have even exponent.
+See \leanref{BeyondBox/TwistRank/Full}{113}{BeyondBox.TwistRank.Mobius.equivalence} and
+\leanref{BeyondBox/TwistRank/Lines}{82}{BeyondBox.TwistRank.Mobius.label}.
+
+The stabilizer $\Gamma_F$ is finite. Each finite branch root maps to
+another root or infinity. Agreement on at least three roots makes the
+cross product of the two linear fractions vanish identically, since
+it has degree at most two. Distinct transformations therefore agree
+at only finitely many rational arguments. Remove the branch points
+and the finite orbit of infinity. On this common chart use both signs
+of the primitive representative. The resulting orbit size is
+$2|\Gamma_F|$ off a finite set. Saturating the accepted vectors by
+these symmetries does not change their set of twist labels.
+See \leanref{BeyondBox/TwistRank/Projective}{84}{BeyondBox.TwistRank.Stabilizer.finite_of_genus},
+\leanref{BeyondBox/TwistRank/Regular}{26}{BeyondBox.TwistRank.safe_cofinite},
+\leanref{BeyondBox/TwistRank/Signs}{67}{BeyondBox.TwistRank.signedChart} and
+\leanref{BeyondBox/TwistRank/Saturation}{87}{BeyondBox.TwistRank.Symmetries.labels_saturate}.
+
+The geometric input on the resolved double cover of
+$\PP^1\times\PP^1$ supplies heights $h_K,h_L$ and
+$h_L\le m h_K+O(1)$ outside a proper locus, with $m>0$.
+The empty-boundary inequality at $1/(2m)$ gives
+$h_K\le h_L/(2m)+O(1)$ outside a second proper locus. Northcott now
+leaves only finitely many points outside their union. The normalization
+data on the remaining curves supply a polylogarithmic bound for
+constant projections and positive genus, using finiteness on a fixed
+higher-genus twist and the Mordell--Weil height estimate. On a rational
+component with at least one projection of degree $\ge2$, a pair of
+height at most $P$ has parameter numerator and denominator of absolute
+value $O(\sqrt P)$ by height functoriality. Counting this box costs
+$O(P)$. The two linear projections give exactly the graph test above.
+Thus off the equivalence graphs there are $O(P)$ pairs. The resolution,
+bigness, height comparisons and normalization data remain geometric inputs.
+See \leanref{BeyondBox/TwistRank/Coincidences}{40}{BeyondBox.TwistRank.Surface.sparse}.
+
+\paragraph{From vector estimates to the rank law.}
+The specialization data give the degree matrix $Q$ with $\det Q\ne0$
+and a Gram matrix $hQ+O(1)$ at parameter height $h$. A torsion relation
+is in its kernel. Dividing by $h$ and using continuity of the determinant
+excludes such a nontrivial relation for large $h$. Only a fixed finite
+set of exceptional labels remains for each tuple.
+See \leanref{BeyondBox/TwistRank/Specialize}{59}{BeyondBox.TwistRank.Specialization.independent_large}.
+
+For a finite nonempty family group the tests first by equivalent cover
+and equal exponent $e$. If no test is slack, equality of $4c/m$ forces
+equal maximal degrees within the group. The local estimates are applied
+to the union in a group. Write $S$ for its successful signed vectors,
+$L$ for the labels and $w=2|\Gamma_F|$. Let $T$ count vectors above
+$P=X^{3e/4}$, and let $B$ be the exceptional pairs of height $\le P$.
+Then
+\[
+ w|L|\le |S|+O(1),\qquad
+ |S|\le w|L|+T+|B|.
+\]
+For the first inequality all labels outside the exceptional stabilizers
+contain a full orbit. For the second, choose a short representative for
+each label admitting one. Every additional short vector outside that
+representative's orbit charges a distinct exceptional pair. The same
+selection between inequivalent groups of equal exponent bounds their
+intersection by the two tails and the cross-pair count. Both errors
+save a power of $X$ by the local tail estimate and $3e/4<e$.
+Thus the leading vector coefficient is divided by $w$. Only groups of
+largest exponent contribute to the main term. Pairwise intersections
+of these groups save a power, so the coefficients add.
+See \leanref{BeyondBox/TwistRank/Quotient}{39}{BeyondBox.TwistRank.Chart.leading} and
+\leanref{BeyondBox/TwistRank/Atlas}{94}{BeyondBox.TwistRank.Atlas.finite_law}.
+
+For $b>0$ use finite support with error $O(X^{b/2})$ and adjoin
+a maximizing tuple. Specialization bounds the excess of the resulting
+union over the actual count by a constant. The missing twists are
+controlled by the support error. For $b=0$ there are no admissible
+tuples and arbitrary positive support exponents suffice.
+The universal bound follows from $m\ge2$ and $g\ge r$.
+See \leanref{BeyondBox/TwistRank/General}{32}{BeyondBox.TwistRank.Atlas.all_ranks} and
+\leanref{BeyondBox/TwistRank/Bounds}{30}{BeyondBox.TwistRank.rank_cap}.
+
+\paragraph{The three-cycle bound.}
+For irreducible $f$ the geometric data use an element acting as a
+three-cycle on the roots. They supply integral Tate matrices, the
+isogeny factor in characteristic zero, and the identification of
+Jacobian two-torsion with even subsets of the branch locus modulo
+complements. For the latter description see
+\href{https://arxiv.org/abs/1403.2924}{Creutz and Viray,
+\emph{Two torsion in the Brauer group of a hyperelliptic curve},
+Section 4}. Monic polynomial division descends the characteristic
+polynomial divisibility from the fraction field to the integral ring.
+Reduction then gives $(T^2+T+1)^r$ as a factor in characteristic two.
+A basis adapted to the flag of complements and even subsets gives two
+extra factors $T-1$ in the branch permutation polynomial
+$P(T)=\prod_j(T^{k_j}-1)$.
+
+Let $\omega$ be a root of $T^2+T+1$. In any cycle factor in which
+$\omega$ occurs, replacing $T$ by $\omega T$ preserves that factor.
+Its multiplicity at $1$ is therefore at least the multiplicity at
+$\omega$, even for even cycle lengths. Consequently $(T-1)^r$ also
+divides $P$. Coprimality yields $(T^3-1)^r\mid P$, hence
+$3r\le\sum k_j=2g+2$. This proves the stated improvement without
+a splitting assumption on the reduced isogeny.
+See \leanref{BeyondBox/TwistRank/Tate}{86}{BeyondBox.TwistRank.TateAction.bound} and
+\leanref{BeyondBox/TwistRank/Bounds}{35}{BeyondBox.TwistRank.three_cycle_cap}.
+
+\paragraph{The two contrasting rank-two examples.}
+For $f=x^3-x$ use
+$F=6(t^2-8)(t^2-2)(t^2+4)$. The fractions
+$(t^2-2)/6$ and $(16/t^2-2)/6$ have $L_1=12t$ and $L_2=-24$.
+Both degrees are two and $g=2$. For $f=x^3-x+1$ put
+$D=t^2+t+1$, $z=-(2t+1)/D$, $x=1+tz$ and $F=D^4f(x)$.
+The fractions $x,z$ have degree two and give independent differentials
+on the genus-three cover. This uses the conic in
+\href{https://arxiv.org/abs/1303.4220}{Xarles,
+\emph{Hyperelliptic curves covering an elliptic curve twice}, Theorem 1}.
+Both forms have a positive value at zero. Polynomial identities and
+explicit Bezout certificates verify separability, the coprimality of
+the coordinates and the differential tests.
+
+Here is the genus-two obstruction used for the second curve. Its
+discriminant as a cubic is $-23$. Counting affine solutions at
+$\ell=3,5,19$ gives traces $-3,-2,-2$ respectively. For every prime
+$p$ on the rational isogeny list a probe with $\ell\ne p$ gives
+$T^2-a_\ell T+\ell$ without roots modulo $p$. The three lists of
+$p$ used by the computation are
+\[
+ \{2,5,11,17\},\qquad \{3,7,19,43,67,163\},\qquad \{13,37\}.
+\]
+For the list and the invariant-line criterion see
+\href{https://arxiv.org/abs/2209.03153}{Michaud-Jacobs,
+\emph{Mazur's isogeny theorem}, Theorem 1 and Lemma 2.1}.
+The external inputs include this criterion, the usual Frobenius
+trace and determinant formulas and the actions of conjugation and
+the root permutation at $5$.
+
+Represent a rational isogeny kernel killed by $M$ as a subgroup of
+two rows in $(\Z/M\Z)^2$. For $p\mid M$, reduce the integral matrices
+preserving this subgroup modulo $p$. They form a matrix algebra.
+If all its elements have off-diagonal product zero, adding two with
+opposite strict orientations shows that one coordinate line is common.
+This contradicts the probe at a prime on the isogeny list. At odd $p$
+complex conjugation supplies $\operatorname{diag}(1,-1)$, so the
+algebra contains the first diagonal projector. At $2$, choose the
+basis interchanged by the transposition at $5$. The Frobenius at $3$
+has trace and determinant one. Adding the transposition to its matrix
+gives one of the diagonal projectors. The other is obtained from the
+identity. Multiplication by the projectors on both sides of a matrix
+with both off-diagonal entries nonzero gives the other matrix units,
+up to nonzero scalars.
+
+The integral lifting step can be performed by induction on an annihilator
+$n\mid M$ of a given kernel element $x$. For $n>1$, take $p\mid n$.
+For any integral matrix $A$, some $A-pB$ preserves the subgroup by the
+residual result. Since $px$ is killed by $n/p$, induction puts $B(px)$
+in the subgroup, hence also $Ax$. The four integral matrix units now
+give a common row subgroup $L$. Its preimage lattice contains $M\Z^2$.
+Choose the least positive value $d=ax+by$ of any integral linear form
+on any lattice vector. Division with remainder, varying the form on
+this vector, gives $(x,y)=d(u,v)$ and $au+bv=1$. Varying the vector
+for the chosen form shows that every first coordinate $aX+bY$ is
+divisible by $d$. Subtracting multiples of $(x,y)$ leaves the line
+generated by $(-b,a)$. Its lattice intersection is generated by
+$e(-b,a)$ for a positive $e$. Thus the coordinates
+$(aX+bY,uY-vX)$ diagonalize the lattice and $d,e\mid M$.
+See \leanref{BeyondBox/TwistRank/Kernel}{45}{BeyondBox.TwistRank.kernel_diagonal}.
+
+In the geometric dictionary, the quotient by the resulting product of
+torsion subgroups is again the square of the elliptic curve. A principal
+polarization then yields a symmetric integral form
+$ax^2+2bxy+dy^2$ with $a>0$ and $ad-b^2=1$. A nearest-integer shear
+gives $2|b'|\le a$. If $a>1$, the new second entry
+$(1+(b')^2)/a$ is strictly smaller than $a$, so swapping and descending
+gives a vector $(x,y)$ of norm one. Its oriented orthogonal companion
+is $(-bx-dy,ax+by)$. This proves decomposability, contradicting the
+canonical polarization of a smooth genus-two Jacobian. The isogeny
+kernel and Rosati dictionary and the genus-two Jacobian implication
+are explicit hypotheses. For the polarization inputs see
+\href{https://arxiv.org/abs/1209.3653}{Orr,
+\emph{Families of abelian varieties with many isogenous fibres},
+Section 4.1} and
+\href{https://jvoight.github.io/quat-book.pdf}{Voight,
+\emph{Quaternion Algebras}, Theorem 43.5.1}.
+See \leanref{BeyondBox/TwistRank/Exclusion}{41}{BeyondBox.TwistRank.SquareGeometry.decomposition}.
+
+Consequently the two conditional exponents are $\min(2c,1/3)$ and
+$\min(2c,1/4)$, including equality of the two cutoffs in either case.
+See \leanref{BeyondBox/TwistRank/Applications}{28}{BeyondBox.TwistRank.congruent} and
+\leanref{BeyondBox/TwistRank/Applications}{33}{BeyondBox.TwistRank.second}.
+
+\paragraph{Three points.}
+For $f_0=x(x-120)(x+8)$ use
+\[
+ F=-2(3t^2+1)(5t^2+3)(4t^2-t+1)(4t^2+t+1).
+\]
+The three fractions in
+\href{https://hexagonmath.org/pdf/2612.01930v1}{Long's genus-three
+construction} have degrees $4,8,4$ and the checked differential
+coefficients $5t^2+1,2(t^2+1),2t$. The form is strictly negative
+on the real line. Negating the form and all three fractions replaces
+$f_0$ by $-f_0(-x)$ and gives a positive example. Since $g=3$ and
+$m=8$, the signed original and positive reflected counts both have
+conditional exponent $1/4$ when $c\ge1/2$. Only the displayed
+model and its algebraic identities enter this application.
+See \leanref{BeyondBox/TwistRank/Applications}{39}{BeyondBox.TwistRank.signed_three} and
+\leanref{BeyondBox/TwistRank/Applications}{44}{BeyondBox.TwistRank.positive_three}.

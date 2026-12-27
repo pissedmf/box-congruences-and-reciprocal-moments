@@ -1,0 +1,57 @@
+\subsection{The regular sieve in the crossing blocks}
+
+Fix a nonsingular cubic and $K\ge1$. Write $H=t^{1000}$, take $L\ge100$
+large enough to include all primes dividing $4A^3+27B^2$, and let $P$ be
+the product of the primes up to $L$. Fix any selected triple
+$(j,q,\theta)$ at this scale. For $a\sim KH$, $u\sim W$, set $b=ju^2$.
+The initial rows satisfy
+\[
+ a\equiv1\pmod P,\qquad P\mid u,\qquad a\equiv\theta b\pmod{q^2}.
+\]
+Their expected count is $T=KHW/(P^2q^2)$. We use the quadratic
+distribution theorem for the analogous progression with $r\mid a$,
+$vP\mid u$ and $a\equiv\theta' b\pmod{n^2}$. Outside resonance its
+count differs from $KHW/(rvP^2n^2)$ by at most $W/(vt^{14})$.
+The short-resonance exclusion of
+\leanref{BeyondBox/CrossSmall/Short}{39}{BeyondBox.CrossSmall.not_resonant} applies to the initial rows
+and to the first two families below whenever
+$r,v\le t^{20}$, $q\mid n$, $n\le qt^{20}$ and
+$\theta'\equiv\theta\pmod{q^2}$.
+
+For $p\mid q$ exclude $p\mid u$, and for $p\mid j$ exclude $p\mid a$.
+These are disjoint sets of testing primes. In the small range use
+$(r,v)=(1,p)$ or $(p,1)$ with $n=q$. The latter always applies for
+$p\mid j$ since $j<2t^4$. For $p\mid q$ above $t^{20}$ the elementary
+progression estimate \leanref{BeyondBox/CrossPrime/Main}{23}{BeyondBox.CrossPrime.large} is already
+at most $W/t^{14}$. Thus the loss per prime is at most
+$T/p+W/t^{14}$. The selected reciprocal sum is less than $1/100$.
+Also $jq\le t^{2000}$, and the number of its prime divisors is
+at most $2000\log t/\log 2\le t^5$ for large $t$.
+These exclusions cost at most $T/100+W/t^9$.
+
+Next, for $L<p\le t^5$ on primitive pairs remove
+$(pq)^2\mid G(a,b)$. The result \leanref{BeyondBox/CrossPrime/Lifts}{43}{BeyondBox.CrossPrime.lifts}
+covers these rows by at most three progressions with $n=pq$ and
+$r=v=1$, including when $p\mid q$. Each costs
+$T/p^2+W/t^{14}$. The telescoping estimate
+$\sum_{p>L}p^{-2}\le\sum_{m>L}1/(m(m-1))=1/L$
+bounds the main loss. There are at most $t^5$ tests, so the
+combined loss is at most $3(T/100+W/t^9)$. The congruences modulo
+$P$ exclude every smaller prime $p\le L$ from $G(a,b)$.
+
+Finally, for $L<p\le t^{270}$ with $p\nmid jq$ remove the
+nonresonant common-divisor tests $p\mid a,u$. Here $r=v=p$ and
+$n=q$. Each costs $T/p^2+W/(pt^{14})$. The harmonic sum up to
+$t^{270}$ is at most $1+270\log t\le t^5$, giving total loss at
+most $T/100+W/t^9$. Any remaining common prime in this range
+is resonant, since the earlier tests already rule out primes
+dividing $jqP$.
+
+The union therefore removes at most $T/20+5W/t^9$, as proved in
+\leanref{BeyondBox/CrossCensus/Total}{49}{BeyondBox.CrossCensus.Early.removal}. Since
+$q^2\le64R^2\le64t^{1007}$, we have $W\le64P^2t^7T$.
+The initial error is at most $W/t^{14}$. Thus one union of
+rejected rows suffices for the regular census with cost $64P^2$,
+uniformly for every selected triple once $t$ is large in terms
+of the fixed data. This gives \leanref{BeyondBox/CrossCensus/Main}{62}{BeyondBox.CrossCensus.census}.
+The large-prime and exceptional losses enter separately.

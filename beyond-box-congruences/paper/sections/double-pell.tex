@@ -1,0 +1,160 @@
+\subsection{Simultaneous differences of squares}
+\begin{theorem}[Two differences of squares]
+Let $d>0$ be a nonsquare integer and write $K=\Q(\sqrt d)$.
+For irrational $\alpha>0$ in $K$ order the levels
+$\alpha m^2+n^2$, $m,n\in\N$ positive, increasingly.
+Write $\delta_\alpha(N)$ for the least consecutive gap through rank $N$.
+For some positive $c,B,C$ and all integers $N\ge2$,
+\[
+ \frac cN\le\delta_\alpha(N)\le
+ \frac B N\exp(C\sqrt{\log N}).
+\]
+If $K$ represents $2$ by the norm and
+$\alpha=r\sqrt d\,b^2$ with $r\in\Q_{>0}$ and $b\in K^\times$,
+the upper estimate improves to $B/N$. In particular the latter
+holds for $\sqrt2,\sqrt7,\sqrt{14}$.
+\end{theorem}
+
+\begin{proof}
+The level map is injective by irrationality.
+On a fixed compact interval of positive coefficients, every level
+from a square of side $Y$ is $O(Y^2)$, and all levels below that
+height come from a square of side $O(Y)$. Thus a square of side
+$\lceil\sqrt N\rceil$ supplies at least $N$ levels and the first
+$N$ have both coordinates $O(\sqrt N)$. In Lean, deleting maxima
+from a finite truncation yields a downward closed set of exactly
+$N$ levels in the full spectrum. The minimum over distinct pairs
+is consecutive, since any intervening level would give a smaller
+gap. These comparisons are uniform on the compact interval.
+See \leanref{BeyondBox/DoublePell/Rank}{21}{BeyondBox.DoublePell.Initial} and
+\leanref{BeyondBox/DoublePell/Rank}{71}{BeyondBox.DoublePell.first_spec}. The consecutive-gap specification is
+\leanref{BeyondBox/DoublePell/Main}{19}{BeyondBox.DoublePell.consecutiveGaps}.
+
+Put $a=A\alpha\in\Z[\sqrt d]$ for a positive integer $A$.
+For a minimizing pair $(m,n),(s,t)$ the nonzero element
+$z=a(m^2-s^2)+A(n^2-t^2)$ has $|z|=A\delta_\alpha(N)$ and
+$|\bar z|=O(N)$. Its norm is a nonzero integer, proving the
+lower bound. Conversely, let $p\ne0$ and $q$ be integers, each a
+product of two signed integer factors of absolute value at most $T\ge1$.
+Write the factors as $v,w$ in decreasing order of absolute value.
+For nonzero products, $|2v+w|$ and $|2v-w|$ are positive, at most
+$3T$, and their squared difference is $8vw$. For a zero product use
+the equal pair $1,1$. Crossing the two coordinate pairs gives
+distinct points of gap $8|p-\alpha q|$ through rank at most $K_0T^2$,
+for a fixed positive integer $K_0$.
+See \leanref{BeyondBox/DoublePell/Lower}{50}{BeyondBox.DoublePell.billiard_lower} and
+\leanref{BeyondBox/DoublePell/Pairs}{69}{BeyondBox.DoublePell.paired_gap}.
+
+Write $U(v+w\sqrt d)=w$. We start with the norm-two case.
+Clear denominators to obtain $W,B_0\in\Z[\sqrt d]$ and positive
+integers $D,H$ with $W\bar W=2D^2$ and $B_0=Hb$. Put
+$E=W\bar B_0$. For $r=r_1/r_2$ take $A'=r_2 H^2$ and
+$k=r_1(B_0\bar B_0)^2$, so $k\ne0$ and
+$A'\alpha E^2=k\sqrt d\,W^2$.
+Given a norm-one unit $z\ge1$, set
+$Wz=x+y\sqrt d$, $Ez=u+v\sqrt d$ and
+\[
+ p_z=2k(x-D)(x+D),\qquad q_z=2A'uv .
+\]
+Here $x^2\ge 2D^2$, and each displayed product splits into two
+factors of size $O(z)$ since $\bar z=z^{-1}$. Expanding the squares
+in the two embeddings gives
+\[
+ 2\sqrt d\,(p_z-\alpha q_z)
+    =(k\sqrt d\,\bar W^2+A'\alpha\bar E^2)z^{-2}.
+\]
+This is the exact scaling identity of
+\leanref{BeyondBox/DoublePell/NormIdentity}{77}{BeyondBox.DoublePell.NormPair.error_scaled}.
+Choose a Pell unit $\zeta>1$ in the order. With $z=\zeta^n$ we
+obtain a gap at most $C_1\zeta^{-2n}$ through rank
+$C_2\zeta^{2n}$. Successive ranks have bounded ratio, so taking
+the last scale fitting below $N$ proves the claim.
+The norm-two witnesses are $2+\sqrt2$, $3+\sqrt7$ and $4+\sqrt{14}$.
+For the first example, if
+$x+y\sqrt2=(2+\sqrt2)(3+2\sqrt2)^n$ with $n\ge1$, the points
+$(x+2y,x+3)$ and $(|x-2y|,3x+1)$ have signed difference
+$-4(x-\sqrt2\,y)^2$. Here $y\ge2$, so $x=2y$ is impossible by
+the norm equation. See \leanref{BeyondBox/DoublePell/Scope}{67}{BeyondBox.DoublePell.billiard_norm_two_shape}
+and \leanref{BeyondBox/DoublePell/Examples}{74}{BeyondBox.DoublePell.sqrt_two_pair}.
+
+For general $\alpha$ enlarge $A$ so that $a\ge1$.
+Take a power of a positive Pell unit so that its value $P$ satisfies
+\[
+ P\ge\max(8,2A,K_0,|a|,|\bar a|,|U(a)|).
+\]
+Use an odd degree $h=105\cdot11^{2j}=2l+1$ and an integer $m\ge1$.
+Set $u=aP^{2m}$, $v=a^l P^{mh}$. Then $u^h=av^2$, and
+\[
+ p=U(u^h),\qquad q=A\,U(v^2)=2A\,\operatorname{Re}(v)U(v),
+ \qquad |p-\alpha q|=|U(a)\bar v^2|\le P^{h-2mh}.
+\]
+Here $\operatorname{Re}$ denotes the rational coordinate in the order.
+The equality follows by expanding $U(az)-aU(z)=U(a)\bar z$.
+Both factors of $q$ have magnitude at most $P^{l+mh+1}$.
+
+For $p$ the degree partition has a short induction.
+At $h=105$ the subset $\{5,105\}$ has totient sum $52$.
+Passing from $105t$ to $105\cdot121t$, with $t=11^{2j}$, add
+\[
+  t\{55,77,1155,605,12705\}
+\]
+to this subset of divisors. The five new divisors have larger
+$11$-adic valuation than any previous divisor and their totients
+sum to $6300t$. Indeed their totients at $t=1$ are
+$40,60,480,440,5280$, and multiplication by $t$ multiplies each
+totient by $t$. Consequently the new sum is exactly
+$(105\cdot121t-1)/2$. Since $\sum_{i\mid h}\varphi(i)=h$,
+the complementary sum is $l+1$. This proves the signed totient
+identity in \leanref{BeyondBox/DoublePell/Signs}{80}{BeyondBox.DoublePell.balanced_105} and
+\leanref{BeyondBox/DoublePell/Signs}{102}{BeyondBox.DoublePell.Balanced.signs}.
+
+For $i>1$ use the homogeneous factor
+$\Phi_i(u,\bar u)=\bar u^{\varphi(i)}\Phi_i(u/\bar u)$.
+It lies in the order by the integral coefficients. Conjugation
+fixes it, as can be seen by induction over proper divisors.
+The product over $i\mid n$, $i>1$, is
+$(u^n-\bar u^n)/(u-\bar u)$, which is symmetric and nonzero since
+$|\bar u|<u$. Cancel the smaller factors to get symmetry for the
+last one. Thus each factor is an integer. Use $U(u)$ for $i=1$,
+giving a product of integers equal to $p\ne0$.
+By the triangle inequality at each primitive root, a subproduct
+of degree $s$ is at most $(|u|+|\bar u|)^s$ in magnitude.
+This also bounds the degree-one factor since $\sqrt d\ge1$.
+Using $|u|+|\bar u|\le P^{2m+2}$ and the partition gives
+a common factor bound $T=P^{(m+1)(h+1)}$ for $p,q$.
+This coarser bound absorbs a constant per degree in the final
+exponential. See \leanref{BeyondBox/DoublePell/Cyclotomic}{54}{BeyondBox.DoublePell.symCyc_swap},
+\leanref{BeyondBox/DoublePell/Integral}{81}{BeyondBox.DoublePell.factor_prod} and
+\leanref{BeyondBox/DoublePell/Factors}{39}{BeyondBox.DoublePell.balanced_split}.
+
+Finally put $t=\sqrt{\log N/\log P}$. For $t\ge1000$ select
+$t\le h\le121t$ in the displayed progression and take
+$m=\lfloor t^2/(2(h+1))\rfloor-2$. The floor bounds give
+$m\ge1$, $m\le t$ and
+\[
+ 2(m+1)(h+1)+1\le t^2,\qquad
+ t^2+h+1\le2mh+900t .
+\]
+In the second inequality use $t^2<2(m+3)(h+1)$.
+Hence $K_0T^2\le N$ and
+\[
+ \delta_\alpha(N)\le P^{h+1-2mh}
+   \le N^{-1}\exp(900\sqrt{\log P}\sqrt{\log N}).
+\]
+A larger multiplicative constant covers the finitely many smaller
+ranks in each assertion. The full statement is \leanref{BeyondBox/DoublePell/Main}{57}{BeyondBox.DoublePell.billiard}.
+For the polynomial version, $A\alpha^2+B\alpha+C=0$ with $A>0$
+gives $(2A\alpha+B)^2=B^2-4AC$. Irrationality makes the latter
+a positive nonsquare, giving the required field representation in
+\leanref{BeyondBox/DoublePell/Scope}{59}{BeyondBox.DoublePell.billiard_quadratic}.
+\end{proof}
+
+\begin{remark}
+For the relation to simultaneous factorizations, see
+V.~Blomer, J.~Bourgain, M.~Radziwi\l\l\ and Z.~Rudnick,
+\href{https://arxiv.org/abs/1604.02413}{\emph{Small gaps in the spectrum of the rectangular billiard}},
+and D.~Carmon,
+\href{https://arxiv.org/abs/1612.00382}{\emph{Evenly divisible rational approximations of quadratic irrationalities}},
+Theorem~1.2 and Lemma~1.3. The argument above uses the Pell
+existence theorem and cyclotomic product identities from Mathlib.
+\end{remark}

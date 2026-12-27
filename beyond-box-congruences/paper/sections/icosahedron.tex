@@ -1,0 +1,270 @@
+\subsection{The critical fibres of the icosahedral quintic}
+
+The quintic and its square discriminant formula are due to
+Hashimoto and Tsunogai. Their
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1324-21.pdf}{RIMS K\^oky\^uroku 1324 (2003), section 8, Theorem 4 and following remark}
+also discuss quadratic base change for prime branch values.
+Write $Q=x^2-3x+9$, $f=P+vQ$ and
+\[
+ P=x^5+ux^4-(6u+10)x^3+(-u^2+12u+25)x
+      +u^3+24u^2+27u-24.
+\]
+Put $A=u^2+15u+25$, $B=A+32$ and $W=P'Q-PQ'$.
+Write $F=F_0+F_1v+F_2v^2-27v^3$ with
+\begin{align*}
+ F_0={}&16u^7+840u^6+13624u^5+68280u^4\\
+       &+91032u^3-54720u^2-109600u+24000,\\
+ F_1={}&332u^4+9240u^3+44284u^2+36240u-28400,\\
+ F_2={}&-4u^3-90u^2+1386u+6480 .
+\end{align*}
+The integral form $R=D^9 F(U/D,V/D^3)$ extends across $D=0$,
+where its value is $-V^2(4U^3+27V)$.
+\leanref{BeyondBox/Icosahedron/Quintic}{87}{BeyondBox.Icosahedron.R_weight}
+\leanref{BeyondBox/Icosahedron/Quintic}{98}{BeyondBox.Icosahedron.R_zero}
+
+\begin{lemma}
+Over a field of characteristic different from two and three, one has
+\begin{align*}
+ \operatorname{disc}_x f &= F^2,&
+ \operatorname{Res}_x(P,Q)&=B^3,\\
+ \operatorname{disc}_x W &=-2^{18}A^6B^4,&
+ \operatorname{disc}_v F&=2^{12}A^5B^3 .
+\end{align*}
+If $AB\ne0$, the six geometric roots of $W$ are simple.
+Their images under $-P/Q$ are the three distinct roots of $F$.
+Each corresponding quintic has two double roots and a simple root.
+\end{lemma}
+
+\begin{proof}
+For the two larger determinants the certificates work first in the
+universal domain $\Z[u,v]$ or $\Z[u]$. For polynomials $p,q,r$ of
+successive degree bounds $n+2,n+1,n$ they check
+\[
+ b^2p=a^2r+q(cx+d),\qquad [x^{n+1}]q=b\ne0.
+\]
+The coefficient $a$ starts at one and is the previous $b$ thereafter.
+Taking resultants at the indicated degree bounds gives
+\[
+ b^{2(n+1)}\operatorname{Res}(p,q)
+   =a^{2(n+1)}b^2\operatorname{Res}(q,r).
+\]
+Indeed adding the multiple of $q$ does not change the determinant,
+and padding $r$ by two degrees contributes $b^2$. Starting at a
+constant $T$ and working backwards, $\operatorname{Res}(q,r)=b^{2n}T$
+therefore gives $\operatorname{Res}(p,q)=a^{2(n+1)}T$.
+All cancelled coefficients remain nonzero at the origin of the
+parameter space. Specialize only the resulting identity. The two
+terminal constants for $(f,f')$ and $(W,W')$ are $F^2$ and
+$3\cdot2^{18}A^6B^4$. The signs in the discriminants follow from the
+degrees five and six and the leading coefficients one and three.
+\leanref{BeyondBox/Icosahedron/Remainder}{88}{BeyondBox.Icosahedron.subresultant_step}
+\leanref{BeyondBox/Icosahedron/Discriminants}{68}{BeyondBox.Icosahedron.discr_f}
+\leanref{BeyondBox/Icosahedron/Sextic}{66}{BeyondBox.Icosahedron.discr_W}
+
+Modulo $Q$ the remainder of $P$ is $ax+b$ with
+$a=1-B$ and $b=u^3+24u^2+189u+489$. Its norm is
+$b^2+3ab+9a^2=B^3$. The standard cubic discriminant formula gives
+the last identity. The discriminant of $\partial_v F$ is
+$4(F_2^2+81F_1)$. Its remainders modulo $A$ and $B$ are respectively
+$51200000$ and $-442368$, proving coprimality with the discriminant
+of $F$ over $\Q[u]$.
+\leanref{BeyondBox/Icosahedron/Pole}{57}{BeyondBox.Icosahedron.resultant_P_Q}
+\leanref{BeyondBox/Icosahedron/Cubic}{43}{BeyondBox.Icosahedron.discr_F}
+\leanref{BeyondBox/Icosahedron/Cubic}{78}{BeyondBox.Icosahedron.coprime_discriminants}
+
+If $Q(x)=0$, then $P(x)Q'(x)\ne0$. Every zero $x$ of $W$ thus gives
+a finite value $v=-P(x)/Q(x)$. At this value $f(x)=f'(x)=0$,
+and $W'(x)=f''(x)Q(x)\ne0$, so the root has exact multiplicity two.
+In particular $F(u,v)=0$. Each quintic has room for at most two
+double roots. Six points distributed over at most three values force
+equality at every stage, and the remaining linear factor at each value
+has a distinct root.
+\leanref{BeyondBox/Icosahedron/Fibres}{60}{BeyondBox.Icosahedron.critical_configuration}
+\leanref{BeyondBox/Icosahedron/Fibres}{120}{BeyondBox.Icosahedron.branch_factorization}
+\end{proof}
+
+
+\subsection{Geometric group and reduction tests}
+
+\begin{proposition}
+If $K$ is algebraically closed, $2\cdot3\ne0$ in $K$ and $B\ne0$,
+the splitting-field group of $f$ over $K(v)$ on its five roots is
+$A_5$.
+\end{proposition}
+
+\begin{proof}
+Over $K[x]$ the polynomial $P+vQ$ is primitive and linear in $v$.
+Exchanging the variables and applying Gauss's lemma in the other
+direction gives irreducibility over $K(v)$. Also $F$ has degree three
+in $v$, hence the generic fibre is separable.
+\leanref{BeyondBox/Icosahedron/Generic}{42}{BeyondBox.Icosahedron.generic_irreducible_fraction}
+\leanref{BeyondBox/Icosahedron/RationalPoint}{79}{BeyondBox.Icosahedron.generic_F_ne_zero}
+
+We give an algebraic way to detect the large stabilizer. If a polynomial
+$H\in K[x][Y]$ has leading coefficient with a simple zero at $x=r$
+and $H(r,Y)$ is nonzero, its loss of degree on specialization comes
+entirely from one irreducible factor. Indeed at most one factor counted
+with multiplicity has vanishing leading coefficient there, and the
+degrees add both before and after specialization. Apply this to
+\[
+ H(x,Y)=Q(x)P(Y)-P(x)Q(Y).
+\]
+Any root $r$ of $Q$ is simple and $P(r)\ne0$, so the degree drops
+from five to two. There is an irreducible factor of degree at least
+three, which stays irreducible over $K(x)$ by Gauss's lemma.
+\leanref{BeyondBox/Icosahedron/Generic}{50}{BeyondBox.Icosahedron.factor_of_degree_loss}
+\leanref{BeyondBox/Icosahedron/Generic}{96}{BeyondBox.Icosahedron.sameFibre_factor}
+
+The function $-P(x)/Q(x)$ is nonconstant. Sending $v$ to this
+function embeds $K(v)$ into $K(x)$ and the resulting quintic has
+the root $x$. It also has the large irreducible factor just obtained,
+since $H$ differs from the quintic by a unit of $K(x)$. Its splitting
+field over $K(x)$ therefore has degree at least three, by the degree
+of a root of that factor. Restriction injects its Galois group into
+the stabilizer of $x$ in the original group, since the five roots
+generate the larger splitting field over $K(x)$. Transitivity and
+orbit-stabilizer give order at least fifteen.
+\leanref{BeyondBox/Icosahedron/RationalPoint}{64}{BeyondBox.Icosahedron.parameter_factor}
+\leanref{BeyondBox/Icosahedron/Pointed}{82}{BeyondBox.Icosahedron.gal_card_of_point_factor}
+\leanref{BeyondBox/Icosahedron/RationalPoint}{89}{BeyondBox.Icosahedron.generic_gal_lower}
+
+The alternating product of root differences squares to $F^2$, so it
+is $F$ or $-F$. Both lie in the base field, so all permutations are even. A proper subgroup
+of $A_5$ of order at least fifteen would give a nontrivial coset
+action on at most four letters, faithful by simplicity, contradicting
+$60>4!$. This also proves the criterion from divisibility by three
+and five. In a subgroup of $S_5$ containing elements of orders three
+and five both elements are even, so the subgroup contains $A_5$.
+\leanref{BeyondBox/Icosahedron/Action}{60}{BeyondBox.Icosahedron.rootAction_even}
+\leanref{BeyondBox/Icosahedron/Recognition}{22}{BeyondBox.Icosahedron.alternating_index_bound}
+\leanref{BeyondBox/Icosahedron/Recognition}{59}{BeyondBox.Icosahedron.alternatingGroup_le_of_orders}
+\leanref{BeyondBox/Icosahedron/Geometric}{24}{BeyondBox.Icosahedron.geometric_group}
+\end{proof}
+
+\subsection{Quadratic character on a stabilizer field}
+
+For the prescribed signs used in the quotient construction take
+$\alpha^2=d\ne0$ in an extension of a characteristic-zero field.
+Write $a=U/D$ and $b=V/D^3$, and put
+$u=-15/2+\alpha a$, $v=-90+\alpha b$. Direct expansion gives
+\begin{align*}
+ 16d^2 \alpha^{-5} f_{u,v}(3/2+\alpha x)
+  ={}&16d^2x^5+16d^2 a x^4+200d x^3\\
+    &+(16d b-216d a)x^2+(625-16d a^2)x\\
+    &+16d a^3-2223a+108b .
+\end{align*}
+Consequently the monic quintic $p=\alpha^{-5}f_{u,v}(3/2+\alpha x)$
+is defined over the base field. Similarly $B_d=4F(u,v)/\alpha$
+has coefficients integral in $d,a,b$, and its weighted homogenization
+$D^9 B_d$ has degree nine. This amounts to the two involutions
+$(u,v,x)\mapsto(-15-u,-180-v,3-x)$ sending $f$ and $F$ to their
+negatives.
+\leanref{BeyondBox/Icosahedron/Twist}{26}{BeyondBox.Icosahedron.f_involution}
+\leanref{BeyondBox/Icosahedron/Twist}{31}{BeyondBox.Icosahedron.F_involution}
+\leanref{BeyondBox/Icosahedron/Twist}{78}{BeyondBox.Icosahedron.eval_twistPoly}
+\leanref{BeyondBox/Icosahedron/Twist}{96}{BeyondBox.Icosahedron.twistR_descent}
+
+Translation preserves the discriminant. Scaling each difference
+of roots by $\alpha^{-1}$ thus gives
+\[
+ \operatorname{disc}(p)=\alpha^{-20} F(u,v)^2
+    = d\left(\frac{B_d}{4d^5}\right)^2.
+\]
+For $B_d\ne0$ the alternating product is
+$\pm \alpha B_d/(4d^5)$. Applying a base automorphism of the
+splitting overfield shows that the sign of its permutation of the
+five roots is exactly its action on $\alpha$. Together with the
+two order tests this forces $A_5$ or $S_5$ according to whether the
+character is trivial or nontrivial. Obtaining the tests
+simultaneously over the chosen split primes uses the finite-field
+point estimate in the quotient construction.
+\leanref{BeyondBox/Icosahedron/TwistCharacter}{55}{BeyondBox.Icosahedron.twistPoly_discr}
+\leanref{BeyondBox/Icosahedron/TwistCharacter}{75}{BeyondBox.Icosahedron.twist_character}
+\leanref{BeyondBox/Icosahedron/Recognition}{71}{BeyondBox.Icosahedron.eq_top_of_orders_of_odd}
+
+\subsection{Inertia from a normalized derivative}
+
+Here is an integral argument for the local calculation, avoiding
+a choice of lifted critical values. Write $S=f''/2$, with the quotient
+understood as an integral polynomial, and put
+\[
+ E=3x^3+(5u+24)x^2+(u^2-16)x-u^3-24u^2-144u-192.
+\]
+On $f=0$ and $Q\ne0$ we have
+\[
+ QF=(f')^2 E .
+\]
+Indeed direct expansion gives
+$Q^3F(u,-P/Q)=W^2E$, while $W=f'Q-fQ'$.
+A second identity in $\Z[u,v,x]$ is
+\[
+ Q(\partial_v F+4SE)=L f+M f'
+\]
+where
+\begin{align*}
+ L={}&75x^3+(61u+120)x^2-(6u^2+273u+615)x\\
+    &+9u^2+2871u-81v+12600,\\
+ M={}&9x^4+(20u+96)x^3+(5u^2-15u-233)x^2\\
+    &-(6u^3+150u^2+954u+1488)x+9u^3+207u^2+1296u+1872 .
+\end{align*}
+The identities follow by coefficient comparison. In particular at any
+double root in odd characteristic with $AB\ne0$, both $S$ and $E$
+are nonzero. In fact $F=0$ by the first identity, and $\partial_v F$
+is nonzero by the cubic discriminant computation.
+\leanref{BeyondBox/Icosahedron/Residual}{23}{BeyondBox.Icosahedron.root_branch}
+\leanref{BeyondBox/Icosahedron/Residual}{32}{BeyondBox.Icosahedron.residual_certificate}
+\leanref{BeyondBox/Icosahedron/Residual}{42}{BeyondBox.Icosahedron.second_residual_ne_zero}
+
+\begin{lemma}
+Let $\mathcal O$ be an integrally closed domain with a homomorphism
+$\pi$ to a field $k$ of odd characteristic. Suppose $\sigma$ is a
+ring endomorphism with $\pi\sigma=\pi$ fixing $D,U,V$. Work at
+$\pi(DJ)\ne0$, where
+$J=(U^2+15DU+25D^2)(U^2+15DU+57D^2)$.
+Suppose $R=t^2 e$ in $\mathcal O$, $t\ne0$ and $\pi(e)\ne0$.
+If $\sigma(t)=t$, then $\sigma$ fixes every root in $\mathcal O$ of
+$g(Y)=D^5 f_{U/D,V/D^3}(Y/D)$.
+If $\sigma(t)=-t$, it moves every such root above a double point
+of the reduction.
+\end{lemma}
+
+\begin{proof}
+Set $Q_h(Y)=D^2Q(Y/D)$ and $E_h(Y)=D^3E(U/D,Y/D)$.
+At any root $y$ reducing to a double point the reductions of
+$Q_h(y)$, $E_h(y)$ and $g''(y)/2$ are nonzero by the preceding
+identities. Homogenizing $QF=(f')^2E$ gives
+\[
+ Q_h(y)R=g'(y)^2 E_h(y),\qquad
+ z=\frac{g'(y) E_h(y)}t,\qquad z^2=e Q_h(y) E_h(y).
+\]
+Hence $z\in\mathcal O$ by integral closedness, and $\pi(z)\ne0$.
+If $\sigma(t)=-t$ and $y$ is fixed then $\sigma(z)=-z$, impossible.
+\leanref{BeyondBox/Icosahedron/ScaledBranch}{121}{BeyondBox.Icosahedron.integral_root_branch}
+\leanref{BeyondBox/Icosahedron/Collision}{64}{BeyondBox.Icosahedron.normalized_root}
+\leanref{BeyondBox/Icosahedron/EvenInertia}{57}{BeyondBox.Icosahedron.moved_odd}
+
+For $\sigma(t)=t$, suppose $w=\sigma(y)\ne y$. The two distinct
+roots reduce to the same point, so that point is multiple. Polynomial
+division gives $g=(Y-y)(Y-w)h$ with $h\in\mathcal O[Y]$, whence
+$g'(y)=(y-w)h(y)$ and $g'(w)=(w-y)h(w)$. Here
+$\pi(h(y))=\pi(h(w))=\pi(g''(y)/2)\ne0$.
+Multiplying the relation for $z$ by $h(w) E_h(w)$ and that for
+$\sigma(z)$ by $h(y) E_h(y)$, adding and cancelling $t$, gives
+\[
+ z h(w) E_h(w)+\sigma(z) h(y) E_h(y)=0.
+\]
+Reduction gives $2\pi(z h(y) E_h(y))=0$, a contradiction.
+The formal proof uses the explicit divided difference to evaluate
+$h(y)$ and $h(w)$.
+\leanref{BeyondBox/Icosahedron/Collision}{47}{BeyondBox.Icosahedron.pair_derivative}
+\leanref{BeyondBox/Icosahedron/EvenInertia}{25}{BeyondBox.Icosahedron.fixed_even}
+\end{proof}
+
+For $R=-nq^2$ and a prime dividing $q$ but not $n$, one takes
+$t=q$, $e=-n$. At an odd contact one may instead work in a larger
+integral ring with a square root of the local parameter. An inertia
+element negating that root exchanges both pairs and fixes the simple
+root. The lemma specifies the required action on $t$ explicitly.
+The denominator chart $D=0$ needs a separate argument.
+\leanref{BeyondBox/Icosahedron/EvenInertia}{74}{BeyondBox.Icosahedron.fixed_simple}
+\leanref{BeyondBox/Icosahedron/Denominators}{26}{BeyondBox.Icosahedron.scaledPoly_eq}

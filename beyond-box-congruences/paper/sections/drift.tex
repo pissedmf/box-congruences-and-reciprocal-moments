@@ -1,0 +1,142 @@
+\paragraph{Sufficiency and the drift.}
+Assume~\eqref{pa:regular}, fix $A,B,c>0$ and put $N=Z^{200}$.
+We count positive products $uv$ in a rectangle of sides
+$X=AN$, $Y=BN$, with $\alpha uv$ in an arc of length $c/N$.
+Choose $a/q$ reduced with $q\le Z^{399}$ and
+$|q\alpha-a|\le Z^{-399}$. The denominators must tend to infinity.
+Eventually $1<H(a/q)=q^2|q\alpha-a|$, whence $q\ge Z^{199}$.
+If $q\ge Z^{202}$ Theorem~\ref{pa:rp} applies with
+$\delta=1/200$ and the phase error is at most $AB/(NZ)$.
+This leaves
+\[
+ Z^{199}\le q\le Z^{202},\quad D=q/N,\quad
+ T=|q\alpha-a|XY\le ABZ,\quad D^2T=ABH(a/q).
+\]
+Reflect the arc and negate $\alpha,a$ if necessary so $q\alpha-a>0$.
+After multiplication by $q$ the test uses an integer $h$ with
+\[
+ auv\equiv h\pmod q,\qquad h+T(u/X)(v/Y)\in I .
+\]
+Here $I$ is a real interval of length $cD$. Split both sides
+into $J=\lceil Z^{10}\rceil$ equal parts and replace the factors
+$u/X,v/Y$ by $i/J,j/J$ at the upper corner of their half-open cell.
+The displacement is in $[0,2T/J]$. For fixed $0<\delta\le c/4$
+this is smaller than $\delta D$ eventually. Thus the true count
+lies between the counts using the corners, half-open intervals
+with initial points shifted by $\pm\delta D$ and lengths
+$(c\mp2\delta)D$. In either count write the interval as $[t,t+L)$,
+$L=bD$, $c/2\le b\le2c$.
+Each point has at most one $h$ since $L\le q$. All labels lie
+in $[t-T,t+L)$ of length at most $Z^3$ for sufficiently large $Z$.
+
+\paragraph{The comparison density.}
+For $d_u=(q,u)$ write
+\[
+ G(h)=\sum_{u=1}^q \frac{d_u}{q}\mathbf{1}_{d_u\mid h}.
+\]
+The complete count is $qG(h)$ by B\'ezout's identity, as the row is
+empty or one class of period $q/d_u$. Also
+$\sum_{u\le U}d_u/q\le Ug(q)/q$, with equality at $U=q$.
+For $(q,h)\le Z^{110}$ and any half-open subrectangle $E$ we use
+\begin{equation}\label{pa:each}
+ \left|\#\{(u,v)\in E:auv\equiv h\bmod q\}
+      -\frac{|E|}{q}G(h)\right|\le 8C^2Z^{161},
+\end{equation}
+where $C\ge\max(1,A,B,AB)$ and $|E|$ denotes area.
+
+For modulus $m\le Z^{202}$ and a unit right side, the error from
+density $\varphi(m)/m^2$ on intervals of length at most $m$
+is at most $Z\sqrt m$ for sufficiently large $Z$, by
+\href{https://arxiv.org/abs/1103.2879}{Shparlinski, \emph{Modular
+hyperbolas}, Theorem~13, equation~(10)}. In fact one may use
+$O(m^{1/2+1/404})$, absorb the implied constant and the bounded
+moduli into the remaining factor $Z^{1/2}$, and cover rounding
+of both lengths at a cost at most three. The coefficient of the
+product can be absorbed by a unit, or if it is a nonunit the
+count and density are zero. Cutting into intervals of length
+at most $m$ gives an extra factor $(1+U/m)(1+V/m)$ for upper
+endpoints $U,V$.
+
+Put $d=(h,q)$, $m=q/d$. Each solution has $d\mid uv$.
+Group by $j=(u,d)$, so $d/j\mid v$. Expand
+$\mathbf{1}_{(u/j,d/j)=1}$ by M\"obius inversion. The term for
+$e\mid d/j$ counts, with coefficient $\mu(e)$,
+\[
+ u=je u',\qquad v=(d/j)v',\qquad
+ ae u'v'\equiv h/d\bmod m .
+\]
+This also works at $h=0$. Eliminate the common density by subtracting
+$|E|/q^2$ times the corresponding count on $(0,q]^2$.
+For $E$ the two extra factors are bounded by $2CZ(d/j),2CZj$.
+For the full square the same bounds hold after incorporating the
+two side lengths of $E$ divided by $q$. Thus the error per term is
+at most $8C^2Z^3d\sqrt m\le8C^2Z^{159}$, since
+$d\sqrt m=\sqrt{dq}$. There are at most $\tau(q)^2\le Z^2$
+terms eventually. This proves~\eqref{pa:each}.
+Summing over $J^2$ cells and at most $2Z^3$ labels costs at most
+$64C^2Z^{184}$.
+
+\paragraph{The exceptional label.}
+There is at most one $h$ with $(q,h)>Z^{110}$ in this interval.
+Two such divisors of $q$ would have common divisor greater than
+$Z^{18}$ since their least common multiple divides $q$.
+This common divisor would divide the difference of the labels.
+
+Fix any $\rho>0$ and put $z=\rho D/g(q)$. Eventually
+$2c g(q)^3\le\rho^3D^2T$ by~\eqref{pa:regular}.
+Hence either $z\ge1$ or $L\le Tz^2$.
+A selected cell for $h$ lies in the band
+$t-h-L\le T(u/X)(v/Y)\le t-h+L$.
+At $u>Xz$ the length available for $v$ is at most $2Yz$.
+For an exceptional label either $d_u>Z^{55}$ or $d_v>Z^{55}$,
+since $(q,h)$ divides $d_ud_v$. There are at most
+$X\tau(q)/Z^{55}\le X/Z^{54}$ rows in the first set.
+Counting in one class per row, the part besides this rounding
+error is bounded by
+\[
+ Y\sum_{u\le Xz}\frac{d_u}q+2Yz\sum_{u\le X}\frac{d_u}q
+ \le 3XYzg(q)/q .
+\]
+Use both orientations. The corresponding comparison count is at
+most $(XY/q)g(q)(1/J+3z)$, by the same split on the grid.
+
+\paragraph{Mean over the complete grid.}
+Let $M_h$ be the number of grid corners with $h+Tij/J^2\in[t,t+L)$,
+$1\le i,j\le J$. We show
+\[
+ \left|\frac1{J^2}\sum_hG(h)M_h-L\right|
+ \le g(q)\left(2z+\frac{1+T}{J}\right).
+\]
+For $d=d_u$ and $\lambda=Ti/J^2$, the sum on row $i$ uses
+$\Phi_d(t-\lambda j,L)$, where
+$\Phi_d(s,L)=\lceil(s+L)/d\rceil-\lceil s/d\rceil$.
+The difference from $L/d$ is at most one. For width $\lambda$,
+the sum over $j$ telescopes to $\Phi_d(t-J\lambda,J\lambda)$.
+Consequently for width $k\lambda$ the row error is at most $k$
+by additivity. Bracket $L$ using $k=\lfloor L/\lambda\rfloor$
+and $k+1$. For $i>Jz$, $L\le Jz\lambda$ and the row error
+is at most $Jz+1+T$, since $J\lambda/d\le T$.
+For $i\le Jz$ use the direct bound $J$.
+Average with weights $d_u/q$, whose sum is $g(q)$ and whose
+weighted main term sums to $L$.
+
+Combining these estimates, the count using the corners divided by
+$N$ differs from $bAB$ by at most
+\[
+ 11AB\rho + \bigl(64C^2+2C+AB(2+C)\bigr)Z^{-7}.
+\]
+Here $g(q)\le Z$ and $D^{-1}\le Z$.
+The true count has an additional error at most $2\delta AB$.
+Let $\delta$ and $\rho$ tend to zero. This proves the product law
+uniformly in the arc location. The same argument applies to every
+positive integer multiple of $\alpha$ by~\eqref{pa:regular}.
+The Jordan approximation and equal-parity calculation above now
+give the moving-arc law, and its centered specialization completes
+the proof of Theorem~\ref{pa:criterion}.
+
+The source is \src{Quadratic_Endpoint}. In Lean the main statements
+are \leanref{BeyondBox/Endpoint/Criterion}{53}{Endpoint.criterion}, \leanref{BeyondBox/Endpoint/Obstruction}{62}{Endpoint.divergence} and
+\leanref{BeyondBox/Endpoint/Criterion}{59}{Endpoint.product_law}. The proof uses the two analytic inputs
+of Theorem~\ref{pa:rp} and the unit estimate just stated.
+The general residue reduction and the finite grid argument are
+proved in \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/Hyperbola}{\src{Hyperbola}} and \href{https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/b843a3fbdd6b892d894d463fef1b7af3d9ab2db4/box-congruences-and-moments/lean/BeyondBox/Drift}{\src{Drift}}.

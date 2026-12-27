@@ -1,0 +1,5 @@
+Degree list [2, 2] and pullback numerators [12*t, -24]
+Degree list [2, 2] and pullback numerators [-t**2 - 4*t - 1, 2*t**2 + 2*t - 1]
+Degree list [4, 8, 4] and pullback numerators [5*t**2 + 1, 2*t**2 + 2, 2*t]
+Frobenius table checked
+Appendix A local weights checked

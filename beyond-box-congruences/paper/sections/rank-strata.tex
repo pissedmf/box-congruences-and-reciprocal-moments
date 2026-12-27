@@ -1,0 +1,34 @@
+\subsection{The local square-part law for the parameter count}
+
+Let $F$ be a degree-$n$ binary form whose dehomogenization $f$ has
+simple complex roots and degree $n$ or $n-1$. Write $\rho(d)$ for the
+primitive plane density of $d^2\mid F$ and set $\rho(0)=0$.
+The two-chart local law \leanref{BeyondBox/GranvilleCount/Laws}{68}{BeyondBox.GranvilleCount.plane_density}
+gives $\rho(d)\ll_{F,\eps}d^{-2+\eps}$ for $d\ge1$.
+Here $\rho(1)$ is the positive unnormalised mass of primitive vectors.
+
+For the count with slack, form the exact weights
+$\sigma(t)=\sum_{k\ge1}\mu(k)\rho(tk)$, with $\sigma(0)=0$.
+Each is nonnegative by the product of differences of successive
+prime-power probabilities, including the case when some factor vanishes.
+For $d>0$ the series of $\mu(k)\rho(djk)$ is absolutely summable in
+$j,k\ge1$. Grouping by $jk$ leaves only $jk=1$, by the divisor sum of
+$\mu$. Thus
+\[
+ \sum_{t\ge1,\ d\mid t}\sigma(t)=\rho(d).
+\]
+This proves positive support and $\sigma(t)\le\rho(t)\ll_F t^{-31/16}$.
+See \leanref{BeyondBox/RankStrata/Inversion}{70}{BeyondBox.RankStrata.multiples} and
+\leanref{BeyondBox/RankStrata/Discrete}{57}{BeyondBox.RankStrata.make}.
+
+For binding heights, retain the entire profinite point.
+Let $E_d$ be the measurable square-divisibility tests on the primitive
+space, with mass $\rho(d)$, $E_0=\varnothing$ and $E_1$ the whole space.
+Since $\sum_d\rho(d)<\infty$, the first Borel--Cantelli lemma gives
+only finitely many successful tests almost everywhere. Their largest
+index $t$ is a multiple of each successful index, by closure under least
+common multiples. Every divisor of $t$ succeeds. Hence restricting the
+original measure to $E_d$ gives the sum of the exact-stratum restrictions
+over $d\mid t$. Their masses satisfy the same support and decay estimates.
+See \leanref{BeyondBox/RankStrata/Measure}{66}{BeyondBox.RankStrata.Profile.sum_restrict} and
+\leanref{BeyondBox/RankStrata/Main}{41}{BeyondBox.RankStrata.Profile.massData}.

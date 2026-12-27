@@ -1,0 +1,213 @@
+\subsection{Counting arguments before passage to orbits}
+
+\begin{sourceclaim}
+The twist section of \emph{Beyond Box Congruences} gives the argument
+count underlying the predicted constants. Its normalization uses the full
+real volume and a local probability including primitivity. Write
+$T=X^{1/n}$, $w=2j/n$, $L=T^{1/100}$ and $P=T^{1+1/400}$.
+\end{sourceclaim}
+
+Let $q(v)$ be the positive square part and write $F(v)=D(v)q(v)^2$.
+Use the integer argument in dimension one, and one argument per pair
+of primitive representatives $v,-v$ in dimension two. Put $e=1$ and
+$e=2$ respectively. Denote by $C_T(m,k)$ the count \emph{with}
+multiplicity $e$ under the tests
+\[
+ H(v)\le P,\quad 0<|F(v)|\le T^n m^2,\quad (mk)^2\mid F(v).
+\]
+An optional test requires $F(v)\equiv m^2\pmod{4m^2}$, or its complement.
+At $m=q(v)$ this is precisely the test on $D(v)$ modulo four. The entire
+congruence condition depends only on $F(v)$ modulo $4(mk)^2$.
+See \leanref{BeyondBox/GranvilleCount/Trials}{45}{GranvilleCount.Part.correct} and
+\leanref{BeyondBox/GranvilleCount/Trials}{54}{GranvilleCount.Part.periodic}.
+
+\begin{lemma}
+Assume polynomial growth of $|F|$ in $H$ and the two truncation estimates
+of the small-radical argument. Let $S(T)$ count the selected arguments
+with $|D(v)|\le T^n$. Then for some $\kappa>0$,
+\[
+ e S(T)=\sum_{1\le m,k\le L}\mu(k) C_T(m,k)+O(T^{j-\kappa}).
+\]
+\end{lemma}
+\begin{proof}
+A single argument of square part $q\le L$ contributes the trial
+predicate evaluated at $m=q$. Indeed the inner sum for $m\mid q$ is
+$\sum_{k\mid q/m}\mu(k)=[q=m]$, and otherwise is zero. This works
+for any predicate independent of $k$. Every argument of square part
+$q>L$ contributes an absolute error at most $1+\tau(q)^2$, since both
+indices divide $q$. Below the height cutoff one has $q\le T^D$ eventually
+for a fixed $D>0$, so this error is $O_\eps(T^\eps)$ by the divisor bound.
+Choose $\eps$ below the saving for large square parts. The few counted
+arguments above the height cutoff contribute directly.
+See \leanref{BeyondBox/GranvilleCount/Inversion}{81}{GranvilleCount.weight_exact},
+\leanref{BeyondBox/GranvilleCount/Finite}{41}{GranvilleCount.finite_error} and \leanref{BeyondBox/GranvilleCount/Finite}{91}{GranvilleCount.finite_inversion}.
+\end{proof}
+
+\begin{lemma}
+Suppose $0\le w<1$, $0\le \rho(m,k)\ll_\eps (mk)^{-2+\eps}$
+for positive indices, and $\rho$ vanishes at zero indices. Suppose the
+progression counts have main terms $v_T(m)\rho(m,k)$ and individual
+errors $O(T^{j-1/4})$ for $1\le m,k\le L$.
+Assume
+\[
+ |v_T(m)|\ll T^j m^w,\qquad
+ |v_T(m)-V T^j m^w|\ll T^{j-b}m^w\quad (m\le T^{1/400})
+\]
+for some $b>0$. Under the preceding truncation hypotheses one has
+\[
+ S(T)=\frac Ve T^j\sum_{m\ge 1}m^w\sum_{k\ge 1}\mu(k)\rho(m,k)
+       +O(T^{j-\kappa'})
+\]
+for some $\kappa'>0$.
+\end{lemma}
+\begin{proof}
+Summing the individual errors costs $O(T^{j-23/100})$.
+Take $a=(1-w)/2$ and $\eps=(1-w-a)/2$. Then
+\[
+ \sum_{m,k\ge1}|\mu(k)|m^w\rho(m,k)(mk)^a
+ \ll \left(\sum_{d\ge1}d^{w+a-2+\eps}\right)^2<\infty.
+\]
+Extend the truncated volume by zero outside the summation square.
+When $mk\le T^{1/400}$ both indices lie inside, and we may apply the
+sharper estimate. Otherwise $(mk)^a>T^{a/400}$ pays for the error
+using the uniform bound. In both ranges the discrepancy after
+multiplication by $\mu(k)\rho(m,k)$ is bounded by the displayed
+summand times $O(T^{j-\min(b,a/400)})$.
+See \leanref{BeyondBox/GranvilleCount/Convergence}{45}{GranvilleCount.Density.summable_moment},
+\leanref{BeyondBox/GranvilleCount/Transfer}{122}{GranvilleCount.VolumeEstimate.transfer} and
+\leanref{BeyondBox/GranvilleCount/Count}{57}{GranvilleCount.argument_count}.
+\end{proof}
+
+\begin{lemma}
+For a polynomial separable over $\C$, let $A_p(h)$ be the local mass of
+the square divisibility and primitivity test. Then $A_p(0)$ equals $1$
+or $1-p^{-2}$ according to dimension, and
+$A_p(h)\ll_f p^{-2h}$ for all $h>0$.
+\end{lemma}
+\begin{proof}
+Compute the mass at modulus $p^{\max(1,2h)}$. Projection from any higher
+power leaves it unchanged, since all fibers have equal cardinality.
+At $h=0$ the planar condition excludes exactly the zero vector modulo
+$p$. For $h>0$ put $s=2h$. In the plane use the disjoint cases
+$p\nmid b$ and $p\mid b$, $p\nmid a$. In the first case each zero
+of $f(t)$ modulo $p^s$ and each unit $b$ give one pair $(bt,b)$.
+In the second use the zeros $t\equiv0\bmod p$ of $F(1,t)$,
+with pairs $(a,at)$. This chart includes the root at infinity when
+$n=\deg f+1$. Its simplicity follows from the nonzero leading
+coefficient. Away from zero, inversion preserves simplicity of the
+roots by the chain rule.
+
+For either chart polynomial $g$, the resultant gives integral polynomials
+$u,v$ with $ug+vg'=D\ne0$ constant. Nonvanishing follows from the
+product over complex roots. A constant chart is immediate.
+Fix $c=v_p(D)$. For $s>c$, every zero $x$ modulo $p^s$ satisfies
+$p^{c+1}\nmid g'(x)$. If $y$ is another such zero equal to $x$
+modulo $p^{c+1}$, Taylor expansion gives
+\[
+ p^s\mid (y-x)\bigl(g'(x)+(y-x)t\bigr)\quad (t\in\Z).
+\]
+Thus $p^{s-c}\mid y-x$. Each class modulo $p^{c+1}$ contributes
+at most $p^c$ roots modulo $p^s$, hence there are at most $p^{2c+1}$
+in total. The same bound holds trivially for $s\le c$. When $c=0$
+the roots inject into the roots modulo $p$, of which there are at most
+$\deg g$. The bad primes form a fixed finite set, so each chart has
+$O_f(1)$ roots, uniformly in $p,s$. Dividing by the number of possible
+vectors gives the two bounds.
+See \leanref{BeyondBox/GranvilleCount/Separate}{84}{GranvilleCount.DerivativeCap.separate},
+\leanref{BeyondBox/GranvilleCount/UnitCharts}{81}{GranvilleCount.primitiveRoots_card},
+\leanref{BeyondBox/GranvilleCount/Laws}{41}{GranvilleCount.line_law} and \leanref{BeyondBox/GranvilleCount/Laws}{50}{GranvilleCount.plane_law}.
+\end{proof}
+
+\begin{lemma}
+The lattice and real-volume estimates above follow from the
+single-translate lattice bound for the bounded semialgebraic families
+\[
+ \mathcal D_m=\{x:\|x\|_\infty\le P,\quad 0<|F(x)|\le T^n m^2\}
+\]
+and separability of $f$.
+\end{lemma}
+\begin{proof}
+The external input here is the specialization of Theorem 1.3 of
+Barroero and Widmer, \emph{Counting lattice points and o-minimal
+structures}, \url{https://arxiv.org/pdf/1210.5943}.
+Include the translating vector and the two thresholds among the
+parameters. The families are semialgebraic and the fibers bounded.
+For a translate of $d\Z^j$ the main term is
+$\operatorname{vol}(\mathcal D_m)/d^j$. The errors are $O_f(1)$
+in dimension one and $O_f(1+P/d)$ in dimension two since each
+coordinate projection has length at most $2P$ and the successive
+minima equal $d$.
+
+Take $Q=4(mk)^2$ and first count all allowed classes modulo $Q$.
+In dimension one summing costs $O_f(Q)$. In dimension two require
+primitivity at the primes dividing $Q$ and sieve the remaining
+gcd by $\sum_{\ell\mid\gcd(a,b),\,(\ell,Q)=1}\mu(\ell)$.
+The origin is excluded. Hence $\ell\le P$, and the Chinese remainder
+theorem gives one class modulo $\ell Q$ for each original class
+and each such $\ell$. The total absolute error is
+$O_f(Q^2 P(2+\log P))$. Extending the main sum in $\ell$ to infinity
+costs $O(P)$, using $\operatorname{vol}(\mathcal D_m)\le4P^2$.
+Since $Q\le 4T^{1/25}$ these errors have the required saving.
+The passage from primitive vectors to arguments divides by two via the
+bijection from projective arguments with a choice of sign.
+See \leanref{BeyondBox/GranvilleCount/Davenport}{70}{GranvilleCount.PlaneLattice.bound},
+\leanref{BeyondBox/GranvilleCount/Regions}{81}{GranvilleCount.planeCount_eq} and
+\leanref{BeyondBox/GranvilleCount/Lattice}{49}{GranvilleCount.PlaneBW.progress}.
+
+Write $U=Tm^{2/n}$. In one dimension let
+$r=|\operatorname{lc}(f)|^{-1/n}$. Comparing the lower terms to
+$O_f((1+|x|)^{n-1})$ sandwiches the sublevel set between the intervals
+of radii $rU\pm O_f(1)$, with finitely many roots deleted.
+For the binary form let $\mathcal B=\{z:0<|F(z)|\le1\}$.
+In the chart $|y|\le |x|$, put $g(t)=F(1,t)$. On $[-1,1]$
+each zero admits an estimate $|t-t_0|\ll |g(t)|$ near it.
+A finite cover supplies the analogous bound with finitely many
+centers throughout the interval. Thus for $R\le |x|\le 2R$
+the set lies in finitely many strips $|y-t_0x|\ll R^{1-n}$
+of total area $O_f(R^{2-n})$. Interchange the coordinates for
+the other chart and sum dyadically. The area beyond radius $B\ge1$
+is $O_f(B^{2-n})$. An open subset gives positivity.
+Dilating $\mathcal B$ by $U$ and cutting off at $P$ therefore gives
+the claimed upper bound and the needed approximation, since
+$P/U\ge T^{1/1200}$ for $m\le T^{1/400}$.
+See \leanref{BeyondBox/GranvilleCount/Unary}{99}{GranvilleCount.lineVol_estimate} and
+\leanref{BeyondBox/GranvilleCount/Dilation}{63}{GranvilleCount.RegularForm.volume_estimate}.
+\end{proof}
+
+\begin{proposition}
+With the preceding hypotheses the coefficient in the unrestricted
+argument count is positive and equals
+\[
+ \frac Ve\sum_{m\ge1}m^w
+ \prod_p\bigl(A_p(v_p(m))-A_p(v_p(m)+1)\bigr),
+ \qquad V=\operatorname{vol}\{z:0<|F_*(z)|\le1\}.
+\]
+The two coefficients for the tests modulo four are nonnegative and
+sum to this coefficient.
+\end{proposition}
+\begin{proof}
+The off-modulus sieve contributes
+$\prod_{p\nmid Q}(1-p^{-2})$ in the binary case. By the Chinese
+remainder theorem the remaining fraction is the product over $p\mid Q$
+of $A_p(v_p(mk))$. Their product $\rho(m,k)$ is bounded by
+$C_f^{\omega(mk)}(mk)^{-2}$ for some constant $C_f\ge1$, where
+$\omega$ counts distinct prime divisors. The divisor bound absorbs
+$C_f^{\omega(mk)}$. Restricted probabilities are bounded by the
+unrestricted one. Absolute convergence permits differencing in $k$
+by the Euler product, yielding the displayed formula. A zero local
+factor before differencing simply forces every corresponding term to
+vanish. The product of the differences is nonnegative and bounded by
+$\rho(m,1)$, giving the claimed summand bound $O_{f,\eps}(m^{w-2+\eps})$.
+
+For positivity regroup the double series by $u=mk$. Its coefficient
+of $\rho(u,1)$ is multiplicative with value
+$p^{hw}-p^{(h-1)w}\ge0$ at $p^h$, $h>0$. The $u=1$ term is the
+positive product of the baseline probabilities. Finally the two
+restricted argument counts are nonnegative and partition the
+unrestricted count. Divide by $T^j$ and pass to the limit.
+See \leanref{BeyondBox/GranvilleCount/Sigma}{89}{GranvilleCount.LocalLaw.sigma_product},
+\leanref{BeyondBox/GranvilleCount/Summand}{29}{GranvilleCount.LocalLaw.summand_bound},
+\leanref{BeyondBox/GranvilleCount/Euler}{72}{GranvilleCount.LocalLaw.series_pos},
+\leanref{BeyondBox/GranvilleCount/Arguments}{89}{GranvilleCount.Family.split},
+\leanref{BeyondBox/GranvilleCount/Inputs}{46}{GranvilleCount.lineFull} and \leanref{BeyondBox/GranvilleCount/Inputs}{60}{GranvilleCount.planeSplit}.
+\end{proof}

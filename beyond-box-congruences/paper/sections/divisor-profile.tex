@@ -1,0 +1,154 @@
+\subsection*{From Fourier bands to the local divisor law}
+
+Fix $r\geq 2$, $M=r+1$, $L=\log X$ and $n$ uniform on
+$\{1,\ldots,\lfloor X\rfloor\}$. Write $\tau(m)$ for the number of
+positive divisors. Put
+\[
+ y_d=\frac{\log d-\tfrac12r\log n}{L},\qquad
+ \nu_n=\frac{1}{\tau(n^r)}\sum_{d\mid n^r}\delta_{y_d}.
+\]
+Let $V$ be the decreasing rearrangement of the sticks
+$(1-U_i)\prod_{j<i}U_j$ from independent uniform variables on $(0,1)$.
+For the formal distribution, coordinate $k$ of the decreasing
+rearrangement, starting with $k=0$, is the supremum over all sets of
+$k+1$ indices of the minimum on that set. This is a countable
+measurable formula. For distinct positive summable entries the number
+of larger entries is a finite, injective rank. Enumerating these ranks
+in increasing order gives a permutation realizing the formula.
+Only the law of $V$ is needed on the space of the arithmetic coupling.
+The sticks are successive differences of the products of the $U_i$,
+and $\chi=-\int_0^1\log u\,du=1$. Thus $\log M>\chi$ for $r\geq2$.
+Given these weights, let $\nu_V$ be the law of $\sum_i V_iD_i$ with
+independent uniform digits $D_i$ in $\{-r/2,1-r/2,\ldots,r/2\}$.
+Write $P_i$ for the prime factors of $n$ in decreasing order, with
+multiplicity, padded by ones. The coupling condition is
+\[
+ \sum_i|\log P_i/L-V_i|\longrightarrow 0
+ \quad\text{in probability}.
+\]
+This holds for the coupling of Haddad and Koukoulopoulos by Markov's
+inequality. Their Theorem 1 bounds the expectation of the unscaled sum
+by an absolute constant. The expectation bound enters as a named
+hypothesis only for that instance.
+
+\begin{theorem}
+Assume the Ford and Harper estimates of the band argument. Under the
+coupling condition, $\nu_V$ almost surely has a continuous density
+$f_V$ supported on $[-r/2,r/2]$. For each
+$0\leq\delta<\log M-1$ and $w=L^{-1-\delta}$,
+\[
+ \sup_{x\in\R}\left|\frac{\nu_n((x,x+w])}{w}-f_V(x)\right|
+ \longrightarrow 0\quad\text{in probability}.
+\]
+All four choices of endpoints hold simultaneously.
+\end{theorem}
+
+\begin{proof}
+First, the sticks have total mass one and are pairwise distinct almost
+surely. Their partial sums telescope, hence their sum $S$ is at most
+one. Prepending an independent uniform $u$ replaces $S$ by
+$1-u+uS\geq S$ and preserves the distribution. The two values must
+agree almost surely since their rational upper level sets are nested
+with equal probabilities. Thus $S=1$. Equality of the first stick and
+a fixed later stick prescribes a single value of $u$ given the tail.
+The same observation after removing a finite prefix treats every pair.
+
+For compact frequencies, fix a small $e>0$. Outside an event of
+arbitrarily small probability there exists a finite prefix of weights
+with remaining mass at most $e$ and all its successive gaps, including
+the last gap to the next weight, greater than $3z$ for a deterministic
+$0<z\leq e$. This follows by increasing unions as $z$ decreases.
+When the matching error is at most $z$, all the corresponding prime
+factors have multiplicity one. In a uniform divisor of $n^r$ the digits
+on this prefix are independent and uniform. The residual integer has
+logarithm at most $(e+z)L$. Both its centered contribution and the error
+in replacing the prefix by the infinite digit series are bounded by
+$r(e+z)/2$ each. The Lipschitz bound for complex exponentials gives
+uniform convergence of characteristic functions in probability on
+every fixed compact interval.
+
+Choose $1+\delta<b<\log M$. Use dyadic bands
+$2^j<|t|\leq 2^{j+1}$ and denote the supremum norm of the corresponding
+inverse Fourier integral by $B_j$. The band bound controls
+$\sum_{j\geq k,\ 2^j\leq L^b}B_j(\nu_n)$ in probability as $k$ grows.
+Every fixed finite sum transfers to $\nu_V$ by compact frequency
+convergence. The bad events for these finite sums increase with their
+upper cutoff, so the same probability bound holds for the infinite
+tail of $\nu_V$. In particular the series of norms is almost surely
+summable. Adding the integral over $[-1,1]$ gives a uniformly convergent
+series of continuous functions. Let $f_V$ be its real part.
+
+Take a nonnegative smooth bump $\psi$ supported on $[-1,1]$ with
+integral one. Use $\psi_l(x)=l^{-1}\psi(x/l)$,
+$l=L^{-c}$ and $1+\delta<c<b$. Fourier inversion and Fubini bound
+the error after averaging the last complete truncation by
+\[
+ \frac{\int_{\R}|t|^q|\widehat\psi(t)|\,dt}{l(lL^b)^q}.
+\]
+Choose an integer $q$ with $q(b-c)>c$. The bound tends to zero.
+Averaging contracts each band in supremum norm. At a fixed lower
+cutoff $2^k$ the inverse Fourier integral has a deterministic Lipschitz
+constant depending only on $k$. The two tail bounds and compact
+frequency convergence therefore give a uniform approximation of
+$\nu_n*\psi_l(y)$ by $f_V(x)$ for all $|y-x|\leq w+l$ in probability.
+
+For each window use the integrals over its enlargement and contraction
+by $l$ at each end. They bound its mass from above and below regardless
+of endpoint conventions. The extra relative length $2l/w$ tends to
+zero. Applying the same argument to $\nu_V$ itself, with fixed
+intervals and $l\to0$, identifies every half-open interval mass as
+the integral of $f_V$. The approximants are nonnegative. The digit
+bound gives the claimed support and hence integral one.
+\end{proof}
+
+\leanref{BeyondBox/DivisorProfile/Ranking}{110}{BeyondBox.DivisorProfile.pdProcess_order}
+\leanref{BeyondBox/DivisorProfile/Coupling}{119}{BeyondBox.DivisorProfile.FactorCoupling.low}
+\leanref{BeyondBox/DivisorProfile/Transfer}{105}{BeyondBox.DivisorProfile.summable_ae}
+\leanref{BeyondBox/DivisorProfile/Density}{106}{BeyondBox.DivisorProfile.profile_density}
+\leanref{BeyondBox/DivisorProfile/Main}{65}{BeyondBox.DivisorProfile.c09_local_law}
+\leanref{BeyondBox/DivisorProfile/Main}{100}{BeyondBox.DivisorProfile.c09_max_error}
+
+The band argument needs a strict intermediate exponent. At
+$\delta=\log M-1$ there is no such exponent, and for $r=1$ even
+$\delta=0$ is outside its range.
+
+\begin{corollary}
+Let $\Delta(m)=\sup_u\#\{d\mid m:u<\log d\leq u+1\}$.
+Then $L\Delta(n^r)/\tau(n^r)$ converges in law to
+$\sup_x f_V(x)$. For $r=2$ and $h=L^{-\delta}$,
+\[
+ \frac{L}{h\tau(n^2)}
+ \#\{a<b:\gcd(a,b)=1,\ ab\mid n,\ \log(b/a)\leq h\}
+ \ \longrightarrow\ f_V(0)
+ \quad\text{in law},
+\]
+and $f_V(0)>0$ almost surely.
+\end{corollary}
+
+\begin{proof}
+For $\Delta$ rescale the translates at $\delta=0$ and take suprema.
+For ratios, reduce $d/n=b/a$ to lowest terms. The conditions
+$d\mid n^2$ and $ab\mid n$ correspond bijectively, with inverse
+$d=(n/a)b$. The required counts use the interval $(0,h/L]$.
+
+The random digit law is invariant under reindexing. In stick order let
+$g$ be the density from the independent remaining sticks after rescaling.
+The first digit gives, by continuity,
+\[
+ 3u f_V(0)=g(0)+g((1-u)/u)+g(-(1-u)/u).
+\]
+The zero event on the left implies $g(0)=0$ and the two events have
+equal probability. They agree almost surely. Thus for almost every tail
+with $g(0)=0$, both other values vanish for almost every $u$. Continuity
+then forces $g$ to vanish everywhere, contradicting its integral one.
+\end{proof}
+
+\leanref{BeyondBox/DivisorProfile/Main}{79}{BeyondBox.DivisorProfile.c09_delta}
+\leanref{BeyondBox/DivisorProfile/Main}{87}{BeyondBox.DivisorProfile.c09_ratios}
+\leanref{BeyondBox/DivisorProfile/Stick}{138}{BeyondBox.DivisorProfile.stationary_positive}
+
+\paragraph{Published inputs.}
+The coupling estimate is Theorem 1 of T. Haddad and D. Koukoulopoulos,
+\emph{On Arratia's coupling and the Dirichlet law for the factors of a
+random integer}, \url{https://arxiv.org/abs/2406.09360}.
+The prime estimates are specified in the band argument.

@@ -1,0 +1,62 @@
+\subsection{Two tests for the determinant}\label{sp:joint}
+
+We give the arithmetic calculation for a single block. It obtains
+the consequence of (10) of \src{Sparse_Varieties} directly on the
+digit kernel. Let $U$ be a subspace of the generic modified bundle
+defined over the base field of rational functions. At a rational
+specialization write $\Gamma$ for the intersection of the specialized
+subspace with the integral digit and auxiliary lattice. Put
+$\Gamma_0=\Gamma\cap(\Z^n\oplus0)$, $V=\Q\Gamma_0$, and let
+$T=a(\Gamma_0\bmod p)$. By saturation,
+$\Gamma_0=V\cap\Z^n$ in the digit coordinates. We need the bound
+\[
+ h_{\det S_U}\le O_U(1)-\log c_H(V)-t\log |T|.
+\]
+Here $S_U$ is the tautological subbundle on the Grassmannian graph.
+All constants may depend on the fixed graph and metric.
+
+At a place over $p$, let $A$ be the integral quotient $[a\ I]$
+restricted to $\Gamma$ in lattice coordinates, and let $M$ be the
+matrix of the integral tautological lattice in this frame. Each
+entry of $AM$ belongs to $(\pi)$, where $|\pi|=p^{-t}$.
+Choose a minimal subset of the output coordinates separating $T$.
+Its cardinality $s$ satisfies $|T|\le p^s$. Minimality gives, for
+each chosen coordinate, an element of $T$ supported on that coordinate
+among the chosen ones and nonzero there. Lift these elements to
+vectors of $\Gamma$ and form the column matrix $Y$. For the selected
+rows $X$ of $A$, the reduction of $XY$ is diagonal and invertible.
+Writing $XM=\pi Z$, use
+\[
+ \begin{pmatrix}I&0\\X&I\end{pmatrix}
+ \begin{pmatrix}M&-Y\\0&XY\end{pmatrix}
+ =
+ \begin{pmatrix}I&0\\0&\pi I_s\end{pmatrix}
+ \begin{pmatrix}M&-Y\\Z&0\end{pmatrix}.
+\]
+Taking determinants gives $\pi^s\mid\det M$, hence
+$\log|\det M|\le-t\log |T|$. This works in a local ring and charges
+dependent measurements just once.
+
+At infinity start a basis of $\Gamma$ with a basis of $\Gamma_0$,
+completing by lifts of a basis of the auxiliary image. In the digit
+frame the metric divides coordinate $i$ by its observed width $g_i$,
+the maximum of one and the absolute values of that digit at all
+sites. Apply the contraction $\operatorname{diag}(g_i/H_i)$,
+then take scalar products with an orthonormal basis of $S_H V$.
+Complete these rows by auxiliary coordinate projections with a nonzero
+minor on the auxiliary image. The resulting matrix is block upper
+triangular. The first diagonal determinant has absolute value
+$c_H(V)$ and the other has absolute value at least one by integrality.
+This proves the needed lower bound on the exterior norm, up to a
+fixed metric constant. Both arguments allow empty minors.
+
+Using the primitive wedge in the ambient lattice, the finite places
+outside $p$ cost a bounded amount by integrality of the inclusion
+away from fixed bad primes. Over $p$ the inverse of the determinant
+of the inclusion occurs in the norm of that wedge. The height is
+the negative sum of the weighted log norms. Since the weights over
+$p$ sum to one, the two tests give the assertion, also after averaging
+over geometric lifts. In Lean the integral frames and the height
+comparison are supplied by \texttt{Joint.Frames}. The selection,
+divisibility, metric bound and summation are proved in
+\texttt{Joint.Frames.determinant}.

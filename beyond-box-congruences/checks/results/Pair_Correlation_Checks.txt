@@ -1,0 +1,25 @@
+rank   unperturbed       with 1/10000 added to r_d
+   1   20.7840182091     17.8790612814
+   2   20.3984169952     18.4590418222
+   3   20.0128157812     18.8166204900
+   4   19.6272145673     18.9409459208
+   5   19.2416133533     18.8691725108
+   6   18.8560121394     18.6611303865
+   7   18.4704109255     18.3705961203
+   8   18.0848097115     18.0342793750
+   9   17.6992084976     17.6737836715
+  10   17.3136072836     17.3008544493
+  11   16.9280060697     16.9216194828
+  12   16.5424048558     16.5392090118
+  13   16.1568036418     16.1552050812
+  14   16.2537734761     16.2527558140
+  15   17.2537734761     17.2527558140
+  16   18.2537734761     18.2527558140
+Band exponent at u=0: -16.13894000
+Final saving (lower bound before rounding): 0.007384111692
+equal ranks from narrow to wide [15]
+clustered ranks from narrow to wide [8, 8, 9, 10, 11, 12, 13, 14, 15, 15]
+Distinct list weight and upper bound: 283/2310 10517/46200
+Exact product and upper sieve checks: 6648
+Parity and product multisets agree for 2 <= N <= 90.
+All finite checks passed.

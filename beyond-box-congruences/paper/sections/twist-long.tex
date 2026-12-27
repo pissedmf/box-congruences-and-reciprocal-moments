@@ -1,0 +1,55 @@
+\subsection*{Ordinary minima in the longer one-point range}
+
+Write $Q(a,b)=b(a^3+Aab^2+Bb^3)$ and $H(a,b)=\max(|a|,|b|)$.
+For primitive $v$ with $Q(v)\ne0$ let $w(v)$ be the largest positive
+integer whose square divides $|Q(v)|$. Set $w(v)=0$ otherwise.
+The sign matters because a shortest vector can have negative quartic
+value. Conditional on (V) and the line and diagonal presentations of
+the radical estimate, for $R,Y\ge1$ we have
+\[
+ \#\{v\in\Z^2:H(v)\le R,\ w(v)\ge Y\}
+ \ll_{A,B,\eps} R^\eps(1+R^2/Y).
+\]
+Indeed the separable cubic, padded to degree four, has the extra
+boundary point at infinity. Its binary value at the rational argument
+$a/b$ is exactly $Q(a,b)$ because the two primitive representatives
+differ by sign. Recording the sign of $b$ gives an injection into two
+copies of the projective argument family, preserving the height and
+square part. Apply \leanref{BeyondBox/TwistKummer/Main}{30}{BeyondBox.TwistKummer.square_estimates}.
+\leanref{BeyondBox/TwistLong/Box}{47}{BeyondBox.TwistLong.box}
+
+For a root of modulus $u^2$ write $u=dg$ with $(d,g)=1$ and
+$t^3+At+B\equiv0\bmod g^2$. Reducing $(b,a-tb)$ modulo
+$(d^2,g^2)$ gives at most $u^2$ labels on $\{0,\ldots,u\}^2$.
+Two equal labels give a nonzero difference in the lattice of height
+at most $u$. Hence its shortest height $\lambda$ satisfies
+$1\le\lambda\le u$.
+\leanref{BeyondBox/TwistLong/Minima}{86}{BeyondBox.TwistLong.lam_upper}
+
+Write a shortest vector as $ev$ with $e>0$, $v=(a,b)$ primitive.
+For an ordinary root assume $Q(v)\ne0$. We have $d^2\mid eb$ and
+$g^2\mid e(a-tb)$. The cubic factor satisfies
+\[
+ a^3+Aab^2+Bb^3=(a-tb)(a^2+tab+(t^2+A)b^2)
+                  +(t^3+At+B)b^3.
+\]
+Multiplying by $e$ and combining the two coprime divisibilities
+gives $u^2\mid eQ(v)$. If $|Q(v)|=D w(v)^2$ with $D$ squarefree,
+then $u^2\mid D(ew(v))^2$, so $u\mid ew(v)$.
+\leanref{BeyondBox/TwistLong/Content}{56}{BeyondBox.TwistLong.modulus_divides}
+\leanref{BeyondBox/TwistLong/Content}{87}{BeyondBox.TwistLong.square_bound}
+
+For fixed $e,v$ set $N=e|Q(v)|$. In the retained range
+$u\le\sqrt X$,
+\[
+  1\le N\le |Q(ev)|\le (1+|A|+|B|)H(ev)^4\ll_{A,B} X^2 .
+\]
+The full modulus parameter $u$ and the marked divisor $k$ in $u=mk$
+both divide $N$. Once those are given, the remaining label is a
+projective root at $u^2$. Applying the divisor and projective root
+estimates with sufficiently small exponents makes the number of labels
+at most $X^{\eta/10000}$ for each fixed $\eta>0$ and large $X$.
+This supplies the ordinary vectors and their multiplicities for the
+reciprocal-minimum argument.
+\leanref{BeyondBox/TwistLong/Multiplicity}{89}{BeyondBox.TwistLong.multiplicity}
+\leanref{BeyondBox/TwistLong/Main}{47}{BeyondBox.TwistLong.minima}

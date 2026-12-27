@@ -1,0 +1,312 @@
+\subsection*{Polynomial bands on the two-sphere}
+
+For degree $b\ge 1$ put $M=\binom{b+2}{2}$. The multiplicities in
+an unordered selection of $b$ elements of a three-element set index
+all the ternary monomials of degree $b$. Write $P_c$ for their linear
+combination with coefficient vector $c\in\R^M$ and $\Pi_x v =
+v-(x\cdot v)x$ at a unit vector $x$. On the sphere the critical
+equation is $\Pi_x\nabla P_c(x)=0$. With
+$\lambda=x\cdot\nabla P_c(x)$ the Hessian at such a point acts on the
+tangent plane by
+\[
+ u\longmapsto \Pi_x\bigl((\nabla^2P_c(x)-\lambda I)u\bigr).
+\]
+Indeed, for a spherical path with velocity $u$ and acceleration $a$,
+differentiating $x\cdot x=1$ twice gives
+$x\cdot a=-u\cdot u$. The second derivative along the path is then
+the quadratic form of the displayed operator.
+\leanref{BeyondBox/SphereRestriction/Kernel}{155}{BeyondBox.SphereRestriction.surface_second_deriv}
+
+The failure of the Morse condition is witnessed by a pair of unit
+vectors $x,u$ satisfying the critical equation, $x\cdot u=0$ and the
+vanishing of the displayed vector. These are closed conditions and
+the pair ranges over a compact space. The Morse locus is therefore
+open. It excludes the zero form and is stable under nonzero scaling.
+A compact family $S$ in this locus has a compact thickening $T$
+inside the locus. For a sufficiently small $\eta>0$, every sup-norm
+perturbation of a point of $S$ by at most $\eta$ lies in $T$ and
+has some coordinate of magnitude at least $\eta$. Otherwise the zero
+form would lie in the same thickening.
+\leanref{BeyondBox/SphereRestriction/Openness}{102}{BeyondBox.SphereRestriction.morse_margin}
+
+At a regular site some minor $x_i\,\partial_jP_c-x_j\,\partial_iP_c$
+is nonzero. If all vanished, multiplication by $x_i$ and summation
+over $i$ would force $\nabla P_c=(x\cdot\nabla P_c)x$. Replace ambient
+coordinates $i,j$ by $P_w$ and the sphere equation while keeping the
+last coordinate and all parameters. The differential has zero kernel
+by the minor condition, so it gives local holomorphic coordinates.
+\leanref{BeyondBox/SphereRestriction/Regular}{98}{BeyondBox.SphereRestriction.regular_chart}
+
+\begin{lemma}
+Near a real Morse critical point the critical site and its radial
+multiplier can be continued holomorphically in the coefficients.
+\end{lemma}
+\begin{proof}
+Over $\C$ consider the map
+\[
+ (x,\lambda,w)\longmapsto
+ (\nabla P_w(x)-\lambda x,\, x\cdot x-1,\, w)
+\]
+with the bilinear dot product. A vector in the kernel of its differential
+has zero coefficient component. Its remaining components $u,r$ satisfy
+$x\cdot u=0$ and $(\nabla^2P_c(x)-\lambda I)u=rx$.
+Over the reals projection to the tangent plane gives $u=0$ by the
+Morse hypothesis, and then $r=0$. The complex case follows by taking
+real and imaginary parts at the real base point. The analytic inverse
+function theorem applied to $(0,0,w)$ gives the branch.
+\leanref{BeyondBox/SphereRestriction/Branch}{89}{BeyondBox.SphereRestriction.Morse.critical_branch}
+\end{proof}
+
+\begin{lemma}
+After translation to a critical section, suppose the local holomorphic
+Taylor expansion of the measured value is
+\[
+ p=h(w)+aX^2+2b'XY+c'Y^2,
+ \qquad (b')^2-ac'\ne 0
+\]
+at the base point, where the three quadratic coefficients can depend
+on $X,Y,w$. There are holomorphic coordinates $u,v,w$ with $p=h(w)+uv$.
+\end{lemma}
+\begin{proof}
+A constant shear $Y\mapsto Y+kX$ makes $a$ nonzero at the base point.
+One of $k=0,1,-1$ works, since otherwise all three coefficients would
+vanish there. The discriminant $D=(b')^2-ac'$ is unchanged. Choose
+a square root $r_0$ of its base value $D_0$, and set
+$r=r_0\exp(\tfrac12\log(D/D_0))$ on a neighbourhood where the logarithm
+is analytic. Then
+\[
+ u=aX+(b'+r)Y,\qquad v=X+\frac{b'-r}{a}Y
+\]
+have the required product. Their Jacobian determinant at the critical
+section is $-2r_0$, since derivatives of the coefficients multiply a
+vanishing coordinate. The analytic inverse function theorem applies
+with the parameters fixed.
+\leanref{BeyondBox/SphereRestriction/Coordinates}{184}{BeyondBox.SphereRestriction.product_coordinates}
+\end{proof}
+
+To construct the Taylor expansion used in this argument, let $q(w)$
+be the critical branch and take an index $k$ with $q_k\ne0$ at the
+base point. Write $i,j$ for the two other indices. Set
+$y_i=q_i+X$ and $y_j=q_j+Y$, solving for $y_k$ by the holomorphic
+square root of $1-y_i^2-y_j^2$ that agrees with $q_k$ at the base
+point. Then
+\[
+ y_k-q_k=
+ -\frac{(2q_i+X)X+(2q_j+Y)Y}{y_k+q_k}.
+\]
+This writes $d=y-q=Xu+Yv$ with $u,v$ holomorphic and with base
+values forming a tangent basis. The inverse projects to the two
+free coordinates and subtracts $q_i,q_j$. On the nearby sphere the
+last coordinate is forced since $y_k+q_k$ stays nonzero.
+\leanref{BeyondBox/SphereRestriction/Graph}{69}{BeyondBox.SphereRestriction.sphere_graph}
+\leanref{BeyondBox/SphereRestriction/Graph}{157}{BeyondBox.SphereRestriction.sphere_chart}
+
+There is an exact expansion
+\[
+ P_w(y)=P_w(q)+\nabla P_w(q)\cdot d+d^{\mathsf T}H d
+\]
+with $H$ analytic and $H+H^{\mathsf T}$ equal at the base point to
+the ambient Hessian. To see this, add polynomial terms linearly.
+For multiplication of a term $p$ by the coordinate $y_k$, replace
+its previous remainder matrix $H_p$ by
+$y_kH_p+\nabla p(q)e_k^{\mathsf T}$. This proves both identities
+by polynomial induction. As $2q\cdot d=-d\cdot d$ and
+$\nabla P_w(q)=\lambda q$, the exact difference is
+\[
+ 2(P_w(y)-P_w(q))=d^{\mathsf T}(H+H^{\mathsf T}-\lambda I)d.
+\]
+The matrix on the right at the base point is nonsingular on the
+tangent plane. Indeed, if a tangent vector were sent perpendicular to
+both $u$ and $v$, it would solve the homogeneous linearized critical
+system for some radial multiplier. The kernel argument above rules
+this out. Substituting $d=Xu+Yv$ gives the binary quadratic expression
+with nonzero discriminant. This constructs the required product chart.
+\leanref{BeyondBox/SphereRestriction/Taylor}{132}{BeyondBox.SphereRestriction.TaylorMatrix.family}
+\leanref{BeyondBox/SphereRestriction/Projected}{84}{BeyondBox.SphereRestriction.Morse.binary_discriminant}
+\leanref{BeyondBox/SphereRestriction/NormalForm}{54}{BeyondBox.SphereRestriction.Morse.normal_form}
+
+\begin{lemma}
+In a regular chart of the resolution with $t$ sites and the product
+normal forms above, a prime with positive incidence order $e$ and
+Jacobian order $f$ satisfies $(t-2)e\le f$.
+\end{lemma}
+\begin{proof}
+The incidence generators $P_w(x_i)-P_w(x_1)$ have bidegree $(b,1)$.
+Multiplying every site by a local unit $r$ and all coefficients by a
+local unit $v$ scales each generator by the common unit $vr^b$,
+preserving divisibility by powers of the local equation.
+\leanref{BeyondBox/SphereRestriction/Sections}{50}{BeyondBox.SphereRestriction.pair_scale}
+\leanref{BeyondBox/SphereRestriction/Incidence}{46}{BeyondBox.SphereRestriction.LocalIncidence.principal}
+
+Choose the two rows at each critical site to be $dv_i,du_i$ and the
+regular rows at each other site to start with $dp_i$. Parameter rows
+are retained throughout. At the critical sites substitute
+\[
+ dp_i=u_i\,dv_i+v_i\,du_i+dh_i .
+\]
+The last summand is a linear combination of the parameter rows.
+Simultaneous substitution thus multiplies the determinant by the
+product of the $u_i$ over the critical sites. No $u_i$ can vanish
+identically, for then its differential would be a zero row of the
+regular Jacobian. In the local discrete valuation ring each is thus
+a power of a uniformizer times a unit. Replacing $du_i$ by
+$du_i/u_i$ cancels this product in the fraction field. Finally subtract
+the first measurement row from every other measurement row. These
+operations preserve the original determinant, and the new matrix has
+$t-1$ differential rows of functions divisible by the $e$th power of
+the local equation $s$. Every remaining row is regular or logarithmic.
+In the logarithmic frame only the column normal to $s=0$ can have a pole.
+Multiplication of this one column by $s$ leaves a regular matrix whose
+$t-1$ special rows are divisible by $s^e$. Hence $f+1\ge(t-1)e$,
+as required. The offsets $h_i$ need not be different.
+\leanref{BeyondBox/SphereRestriction/Discrepancy}{95}{BeyondBox.SphereRestriction.MorseFrame.chart}
+\leanref{BeyondBox/SphereRestriction/Discrepancy}{107}{BeyondBox.SphereRestriction.MorseFrame.discrepancy}
+\end{proof}
+
+\begin{theorem}
+Assume the empty-boundary height input, the uniform sphere-curve
+estimate, and the fixed geometric resolution presentations for compact
+Morse coefficient families. For every $\eps>0$ and compact Morse
+family $S$ of ternary forms of degree $b\ge1$,
+\[
+ \#\{n\in\Z^3: |n|=R,\ |P_c(n)-a|\le HR^{b-1}\}
+ \ll_{S,b,\eps}(1+H)R^\eps
+\]
+uniformly for $c\in S$, $a\in\R$, $H\ge0$, $R\ge2$.
+\end{theorem}
+\begin{proof}
+Use the linear measurements with entries $n^\alpha/R^{b-1}$
+for $|\alpha|=b$. Their magnitudes on the radius-$R$ sphere are
+at most $R$. The principal open where one selected difference
+is nonzero is nonempty. Use the two first coordinate axes for the
+selected sites and take $P_w=x_1^b$. Intersecting this open with the
+fixed chart makes the actual gap
+\[
+ \Delta_b=\max_i \frac{|P_w(x_i)-P_w(x_1)|}{\lVert w\rVert R^b}
+\]
+positive. This agrees with the gap of the normalized measurements,
+as a common factor $R^{b-1}$ cancels.
+\leanref{BeyondBox/SphereRestriction/Sections}{72}{BeyondBox.SphereRestriction.pairSection}
+\leanref{BeyondBox/SphereRestriction/PolynomialGap}{68}{BeyondBox.SphereRestriction.polynomial_agreement}
+
+The compact margin above permits the coefficient grids
+of C06. The fixed resolution comparison for $k=1$ has coefficient
+$t-2$ on the logarithmic gap and height costs $t+3$ and $M+1$.
+For $0<\delta<1$ choose
+$(t-2)(1+\delta)>t+3+2(M+1)$. The uniform narrow-band reduction,
+curve estimate and covering argument of the preceding section now
+apply to this measurement. Dividing the stated window and its centre
+by $R^{b-1}$ gives exactly the normalized band.
+\leanref{BeyondBox/SphereRestriction/Polynomial}{64}{BeyondBox.SphereRestriction.bounded_monomialMap}
+\leanref{BeyondBox/SphereRestriction/Main}{28}{BeyondBox.SphereRestriction.polynomial_band}
+\end{proof}
+
+The fixed geometric presentations remain explicit hypotheses.
+They include the construction of the resolution, the compatibility
+of its local charts with the principalized incidence ideal, and the
+height and metric data needed by the common comparison theorem.
+The formal local computations give the analytic and determinant
+steps independently of that global construction.
+
+\subsection*{From one band to restrictions}
+
+We give an alternative proof of the restriction assertions of C06 using
+a first derivative and exact integer orthogonality. Write
+$e(t)=\exp(2\pi i t)$. For a finite subset $A$ of the lattice sphere
+of radius $R$ let
+\[
+ U(y)=\sum_{n\in A} c_n e(n\cdot y),\qquad E=\sum_{n\in A}|c_n|^2 .
+\]
+The normalized Haar $L^2$ norm of $U$ on the torus is $\sqrt E$ by
+orthogonality. The formal proof identifies $U$ with its continuous
+representative on the product of unit circles and uses the corresponding
+orthonormal family in Mathlib.
+\leanref{BeyondBox/SphereRestriction/Restriction}{158}{BeyondBox.SphereRestriction.haarNorm_sq}
+
+\begin{lemma}
+Suppose $\phi_n$ are real $C^1$ phases on $[0,1]$ and $k_n$ are
+integers with $|\phi_n'-k_n|\le D$. Suppose also that every integer
+is used at most $B$ times. Then
+\[
+ \int_0^1\left|\sum_{n\in A} c_n e(\phi_n(t))\right|^2dt
+ \le 2\bigl(1+(2\pi D)^2\bigr) B E .
+\]
+\end{lemma}
+\begin{proof}
+Let $F(t,s)=\sum_n c_n e(\phi_n(s)-k_ns)e(k_nt)$.
+Grouping equal frequencies and applying Cauchy--Schwarz on each
+group bounds $\int_0^1 |F(t,s)|^2dt$ by $BE$ for every $s$.
+Applying the same calculation to $\partial_s F$ gives
+$(2\pi D)^2BE$. The fundamental theorem of calculus and
+Cauchy--Schwarz give the pointwise bound
+\[
+ |F(t,t)|^2\le 2|F(t,0)|^2+2\int_0^1|\partial_sF(t,s)|^2ds .
+\]
+Integration in $t$ and Fubini's theorem finish the proof.
+\leanref{BeyondBox/SphereRestriction/Orthogonality}{97}{BeyondBox.SphereRestriction.series_energy}
+\leanref{BeyondBox/SphereRestriction/Trace}{68}{BeyondBox.SphereRestriction.trace_estimate}
+\leanref{BeyondBox/SphereRestriction/Modulation}{59}{BeyondBox.SphereRestriction.packet_energy}
+\end{proof}
+
+\begin{corollary}
+Assume every band of half-width $H\ge0$ in a unit normal direction
+contains at most $B_0(1+H)$ points of $A$. Let $\gamma$ be a lift of a
+unit-speed arc of length $T>0$ whose velocity coordinates have Lipschitz
+constant at most $K$. For an integer $N\ge1$ put $L=T/N$.
+If $RL^2\le 1$ or $K=0$, then
+\[
+ \int_0^T |U(\gamma(s))|^2ds
+ \le 2\bigl(1+(2\pi(1+dK))^2\bigr)(T+N) B_0 E .
+\]
+\end{corollary}
+\begin{proof}
+On a subinterval starting at $a$ use $\phi_n(t)=n\cdot\gamma(a+Lt)$
+and $k_n=\lfloor L n\cdot\gamma'(a)\rfloor$. Since $|n_j|\le R$,
+\[
+ |\phi_n'(t)-k_n|\le 1+dKRL^2\le 1+dK .
+\]
+The frequencies rounding to $k$ lie in the band with centre $k/L$
+and half-width $1/L$ in the direction $\gamma'(a)$. Apply the lemma
+with $B=B_0(1+1/L)$ and rescale the interval. The factor of $L$
+from rescaling gives $L+1$ per subinterval, hence $T+N$ in total.
+\leanref{BeyondBox/SphereRestriction/Local}{90}{BeyondBox.SphereRestriction.UnitPath.local_energy}
+\leanref{BeyondBox/SphereRestriction/Partition}{26}{BeyondBox.SphereRestriction.UnitPath.partition_energy}
+\end{proof}
+
+For a unit segment take $K=0$ and $N=1$. For an arclength arc of
+class $C^2$ take $N=\lceil T\sqrt R\rceil$. Compactness and the
+mean value theorem give a common $K$, and $T+N\le (2T+1)\sqrt R$
+for $R\ge 2$. Applying the one-band bound at exponent $2\eps$ yields
+\[
+ \|U\|_{L^2(\mathrm{segment})}
+ \ll_{d,\eps}R^{(d-3)/2+\eps}\|U\|_2,\qquad
+ \|U\|_{L^2(\gamma)}
+ \ll_{\gamma,\eps}R^{1/4+\eps}\|U\|_2\quad(d=3).
+\]
+\leanref{BeyondBox/SphereRestriction/Restriction}{170}{BeyondBox.SphereRestriction.torus_segment}
+\leanref{BeyondBox/SphereRestriction/Restriction}{180}{BeyondBox.SphereRestriction.torus_curve}
+
+For a general compact parametrization, let $\sigma>0$ be its speed,
+of class $C^1$ near the measured interval. A smooth cutoff extends
+$\sigma$ positively by interpolating with the constant one outside
+a smaller neighbourhood. The map $\tau(t)=\int_0^t \sigma(s)\,ds$
+is strictly increasing with a $C^2$ inverse on its image. Composing
+each local lift with the inverse gives speed one. Change of variables
+identifies the integral with density $\sigma(t)$ with the integral
+in arclength. No global torus lift is required. A local lift can be
+extended with a smooth cutoff on a smaller neighbourhood, and a finite
+subdivision subordinate to these neighbourhoods lets us sum the
+squared bounds above. This subdivision depends only on the curve.
+\leanref{BeyondBox/SphereRestriction/Arcs}{76}{BeyondBox.SphereRestriction.ArclengthArc.partition}
+\leanref{BeyondBox/SphereRestriction/Reparam}{35}{BeyondBox.SphereRestriction.RegularArc.arclength}
+\leanref{BeyondBox/SphereRestriction/Reparam}{83}{BeyondBox.SphereRestriction.torus_regular}
+
+For context see X. Huang and C. Zhang,
+\href{https://arxiv.org/abs/1902.09019}{\emph{Restriction of toral
+eigenfunctions to totally geodesic submanifolds}}, Conjecture 2,
+and C. Zhang and Z. Zhu,
+\href{https://arxiv.org/abs/2606.08650}{\emph{Restriction estimates
+for toral eigenfunctions and lattice points in spherical regions}},
+Theorem 2.5 on flat restrictions and band counts.
+The three-dimensional smooth-curve conjecture would require exponent
+$\eps$, beyond the estimate here.

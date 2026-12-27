@@ -1,0 +1,185 @@
+\subsection{Conditional Fourier bounds for the random product threshold}
+
+The one-series density theorem needs a uniform bound on a dyadic band
+moment. The simultaneous scaled-sum theorem needs an integrated bound
+at every sufficiently large real radius, since the dilation of a dyadic
+band can have any radius. We prove the common estimate here.
+
+Let $P_0=1$ and $P_k=\prod_{i<k}Y_i$, where the multipliers are independent
+and identically distributed with an absolutely continuous law on $(0,\infty)$.
+Assume $\mathbb E|\log Y_0|<\infty$ and $\chi=-\mathbb E\log Y_0>0$.
+Let $D$ be a finite subset of $\R$ with at least two elements. The digit law $\nu$ on
+$D^{\N}$ has cylinder probabilities at most
+$C e^{-hn}$ for words of length $n$, with $C\geq1$. Use either weights
+$P_k$ or $P_k-P_{k+1}$, and write $\mu_P$ for the resulting projection of
+$\nu$. We use $e(u)=\exp(2\pi i u)$ and
+$\widehat\mu_P(t)=\int e(-tx)\,d\mu_P(x)$.
+
+\begin{lemma}
+Let $1\leq p<\infty$ with $\chi<ph$. For every sufficiently large integer
+$m$ there is a block length $L$ with the following property. Condition on
+the sequence $B$ of products of the consecutive length-$L$ blocks.
+Write $\theta_B$ for the conditional path law and put
+\[
+ G_B(\xi)=\left|\int \prod_{i=1}^m\widehat\mu_P(\xi_i)\,d\theta_B(P)\right|,
+ \qquad A_R=\{t\in\R:R\leq |t|\leq 2R\}.
+\]
+For almost every $B$, for all sufficiently large real $R$,
+\[
+ \int_{A_R^m}G_B(\xi)^p\,d\xi \leq R^{-12p}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $\chi<a<ph$ and $0<z<1$ with $(1-z)hp>a$.
+Write $b,\rho$ for the constants in the digit matrix small-ball estimate,
+$M=|D|$ and $\Delta$ for a positive separation between distinct digits.
+Take $m$ sufficiently large for that estimate and for
+$zb\log m\geq12a+6$. Choose $\eta>0$ with $3\eta\leq\rho$ and
+$3m\eta\log M\leq1$. Next choose $L$ with $\eta L\geq1$ and
+$e^{-aL}\leq\Delta/4$. Put $\delta=e^{-d}$, choosing $d>0$ so that
+$d\eta\geq (mh+12a+5)L$.
+
+In a single block the transformation
+$(y_1,\ldots,y_L)\mapsto (s_1,\ldots,s_L)$,
+$s_i=y_1\cdots y_i$, has differentiable inverse
+$(s_1,s_2/s_1,\ldots,s_L/s_{L-1})$ on the positive orthant.
+The inverse sends null sets there to null sets, so separating the endpoint
+$s_L$ from the interiors $W=(s_i)_{1\leq i<L}$ gives an absolutely
+continuous joint law. Disintegrate over the endpoint. The conditional law
+$\kappa_u$ of $W$ has a density for almost every $u$.
+In applying the finite-kernel absolute continuity theorem, one can replace
+interior volume by any equivalent finite measure. Sample $\kappa_u$ by
+a measurable function of $u$ and a uniform random variable. Pairing
+independent endpoint and uniform sequences gives independent copies of
+the joint block law. Thus conditionally on $B$ the interiors are independent
+with laws $\kappa_{B_j}$. Reconstructing each path by
+$P_{jL}=\prod_{r<j} B_r$ and $P_{jL+i}=P_{jL}W_{j,i}$ for $1\leq i<L$
+gives a probability kernel with the required mixture law. Its paths satisfy
+$P_{(j+1)L}/P_{jL}=B_j$ for every $j$ whenever all the block products are
+positive. Thus its joint law with $B$ is the law of the path paired with
+its observed sequence of ratios. Uniqueness of disintegration identifies
+this kernel with $\theta_B$ outside a single null set.
+
+For almost every $u$, the Riemann--Lebesgue lemma gives
+\[
+ \left|\int e(-v\cdot w)\,d\kappa_u(w)\right|\leq\delta
+ \quad\text{whenever}\quad \max_i |v_i|>K(u).
+\]
+Indeed the operator norm of the linear form $v$ dominates each
+$|v_i|$ by testing on a coordinate vector. Failure at any given cutoff is
+measurable by continuity in $v$ and a countable dense subset. Dominated
+convergence applied to the failure indicators gives one deterministic
+cutoff $K$ with failure probability below $\eta/2$. By the strong law
+the fraction of failures is eventually at most $\eta/2$. Also
+$P_{jL}\exp(aLj)\to\infty$ since $\mathbb E\log B_0=-L\chi$.
+For almost every $B$ and all sufficiently large integers $J$, at most
+$\eta J$ of the first $J$ blocks fail either the Fourier bound or the
+condition $P_{jL}\exp(aLj)>K$. Call the remaining blocks good.
+
+Fix $\xi\in A_R^m$. Expand the product inside $G_B$ by taking $m$
+independent digit paths. The multiplier path is common to all the rows.
+By Fubini one can integrate first over the multiplier path and then take
+absolute values. Let $U_k$ be column $k$ of the digit matrix, indexing
+from $k=0$. Write $V_k=U_k$ or $U_k-U_{k-1}$ as appropriate, with
+$U_{-1}=0$. Absolute summability of the multiplier path justifies the
+shift of the second sum in the difference case. In detail, the strong law
+gives an eventually geometric bound on $P_k$ with full probability,
+which passes to almost every conditional law by disintegration.
+
+Put $X_k=\xi\cdot V_k$, $J=\lfloor \log R/(aL)\rfloor$,
+$n=LJ$ and $t_j=e^{aLj}$. For fixed rows the modulus of the inner average
+is bounded by
+\[
+ \prod_{j<J}
+ \left|\int e\left(-P_{jL}\sum_{i=1}^{L-1}X_{jL+i}w_i\right)
+                    \,d\kappa_{B_j}(w)\right|.
+\]
+To see this, truncate the phase at the end of any block beyond $J$ and
+factor its average. First positions give factors of modulus one. Each
+extra block contributes a factor of modulus at most one. Passing to the
+limit uses dominated convergence. This also accounts for dependence of
+the digit tail on the initial digits.
+
+Charge a good block if some interior $|X_{jL+i}|$ exceeds $t_j$. Each
+charge saves a factor $\delta$. More than $\eta J$ charges give an upper
+bound $\exp(-d\eta J)$. Otherwise omit the charged and the bad blocks
+together with the first column of every block. There are at most $2^J$
+choices of the omitted blocks, and the omitted column set $E$ has
+$|E|\leq 2\eta n+J\leq3\eta n$. At every remaining column in block $j$,
+\[
+ |X_{jL+i}|\leq t_j\leq e^{-aL}R\leq\Delta R/4.
+\]
+In particular $V_{jL+i}$ lies in the profile space for that block.
+
+For a fixed omission pattern take $Q$ to be the sum of the codimensions
+of the profile spaces over all columns. Apply both digit estimates to the
+same event and interpolate with weights $1-z,z$. With $q$ the event
+probability, this gives
+\begin{align*}
+ q &\leq \bigl(C^m M^{m|E|}e^{-hQ}\bigr)^{1-z}
+           \bigl(e^{-bn\log m}\bigr)^z \\
+   &\leq \exp\{m\log C-(1-z)hQ-(12a+5)n\}.
+\end{align*}
+This computation is valid for dependent digits. The probability of a
+prefix of the row matrix is the product of the row cylinder
+probabilities, so each estimate applies directly to the finite prefix
+law. Since $Q\leq mn$, the choice of $d$ bounds the many-charge term
+by the same expression on every profile. Summing over the at most
+$2^J$ patterns and using $J\leq n$ gives
+\[
+ G_B(\xi)\leq
+ \exp\{1+m\log C-(1-z)hQ-(12a+4)n\}.
+\]
+
+The profile bound supplies at most $K_0(1+J)^m$ regions, each of
+volume at most $K_0e^{aQ}$, with $K_0$ independent of $R$. One may
+use measurable supersets of the same outer measure when integrating
+the majorants. Since $p(1-z)h>a$, raising the last display to the
+power $p$ absorbs the volume cost, and hence
+\[
+ \int_{A_R^m}G_B(\xi)^p\,d\xi
+ \leq K_0^2(1+J)^m
+       \exp\{p(1+m\log C-(12a+4)n)\}.
+\]
+Now $\log R<a(n+L)$ and any fixed polynomial in $J$ is eventually
+dominated by $e^J$ times any fixed positive constant. This proves the
+claim, with no restriction to dyadic radii. As $0\leq G_B\leq1$ and
+the band has finite volume, $G_B$ belongs to $L^p(A_R^m)$ and its norm is
+at most $R^{-12}$.
+\end{proof}
+
+\begin{corollary}
+If $\chi<h$, there is a positive even $m$ such that almost surely in
+the block products, for all sufficiently large dyadic $R$,
+\[
+ \sup_{x\in\R}\int
+    \left|\int_{A_R} e(tx)\widehat\mu_P(t)\,dt\right|^m
+    \,d\theta_B(P)\leq R^{-8}.
+\]
+\end{corollary}
+\begin{proof}
+Use the proposition with $p=1$. The band is real by negation symmetry,
+so its $m$th absolute moment equals the integral of its $m$th power.
+Expand over $m$ independent frequency variables, use Fubini, and
+remove the common factor $e(x\sum_i\xi_i)$ after conditional averaging.
+The resulting bound $\int_{A_R^m}G_B(\xi)\,d\xi$ is uniform in $x$.
+The same set of endpoint sequences works for every $x$ because the
+estimate for $G_B$ contains no spatial parameter.
+\end{proof}
+
+The conditional estimate is
+\leanref{BeyondBox/RandomOscillation/Main}{29}{BeyondBox.RandomOscillation.eventually_endpoint_Lp}. Its mixture form
+\leanref{BeyondBox/RandomOscillation/Main}{44}{BeyondBox.RandomOscillation.eventually_model_Lp} supplies both density
+arguments. The dyadic corollary is
+\leanref{BeyondBox/RandomOscillation/Main}{59}{BeyondBox.RandomOscillation.conditional_band_at_endpoints}.
+The first changes of integration order are
+\leanref{BeyondBox/RandomOscillation/Expansion}{74}{BeyondBox.RandomOscillation.moment_le_integral_G} and
+\leanref{BeyondBox/RandomOscillation/Rows}{23}{BeyondBox.RandomOscillation.G_le_integral_rows}. The omission
+argument is \leanref{BeyondBox/RandomOscillation/Blocks}{81}{BeyondBox.RandomOscillation.charge_dichotomy}.
+The analytic inputs come from the Mathlib library,
+\href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean}{disintegration on standard Borel spaces},
+\href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Probability/Kernel/Representation.lean}{measurable simulation of a kernel},
+\href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/MeasureTheory/Function/Jacobian.lean}{null images under differentiable maps},
+\href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean}{the Riemann--Lebesgue lemma}
+and \href{https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Probability/StrongLaw.lean}{the strong law of large numbers}.

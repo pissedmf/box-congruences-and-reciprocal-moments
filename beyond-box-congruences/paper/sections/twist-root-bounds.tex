@@ -1,0 +1,51 @@
+\subsection*{Local root estimates for the one-point sieve}
+
+For $f(X)=X^3+AX+B$ write $\Delta=4A^3+27B^2\ne0$.
+A projective root label at $p^k$ with $k\ge1$ chooses a divisor of
+$p^k$ coprime to its complement. It is either $p^k$, giving the
+unique label at infinity, or $1$, giving a root of $f$ modulo $p^{2k}$.
+The first label count is at most $1+p^2<p(p+1)$. Passing from
+$k$ to $k+1$ multiplies the count by at most $p^2$, by reduction of
+the affine residues.
+\leanref{BeyondBox/TwistRootBounds/Projective}{57}{BeyondBox.TwistRootBounds.projective_card}
+\leanref{BeyondBox/TwistRootBounds/Projective}{89}{BeyondBox.TwistRootBounds.bad_nonneg}
+
+Set $U(X)=4A^2+3X(2AX-3B)$. The identity
+\[
+ \Delta=U(X)f'(X)-9(2AX-3B)f(X)
+\]
+implies, for any two roots $x,y$ modulo $N=p^n$, $n\ge1$,
+\[
+ N\mid (y-x)\bigl(\Delta+(y-x)(y+2x)U(x)\bigr).
+\]
+For $p\nmid\Delta$ and $p\mid y-x$ the second factor is a unit
+modulo $N$, proving injectivity of reduction to residues modulo $p$.
+Surjectivity follows by lifting one step at a time.
+If $f(x)=p^n a$, the identity makes $f'(x)$ invertible modulo $p$.
+Choose $t$ with $a+tf'(x)\equiv0\bmod p$. Then $x+p^nt$ is a root
+modulo $p^{n+1}$. In particular the lifting preserves the assigned
+prime-field root.
+\leanref{BeyondBox/TwistRootBounds/Lift}{74}{BeyondBox.TwistRootBounds.good_bij}
+
+For every prime, put $D=|\Delta|$ and attach to each root $0\le x<N$
+the labels
+\[
+    x\bmod p,\qquad x\bmod D^2,\qquad \lfloor xD/N\rfloor.
+\]
+Equality of the first two labels gives $y-x=\Delta^2 t$ and
+$p\mid\Delta t$. Factoring $\Delta$ out of the second factor in the
+divisibility formula leaves a unit modulo $N$. Hence $N\mid D(y-x)$.
+Equality of the last labels now gives $x=y$. The cubic has at most three
+roots over the prime field, so at most $3D^3$ affine roots occur.
+By the Chinese remainder decomposition, the projective count
+is bounded by a product of $1+3D^3$ over distinct prime divisors.
+For each $\eps>0$ all sufficiently large primes satisfy
+$1+3D^3\le p^\eps$. The remaining finite product is absorbed into
+the constant, proving $O_{A,B,\eps}(u^\eps)$.
+For a good prime the projective reduction map fixes the label at infinity
+and reduces the affine label modulo $p^2$. Its injectivity follows by
+reducing further modulo $p$, and equality of the finite cardinalities
+gives surjectivity.
+\leanref{BeyondBox/TwistRootBounds/Affine}{49}{BeyondBox.TwistRootBounds.affine_bound}
+\leanref{BeyondBox/TwistRootBounds/Reduction}{21}{BeyondBox.TwistRootBounds.good_root_bij}
+\leanref{BeyondBox/TwistRootBounds/Reduction}{50}{BeyondBox.TwistRootBounds.concrete_root_bound}

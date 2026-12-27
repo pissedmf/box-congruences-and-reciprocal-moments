@@ -1,0 +1,271 @@
+\subsection{Uniformity along close approximants}
+
+\begin{theorem}
+Let $B_n$ be a computable nondecreasing unbounded sequence of positive integers.
+There is a set of Hausdorff dimension one of irrationals
+$\alpha=[0;a_1,a_2,\ldots]$ with $a_n\le B_n$ and irrationality exponent two.
+The set contains a computable member.
+For each $\delta,\eta>0$ there are $\gamma,\nu>0$ such that, for every
+fixed nonzero integer $t$, every coefficient in the set satisfies
+\[
+ |E_q(a;M,N,K)|\ll N^{-\nu}
+ \quad\text{if}\quad
+ \begin{aligned}
+ &M\asymp N,\qquad q\le N^{2-\delta},\qquad K\ge N^\eta,\\
+ &\|t\alpha-a/q\|\le q^{-2+\gamma},\qquad (a,q)=1 .
+ \end{aligned}
+\]
+The constant and starting point may depend on $t$, $\alpha$, $\delta$,
+$\eta$ and the aspect bounds.
+For each $0<\sigma<2$ there exists $\nu_\sigma>0$ such that, for every
+$s>0$ and each coefficient in this same set,
+\[
+ \#\{1\le i<j\le N:\|\alpha(j^2-i^2)\|\le sN^{-\sigma}\}
+ =sN^{2-\sigma}+O_{\alpha,\sigma,s}(N^{2-\sigma-\nu_\sigma}).
+\]
+There is also a set with all digits at most four, of dimension at least
+$39/50$, with a computable member and this last conclusion simultaneously
+for $0<\sigma\le5/4$.
+\end{theorem}
+
+\begin{proof}
+We give the details of an alternative implementation of the finite tests in
+C04. Write $F$ for the initial box count, $D=MNK/q$ and $E=F/D-1$.
+The estimates used are the bias and centered variance for initial boxes and
+the preliminary pointwise estimate of C04. In the formal argument they are
+separated as \leanref{BeyondBox/MultiplierMoment/Initial}{21}{BeyondBox.MultiplierMoment.BiasBound},
+\leanref{BeyondBox/MultiplierMoment/Initial}{28}{BeyondBox.MultiplierMoment.VarBound} and
+\leanref{BeyondBox/MultiplierMoment/Defs}{66}{BeyondBox.MultiplierMoment.EndBound}.
+
+\paragraph{A logarithmic grid.}
+Let $H=q^a$, $L=q^b$, $v=q^{-g}$, with $0<g<b\le a$ and $qL\le H^2$.
+List a unit if $|F-D|>vD$ at some integer lengths
+$H\le M,N\le q^3$, $L\le K\le q^3$.
+In each coordinate retain the least and greatest length in each nonempty
+class of $\lfloor 100\log x/v\rfloor$.
+For $x\le y$ in a single class we have
+$1-x/y\le\log(y/x)\le v/100$, hence $y\le(1+v/20)x$.
+The predicted volumes of the bracketing boxes differ by a factor at most
+$(1+v/20)^3\le1+v/4$. By positivity a failure forces a grid error
+larger than $vD/2$ at the grid point's own volume.
+
+Put $D_*=H^2L/q$. Since $D_*\le D$ and $D_*K^2\le D^2$, we have
+$D_*(D+K^2)\le2D^2$. Fix a small $\xi>0$. The bias is at most
+$4q^\xi D/L$, hence at most $vD/4$ eventually. The variance estimate
+and Chebyshev give at most $32q^{1+\xi}/(v^2D_*)$ exceptional units per
+grid point. There are $O((\log q)/v)$ choices per side. Thus for each
+$c>2-2a-b+5g$ the entire list has size at most $q^c$ for all sufficiently
+large $q$. Replace the list by the empty list when its size exceeds $q^c$.
+All tests, including the cap, reduce to comparisons of integer powers and
+rational numbers for rational input exponents. The index from which the cap
+has no effect is never needed by the digit rule.
+\leanref{BeyondBox/ApproxPath/Mesh}{144}{BeyondBox.ApproxPath.interpolate},
+\leanref{BeyondBox/ApproxPath/Cost}{159}{BeyondBox.ApproxPath.listed_cost},
+\leanref{BeyondBox/ApproxPath/Profile}{95}{BeyondBox.ApproxPath.Profile.raw_bound},
+\leanref{BeyondBox/ApproxPath/Finite}{77}{BeyondBox.ApproxPath.Recipe.cap_eq}.
+
+\paragraph{Testing at a finite depth.}
+For a row with multiplier bound $T$, exponent $1\le e\le2$, and modulus $q$,
+put $r=q^{-e}$. Inspect the rational convergent $u$ at depth $(T+1)q$.
+Record a hit if
+\[
+ |ju-a/q-k|\le2r
+\]
+for a capped numerator $a$, $1\le|j|\le T$ and $|k|\le T+3$.
+The convergent has denominator at least $(T+1)q$, so $|j(u-\alpha)|\le r$.
+A violation $\|j\alpha-a/q\|\le r$ forces a hit. Indeed its witnessing integer
+is in the tested range, since $0\le\alpha\le1$, $0\le a/q<1$ and $r\le1$.
+Conversely a hit puts $\alpha$ within $3r$ of a center $(a/q+k)/j$.
+This argument handles both endpoints directly. With
+$P=(2T+1)(2T+7)$ and the interval bound $4K r^\theta$ for balls of
+radius $r$, the event has probability at most
+\[
+ 12KP q^{c-e\theta}.
+\]
+The tests use rational arithmetic since $e$ is rational.
+\leanref{BeyondBox/ApproxPath/Tickets}{127}{BeyondBox.ApproxPath.Scheme.detected},
+\leanref{BeyondBox/ApproxPath/Tickets}{156}{BeyondBox.ApproxPath.Scheme.risk}.
+
+Use the continued-fraction measures and finite conditional expectations of
+the digit selection argument in C03. In the variable-alphabet case at depth
+$n$ use $\min(B_{n+1},n+4)$ and normalize the child lengths. Enumerate
+$(l,T)$ with $l,T\ge4$ once each. Set
+\[
+ a=\tfrac12+1/l,\quad b=1/l,\quad g=1/(10l),\quad c=1-2/l,
+ \quad e=2-1/l,\quad \theta=1-1/(4l).
+\]
+Here $2-2a-b+5g=1-5/(2l)$ and $c-e\theta\le-1-1/(4l)$.
+To obtain the interval constant, search for the first depth $i$ with
+allowed ceiling at least $16l$. At all later depths the inverse loss of
+length is at most $1+1/(8l)\le2^{1/(4l)}$, so one can take $K=2\cdot3^{i+1}$.
+Only the row parameters and the ceiling are used in this computation.
+
+For fixed digits $1,\ldots,4$, put $x=q_n/(2q_n+q_{n-1})\in[1/3,1/2]$,
+$D_j(x)=2+(2j-3)x$, and $x_0=10/21$.
+Use probabilities proportional to the rational numbers
+\[
+ L_j(x)=\frac{m_j}{10^5}
+ \left(1-\frac{39}{25}\left(\frac{D_j(x)}{D_j(x_0)}-1\right)\right),
+ \qquad (m_1,m_2,m_3,m_4)=(51835,24305,14629,9980).
+\]
+Checking the endpoints gives $L_j>0$ and $\sum_jL_j\ge1$, since these
+functions are affine. Integer powers give $m_j/10^5\le D_j(x_0)^{-39/25}$.
+The inequality $1-(39/25)(y-1)\le y^{-39/25}$ follows by taking
+$\log y\le y-1$ and $1+z\le\exp z$. Therefore each transition probability
+is at most
+\[
+ D_j(x)^{-39/25}=
+ \left(\frac{2q_n+q_{n-1}}{2q_{n+1}+q_n}\right)^{39/25}.
+\]
+The product telescopes, giving the interval bound with
+$\theta=39/50$ and $K=50$ by the bounded-ratio cylinder argument.
+Use the row $T=4$,
+$(a,b,g,c,e)=(0.613,0.226,0.001,0.554,1.995)$.
+The threshold for $c$ is $0.553$ and $c-e\theta=-1.0021\le-1-1/500$.
+\leanref{BeyondBox/ApproxPath/Four}{104}{BeyondBox.ApproxPath.Four.weight_bound},
+\leanref{BeyondBox/ApproxPath/Family}{128}{BeyondBox.ApproxPath.full_priced},
+\leanref{BeyondBox/ApproxPath/Family}{146}{BeyondBox.ApproxPath.fixed_priced}.
+
+\paragraph{Truncation and selection.}
+Number the rows by $n\ge0$, repeating the fixed row in the four-digit case.
+Let $C_n=12K P$ in the row and $d_n=4l$ or $500$, respectively, so that
+the probability bound is $C_nq^{-1-1/d_n}$.
+Put
+\[
+ Q(n,m)=\left(2^{n+m+2}(C_n+1)d_n\right)^{d_n}.
+\]
+Use only moduli $q>Q(n,n)$ in row $n$. By integral comparison the sum
+over $q>Q(n,m)$ is at most $2^{-n-m-2}$. To truncate at precision $m$,
+in each row $n<m$ retain the first $Q(n,m)$ tests. For $n\ge m$ the entire
+row costs at most $2^{-2n-2}\le2^{-n-m-2}$. Summing proves that all omitted
+tests together cost at most $2^{-m}$. The C03 digit selection theorem now
+applies to the full countable system. It gives both almost sure finiteness of
+hits and an explicit path with finitely many hits. Thus the former sets have
+dimension at least each $1-1/(4l)$, or at least $39/50$ in the four-digit
+case. Every row passes its tests at all sufficiently large moduli.
+More explicitly, at a prefix of length $h$ choose precision
+$m=h+1+\sum_j\operatorname{den}(\mu_j)$, where $\mu_j$ is the positive
+rational mass of child $j$. The omitted conditional expectation in that
+child is at most $2^{-m}/\mu_j\le2^{-h-1}$. For each retained test whose
+depth is at least $h+1$, enumerate the descendants at that depth and
+sum the rational masses of those with a hit, dividing by $\mu_j$.
+Choose the least digit minimizing the resulting sum. Hence the increases in the conditional expectations are summable.
+The cutoff $Q(n,n)$ applies to the capped list. The point from which the
+raw list agrees with it is not needed in this computation.
+
+The only unbounded search is for the first ceiling reaching $16l$.
+Given any $N$ with $B_{N+1}\ge16l$, the search terminates at or before
+$\max(N,16l-4)$ by monotonicity. The selected convergent at depth $m+1$
+approximates the coefficient to within $2^{-m}$. This is an algorithm
+with no running time guarantee.
+\leanref{BeyondBox/ApproxPath/Budget}{87}{BeyondBox.ApproxPath.SeriesData.tail},
+\leanref{BeyondBox/ApproxPath/Family}{49}{BeyondBox.ApproxPath.Ceiling.startAt_le},
+\leanref{BeyondBox/ApproxPath/Selected}{33}{BeyondBox.ApproxPath.selected_mem},
+\leanref{BeyondBox/ApproxPath/Selected}{45}{BeyondBox.ApproxPath.full_dimension},
+\leanref{BeyondBox/ApproxPath/Selected}{68}{BeyondBox.ApproxPath.fixed_dimension},
+\leanref{BeyondBox/ApproxPath/Program}{40}{BeyondBox.ApproxPath.Program.error},
+\leanref{BeyondBox/ApproxPath/Program}{45}{BeyondBox.ApproxPath.Program.error4}.
+
+On each path $2^n\le2q_n^2$ and $q_{n+1}\le(n+5)q_n$. At the first
+denominator $q\ge4N^d$ with $d>0$, this gives
+$q\ll_{d,\eps}N^{d+\eps}$ for every $\eps>0$.
+Taking $d=1$ and using the separation of distinct fractions gives
+$\|N\alpha\|\ge1/(2q)\gg_\eps N^{-1-\eps}$. The convergents give strict
+errors below $q_n^{-2}$, since equality would force a rational value.
+Thus two is the largest exponent admitting approximations at arbitrarily
+large reduced denominators.
+\leanref{BeyondBox/ApproxPath/Denominators}{48}{BeyondBox.ApproxPath.first_den},
+\leanref{BeyondBox/ApproxPath/Exponent}{63}{BeyondBox.ApproxPath.sharp_exponent}.
+
+\paragraph{Applying the lists.}
+For the first assertion choose $l$ large enough for
+$(2-\delta)a<1$ and $(2-\delta)b\le\eta$.
+If $q\le N$ or $q\le K$, the pointwise estimate gives
+\[
+ |E|\ll N^\eps\left(\frac{q}{NK}+\frac{q}{N^2}+\frac1K\right).
+\]
+Here $q\le MN$ eventually by $M\asymp N$. Each summand saves a power
+when $\eps$ is small enough. Otherwise $N,K<q$, so the lengths fit
+the tested ranges. Take a row with the chosen $l$ and $T\ge|t|$.
+All sufficiently close fractions then have $|E|\le q^{-g}\le N^{-g}$.
+The choices of exponents are independent of the coefficient and the dilate.
+\leanref{BeyondBox/ApproxPath/Truelsen}{35}{BeyondBox.ApproxPath.uniform_of_passes}.
+
+For the pair law let $d>1+\sigma/2$, $da<1$, $db<d-\sigma$.
+Take a sufficiently small $\omega>0$ with
+\[
+ \begin{gathered}2\omega\le1,\qquad
+ \omega\le2d-2-\sigma,\qquad
+ \sigma+4\omega\le d,\\
+ (d+\omega)a\le1-2\omega,\qquad
+ (d+\omega)b<d-\sigma,\qquad 2\omega\le dg .\end{gathered}
+\]
+Choose the first convergent $r$ of denominator $q\ge4N^d$, so
+$q\le N^{d+\omega}$ eventually. Each $u=jr$ for $j=\pm1,\pm2,\pm4$
+has reduced denominator $q'\in[N^d,N^{d+\omega}]$.
+Its distance from $j\alpha$ is at most $4/q^2\le(q')^{-e}$
+eventually. Thus for $s/2\le t\le2s$ the tests apply at
+$R=\lfloor tq'N^{-\sigma}\rfloor$. Both the relative error and
+the loss from rounding $R$ give an absolute error
+$O_s(N^{2-\sigma-2\omega})$ in each initial rectangle
+with sides at most $2N$ and at least $(q')^a$.
+If a side is smaller, enlarging to its threshold yields that same
+bound by positivity, since $(q')^a\le N^{1-2\omega}$.
+The zero residue costs at most $\tau(q')xy/q'$ for side lengths $x,y$,
+by grouping the first coordinate according to its gcd with $q'$.
+The elementary pointwise divisor bound absorbs this into the error.
+\leanref{BeyondBox/ApproxPath/Positive}{106}{BeyondBox.ApproxPath.Window.all_error},
+\leanref{BeyondBox/ApproxPath/Zero}{101}{BeyondBox.ApproxPath.zero_saving}.
+
+Combining the two signs and the zero class gives the centered rectangular
+count. In coordinates $u'=j'-i$, $v'=j'+i$ the index region is the
+triangle $0<u'<v'$, $u'+v'\le2N$ with equal parity.
+For $m$ equal vertical strips, the inner and outer normalized areas are
+$1\pm1/m$. Each strip requires four initial rectangles. If each corner
+count for the multipliers $1,2,4$ has discrepancy at most $E_0$ from
+$A$ times normalized area, the triangle terms with divisibilities
+$c_1,c_2\in\{1,2\}$ have error at most $A/m+4mE_0$ from $A/(c_1c_2)$.
+Removing unequal parity with coefficients $1,-1,-1,2$ gives an error at
+most $5(A/m+4mE_0)$ from $A/2$. Set $m=\lceil N^\omega\rceil$,
+$A=2tN^{2-\sigma}$ and $E_0=O_s(N^{2-\sigma-2\omega})$, including
+the coordinate floors. The main term becomes $tN^{2-\sigma}$ with
+a saving $\omega$. Finally $N^2/q^2\le N^{-\sigma-\omega}$, so
+taking $t=s\pm N^{-\omega}$ sandwiches the irrational count.
+\leanref{BeyondBox/ApproxPath/Polygon}{65}{BeyondBox.ApproxPath.GridRectangles.pair_bound},
+\leanref{BeyondBox/ApproxPath/Transfer}{72}{BeyondBox.ApproxPath.ApproxTest.pair}.
+
+For $0<\sigma<2$ take $d=1+\sigma/2+(2-\sigma)/8$ and then $l$ large.
+In the four-digit case take $d=1+\sigma/2+0.001$. Throughout
+$0<\sigma\le5/4$ one has $0.613d\le0.996738$ and
+$0.774d-\sigma\ge0.008524$. These strict margins conclude the proof.
+\leanref{BeyondBox/ApproxPath/Main}{15}{BeyondBox.ApproxPath.all_approximants},
+\leanref{BeyondBox/ApproxPath/Main}{19}{BeyondBox.ApproxPath.four_digits}.
+\end{proof}
+
+\begin{remark}
+The range of the first assertion is that of J.~L.~Truelsen,
+\emph{Divisor problems and the pair correlation for the fractional parts of
+$n^2\alpha$}, Conjecture 1.2,
+\url{https://arxiv.org/abs/0908.4389}. The progression parameter in that
+conjecture is the inverse of the present multiplier. The conclusion here
+is restricted to fractions close to dilates of coefficients in the
+constructed set. The signed estimate in the last section of C04 remains open.
+\end{remark}
+
+\begin{remark}
+The dependence between grid terms at exponent $11/10$ has a
+precise integer description. Let $a_1q_0-a_0q_1=\pm1$. For each product
+$w$, put $k=\lfloor\alpha w+1/2\rfloor$ and solve
+$(w,k)=(q_0X+q_1Y,a_0X+a_1Y)$ over the integers. The inverse has integral
+entries by the determinant condition. For
+$A=ma_0+na_1$, $Q=mq_0+nq_1>0$, expansion gives
+\[
+ Aw-Qk=(a_1q_0-a_0q_1)(nX-mY).
+\]
+If $|(A/Q)w-\alpha w|\le\delta$ and $z+\delta<1/2$, any integer within
+$z$ of $(A/Q)w$ is within $1/2$ of $\alpha w$, and hence equals $k$.
+Consequently $\|(A/Q)w\|\le z$ is equivalent to $|nX-mY|\le zQ$
+throughout the grid with the same $X,Y$.
+\leanref{BeyondBox/ApproxPath/Common}{30}{BeyondBox.ApproxPath.unique_coordinates},
+\leanref{BeyondBox/ApproxPath/Common}{64}{BeyondBox.ApproxPath.common_product}.
+\end{remark}

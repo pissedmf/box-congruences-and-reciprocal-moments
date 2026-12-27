@@ -1,0 +1,82 @@
+\subsection*{The exceptional gradients of four translated roots}
+
+\begin{lemma}
+For $p>64980000$ prime with $p\equiv2\bmod15$, take four distinct
+translations modulo $p$. On their simultaneous simple-root cover
+let $(A,B)$ be the gradient of $v_0-v_1-v_2+v_3$.
+There is an absolute constant $D$ such that every fibre has
+$O(p)$ rational points, and all but at most $6D^2$ fibres have
+$O(1)$ rational points. This uses the classical inputs specified
+in \leanref{BeyondBox/CubicSurface/Standard}{81}{BeyondBox.CubicSurface.Standard}.
+\end{lemma}
+
+\begin{proof}
+Work first over an algebraic closure. With $d,u$ independent,
+write $d_i=d+b_i$, $u_i=u+c_i$. The change
+$v_i=d_i^3w_i$ identifies the generic equations with
+$F(u_i/d_i,w_i)=0$. Over the rational function field in $d$,
+the branch intercepts $\gamma d_i-c_i$ are pairwise distinct
+by the private-line calculation. Thus the simultaneous generic
+root tuples form one Galois orbit, by the translated cover
+theorem. On the open where each $d_i J(d_i,u_i)$ is nonzero,
+the equations are finite \'etale. The orbit criterion gives
+irreducibility there and hence on the graph of $(A,B)$.
+
+Each gradient summand is $(-R_d/R_v,-R_u/R_v)$.
+The nonzero Hessian calculation gives a point where the two
+tangent vectors obtained by varying $d,u$ separately have
+independent images under $(A,B)$. The dual-number calculation
+checks both tangent equations and both images.
+By the Jacobian criterion this map is dominant. The relevant
+classical facts are the normal-base finite \'etale criterion
+and the local \'etale criterion in the Stacks Project,
+\url{https://stacks.math.columbia.edu/tag/0BQJ} and
+\url{https://stacks.math.columbia.edu/tag/02GU}.
+
+We use bounded-degree equations on projections of the graph
+to any three coordinates. To see why this general input is
+uniform, consider $m$ cubics with polynomial coefficients of
+bounded degree and invertible scalar leading coefficients, and
+two sums of rational functions of bounded degree on their sheets.
+Clear a common denominator to power $t$ in all monomials of
+degree at most $t$ in the three chosen coordinates. The resulting
+polynomials have degree $O(t)$. Reducing by the cubics leaves
+at most $3^m$ root monomials, with coefficients in two base
+variables still of degree $O(t)$. Their total dimension is
+$O(t^2)$, while there are $\binom{t+3}{3}$ input monomials.
+For sufficiently large fixed $t$ this gives a relation over
+the ground field. Let $D$ bound the degrees, uniformly over
+the translations.
+
+For each pair $x_i,x_j$ of the six source coordinates take a
+nonzero relation in $A,x_i,x_j$, and for each $x_i$ take one in
+$A,B,x_i$. In each case minimize the maximum degree of the
+coefficients in the target variables. A common factor of positive
+degree could be cancelled by irreducibility and dominance,
+contradicting minimality. This is
+\leanref{BeyondBox/CubicSurface/Primitive}{56}{BeyondBox.CubicSurface.primitive_relation}.
+The first relation therefore stays nonzero at every $A=a$,
+since otherwise $A-a$ would divide all coefficients.
+For the second relation the common zeros of the coefficients
+form a set of size at most $D^2$ by plane B\'ezout. Indeed, over
+the algebraic closure take one nonzero coefficient and a linear
+combination of the others avoiding its finitely many irreducible
+factors. See B. Conrad, \emph{Math 145, Bezout's Theorem},
+Theorem 2.1,
+\url{https://math.stanford.edu/~conrad/145Page/handouts/bezout.pdf}.
+
+The union for all six coordinates has size at most $6D^2$.
+The grid bound now applies with a relation on every coordinate
+outside the union and on every pair everywhere. Each exceptional
+entry may be the entire fibre. Reduction of the lifted roots is
+injective on the packet, and the square-zero Taylor identities
+identify the packet target with $-c(A,B)$ for $c\ne0$.
+This preserves the exceptional count and proves the bounds.
+See \leanref{BeyondBox/CubicSurface/Surface}{24}{BeyondBox.CubicSurface.surface_models}.
+\end{proof}
+
+Combining these data with the translated row theorem supplies the
+two finite-field hypotheses of the weighted count.
+\leanref{BeyondBox/CubicSurface/Main}{37}{BeyondBox.CubicSurface.bounds} retains the height presentations,
+the truncated inequality and the previously specified number-field
+and prime-counting inputs.

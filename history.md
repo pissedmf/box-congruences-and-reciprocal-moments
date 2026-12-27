@@ -4,6 +4,34 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 27 December 2026 · Small points on twists
+
+For the split curve $d y^2=x^3-x$, a [direct count](beyond-box-congruences/guide#step-log) gives a lower bound of order $\sqrt X(\log X)^4$ for each fixed positive $\alpha$ under the stated quartic-surface estimate. The four logarithms come from four independent harmonic sums. At $\alpha=1/240$ this disagrees with the cubic power of the logarithm in the positive-height count in [Petit’s preprint, version 3, page 3](https://arxiv.org/pdf/2004.02500v3#page=3). This comparison concerns that formulation. It uses [Salberger’s Theorem 0.5](https://doi.org/10.1112/plms.12508).
+
+The [short-range count](beyond-box-congruences/guide#step-short-point) handles $0<\alpha\le 1/88$ with the surface and number-field inputs. For the [extension through $1/8$](beyond-box-congruences/guide#step-long-point), the proof separates directions from twists and charges losses to independent pairs. It uses (V) and geometric models. The [increment argument](beyond-box-congruences/guide#step-gain) then compares any two fixed thresholds from $1/8$ to $0.1252$. Under its additional analytic hypotheses the leading coefficient, if it exists at both thresholds, must increase. The full asymptotic above $1/8$ remains open here.
+
+For several independent points and a fixed cap $c\log X$, the [rank formula](beyond-box-congruences/guide#step-rank) uses the maximum over independent odd maps. The [parameter count](beyond-box-congruences/guide#step-parameters) now derives the exact square-part masses, angular bounds and lattice sums for both kinds of height restriction. The geometric atlas, its identification with the intended covers and the [other input data](beyond-box-congruences/INPUTS.md#fields-and-twists) remain explicit.
+
+## 27 December 2026 · Counting distinct fields
+
+Two symmetry arguments control repeated parameters. The [specialization argument](beyond-box-congruences/guide#step-fields) first discards exceptional coincidences and then divides by the base transformations. The [new-point argument](beyond-box-congruences/guide#step-new) fixes a moving support before applying the height inequality. Both require geometric comparisons. The [degree-six example](beyond-box-congruences/guide#step-s3) separates the symbolic estimate from [two numerical enclosures](beyond-box-congruences/checks).
+
+The [prescribed-square construction](beyond-box-congruences/guide#step-power) uses estimates for translates of a cubic and a sieve for repetitions. With the specified curve, prime, local and height inputs, it gives lower-bound exponents $11/564$ for the regular $A_5$ field count, $55/188$ for distinct totally real quintic discriminants with that closure group and $55/94$ for quadratic bases of each sign admitting an everywhere unramified $A_5$ extension. Each exponent allows an arbitrarily small loss. The [compositum argument](beyond-box-congruences/guide#step-many-fields) now uses the proved parameter supply directly.
+
+A separate [quintic example](beyond-box-congruences/guide#step-quintic) computes the integral basis and power-basis index 847 without those external counting estimates. It illustrates the distinction between a polynomial discriminant and the field discriminant.
+
+## 27 December 2026 · Random products and local laws
+
+For a finite set of $M$ distinct digits with positive independent, identically distributed multipliers $Y$ of absolutely continuous law, assume $\mathbb E|\log Y|<\infty$ and put $\chi=-\mathbb E\log Y>0$. The [full digit image](beyond-box-congruences/guide#step-density) almost surely contains an interval exactly when $\log M>\chi$. At equality and below, it has Lebesgue measure zero. This addresses [Question 1 of Peres, Simon and Solomyak](https://arxiv.org/pdf/math/0502200#page=20). The proof for a general digit law uses a uniform bound on prefix probabilities. The stronger density conclusion for sums holds simultaneously for every nonzero direction under its two rate conditions. These Lean results use no additional research estimate.
+
+For ordinary integers, a [coupling and two prime estimates](beyond-box-congruences/guide#step-profile) enter the transfer to a local divisor law. The [critical obstruction](beyond-box-congruences/guide#step-critical) uses Erdős–Kac to show how a large atom prevents uniform approximation. In the [localized Titchmarsh argument](beyond-box-congruences/guide#step-local), the choice of search and sieve parameters is proved from four analytic estimates. The hypotheses are recorded in the [input guide](beyond-box-congruences/INPUTS.md#analytic-inputs-and-open-estimates).
+
+## 27 December 2026 · A plane bound and modular mean values
+
+The [plane estimate](beyond-box-congruences/guide#step-plane) now connects infinitesimal motion to high contact on the special fibre. A rank contradiction on its normalized components excludes a strict-box failure. The proof still needs compatible geometric data for the same family, as well as the height, resultant and covering inputs. The [arithmetic chart argument](beyond-box-congruences/guide#step-chart) constructs the prime, the replacement and the passage back to the original constraints.
+
+For [modular power sums](beyond-box-congruences/guide#step-mom), separate contact orders charge a factor $\max(1,N^k/p)$ for each degree $k$. Descending through subsets controls the exceptional weighted tuples. At $N$ comparable with $\sqrt p$, only the cubic contributes to the loss for degrees one, two and three. The [geometric comparison](beyond-box-congruences/guide#step-chartmom) and the independent [sixth-moment question](beyond-box-congruences/guide#step-sixth-open) are distinguished in the Lean statements.
+
 ## 27 December 2026 · Moving targets and the smallest gaps
 
 Fixing an irrational coefficient and varying the center gives a [simultaneous rate for both lists](beyond-box-congruences/targets.md). At exponent two and scale $11/10$ the exceptional dimension is at most $2/11$, and the absolute error for almost every center is $O(N^{9/20+\varepsilon})$. Separate arguments yield uniform convergence and the all-center obstruction. The upper estimate involving Hooley's function uses published inputs.
@@ -62,7 +90,7 @@ Two useful steps now have direct finite proofs. The [partition argument](box-con
 
 A vanishing two-column determinant alone does not produce a bounded polynomial path on the original equation. The [contact-to-curve theorem](box-congruences-and-moments/lean/BeyondBox/Size/Source.lean) constructs a path on the relations of the motion. One part of the proof replaces a weighted resultant argument with a [one-variable interpolation](box-congruences-and-moments/lean/BeyondBox/Eliminant/Line.lean). The ordinary projective resultant remains an explicit input.
 
-A [finite osculation test](box-congruences-and-moments/lean/BeyondBox/Osculation/Conclusion.lean) bounds exceptional starts. A [formal series argument](box-congruences-and-moments/lean/BeyondBox/Series) controls coefficients after normalization. Connecting all the required geometric and valuation data for the proposed stronger plane estimate is still open in this development.
+A [finite osculation test](box-congruences-and-moments/lean/BeyondBox/Osculation/Conclusion.lean) bounds exceptional starts. A [formal series argument](box-congruences-and-moments/lean/BeyondBox/Series) controls coefficients after normalization. At this stage the local comparison and the global estimate were separate. The [later argument](beyond-box-congruences/guide#step-plane) connects them under the indicated geometric inputs.
 
 ## 26 December 2026 · Dedicated repository
 

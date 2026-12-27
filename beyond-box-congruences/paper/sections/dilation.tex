@@ -1,0 +1,45 @@
+The Lean proof uses the weaker exponent $-0.0072$, sufficient here.
+There is a useful strengthening in a different direction. For any
+fixed $D>0$, compactly supported smooth $F$ and real $t$,
+\begin{equation}\label{pa:absolute}
+ \frac1N\sum_{\substack{w\le DN^2\\ B(w)=1}}
+ \left|\sum_{d\mid w}\big(F(\log(d/N)+t)-F(\log(d/N))\big)\right|=o(1).
+\end{equation}
+Indeed in the estimate above the product weight may be arbitrary of
+modulus at most one on this range. For each $w$ multiply the inner
+sum $z$ by $|z|/z$ if $z\ne0$, and by zero otherwise. Both shifted
+and unshifted nonzero summands force $d/N$ to stay in a fixed
+compact interval in $(0,\infty)$, so the other factor is also
+$O_{D,F,t}(N)$. This justifies using the exceptional pair estimate.
+The power saving applies to the retained comparison term only.
+
+\subsection{From smooth cutoffs to rectangles}
+
+Here is a direct use of \eqref{pa:absolute} that avoids any
+assumption about the distribution of points on a rectangle edge.
+Let $M(A,B)$ be the normalized mass of $(0,e^A]\times(0,e^B]$.
+For fixed $w$, write $z=\log(d/N)$ and $s_w=\log(w/N^2)-B$.
+The test on divisors is exactly $s_w\le z\le A$.
+
+Fix $\rho>0$, $P\le A$ and $t\in\R$. Choose a finite family of
+smooth functions with values in $[0,1]$ such that for every
+$P\le s\le A$ one equals one on $[s,A]$ and vanishes outside
+$[s-\rho,A+\rho]$. To see this, cover $[P,A]$ by finitely many
+balls of radius $\rho/4$ with centers $x$ in that interval.
+About $(x+A)/2$ use a smooth bump with inner and outer radii
+$(A-x)/2+\rho/4$ and $(A-x)/2+\rho/2$.
+For $w\le e^{A+B}N^2$ use $s=\max(P,s_w)$ and take the corresponding
+function. The sum of absolute errors over the entire finite family
+in \eqref{pa:absolute} is still $o(1)$. Since the choice can thus
+depend on $w$, the two support inclusions give
+\[
+ M(A,B)\le M(P,B)+M(A+\rho-t,B+\rho+t)+o(1).
+\]
+Apply this once with $P=-2k,t=2k$, and once starting at
+$(A-\rho-2k,B-\rho+2k)$ with $P=-4k,t=-2k$.
+For each fixed $k$ take the limit bounds as $N\to\infty$.
+The long-rectangle estimate makes both thin strips negligible as
+$k\to\infty$, and bounds the lower and upper limits of $M(A,B)$
+between $ce^{A+B-2\rho}$ and $ce^{A+B+2\rho}$. Let $\rho$ decrease
+to zero. The order of these choices is essential.
+The formal statement for anchored rectangles is \leanref{BeyondBox/Dilation/Anchored}{52}{Dilation.rational}.

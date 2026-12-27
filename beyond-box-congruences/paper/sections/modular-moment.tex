@@ -1,0 +1,325 @@
+\subsection{Weighted power sums and exact equations}
+
+Let $k_1<\cdots<k_t$ be positive integers and $K=\sum_j k_j$.
+For $A\subseteq\F_p$ with $N=|A|\ge1$ and $|A+A|\le C_0N$,
+put $m=\sum_{x\in A}|w_x|^2$ and
+\[
+ S(\xi)=\sum_{x\in A}w_x e_p\Bigl(\sum_j\xi_j x^{k_j}\Bigr),
+ \qquad
+ M_s=p^{-t}\sum_{\xi\in\F_p^t}|S(\xi)|^{2s}.
+\]
+Write
+\[
+ L(N,p)=\prod_j\max(1,N^{k_j}/p).
+\]
+We use $e_p(z)=\exp(2\pi i z/p)$.
+The geometric result for this chapter supplies a partition of $A^K$ by
+subsets $I$ of the coordinate positions. Write $J=I^c$. In class $I$
+at most $C$ tuples share a fixed $x_I$. At most $B$ share a fixed
+$x_J$ and a value of $F_K(x)=(\sum_i x_i^{k_j})_j$.
+Here $C$ is bounded independently of the field, and
+$B=D N^\eps L(N,p)$ under the hypotheses on doubling and the geometric
+and arithmetic inputs of \leanref{BeyondBox/MomentGeometry/Partition}{80}{BeyondBox.MomentGeometry.counts}.
+The constants $C,D$ can be taken at least one, depending only on
+$\mathbf k,C_0,\eps$.
+More precisely, the geometric input is a characteristic-zero
+logarithmic chart for the power-sum product. The arithmetic input
+bounds the number of regular solutions, after excluding polynomial
+paths at a cutoff independent of the prime and of the sets. The
+proof below needs both bounds only for systems on subsets of the
+$K$ positions.
+
+\begin{theorem}[C01, Theorem A]
+Under these inputs,
+\[
+ M_s\le 4^K CD\,N^\eps L(N,p)\,N^{\max(0,s-K)}m^s
+\]
+for all integer $s\ge0$. In the range $N^{k_j}\le p$ for every $j$
+one only needs the comparison restricted to that range.
+\end{theorem}
+
+\begin{proof}
+Write $W_I(x_I)=\prod_{i\in I}w_{x_i}$.
+Expanding $S(\xi)^s$ and summing each character separately gives
+\[
+ M_s=\sum_\nu\Bigl|\sum_{F_s(x)=\nu}\prod_i w_{x_i}\Bigr|^2 .
+\]
+This also identifies $M_s$ with the complex sum over ordered pairs
+of tuples with equal power-sum vectors, including all conjugations
+(\leanref{BeyondBox/ModularMoment/Fourier}{86}{BeyondBox.ModularMoment.moment_eq_matching}).
+At order $K$, denote the contribution of class $I$ to the inner
+sum at $\nu$ by $g_I(\nu)$. Cauchy--Schwarz on $x_J$, followed by
+Cauchy--Schwarz within the fibre at fixed $x_J,\nu$, gives
+\[
+ |g_I(\nu)|^2\le m^{|J|}B
+ \sum_{\substack{x\text{ in class }I\\F_K(x)=\nu}}|W_I(x_I)|^2 .
+\]
+When we sum in $\nu$, each $x_I$ contributes at most $C$ times. The
+product formula for the mass therefore gives
+$\sum_\nu|g_I(\nu)|^2\le BCm^K$. The triangle inequality in the
+profile norm over at most $2^K$ classes gives the asserted critical
+estimate. The Lean proof sums the profile norms of the fixed-$x_J$
+pieces before applying Cauchy--Schwarz, with the same bound
+(\leanref{BeyondBox/ModularMoment/Completion}{117}{BeyondBox.ModularMoment.counts_energy}).
+
+For $s>K$ use $|S(\xi)|^2\le Nm$ on the extra factors.
+For smaller orders use $M_i^2\le M_{i-1}M_{i+1}$, another application
+of Cauchy--Schwarz. Indeed if $M_i$ first exceeds $E m^i$ for $E\ge1$,
+then $M_i>m M_{i-1}$ since $M_0=1$. Log convexity preserves that
+strict inequality at the next index, forcing $M_K>E m^K$.
+This reasoning includes $m=0$.
+See \leanref{BeyondBox/ModularMoment/Theorem}{25}{BeyondBox.ModularMoment.modular}. Combining the regular
+comparison with the fixed-pair truncation hypothesis, the small
+sparse models and the large-range geometric models gives the
+critical statement \leanref{BeyondBox/ModularMoment/Application}{32}{BeyondBox.ModularMoment.theorem_A}.
+The same data give every order via
+\leanref{BeyondBox/ModularMoment/Application}{23}{BeyondBox.ModularMoment.from_models}.
+\end{proof}
+
+\begin{corollary}[Sharpness and the cubic transition]
+For $1\le N\le p$, unit weights on the first $N$ positive integers
+reduced modulo $p$, and $s\ge K$,
+\[
+ M_s\ge (s+1)^{-t} N^{2s-K}L(N,p).
+\]
+For $(k_j)=(1,2,3)$ and $N^2\asymp p$, the conditional twelfth moment
+is $O(p^{1/2+\eps}m^6)$ and the conditional tenth moment is
+$O(N^{2/3+\eps}m^5)$.
+\end{corollary}
+
+\begin{proof}
+The interval has distinct entries and doubling at most two.
+The $j$th power sum before reduction lies between $0$ and $sN^{k_j}$,
+so its number of residues is at most $\min(p,sN^{k_j}+1)$.
+Multiplying by $\max(1,N^{k_j}/p)$ gives at most
+$(s+1)N^{k_j}$. Cauchy--Schwarz on the image of $F_s$ now proves
+the lower bound (\leanref{BeyondBox/ModularMoment/Lower}{91}{BeyondBox.ModularMoment.interval_lower}).
+In the cubic example the loss is comparable to $N$, entirely from
+the last degree. The upper bound for $M_6$ follows from Theorem A,
+and the interval gives $M_6\gg N^7$. For $M_3$ hold the cubic
+frequency fixed, absorb its phase in the weights and apply the
+quadratic estimate. Averaging gives $M_3\ll N^\eps m^3$.
+Combining $M_5^2\le M_4 M_6$ and $M_4^2\le M_3 M_5$ gives
+$M_5^3\le M_3 M_6^2$, proving the stated exponent
+(\leanref{BeyondBox/ModularMoment/Example}{26}{BeyondBox.ModularMoment.cubic_example}).
+The expression from the interval
+support argument is $N^4 L(N,p)=O(N^5)$ at this scale. This lower bound does not account for the additional $N^{2/3}$ in the upper bound.
+\end{proof}
+
+\begin{corollary}[Exact equations]
+Assume the restricted geometric and arithmetic inputs for
+$N^{k_j}\le p$ and the finite specialization theorem below.
+For a finite nonempty subset $A$ of a characteristic-zero integral
+domain with $|A+A|\le C_0N$,
+\[
+ 0\le \sum_{F_s(x)=F_s(y)}\prod_i w_{x_i}\overline{w_{y_i}}
+ \ll_{\mathbf k,C_0,\eps}N^\eps N^{\max(0,s-K)}m^s .
+\]
+\end{corollary}
+
+\begin{proof}
+Grouping summands by their common power-sum vector expresses the
+weighted count as a sum of squared moduli, without any restriction
+on the ambient cardinality.
+Theorem 1.1 of V.~H.~Vu, M.~M.~Wood and P.~M.~Wood,
+\href{https://arxiv.org/abs/0711.4407}{\emph{Mapping incidences}},
+yields maps from $\Z[A]$ into arbitrarily large prime fields which
+preserve nonvanishing of a prescribed finite set. Use all nonzero
+differences among the sites, their pairwise sums and all coordinates
+of the power-sum vectors of the tuples. The same indexing then
+preserves the cardinality, doubling and each equality of moment
+vectors. Leave the complex weights unchanged. For $p>\sum_jN^{k_j}$
+all degree losses are one. Orthogonality identifies the exact sum
+with the real nonnegative modular moment. The restricted estimate
+applies uniformly in the domain
+(\leanref{BeyondBox/ModularMoment/Models}{25}{BeyondBox.ModularMoment.exact_from_models}).
+For unit weights, degrees $1,3,7$ on twenty-two variables give
+$O(N^{11+\eps})$ solutions. Taking the two tuples identical
+forces the power eleven. A rank-$r$ progression
+has doubling at most $2^r$, since each doubled digit interval is
+covered by two translates of the original one. Taking images of
+the resulting covering shows that even an improper progression
+satisfies this bound in terms of its image size
+(\leanref{BeyondBox/ModularMoment/Progression}{47}{BeyondBox.ModularMoment.progression_examples}).
+\end{proof}
+
+\paragraph{Positive integral lifts for the comparison.}
+Let $G_j$ over $\F_p$ have total degree at most $d_j$. Index the
+rows and columns by a finite monomial set $\Lambda$ containing
+every monomial of degree at most $\max_j d_j$, and assign the
+equations to distinct rows. In row $j$ take the unique coefficient
+in $[1,p]$ reducing to the coefficient of $G_j$ at every monomial
+of degree at most $d_j$, including the zero coefficients. Set every
+higher coefficient to zero. Each unused row represents the constant
+$p$, with degree allowance zero. Thus the nonzero entries in every
+row have precisely its prescribed degree range, their sizes are at
+most $p$, and each integral polynomial is positive on positive
+integral points (\leanref{BeyondBox/ModularMoment/Rows}{79}{BeyondBox.ModularMoment.Lift.bounds} and
+\leanref{BeyondBox/ModularMoment/Rows}{102}{BeyondBox.ModularMoment.Lift.positive}).
+For any ring map $\phi\colon\F_p\to R$, evaluation in $R$ of this
+lift equals evaluation of $G_j$ via $\phi$, by expanding in
+monomials. Hence integral lifts of solutions give positive multiples
+of $p$ on positive sites. Taking $R=\overline{\F}_p[T]$ shows that
+each polynomial path for the lifted system after reduction solves
+the original system. If there is no nonconstant path through the
+site of degree at most the cutoff, the square system is rigid there.
+The existing integral witness criterion then gives a test whose
+value is prime to $p$ (\leanref{BeyondBox/ModularMoment/Lift}{71}{BeyondBox.ModularMoment.Lift.unit}). The test list is finite,
+so one fixed test works on at least the reciprocal list size as a
+proportion of all sites (\leanref{BeyondBox/ModularMoment/Lift}{77}{BeyondBox.ModularMoment.Lift.retain}).
+
+\subsection{A separate sixth-moment implication}
+
+For an odd integer $q$, a unit $c\bmod q$ and an integer $H>0$, let
+\[
+ D_H(u,v;c)=
+ \#\{u<x\le u+H,\ v<y\le v+H: xy\equiv c\bmod q\}
+ -H^2\varphi(q)/q^2,\qquad \lambda=H^2/q .
+\]
+The average below runs over two complete periods.
+
+\begin{proposition}[C01, Proposition 3]
+Suppose for some $\eta,\delta>0$ and all sufficiently large odd $q$,
+uniformly in the units $c$ and $q^{2/3-\delta}\le H\le q^{2/3+\delta}$,
+\[
+ \mathbb E_{u,v}|D_H(u,v;c)|^6\ll q^{-\eta}\lambda^4 .
+\]
+Then for each irrational $\alpha$ of irrationality exponent two
+and all $s\ge0$,
+\[
+ \frac1N\#\{1\le m<n\le N:\|\alpha(n^2-m^2)\|_{\R/\Z}\le s/N\}
+ \longrightarrow s .
+\]
+The moment estimate
+is an open input, independent of the hypotheses for Theorem A.
+\end{proposition}
+
+\begin{proof}
+We prove a rational rectangle estimate with explicit margins.
+Choose $\tau>0$ with $200\tau\le1$, $400\tau\le\eta$ and
+$50\tau\le\delta$. Write $R=N^\tau$, where $N$ may be real,
+and take an odd denominator in the window
+\[
+  N^{3/2}R\le q\le N^{3/2}R^3 .
+\]
+Eventually $R^8 N\le q\le N^2$ and every positive integer up to
+$R^2N^2$ has at most $R$ divisors, by the checked elementary
+divisor estimate \leanref{BeyondBox/Tail/Divisor}{44}{BeyondBox.Pairs.Tail.pointwise}.
+Set $H=\lfloor N/R^{20}\rfloor$ and $e=R^{-20}$.
+If $d\mid q$ and $d\le R^8$, put $Q=q/d$.
+Every integer $K\in[H/2,2H]$ is in the assumed band at $Q$.
+Indeed $N^{3/2}R^{-7}\le Q\le N^{3/2}R^3$,
+$N/R^{22}\le K\le N/R^{19}$ and $Q\ge N$.
+
+\paragraph{Individual squares.}
+For any unit target modulo $Q$,
+\[
+ |D_H(u,v;c)|\le eH^2/Q
+\]
+uniformly in the translations. Otherwise put
+$\ell=\lfloor eH/10\rfloor\ge eH/20$.
+For an excess enlarge to side $H+\ell$ and allow independent shifts
+backwards by up to $\ell$. For a deficit shrink to side $H-\ell$
+and allow independent forward shifts. The expected counts change by
+at most $3\ell H/Q\le eH^2/(2Q)$. At least $\ell^2$ translated
+squares therefore have discrepancy of magnitude at least $eH^2/(2Q)$.
+Periodicity handles squares meeting the edge of a chosen period.
+Comparison with the unnormalized sixth moment at the new side gives
+\[
+ e^8 H^6 \ll Q^{4-\eta}.
+\]
+But $H\ge N/R^{21}$, so the left side is at least $N^6/R^{286}$,
+while the right is $O(N^6/R^{388})$.
+This proves the claim simultaneously at all the required divisors
+(\leanref{BeyondBox/ModularMoment/Delivery}{52}{BeyondBox.ModularMoment.Pair.available}).
+
+\paragraph{Composite moduli.}
+Write $T_q(a,c;X,Y)$ for the number of solutions with
+$0<x\le X$, $0<y\le Y$ and $axy\equiv c\bmod q$.
+For unit $c$ modulo $Q$, the coefficient can be absorbed into the
+target if it is invertible. Otherwise the count is zero.
+In either case take the corresponding density $\rho$, equal to
+$\varphi(Q)/Q^2$ or zero. Tiling by squares and sandwiching each
+side between adjacent multiples of $H$ yields
+\[
+ |T_Q(a,c;X,Y)-XY\rho|\le 7eD^2/Q
+ \quad(0\le X,Y\le D,\ H\le eD).
+\]
+The surrounding grid rectangle has sides at most $2D$, so the sum
+of square errors is at most $4eD^2/Q$. The change in area contributes
+at most $3eD^2/Q$ (\leanref{BeyondBox/ModularMoment/Bound}{76}{BeyondBox.ModularMoment.Pair.rectangle_error}).
+
+Now let $a$ be a unit modulo $q$, $c$ arbitrary and $d=(c,q)$.
+The exact divisibility identity \leanref{BeyondBox/Hyperbola/Transform}{32}{BeyondBox.Pairs.Hyperbola.transform}
+gives
+\[
+ T_q(a,c;X,Y)=\sum_{j\mid d}\sum_{b\mid d/j}
+ \mu(b)\,T_{q/d}\bigl(ab,c/d;X/(jb),Y/(d/j)\bigr).
+\]
+For each solution the inner sum selects $j=(x,d)$ and then $d/j$
+divides $y$. Dividing out $d$ makes $c/d$ a unit.
+For $d\le R^8$ compare each transformed rectangle with the transformed
+complete square of side $q$, multiplied by $XY/q^2$. Use the preceding
+estimate with $D=RN$ and $D=q$, respectively. The main terms cancel
+exactly. For $X,Y\le RN$ the error per term is at most
+$14eR^2dN^2/q$ and there are at most $R^2$ terms. Thus
+\[
+ \left|T_q(a,c;X,Y)-\frac{XY}{q}G_q(c)\right|
+ \le \frac{14N^2}{qR^8},\qquad
+ G_q(c)=\sum_{\substack{1\le i\le q\\(q,i)\mid c}}\frac{(q,i)}q .
+\]
+Here $qG_q(c)=T_q(a,c;q,q)$ by counting complete rows.
+The comparison uses no squarefree hypothesis
+(\leanref{BeyondBox/ModularMoment/Good}{28}{BeyondBox.ModularMoment.Pair.Supply.good}).
+
+\paragraph{A moving band.}
+For any half-open interval of length $0\le L\le Rq/N$ sum in $c$ over
+the integers in that interval. There are at most $2Rq/N$ terms, at
+most $2q/(NR^6)$ of which have $(c,q)>R^8$. The latter bound follows
+by summing $1+L/d$ over the large divisors of $q$. Even for these
+residues the count is at most $R(1+XY/q)$ by counting the possible
+positive products and their divisors. Also $G_q(c)\le R$, since
+\[
+ \sum_{i=1}^q (q,i)/q=\sum_{d\mid q}\varphi(d)/d\le R.
+\]
+Consequently the absolute error per exceptional residue is at most
+$2R^3N^2/q$. Interchanging the residue sum and the row sum gives
+$\sum_c G_q(c)=L+O(R)$ because each row has $L/(q,i)+O(1)$ allowed
+multiples, with absolute error at most one. Combining the bounds gives
+\[
+ \left|\sum_c T_q(a,c;X,Y)-XYL/q\right|\le 33N/R^3
+\]
+(\leanref{BeyondBox/ModularMoment/Aggregate}{25}{BeyondBox.ModularMoment.Pair.Supply.aggregate}).
+In particular for fixed positive $A,B,\gamma$, taking $X=AN$, $Y=BN$
+and $L=\gamma q/N$ gives the normalized count
+$\gamma AB+O(R^{-3})$ for $axy/q$ in any circular interval of length
+$\gamma/N$.
+
+\paragraph{Selecting an odd denominator.}
+For an irrational $\beta$ of exponent at most two apply Dirichlet
+approximation with $P=N^{3/2}R^2$. A reduced $a/b$ with $b\le P$ and
+$|\beta b-a|\le1/P$ has $P\le b^{1+\tau/4}$ eventually, by the
+definition of the exponent. Since $P\le N^2$, this implies
+$b\ge N^{3/2}R$. If $b$ is even, take $b\le q<2b$ with $aq\equiv1\bmod b$.
+Writing $aq-b a'=1$ gives an odd $q$ and a reduced fraction $a'/q$
+at distance $1/(bq)$ from $a/b$. With odd $b$ just keep $a/b$.
+In either case $q$ is in our window and
+$|\beta-a'/q|N^3\le2/R^2$
+(\leanref{BeyondBox/ModularMoment/Choose}{59}{BeyondBox.ModularMoment.Pair.near}).
+An arbitrarily small enlargement and contraction of the arc, measured
+in units $1/N$, now proves the rectangular limit for $\beta$.
+
+This applies to every positive integer multiple of $\alpha$.
+The checked triangle and parity argument
+\leanref{BeyondBox/Limit/Parity}{69}{BeyondBox.Pairs.Limit.Dilations.same} uses the triangle
+$0<u<v$, $u+v\le2N$ of area $N^2$. Subtracting the two sectors
+with one coordinate even and adding twice the sector with both even
+retains exactly half the area. The substitution $u=n-m$, $v=n+m$
+then gives the limit for the arc of length $2s/N$.
+For $s=0$ irrationality excludes every pair.
+This proves the sufficient moment condition (\leanref{BeyondBox/ModularMoment/Conclusion}{27}{BeyondBox.ModularMoment.Pair.heath_brown}).
+\end{proof}
+
+The target normalization is that of D.~R.~Heath-Brown,
+\href{https://arxiv.org/abs/0904.0714}{\emph{Pair correlation for
+fractional parts of $\alpha n^2$}}, Conjecture 1.

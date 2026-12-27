@@ -1,0 +1,116 @@
+\section{Keeping the path cutoff fixed}\label{sec:volume}
+Here are the details linking a strict estimate on normalized boxes to
+Input~\ref{sp:sparse}. They also describe the boundary of the Lean
+argument. The normalized estimate is a separate geometric assertion.
+
+\capline{Two calls to the prime estimate}
+Put $d=D_*\ge1$ and $m=\sum_j m_j$. For a fixed integer $N>1$ use
+the finite set of weights
+\[
+ v_j=(1-1/N)\frac{\lfloor N\theta_j\rfloor}{N}
+                      +\frac1{2dN}.
+\]
+Every admissible $\theta$ has $\theta_j\le1$ by the unit tests.
+Thus $v$ ranges over a finite set of positive rational vectors,
+$\nu\cdot v\le1-1/(2N)$ and $\theta_j-v_j\le2/N$.
+On comparing any single flat before taking maxima, we get
+$\prod_j\Phi_{v_j}\le p^{2m/N}\prod_j\Phi_{\theta_j}$.
+
+Suppose the normalized grids for these strict weights admit the
+bound $A p^\alpha$ for some fixed path cutoff, uniformly in the
+prime and all coefficients. We can take the maximum of the finitely
+many cutoffs since more path tests can only remove points.
+Apply Theorem~\ref{thm:partition} in each block. Periods can be
+removed at the end of the partition. All multiples of $p$ inside
+the tile have output zero before translation, so their number is at
+most the terminal flat bound. They index translates of a box of widths
+at most $p$. The logarithmic factors in the partition cost are
+$O_\eps(M^{\eps/2})$. For a prescribed $C>0$ take $\alpha$ small
+and $N$ large so that $C(\alpha+2m/N)\le\eps/2$. This proves
+the required estimate whenever $p\le M^C$.
+
+Suppose now that $C$ is fixed independently of the path test and that
+at each fixed cutoff $k$ and all sufficiently large $M$, systems with
+$p>M^{B(k)}$ can be transferred to a prime
+$M^{2d}<q\le M^C$. Require that all counted sites still pass at $k$
+and that unequal outputs for any two inputs in each entire block
+remain unequal. First choose $k$ for the range ending at $M^C$.
+At the new prime use weights $1/(2d)$. Every nonzero direction costs
+at least $q^{1/(2d)}>M$, so each new flat factor equals a maximum
+point multiplicity. By separation this multiplicity is bounded by
+every old flat factor. This gives the desired estimate for
+$p>M^{B(k)}$. Now choose a second cutoff for the range ending at
+$M^{B(k)}$ and take the larger of the two cutoffs. Bounded $M$ is
+absorbed in the constant. In particular, $B(k)$ is free to grow with
+the test degree.
+
+\capline{The algebraic input to transfer}
+Write the matrices, offsets and coefficients as variables. The number
+of equations in a system can first be bounded by taking a basis of
+their span. Impose all equations at all counted sites. For each site
+select one nonvanishing defining polynomial of the closed path locus.
+For each pair of inputs in one block with different outputs select one
+nonzero coordinate of the difference. There are at most
+$(1+\#\text{blocks})M^2$ selected tests. All the closed equations in
+the new variables have bounded degree and logarithmic height
+$O(\log M)$ independently of $k$. The same bounds for the selected
+tests may depend on $k$.
+
+The following explains the classical ingredients in the Lean
+hypothesis \leanref{BeyondBox/Specialization/Conclusion}{29}{Chart.Arithmetic}. Work over $\overline{\Q}$.
+An irreducible component of the closed system must exist on which no
+selected test vanishes identically. Otherwise choose a vanishing test
+on each component. The number of components is bounded by B\'ezout,
+after taking a rational linear basis of the equations. Their selected
+product vanishes on the closed system. By the arithmetic
+Nullstellensatz a power of this product times a nonzero integer
+of size $M^{O_k(1)}$ belongs to the integral ideal of the equations.
+See D'Andrea, Krick and Sombra,
+\href{https://arxiv.org/abs/1103.4561}{\emph{Heights of varieties in
+multiprojective spaces and arithmetic Nullstellens\"atze}},
+Theorem~0.2. Evaluation at the original point contradicts
+$p>M^{B(k)}$ for a sufficiently large $B(k)$.
+
+On each component use a finite linear projection onto affine space
+of the same dimension. The centre at infinity can be chosen with
+bounded integer coefficients by avoiding the bounded-degree bad
+locus for centres. Each test cutting the component properly has
+image of its zero set contained in a nonzero hypersurface of bounded
+degree depending on $k$, by finiteness and the degree bound for a
+linear projection. Empty sections use the polynomial one. The sum of
+these degrees is $O_k(M^2)<M^3$ eventually. Apply the polynomial grid
+bound to their product on $\{0,\ldots,M^3-1\}$ in each coordinate.
+Lift the resulting point by surjectivity. This gives a point on the
+component at which every selected test is nonzero.
+
+The point has bounded field degree and logarithmic height
+$O(\log M)$ with constants independent of $k$. One can use arithmetic
+B\'ezout on the successive components, beginning with the closed
+equations and then the linear equations of the projection fibre.
+At each stage retain components contained in the next hypersurface
+and intersect the others properly. Over $\Q$ take Galois orbits
+of the components. See the same paper, Corollary~2.61.
+A common primitive element may be made integral by clearing
+denominators in a bounded linear combination separating the embeddings.
+The trace pairing gives power-basis coordinates with denominators
+of polynomial size. This gives a monic $f$ and a first denominator
+$N_0\le M^e$ with a fixed degree bound and fixed $e$. The upper
+bounds on the coefficients of $f$ are also polynomial in $M$.
+
+Each nonzero test value is annihilated by an integral polynomial with
+nonzero constant term of absolute value at most $M^{t(k)}$, by the
+elementary height estimates for evaluation and minimal polynomials.
+The value divides this constant term in the order localized at $N_0$.
+Multiply $N_0$ by the absolute values of all these constant terms.
+The resulting $N$ is at most $M^{M^3}$ eventually. Theorem~\ref{thm:prime}
+now gives the required reduction. The upper exponent depends on the
+closed system's format and the lower exponent for the new prime.
+It is independent of $k$.
+
+\capline{What Lean checks}
+Given the stated projection, certificate and height data, Lean checks
+the component selection, grid avoidance, inversion of all tests,
+prime choice and specialization. It also checks both choices of
+cutoff and the transfer from proper progressions to sets. The existence
+of the classical data for the intended path charts and the normalized
+geometric estimate are distinct dependencies.

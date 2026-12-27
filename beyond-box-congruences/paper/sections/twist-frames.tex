@@ -1,0 +1,115 @@
+\paragraph{Constructing the short one-point sieve.}
+Let $G(a,b)=a^3+Aab^2+Bb^3$, $Q(a,b)=bG(a,b)$ and
+$4A^3+27B^2\ne0$. Use the labels of the irreducible factors of
+$Q$ from the moving-height census. Let $\ell$ be their number,
+$j$ the number of linear labels and $c_a$ the positive residue
+constant of the exact profile weight. Write
+\[
+  K_E=\frac{\operatorname{vol}\{(x,y)\in\R^2:0<Q(x,y)\le1\}\,c_a}{2j}.
+\]
+The following construction supplies the profiles, rows, and all
+short-range estimates for the directional sieve.
+
+\begin{proposition}
+Assume the degree-one prime counts and Dedekind Euler products in
+\leanref{BeyondBox/TwistEuler/Dedekind}{29}{TwistEuler.Dedekind} for the branch labels. Then $K_E>0$ and
+for $0<\alpha\le1/88$ the count of rational directions divided by
+$\sqrt X(\log X)^\ell$ tends to $jK_EP_E(4\alpha)$. With the
+uniform surface theorem in \leanref{BeyondBox/TwistAsymptotic/Salberger}{61}{TwistAsymptotic.UniformSurfaceBound}
+one has
+\[
+ N_\alpha(X)\sim K_EP_E(4\alpha)\sqrt X(\log X)^\ell.
+\]
+For every fixed $\alpha>0$ the quotient of $N_\alpha(X)$ by
+$\sqrt X(\log X)^{\ell-1}$ tends to infinity under the same inputs.
+\end{proposition}
+
+\begin{proof}
+For a primitive vector, $\gcd(b,G(a,b))=1$ follows by reduction
+modulo $b$. If $u^2\mid Q(a,b)$ there is a unique factorization
+$u=dg$ with $(d,g)=1$, $d^2\mid b$ and $g^2\mid G(a,b)$.
+Inverting $b$ modulo $g^2$ gives a unique $0\le t<g^2$ with
+\[
+ t^3+At+B\equiv0\pmod {g^2},\qquad a\equiv tb\pmod {g^2}.
+\]
+The pair $(d,t)$ specifies the lattice. At a divisor $m\mid u$
+the new infinity component is $(d,m)$ and the affine residue
+reduces to the complementary square modulus. The Chinese remainder
+theorem therefore multiplies the counts even after imposing
+separate restrictions at each prime.
+\leanref{BeyondBox/TwistFrames/CRT}{59}{BeyondBox.TwistFrames.down_surjective}
+\leanref{BeyondBox/TwistFrames/Constrained}{78}{BeyondBox.TwistFrames.restricted_factorization}
+
+Fix a profile $q$ with modulus $m$ and let $N_p(h)$ count the
+compatible roots at $p^{2h}$. A prime in the good support of $q$
+must have its specified label after reduction. At all other primes
+the root is unrestricted. Put $L_q(k)$ equal to the set of compatible
+roots at $(mk)^2$. For $h>0$ set
+\[
+ A_p(h)=\frac{N_p(h)}{p^{2h}(1+1/p)},\qquad A_p(0)=1,
+ \qquad z=\prod_p(1-p^{-2}).
+\]
+After the dilation $U=X^{1/4}\sqrt m$, the normalized primitive
+mass for $k$ is
+\[
+ W_q(k)=mz\prod_{p\mid mk}A_p(v_p(mk)).
+\]
+Writing $h_p=v_p(m)$, put $\rho_p=A_p(h_p+1)/A_p(h_p)$, with
+zero ratio if the denominator vanishes. In the latter case every
+lift is empty by reduction. For squarefree $k$ we have
+$W_q(k)=W_q(1)\prod_{p\mid k}\rho_p$. The prime-power estimates
+give $\rho_p=O(p^{-2})$ outside a fixed finite set for each $q$.
+They also give
+$|L_q(k)|\ll_\eps |L_q(1)|k^\eps$ uniformly in $q$, by allowing
+a bounded factor at each distinct prime of $k$. Hence the masses
+are summable. At each prime,
+$(1-p^{-2})A_p(h)=(1-1/p)p^{-2h}N_p(h)$ for $h>0$.
+Taking the difference at $h_p$ and $h_p+1$ gives exactly the
+local weight of the profile, including the unrestricted case
+$h_p=0$. Thus
+\[
+ W_q(1)\prod_p(1-\rho_p)=a(q),\qquad |L_q(1)|=m b(q).
+\]
+\leanref{BeyondBox/TwistFrames/Exact}{57}{BeyondBox.TwistFrames.Colors.exact_density}
+
+In the cut-off window take primitive signed vectors with
+$m^2\mid Q$ and profile $q$ at $m$. Within the row for $k$, a
+fixed compatible residue gives exactly the section of its lattice
+in the real window. Compatibility under reduction proves both
+inclusions. Apply the planar estimate to each section with the
+short-range parameter $\lambda=1$.
+
+For the discarded events, a fixed vector determines the label
+once $m$ is given. Both $m$ and $k$ divide $|Q|$, so the
+multiplicity is at most $\tau(|Q|)^2$. Here $|Q|\le X^2$ and
+the height is at most $Y/\eta$ with $Y=X^{1/4+2\alpha}$.
+For $s^2$ dividing either coprime factor $|b|$ or $|G|$, the
+projective determinant spacing bound gives at most
+$8\,\#\mathcal R(s)(1+(Y/\eta)^2/s^2)$ distinct vectors, where
+$\mathcal R(s)$ is the root set at $s^2$. For fixed $\eta$, the
+divisor count and the root count are subpower. Absorbing them and
+the window constants costs at most $X^{\eta/10000}$ for sufficiently
+large $X$. The two factors are bounded by the height and a fixed
+multiple of its cube respectively. These are the hypotheses of
+the short discarded-row estimate.
+\leanref{BeyondBox/TwistFrames/Discard}{58}{BeyondBox.TwistFrames.Colors.short_data}
+
+The moving-height census now gives the frames for every sufficiently
+small $\eta$ and then every sufficiently large $X$. The factor $2$
+in $K_E$ accounts for the two signed representatives. Apply the
+directional limit and the passage from occupied directions to
+distinct twists, including its one-sided limit at $1/88$.
+Monotonicity at any smaller positive shift gives the divergence.
+\leanref{BeyondBox/TwistFrames/Main}{58}{BeyondBox.TwistFrames.actual_directional}
+\leanref{BeyondBox/TwistFrames/Main}{64}{BeyondBox.TwistFrames.actual_short_one_point}
+\leanref{BeyondBox/TwistFrames/Main}{70}{BeyondBox.TwistFrames.actual_cubic_scale_divergence}
+\end{proof}
+
+The field inputs are the ones discussed with the Euler products,
+as in A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes6.pdf}{MIT 18.785, Lecture 6}
+and
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes19.pdf}{Lecture 19}.
+The surface input is the specialization described with the
+collision estimate from
+\href{https://doi.org/10.1112/plms.12508}{P.~Salberger, Theorem 0.5}.

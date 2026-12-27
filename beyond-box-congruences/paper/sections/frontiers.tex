@@ -1,0 +1,110 @@
+\subsection*{Square parts, symmetries and signed discrepancies}
+
+\paragraph{The sparse scale.}
+Put \(H=X^{1/2+\zeta}\), where \(X>0\) and \(\zeta>0\).
+The inequalities \(cH^2/\sqrt X\le m\le CH^2/\sqrt X\) with \(c>0\) give
+\[
+ cX^\zeta\le m/H\le CX^\zeta,\qquad
+ C^{-2}X^{-2\zeta}\le H^2/m^2\le c^{-2}X^{-2\zeta}.
+\]
+Thus the first ratio tends to infinity and the area prediction tends to zero.
+Whenever \(0<p\le1/2\) and \(n\) is a nonnegative integer,
+\(\lvert n/p-1\rvert\ge1\). Indeed, \(n=0\) gives equality and \(n\ge1\)
+gives \(n/p\ge2\). This rules out a relative asymptotic on each lattice
+with a positive vanishing prediction. See \leanref{BeyondBox/Frontiers/Sparse}{42}{BeyondBox.Frontiers.sparse_bounds}
+and \leanref{BeyondBox/Frontiers/Sparse}{96}{BeyondBox.Frontiers.sparse_obstruction}.
+
+For \(q=m^2d>0\) with \(d\) squarefree, the marks \(r^2\mid q\) are indexed
+by all divisors \(r\mid m\). To prove the forward implication write
+\(r=ga,\ m=gb\), where \((a,b)=1\). Cancelling \(g^2\) yields
+\(a^2\mid b^2d\), hence \(a^2\mid d\) and \(a=1\).
+The reverse implication follows by squaring. In particular, two such
+square parts divide one another and coincide. For any candidate \(u^2\mid q\),
+apply this description to \(q/u^2=v^2e\) with \(e\) squarefree. It gives
+\[
+ \sum_{(ur)^2\mid q}\mu(r)=\sum_{r\mid v}\mu(r)
+   ={\bf1}_{v=1}={\bf1}_{q/u^2\ {\rm squarefree}}.
+\]
+The middle equality uses the M\"obius--zeta convolution in
+\emph{Mathlib, Arithmetic functions, M\"obius function},
+\url{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ArithmeticFunction/Moebius.html}.
+The finite identity \leanref{BeyondBox/Frontiers/Exact}{78}{BeyondBox.Frontiers.exact_marks} leaves the
+analytic tail estimate open.
+
+\paragraph{Counting after removing symmetries.}
+Let a finite group \(\Gamma\) act on a finite set \(T\) and preserve
+\(\pi:T\to\mathcal O\). Write \(J=\lvert T/\Gamma\rvert\) and let \(B\)
+count parameters with a nontrivial stabilizer.
+By Burnside's lemma,
+\[
+ J\lvert\Gamma\rvert-\lvert T\rvert
+  =\sum_{1\ne g\in\Gamma}\lvert\operatorname{Fix}(g)\rvert
+  \in[0,(\lvert\Gamma\rvert-1)B],
+\]
+since each summand counts only such parameters.
+The action formula is proved in \emph{Mathlib, Group actions and quotients},
+\url{https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/GroupAction/Quotient.html}.
+Invariance gives a map on the orbit quotient with exactly the same image.
+For each output \(o\) let \(k_o\) count its preimages in this quotient.
+The number \(C\) of ordered pairs of distinct orbits with a common image
+is \(\sum_o k_o(k_o-1)\). Thus, writing \(D=\lvert\pi(T)\rvert\),
+\[
+ 0\le J-D=\sum_{k_o>0}(k_o-1)\le C/2,\qquad
+ J^2\le D\sum_o k_o^2=D(J+C).
+\]
+The first inequality uses \(2(k-1)\le k(k-1)\) for every integer \(k\ge1\).
+The second is Cauchy--Schwarz over the image. Subtracting the two
+nonnegative losses gives
+\[
+ \left|D-\frac{\lvert T\rvert}{\lvert\Gamma\rvert}\right|
+ \le\max(B,C/2)\le B+C/2.
+\]
+For nonempty \(T\), division by \(J+C\) also gives the stated lower bound.
+See \leanref{BeyondBox/Frontiers/Orbits}{93}{BeyondBox.Frontiers.count_after_symmetries}
+and \leanref{BeyondBox/Frontiers/Orbits}{74}{BeyondBox.Frontiers.orbit_lower}.
+
+If \(B,C=o(J)\) and the sets are eventually nonempty, both
+\(D/J\) and \(\lvert T\rvert/(\lvert\Gamma\rvert J)\) tend to one.
+For a fixed group the leading coefficient of the parameter count is
+therefore divided by \(\lvert\Gamma\rvert\).
+For the weaker exponent claim, retain \(K\) orbits with \(C'\) ordered
+collisions among them. The same second moment gives \(K^2\le D(K+C')\).
+If \(J\to\infty\), \(K\ge J^{1-\delta}\) and \(C'\le J^{1+\delta}\)
+eventually for each \(\delta>0\), then
+\[
+ D\ge \tfrac12 J^{1-3\delta}\ge J^{1-\eps}
+\]
+eventually on taking \(\delta=\eps/4\).
+This includes keeping every orbit. See \leanref{BeyondBox/Frontiers/Leading}{69}{BeyondBox.Frontiers.leading_coefficient}
+and \leanref{BeyondBox/Frontiers/Leading}{106}{BeyondBox.Frontiers.retained_exponent}.
+
+\paragraph{The numerical targets.}
+On the formal scales \(H^5H^\kappa H^{-2\kappa}=H^{5-\kappa}\)
+and \(H^9/(H^\kappa)^2=H^{9-2\kappa}\), the two exponents are
+\(b=(5-\kappa)/(9-2\kappa)\) and \(b/30\).
+At \(8/5\) these are \(17/29\) and \(17/870\).
+The saving \(2\kappa-3=1/5\) exceeds \(1/8\) by \(3/40\).
+For an integer \(s\ge0\), the strict inequality \((2-\kappa)s>10\)
+is achievable exactly when \(\kappa<2\). It forces \(s>L\)
+once \(\kappa>2-10/(L+1)\) for any fixed nonnegative integer \(L\).
+At \(4\) both powers of \(H\) equal one and \(b/30=1/30\).
+These computations in \leanref{BeyondBox/Frontiers/Benchmarks}{27}{BeyondBox.Frontiers.formal_scales}
+and \leanref{BeyondBox/Frontiers/Benchmarks}{64}{BeyondBox.Frontiers.copies_grow} give no new field count.
+
+\paragraph{Signed errors.}
+For complex \(z_i\) indexed by a finite family of size \(L>0\), expand
+the product of the sum with its conjugate and partition the ordered pairs.
+This gives
+\[
+ \left|\frac1L\sum_i z_i\right|^2
+   =\frac{1}{L^2}\sum_i |z_i|^2
+    +\frac{1}{L^2}\sum_{i\ne j} z_i\overline{z_j}.
+\]
+The unnormalized off-diagonal sum is real as the difference of two real
+numbers. If it is at most \(U=o(L^2)\) and the normalized diagonal tends
+to zero, the nonnegative left side is squeezed to zero. Taking square
+roots gives convergence of the complex mean to zero. This uses only
+a signed upper bound. See \leanref{BeyondBox/Frontiers/Energy}{56}{BeyondBox.Frontiers.signed_identity},
+\leanref{BeyondBox/Frontiers/Energy}{45}{BeyondBox.Frontiers.cross_real} and
+\leanref{BeyondBox/Frontiers/Energy}{70}{BeyondBox.Frontiers.mean_tendsto_zero}. Proving the required bound
+for the sharp primitive-character discrepancies remains open.

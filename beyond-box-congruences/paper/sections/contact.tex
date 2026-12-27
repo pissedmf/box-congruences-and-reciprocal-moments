@@ -1,0 +1,138 @@
+\subsection{Interpolation with a common threshold}\label{sp:marks}
+
+Here we give the measured-coordinate proof used in Lean. This is a
+variation on the comparison in \src{Sparse_Varieties}, Sections 10--14.
+It reuses both the normalization and the local expansion theorem of the
+Box library. We explain where the geometry enters.
+
+Work on a fixed smooth curve over an algebraically closed field.
+Write $i$ for a scalar output and $b(i)$ for its digit block.
+Expand the support to individual outputs and denote the resulting
+down-set by $\Lambda'$. Write $D_*$ for its maximum total degree.
+Suppose that $\vartheta_i=\theta_{b(i)}\ge0$ and
+\[
+     \sum_i e_i\vartheta_i<1-\rho\qquad(e\in\Lambda'),
+     \qquad 0<\rho<1,\quad \rho\in\Q.
+\]
+Choose $K\ge1$ with $3/K\le\delta$. At a point $P$ write $m_P$
+for the required contact order, $A_P$ for an allowance bounding
+poles of the measured sections and the coefficients. Take the
+precision $N$ from the Box expansion theorem for $\Lambda',K,\rho$.
+At each $P$ with $m_P>NA_P$ assume that a path obstruction test
+at the initial solution is nonzero of order at most $A_P$. The
+residual order is $e_P=\max(0,m_P-NA_P)$.
+
+For block $j$ let $\mu_j$ be the maximal slope of its modified
+bundle on the curve. Impose
+$s_j=\lfloor\max(0,\mu_j)\rfloor+1$ ordinary marks on its digits.
+Use the following geometric property of the modification.
+A marked digit displacement whose output coordinates vanish to
+orders at least $\theta_j e_P$ wherever $e_P>0$ extends to a
+section of that bundle. This follows by factoring the quotient
+through the regular map from the auxiliary summand. At points
+with $e_P=0$ there is no modification condition. A nonzero
+extended section would give a saturated line of degree at least
+$s_j>\mu_j$. Thus the only such displacement is zero.
+
+Let $W$ be the image of the marked digit space in the space of
+output coefficients at one site. Three consequences will be used.
+The map to this image is injective. Setting all coordinates of
+threshold different from $a$ equal to zero preserves $W$, since
+this operation preserves entire blocks. Finally, any nonzero
+$x\in W$ has some nonzero output section $x_i$ with
+\[
+                e_P>0,\qquad \operatorname{ord}_P x_i
+                            <\vartheta_i e_P.
+\]
+If a section has a pole, the nonnegative part of the order is
+still at most $\vartheta_i m_P$.
+
+\begin{lemma}[Measured interpolation]\label{sp:measured}
+Consider $r$ sites with the same multiplicities and allowances.
+Let an affine family through the initial configuration be cut
+by $c$ fixed equations, including the marks. Suppose the resulting
+family has finite fibre over the initial digit sections and each
+output is affine in its own digit block. Suppose also that the
+prescribed contact equations hold on that family. With $m$ scalar
+outputs and $s$ contact points, the local dimension before these
+$c$ equations is at most
+\[
+                  c+rm\left(\delta\sum_P m_P+s\right).
+\]
+\end{lemma}
+\begin{proof}
+For each $P$ and output take the Taylor table of the displacement
+after multiplication by a uniformizer to power $A_P$. Impose
+its vanishing at $\lceil 3m_P/K\rceil$ distinct nonzero constant
+multiples of a common parameter of order $R/m_P$, where
+$R=1+\rho/4$. A single auxiliary parameter suffices by clearing
+denominators. These equations have total cost at most the second
+term of the stated bound.
+
+If the dimension is larger, the simultaneous normalization of the
+Box argument supplies a site with growth exponents $0\le u_i\le1$,
+$\sum_i e_i u_i\le1$ for all $e\in\Lambda'$ and equality for some
+$e$. Indeed the output fibre is finite by injectivity. Each
+displacement coefficient of output $i$ has valuation at least
+$-u_i$, with equality somewhere if $u_i>0$. Write
+$\eta=3\rho/(4D_*)$. Some $i$ satisfies
+$u_i>\eta+R\vartheta_i$, since otherwise the sharp monomial
+would have weight at most $3\rho/4+R(1-\rho)<1$.
+Choose $u_i$ maximal among outputs having this same threshold.
+
+Keep only the coordinates at this threshold. The leading-vector
+lemma of the Box proof applied to the entire retained vector gives
+a nonzero $x$ over the ground field. Every linear form nonzero
+at $x$ has exact valuation $-u_i$ on the retained vector.
+All linear forms annihilating $W$ therefore vanish at $x$, so
+$x\in W$. Choose a detecting output $j$ and point $P$ as above.
+The Taylor table for $j$ has a nonzero coefficient at $x$ in an
+index at most $A_P+d$, with
+$d=\max(0,\operatorname{ord}_P x_j)$. The table is long enough by
+the pole degree bound. This coefficient is a linear form. Its
+valuation on the displacement is $-u_i$, forcing
+$\vartheta_j=\vartheta_i$ and $u_j\ge u_i$. By maximality there
+is equality.
+
+The local expansion inequality of the Box library
+(\texttt{Clustered.Table.ceiling}) now applies to the original
+unmasked equations. It gives
+\[
+           u_i=u_j\le\eta+R d/m_P
+                  \le\eta+R\vartheta_i,
+\]
+a contradiction. No independent choice of leading vectors for
+correlated rows was made.
+\end{proof}
+
+For clarity, write $L$ for the degree on the fixed curve of
+$K_Y+D+2B_0+(1+rm\delta)F$ pulled back from the original model.
+Write $n_j$ for the number of digits in block $j$. On a good
+reduction of characteristic $\ell$, use a field Frobenius of
+degree $q=\ell^t$ and let $u_j(t)$ be the new maximal slopes.
+Spreading, preservation of the semistable factors, and the
+classical semistable Frobenius bound give
+$u_j(0)=\mu_j$ and $u_j(t+1)\le\ell u_j(t)+D_0$, with $D_0$
+uniform in $\ell$. One can take the maximum over blocks of
+$(\operatorname{rank}-1)\max(0,2g-2)$. See
+\href{https://arxiv.org/abs/1408.5117}{Zhao, Section 2, (2.1)}
+for the Shepherd-Barron bound in positive genus, and use splitting
+in genus zero. Apply it to the semistable factors, since the top
+slope of an extension is bounded by the larger of the two top slopes.
+For any $\xi>0$ choose $\ell$ with $D_0\le(\ell-1)\xi$. Induction
+gives $u_j(t)+\xi\le q(\mu_j+\xi)$.
+
+The geometric dimension inputs are the tangent minus obstruction
+bound $-\deg h^*K_Y-O(1)$ and a cost at most
+$2\deg h^*B_0+\deg h^*(D+F)+O(1)$ for fixing the parameters
+and the divisors, as in \src{Sparse_Varieties}, Section 11.
+The marks cost at most $r\sum_j n_j(\max(0,u_j(t))+1)$.
+The number of geometric points in the contact support stays
+bounded under Frobenius. Lemma~\ref{sp:measured} consequently yields
+\[
+              -O(1)\le qL+r\sum_j n_j\max(0,u_j(t)).
+\]
+Letting $q$ grow on this reduction and then $\xi$ tend to zero
+proves $L+r\sum_j n_j\max(0,\mu_j)\ge0$.
+The Lean statement \texttt{Contact.Spread.curve} takes the
+geometric reduction and deformation data explicitly.

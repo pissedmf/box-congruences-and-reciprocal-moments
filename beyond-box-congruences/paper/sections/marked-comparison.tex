@@ -1,0 +1,412 @@
+\subsection*{Localised Titchmarsh sums. Comparing the marked observations}
+
+The argument here concerns the successful records of the labelled
+observation, including success in
+the reserve search after all primary lists have failed.  The two analytic
+inputs are stated separately below.  Neither input is proved in this
+development.
+
+Write $x=(x_i)_{i\in I}$ for a positive integer tuple in a finite set
+$\Omega$.  One of its $t=|I|$ coordinates is the modulus.  Put
+$N(x)=\prod_i x_i$.  We reserve $Y$ for an upper bound on all products
+and shifted dyadic windows used in the argument.  It can be a fixed
+multiple of the scale $X$ in the manuscript.  Let $s\in\Z$ be nonzero,
+$w\ge |s|$, and put
+\[
+ C_w=\prod_{q\le w}\frac{q}{q-1},\qquad
+ \Lambda_w(n)=C_w{\bf1}_{q\nmid n\ \text{for all primes }q\le w}.
+\]
+Products with prime indices run over primes.  The reference weight is
+\[
+ W_s(n)={\bf1}_{(n,s)=1}
+ \prod_{q\mid ns}\frac{q}{q-1}
+ \prod_{q\nmid ns}\left(1-\frac1{(q-1)^2}\right).
+\]
+In Lean this product is the infimum of the decreasing sequence obtained
+after the cutoff has passed $n|s|$.  Its convergence and a quantitative
+truncation inequality are proved below.
+
+\paragraph{Records.}
+Make one ordered list of searches.  Each search specifies a coordinate
+and a finite ordered family of disjoint bands.  Two bands tested by
+different searches of the same coordinate must also be disjoint.
+A band is occupied if it contains a prime divisor of the coordinate.
+A successful tag consists of the first search with at least $K$ occupied
+bands and its first $K$ occupied bands, $K\ge1$.  The first $K$ are
+characterised by cardinality and downward closure in the ordered set
+of occupied bands.  This proves existence and uniqueness by removing
+successive least elements.  Concatenating the primary lists and then the
+reserve lists makes a reserve success equivalent to primary failure and
+success of the concatenated search.
+\leanref{BeyondBox/MarkedComparison/Search}{150}{BeyondBox.MarkedComparison.Search.chosen_unique}
+\leanref{BeyondBox/MarkedComparison/Reserve}{66}{BeyondBox.MarkedComparison.Search.reserve_row}
+
+For a fixed tag let $P_j$ denote its selected bands, $p_j\in P_j$,
+$m=\prod_jp_j$, and write $x_i=mu$.  All the other coordinates and $u$
+form the residual tuple $y$, of product $h$.  A partition depending on
+$y$ is permitted.  An interval $(a,b]$ in the original coordinate pulls
+back to $(\lfloor a/u\rfloor,\lfloor b/u\rfloor]$ in the multiplier.
+The record consists of the tag, $y$, and the cell.  There is a finite
+faithful encoding of these data.  The selection is uniform on the
+distinct prime divisors in each selected band, with independent choices
+across bands.  Thus the transition matrix $K(x,b)$ on any chosen
+subcollection of tags has row sum one on its success set and zero
+elsewhere.
+\leanref{BeyondBox/MarkedComparison/Geometric}{58}{BeyondBox.MarkedComparison.Partition.fromBox}
+\leanref{BeyondBox/MarkedComparison/Encoding}{89}{BeyondBox.MarkedComparison.Search.canonical_faithful}
+\leanref{BeyondBox/MarkedComparison/Atlas}{127}{BeyondBox.MarkedComparison.Atlas.row}
+
+Put $\omega_j(u)=\#\{p\in P_j:p\mid u\}$.  In selected band $j$,
+the divisors of $mu$ in the band form precisely the union of
+$\{p_j\}$ and the divisors of $u$ in the band.  Every preceding
+test of another band in this coordinate therefore sees exactly the
+divisors of $u$ there.  The same holds for the earlier unselected
+bands in the winning list.  All these conditions become tests of $y$.
+In particular their truth does not depend on the chosen primes once
+$y$ is fixed.  This argument applies to earlier primary failures in
+the reserve search as well.  The coefficient
+\[
+                  \rho(y)=\prod_j(1+\omega_j(u))^{-1}
+\]
+is bounded above by the true selection probability for the specified
+divisor.  Equality holds unless some $p_j^2$ divides $x_i$.  Note that
+$\omega_j$ is evaluated at $u$, although the analytic input below sums
+over the complete product $h$.
+\leanref{BeyondBox/MarkedComparison/Rows}{83}{BeyondBox.MarkedComparison.Search.Labels.chosen_iff}
+\leanref{BeyondBox/MarkedComparison/Delete}{175}{BeyondBox.MarkedComparison.Separated.rho_choice_eq}
+
+After replacing the selection probabilities by $\rho$, the contribution
+of this tag to a signed weight $D(N)$ is bounded in sum of absolute
+record masses by
+\[
+ \sum_y\sum_{c\in\mathcal C_y}
+      \left|\sum_{\substack{p_j\in P_j\\
+                   a_{yc}<m\le b_{yc}}}D(mh)\right|.
+\]
+Indeed, for fixed prime choices, deletion and reinsertion of $m$ are
+inverse maps.  Residual tuples are the actual image of the valid
+deletions.  The preceding-test observation proves that reinsertion is
+permitted for every multiplier giving a tuple in the box.  Reindex,
+partition by the unique cell, and sum over the record labels.
+Each pair $(y,c)$ contributes to only one label and $0\le\rho\le1$.
+\leanref{BeyondBox/MarkedComparison/Kernel}{25}{BeyondBox.MarkedComparison.Search.Labels.exchange_divisor}
+\leanref{BeyondBox/MarkedComparison/Atlas}{54}{BeyondBox.MarkedComparison.Partition.reduced_formula}
+\leanref{BeyondBox/MarkedComparison/Atlas}{71}{BeyondBox.MarkedComparison.Partition.reduced_comparison}
+
+\paragraph{Cofactors and repetitions.}
+Let $d_t(n)$ count ordered positive $t$-tuples of product $n$.
+Two such tuples have a common refinement by a $t$ by $t$ matrix
+whose row products give the first tuple and column products the second.
+To fill a row of product $d$ dividing the product of the remaining
+column totals, split $d$ into divisors of these column totals by
+repeatedly using the elementary factor splitting property for a divisor
+of a product.  Divide the totals by these divisors and continue.
+The row and column products recover the original pair.  Consequently
+\[
+ d_t(n)^2\le d_{t^2}(n),\qquad
+ \sum_{mn\le Y}d_t(n)\le \frac{Y}{m}(1+\log Y)^t
+ \quad(m\text{ fixed and positive}).
+\]
+For the second inequality majorize each tuple by $Y/(m\prod x_i)$
+and sum over the entire box $[1,Y]^t$.  The extra harmonic factor
+is harmless in this application.
+\leanref{BeyondBox/MarkedComparison/Tuples}{85}{BeyondBox.MarkedComparison.common_refinement}
+\leanref{BeyondBox/MarkedComparison/Tuples}{111}{BeyondBox.MarkedComparison.count_square}
+\leanref{BeyondBox/MarkedComparison/Tuples}{139}{BeyondBox.MarkedComparison.count_hyperbola}
+
+Suppose all selected primes exceed $w_0\ge1$.  The number of integers
+$n\le Y$ divisible by a prime square $q^2$, $q>w_0$, is at most
+$2Y/w_0$ by the union bound and a telescoping reciprocal sum.  For
+any $P>0$, use $d\le P+d^2/P$ to bound the number of exceptional
+tuples by
+\[
+       2PY/w_0+Y(1+\log Y)^{t^2}/P.
+\]
+The error in record mass is at most this quantity times a pointwise
+bound for $|D|$.  There is no factor for the number of tags here.
+The reduced probabilities are dominated pointwise by the true ones,
+and the sum of the latter in each row is at most one.
+\leanref{BeyondBox/MarkedComparison/Defect}{65}{BeyondBox.MarkedComparison.repeated_count}
+\leanref{BeyondBox/MarkedComparison/Defect}{127}{BeyondBox.MarkedComparison.Atlas.exact_comparison}
+
+
+\paragraph{Interval separation by a finite transform.}
+The prime-to-sieve input is the second inequality of S. D. Hughes,
+\emph{Two-point Chowla and multiplicative functions at shifted primes},
+Theorems 12 and 36 and the band definition in Section 2,
+\url{https://arxiv.org/pdf/2612.15815v1}.  With width parameter $2$
+and shift $-s$, it bounds, for each shifted dyadic window $(x,2x]$,
+\[
+ \sum_{h\ge1}\left|
+   \sum_{p_j\in P_j}
+      {\bf1}_{x<mh+s\le2x}\prod_j \xi(p_j)
+        (\Lambda-\Lambda_w)(mh+s)\right|
+ \le E_x,\qquad |\xi(q)|\le1.
+\]
+Here the quoted estimate permits $E_x\ll x(\log x)^{-A}$ with $A$
+fixed before choosing $K$.  This is an external preprint input.
+The Lean interface only needs the sum over the positive cofactor
+indices of the chart.  Disjoint bands make the prime tuple representation
+of $m$ unique.
+
+For $\vartheta=1/2-\eta/2$, $\kappa=\eta/4$ the restrictions
+$0<\kappa<\min(\vartheta,(1-2\vartheta)/3)$ hold.  In each residue
+class modulo four take the least $j_0$ with $2^{j_0}\ge H$.
+Then $2^{j_0}\le16H$ for $H\ge1$, and $2^j=2^{j_0}16^{(j-j_0)/4}$
+for every eligible index in that class.  Thus one start works for
+all the windows when $C_*\log\log x\le H$ and $16H\le(\log x)^\kappa$,
+provided the band tops satisfy the indicated upper bound.
+The choice $H=(\log X)^{\eta/8}$ has these properties eventually for
+$x\asymp X$.  The upper bound works even for the reserve range since
+$\alpha_i-\eta\le1/2-\eta<\vartheta$.
+\leanref{BeyondBox/MarkedComparison/Bands}{116}{BeyondBox.MarkedComparison.published_to_dyadic}
+\leanref{BeyondBox/MarkedComparison/Inputs}{84}{BeyondBox.MarkedComparison.hughes_cover}
+
+Here is a discrete alternative to smoothing a logarithmic interval.
+For $m\le Y$ a product of $K$ band primes take
+\[
+ A_0=(K+1)Y,\qquad N_0=A_0Y+1,\qquad
+ d(p)=\lfloor A_0\log p\rfloor,\qquad v(m)=\sum_jd(p_j).
+\]
+For $1\le b<m\le Y$, the inequality $\log(b/m)\le b/m-1$ gives
+$A_0(\log m-\log b)>K$.  The sum of the rounding losses is at most
+$K$.  Therefore $m\le b$ if and only if
+$v(m)<1+\lfloor A_0\log b\rfloor$.  Use the zero cutoff at $b=0$.
+All the codes lie in $[0,N_0)$ when the products are bounded by $Y$.
+The period has logarithm at most $\log(K+1)+2\log(Y+1)$.
+\leanref{BeyondBox/MarkedComparison/Rounded}{68}{BeyondBox.MarkedComparison.code_lt_cutoff}
+\leanref{BeyondBox/MarkedComparison/Rounded}{92}{BeyondBox.MarkedComparison.period_log}
+
+Write $\zeta=\exp(2\pi\mathrm i/N_0)$.  A cutoff at $d$ has Fourier
+coefficients $c_j=N_0^{-1}\sum_{a<d}\zeta^{ja}$, $0\le j<N_0$.
+Inversion is exact by the finite geometric sum.  The chord estimate
+$N_0|1-\zeta^j|\ge4\min(j,N_0-j)$ for $j\ne0$ gives the common
+majorant
+\[
+ |c_j|\le U_j=\frac{1}{j+1}+\frac{1}{N_0-j},
+ \qquad\sum_{j<N_0}U_j\le2(1+\log N_0).
+\]
+The zero mode follows directly from $d\le N_0$.
+Subtract two cutoffs.  At each frequency the variable multiplier now
+appears only through the permitted prime phases $\xi(p)=\zeta^{-jd(p)}$.
+The endpoints of the cell can depend without restriction on $y$.
+\leanref{BeyondBox/MarkedComparison/Transform}{61}{BeyondBox.MarkedComparison.prefix_inversion}
+\leanref{BeyondBox/MarkedComparison/Transform}{118}{BeyondBox.MarkedComparison.prefixCoeff_le}
+\leanref{BeyondBox/MarkedComparison/Windows}{61}{BeyondBox.MarkedComparison.cell_bound}
+
+Let $E=\sum_xE_x$, let $F$ bound the number of cells, and let $B$
+bound the absolute gap on the union of the dyadic windows.  Put the
+gap equal to zero elsewhere.  At each frequency the number of rows
+of product $h$ is at most $d_t(h)$.  For a nonnegative row-sum
+bound $e_h\le W_h$ use
+$d_t(h)e_h\le Pe_h+d_t(h)^2W_h/P$, with
+$W_h=\sum_m |D(mh)|$.  Applying the preceding moment estimate after
+interchanging $m,h$ gives a per-tag cost at most
+\[
+ 4F(1+\log N_0)
+ \left(PE+\frac{Y(1+\log Y)^{t^2}B}{P}\sum_m\frac1m\right).
+\]
+The sum over the multipliers is at most $1+\log Y$ by injectivity.
+This weaker substitute for Mertens on each chosen band has no exponent
+depending on $K$.
+\leanref{BeyondBox/MarkedComparison/Hughes}{70}{BeyondBox.MarkedComparison.Hughes.localized}
+\leanref{BeyondBox/MarkedComparison/Moment}{59}{BeyondBox.MarkedComparison.moment_bound}
+\leanref{BeyondBox/MarkedComparison/BandReciprocal}{42}{BeyondBox.MarkedComparison.Separated.reciprocal_le}
+
+\paragraph{A designated prime.}
+Fix all remaining selected primes, of product $m'$, and put $d=m'h$.
+Within a dyadic piece $(r,2r]$ of the designated band, each cell
+gives an ordinary interval of primes $p>w$.  Suppose $w\ge|s|$.
+If $(d,s)>1$, both weights vanish.  Otherwise the active primes
+are $q\le w$ with $q\nmid ds$.  For a subset $T$ of the active
+primes, the simultaneous exclusions are
+$e\mid dp+s$ with $e=\prod_{q\in T}q$.  This is a single reduced
+residue class.  Distinct subsets give distinct moduli, and
+$\varphi(e)=\prod_{q\in T}(q-1)$.  The argument allows $e=1$.
+\leanref{BeyondBox/MarkedComparison/Residue}{21}{BeyondBox.MarkedComparison.affine_class}
+\leanref{BeyondBox/MarkedComparison/SieveProducts}{58}{BeyondBox.MarkedComparison.modulus_totient}
+\leanref{BeyondBox/MarkedComparison/SieveProducts}{43}{BeyondBox.MarkedComparison.modulus_factorization}
+
+The analytic input here is a maximal Bombieri--Vinogradov estimate
+in the $\theta$ formulation.  See R. C. Vaughan,
+\emph{The Bombieri--Vinogradov theorem}, Section 1,
+\url{https://personal.science.psu.edu/rcv4/Bombieri.pdf}.
+The finite version keeps separate upper bounds for reduced-class errors,
+the prime number theorem error and the sum after weighting the latter
+by $1/\varphi(e)$.  Partial summation bounds the centred prime-count
+error by the maximal centred $\theta$ error divided by $\log 2$.
+Indeed, the partial-summation coefficients for $1/\log n$ are
+nonnegative and telescope.  Two prefixes give every subinterval
+without a lower bound on its length.  The level is $w^j$ for
+truncation order $j$, and the application uses $(w^j)^3\le r$.
+The interval comparison scheme also appears in B. Pouly,
+\emph{Prime counts in a fixed residue class and the factorization of
+the quotient}, Section 9, equation (9.9),
+\url{https://hexagonmath.org/pdf/2612.06027v1}.
+\leanref{BeyondBox/MarkedComparison/BV}{130}{BeyondBox.MarkedComparison.abel_prime_count}
+\leanref{BeyondBox/MarkedComparison/Residue}{77}{BeyondBox.MarkedComparison.MaximalTheta.prefixes}
+\leanref{BeyondBox/MarkedComparison/BV}{75}{BeyondBox.MarkedComparison.PrefixBV.maximal}
+
+
+Here is an elementary bound for all auxiliary Euler products needed
+in this argument.  Double counting the multiples of each prime
+$p\le w$ and using
+$\sum_{p\mid n}\log p\le\log n$ yields
+\[
+ \sum_{p\le w}\frac{\log p}{p}\le 2\log w,
+ \qquad \lfloor w/p\rfloor\ge w/(2p).
+\]
+Expand $M=\prod_{p\le w}(1+1/p)$ as the sum of $1/d$ over all
+squarefree products of these primes.  Its logarithmic moment
+$\sum_d(\log d)/d$ is at most $2M\log w$, by adding one prime at
+a time or interchanging the sums over $d$ and $p\mid d$.
+Consequently at most $M/2$ comes from $d>w^4$, for $w>1$.
+Summing the rest harmonically and using
+$\prod_{n=2}^w n^2/(n^2-1)=2w/(w+1)$ gives
+\[
+ C_w\le 2M\le4(1+4\log w),\qquad
+ \sum_{d\le w}\frac1{\varphi(d)}\le4(1+4\log w)(1+\log w).
+\]
+For the last inequality, $d/\varphi(d)\le C_w$ for $1\le d\le w$.
+Thus a bound $E_0$ on the sum of the maximal reduced-class
+$\theta$ errors up to $N=w^j>1$ supplies the interval estimate
+provided
+\[
+ \bigl(1+4(1+4\log N)(1+\log N)\bigr)E_0
+ \le r B_1(\log2)/2 .
+\]
+Indeed, the modulus one error already bounds the prime number theorem
+remainder.  This estimate uses every modulus up to $N$.
+\leanref{BeyondBox/MarkedComparison/LogBudget}{52}{BeyondBox.MarkedComparison.prime_log_sum}
+\leanref{BeyondBox/MarkedComparison/HarmonicPrime}{92}{BeyondBox.MarkedComparison.squarefreeMass_le}
+\leanref{BeyondBox/MarkedComparison/CramerBound}{76}{BeyondBox.MarkedComparison.cramer_le}
+\leanref{BeyondBox/MarkedComparison/CramerBound}{100}{BeyondBox.MarkedComparison.totient_inv_sum}
+\leanref{BeyondBox/MarkedComparison/Distribution}{64}{BeyondBox.MarkedComparison.Distribution.prefixes}
+
+Apply the finite Brun inequality with densities $(q-1)^{-1}$ on
+the active primes.  Denote by $rB_1$ a uniform bound for the sum of
+the absolute progression errors over the eligible moduli.  Restoring
+$C_w$ gives the truncated integer model, since
+\[
+ \frac{q}{q-1}\left(1-\frac1{q-1}\right)
+   =1-\frac1{(q-1)^2}.
+\]
+The case of active $2$ is included.  The omitted term, divided by
+the number of candidate primes, is bounded by
+\[
+ T_w(j)=\frac{(\sum_{q\le w}1/(q-1))^j}{j!}\le C_w^4 2^{-j}.
+\]
+For the last inequality use $1/(q-1)\le2\log(q/(q-1))$ and bound
+the $j$-th term of the exponential series by its sum.
+\leanref{BeyondBox/MarkedComparison/Brun}{42}{BeyondBox.MarkedComparison.designated_sieve}
+\leanref{BeyondBox/MarkedComparison/Designated}{28}{BeyondBox.MarkedComparison.sift_to_finite}
+\leanref{BeyondBox/MarkedComparison/Factorial}{52}{BeyondBox.MarkedComparison.truncation_le}
+
+
+For the extension to infinity put
+$\Delta=(\log(Y|s|)/\log2+2)/w$.  The primes above $w$ dividing
+$n|s|$ contribute at most $\log(Y|s|)/(w\log2)$ to the sum of the
+absolute deviations of the factors from one.  The other deviations
+are bounded by the telescoping comparison
+$(q-1)^{-2}\le 2((q-1)^{-1}-q^{-1})$.  If $\Delta\le1/2$, a product
+of factors with total absolute deviation at most $\Delta$ differs
+from one by at most $2\Delta$, by induction on the number of factors.
+The finite model lies in $[0,C_w]$.  Passing to the decreasing tail
+limit now costs at most $2C_w\Delta$ per prime.
+\leanref{BeyondBox/MarkedComparison/EulerLimit}{76}{BeyondBox.MarkedComparison.model_limit}
+\leanref{BeyondBox/MarkedComparison/EulerFinish}{21}{BeyondBox.MarkedComparison.tail_bound}
+
+There are at most $r$ primes in the piece.  Its error is bounded by
+$rC_w(B_1+T_w(j)+2\Delta)$.  A nonempty cell requires $rm'h\le Y$.
+Counting residual tuples for fixed $m'$ costs at most
+$Y(1+\log Y)^t/(rm')$.  The factor $r$ cancels before summing over
+the pieces.  With $D_0$ pieces the second per-tag cost is at most
+\[
+ D_0Y(1+\log Y)^t F C_w(B_1+T_w(j)+2\Delta)
+       \sum_{m'}\frac1{m'} .
+\]
+\leanref{BeyondBox/MarkedComparison/PrimePiece}{86}{BeyondBox.MarkedComparison.prime_piece}
+\leanref{BeyondBox/MarkedComparison/PrimeSift}{31}{BeyondBox.MarkedComparison.sift_to_integer}
+\leanref{BeyondBox/MarkedComparison/Chart}{83}{BeyondBox.MarkedComparison.Chart.compare}
+
+\paragraph{Quantitative conclusion.}
+For clarity, the finite saving criterion uses one majorant $J\ge1$.
+It bounds the numbers of tags, pieces and cells, $1+\log N_0$,
+$1+\log Y$, both displayed powers of the harmonic bound,
+$C_w$, and the pointwise bound $\log(Y+|s|)+2C_w$.
+Suppose all multipliers, including the products after omitting the
+designated slot, are at most $Y$, and suppose
+\[
+ E\le Y/P^2,\qquad B_1,\ C_w^4 2^{-j},\ \Delta\le 1/P,\qquad
+ P^2\le w_0,\qquad J^6 R\le P.
+\]
+For $R>0$, the two per-tag costs are at most
+$8YJ^5/P$ and $4YJ^5/P$ respectively, and the repeated-prime cost is
+at most $3YJ^2/P$.  Summation gives
+\[
+ \sum_b\left|\sum_{x\in\Omega}
+     \big(\Lambda(N(x)+s)-W_s(N(x))\big)K(x,b)\right|
+ \le 15Y/R .
+\]
+This is the finite estimate for the marked comparison.
+\leanref{BeyondBox/MarkedComparison/Success}{28}{BeyondBox.MarkedComparison.success_comparison}
+\leanref{BeyondBox/MarkedComparison/SavingEndpoint}{38}{BeyondBox.MarkedComparison.marked_saving}
+
+The theorem using the two external estimates takes $w_0=w$ and
+$P\ge2$.  It bounds both powers of the harmonic sum by
+$(1+\log Y)^{(t+1)^2}$, and uses the elementary upper bound for
+$C_w$ just proved.  A common cover starts at $a,2a,\ldots,2^{m-1}a$.
+The sum of the starting points is at most $2^ma$.
+It suffices to bound every multiplier by
+$\sum_j 2^{j+1}\le\log Y$ on the selected indices.
+The designated band is intersected with the dyadic intervals
+$(2^n,2^{n+1}]$ up to a prescribed power of two.  The intersections
+are intervals of primes.  Consequently the reduced-class input over
+prefixes applies even to the two end pieces.
+\leanref{BeyondBox/MarkedComparison/Cover}{64}{BeyondBox.MarkedComparison.starts_sum}
+\leanref{BeyondBox/MarkedComparison/Subdivide}{89}{BeyondBox.MarkedComparison.bandDivision}
+\leanref{BeyondBox/MarkedComparison/External}{86}{BeyondBox.MarkedComparison.Chart.External.inputs}
+\leanref{BeyondBox/MarkedComparison/Application}{43}{BeyondBox.MarkedComparison.marked_from_external}
+\leanref{BeyondBox/MarkedComparison/Endpoint}{60}{BeyondBox.MarkedComparison.Layout.labelled_comparison}
+
+The uniform asymptotic choice of the parameters, with the slot count
+fixed before the box and the partition are chosen, is proved in the
+threshold argument.
+\leanref{BeyondBox/MarkedThreshold/Main}{26}{BeyondBox.MarkedThreshold.eventual_marked}
+
+\paragraph{What matching preserves.}
+Put the entire tuple into the record on failure.  For two probability
+laws, couple the common mass of each record using the product of the
+conditional tuple laws, with zero mass for a zero denominator.  Fill
+the remaining marginals by their product divided by their common
+total mass.  If that total is zero both deficits vanish.  The resulting
+coupling fails to match records with probability at most half the sum
+of the absolute record discrepancies.  Matched tuples agree in every
+coordinate except possibly the selected one.  There the two values
+are $um$ and $um'$ from the same bands and the same cell.  They have
+equal valuations below the band threshold and equal Liouville signs.
+If the upper endpoint of each integer cell is at most $(1+\delta)$
+times its least eligible integer, the coordinate ratio differs from
+one by at most $\delta$.
+\leanref{BeyondBox/MarkedComparison/Full}{118}{BeyondBox.MarkedComparison.Atlas.tuple_coupling}
+\leanref{BeyondBox/MarkedComparison/Retained}{48}{BeyondBox.MarkedComparison.Atlas.valuation_retained}
+\leanref{BeyondBox/MarkedComparison/Retained}{37}{BeyondBox.MarkedComparison.Atlas.sign_retained}
+\leanref{BeyondBox/MarkedComparison/Retained}{106}{BeyondBox.MarkedComparison.Atlas.matched_ratio}
+
+
+
+For an explicit fine partition of $(a,b]\cap\N$, with
+$M\le a+1$ and $b\le 2M$, set $d=\lfloor M\delta\rfloor+1$ and
+use the label $\lfloor(n-a-1)/d\rfloor$.  Any two eligible integers
+in one cell differ by at most $d-1\le M\delta$.  There are at most
+$2/\delta+1$ occupied labels because $d>M\delta$.
+For a prescribed subbox depending on $q$, a separate application uses
+just three cells.  They are the integers to the left of the prescribed
+interval, those inside, and those on the right, clipped to the outer
+interval.  The middle label decides membership in the selected
+coordinate.  The modulus and all unselected coordinates are disclosed.
+Thus every pair of tuples with a shared record agrees on membership in
+this subbox, jointly with all the signs and small valuations.
+\leanref{BeyondBox/MarkedComparison/Grid}{76}{BeyondBox.MarkedComparison.Partition.grid_card}
+\leanref{BeyondBox/MarkedComparison/GridAtlas}{45}{BeyondBox.MarkedComparison.Search.grid_match}
+\leanref{BeyondBox/MarkedComparison/SubboxAtlas}{57}{BeyondBox.MarkedComparison.Search.subbox_matched}

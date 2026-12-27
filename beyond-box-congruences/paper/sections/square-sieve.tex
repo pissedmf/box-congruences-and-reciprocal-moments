@@ -1,0 +1,206 @@
+\subsection*{The prescribed square, the final sieve and the field counts}
+
+The following argument concerns the weighted quintic construction in
+the section on prescribing a square. It uses the two geometric
+comparisons and the uniform congruence count developed separately.
+All parameters of a comparison, including its exceptional set, are
+chosen independently of the height.
+
+\begin{proposition}
+Fix $a\in\{1,3\}$. Assume the rational-point truncated inequality
+on the fixed pairs, the presentations of the repetition and
+large-exception comparisons, and the analytic models for the
+uniform progression counts. Use the prime number theorem in the
+fixed progression $2\bmod 15$. Then for each $\eps>0$ the sieve
+produces $\gg_\eps Y^{55/94-\eps}$ distinct squarefree $1<n\le Y$,
+$n\equiv a\bmod 4$, with the prescribed local conditions.
+\end{proposition}
+
+\begin{proof}
+Choose $3/2<\kappa<25/16$. Write $q=p_1p_2p_3$, with distinct primes
+congruent to $2\bmod 15$ in the three intervals
+\[
+   [H^{\alpha_i},2H^{\alpha_i}],\qquad
+   (\alpha_1,\alpha_2,\alpha_3)=(7/16,3/8,\kappa-13/16).
+\]
+Eventually $p_2<p_1<p_3$, so the product determines the ordered
+triple. Subtracting the prime-count estimates at the endpoints
+gives at least $H^\kappa/(64^3(\log H)^3)$ products for large $H$.
+Each lies in $[H^\kappa,8H^\kappa]$ and every prime divisor is at
+least $H^{3/8}$. See \leanref{BeyondBox/SquareSieve/Primes}{205}{BeyondBox.SquareSieve.PNT15.products}.
+
+Take a fixed product neighborhood of $(1,0,2)$ in the rescaled
+coordinates. It can be chosen so that all five roots are real,
+$D>0$ and $7000 H^9\le -R\le 7200 H^9$. For each $q$ keep the
+points with $q^2\mid R$ and $(DJ,q)=1$. Give them weights in $[0,1]$.
+Write $m$ for a modulus coprime to $q$. The uniform estimate
+puts the weight of every class modulo $m$ between one half and
+twice $cH^5/(q^2m^3)$ for all $m\le H^\lambda$, with $c,\lambda>0$
+fixed. Choose $0<\delta<\min(\lambda/3,3/16)$.
+
+One explicit residue triple suffices for the fixed conditions.
+Take $P\ge200$ large enough to include any additional fixed primes,
+$M=P!$, and
+\[
+   (D,U,V)\equiv(s,s,s^3\,102913^{P!})\pmod M,\qquad
+   s=-1\ \text{if }a=1,\quad s=1\ \text{if }a=3.
+\]
+For $p\le P$ prime the power is $1$ modulo $p$ unless $p\mid102913$,
+in which case it is $0$. As $F(1,1)=102913$ and $F(1,0)=33472$
+are coprime, both $D$ and $R$ are units at these primes.
+The congruences give $U\equiv D$ and $V\equiv D^3\bmod 12$.
+They force $-R\equiv a\bmod4$.
+
+For $P<\ell\le H^\delta$ prime one has $\ell\nmid q$.
+Among triples modulo $\ell^2$, the conditions $\ell^2\mid D$
+and $\ell\mid(D,U)$ cost at most $\ell^4$ each.
+Modulo $\ell$, $DJ=0$ has at most $5\ell$ pairs, by the two
+quadratic factors of $J$. There are at most three roots in $V$
+for each pair. These singular exceptions have at most
+$15\ell^4$ lifts. Off that locus each fixed $(D,U)$ modulo
+$\ell^2$ has at most three roots in $V$ modulo $\ell^2$ by
+simple lifting. Thus the union has at most $20\ell^4$ classes.
+Use $24\ell^4$ as an upper bound and write $B=cH^5/(q^2 M^3)$.
+Each forbidden class paired with the fixed residue gives at most
+one class modulo $M\ell^2\le H^\lambda$ by the Chinese remainder
+theorem. The remaining weight is at least
+\[
+ B\left(\frac12-48\sum_{P<\ell\le H^\delta}\frac1{\ell^2}\right)
+ \ \ge\ B\left(\frac12-\frac{48}{200}\right)\ \ge\ B/4.
+\]
+Here $1/j^2\le1/(j-1)-1/j$ telescopes even over the larger
+set of all integers $j>P$. This proves a uniform positive
+lower bound directly. See \leanref{BeyondBox/SquareSieve/Sieve}{130}{BeyondBox.SquareSieve.sift}
+and \leanref{BeyondBox/SquareSieve/Retained}{22}{BeyondBox.SquareSieve.retained_mass}.
+
+Summing over $q$ gives $\gg H^{5-\kappa}/(\log H)^3$ quadruples.
+The product comparison applied to this set gives a total cost
+$O(H^{5-\kappa-\eta})$ for some $\eta>0$ at larger primes,
+including primes of $q$ where the extra test excludes $p^3\mid R$.
+The hypotheses are checked in
+\leanref{BeyondBox/SquareSieve/Tail}{68}{BeyondBox.SquareSieve.largeBad_conditions}.
+The survivors have $-R=nq^2$, $n$ squarefree and $(n,q)=1$.
+Since $q$ is odd, $n\equiv a\bmod4$. Uniqueness of the squarefree
+decomposition makes the projection to triples injective.
+The repetition bound applies to each fibre over $n$ even with
+$q$ varying, so there are still $\gg H^{5-\kappa}/(\log H)^3$
+distinct values. They lie in
+\[
+  \frac{7000}{64} H^{9-2\kappa}\ \le n\le\
+       7200 H^{9-2\kappa}.
+\]
+See \leanref{BeyondBox/SquareSieve/Supply}{82}{BeyondBox.SquareSieve.Setup.distinct}.
+
+Choose $\kappa=25/16-\min(1/32,\eps)$ and
+$H=(Y/7200)^{1/(9-2\kappa)}$.
+Then $(9-2\kappa)(55/94-\eps)<5-\kappa$, so the positive
+power margin absorbs $(\log H)^3$. The same proof using
+$\kappa=3/2-\min(1/16,\eps)$ and the complete-period estimate
+gives exponent $7/12-\eps$ for $n$.
+\end{proof}
+
+\begin{proposition}
+With the preceding hypotheses and the local field inputs specified
+below the lower exponents, with an arbitrarily small loss, are
+$11/564$ for $A_5$-Galois extensions of $\Q$, $55/188$ for distinct
+totally real quintic discriminants with that closure group, and
+$55/94$ for quadratic bases of each sign admitting an everywhere
+unramified $A_5$-extension with absolute group $A_5\times C_2$.
+\end{proposition}
+
+\begin{proof}
+Work in a fixed algebraic closure of $\Q$. Label the five roots
+of the quintic. The discriminant identity and the alternating
+product of the differences show that their action is even.
+The kernel is open because the five roots generate a finite
+extension. Every complex embedding sends each root to one of
+the five real roots.
+
+Write $E$ for the fixed field of the kernel. The polynomial
+$g(y)=D^5 f_{u,v}(y/D)$ is monic integral and splits over
+the ring of integers of $E$. Reducing there at a prime over
+$p=2,3$ shows that $f_{u,v}$ splits in the residue field since
+$D$ is a unit. The irreducible quintic modulo two and the
+irreducible cubic factor modulo three have degrees dividing
+the respective residue degrees. Both divide $[E:\Q]$ by the
+Galois prime decomposition formula. Hence the image contains
+elements of orders five and three and is all of $A_5$.
+
+Fix a prolongation of each rational prime and write $\pi$ for
+the reduction map on its valuation ring. Inertia acts trivially
+on simple roots modulo the maximal ideal by uniqueness.
+If $p\nmid DR$, separability applies directly. If $p\mid D$,
+a scaled root $y$ with $\pi y\ne0$ reduces to a simple root of
+$Y^3+UY^2+V$. For $\pi y=0$ one has $D\mid y$ in the valuation
+ring. Indeed, otherwise $D=yz$ with $\pi z=0$ by comparability
+of divisibility. Substituting and dividing by $y^2$ would give
+$\pi V=0$, contrary to the denominator conditions. Thus $y=Dx$
+and $x$ reduces to a simple root of $VQ(X)+U^3$ with
+$Q(X)=X^2-3X+9$. This also fixes the scaled root.
+
+Suppose $p^j\Vert R$, $p\nmid DJ$ and $p>5$. Write $R=t^2 e$
+with $e$ a unit. For even $j$ use $t=p^{j/2}$, and for odd $j$
+use $t=p^{(j-1)/2}\sqrt p$. The normalized collision identities
+show that fixing $t$ fixes all roots. Conversely, negating $t$
+moves each root reducing to a critical point. Such a root exists
+because the reduced quintic splits and its resultant with its
+derivative vanishes. The standard ramification input for
+$\Q_p(\sqrt p)$ supplies an inertia element negating $\sqrt p$.
+The inertia image therefore has order two exactly at the primes
+of $n$, and its nonidentity element is a double transposition.
+This calculation uses \leanref{BeyondBox/SquareSieve/Contact}{86}{BeyondBox.SquareSieve.Labels.contact}.
+
+A point stabilizer has index five and trivial normal core.
+Its fixed field $L$ thus has normal closure $E$. The tame
+discriminant formula gives $|\operatorname{Disc} E|=n^{30}$
+and $|\operatorname{Disc} L|=n^2$, using the two permutation
+indices. In the regular action the index of $\sigma$ equals
+$60-60/\operatorname{ord}(\sigma)$, with minimum nonzero value
+$30$.
+
+The quadratic fundamental discriminant is $n$ for $a=1$ and
+$-n$ for $a=3$. Simplicity gives the full direct product over
+$\Q$. At each ramified prime the compositum inertia is cyclic
+by tameness, with both projections of order two. The kernel
+of the projection to the quadratic factor is trivial. At
+infinity total reality of $E$ gives the same vanishing.
+The field formulation checks all conjugates of the chosen
+inertia subgroups. Hermite finiteness makes the bounded
+discriminant sets finite, and normality ensures that two
+isomorphic normal subfields of the algebraic closure coincide.
+The exact powers of $n$ give injections of the parameter
+sets into the respective counting sets, yielding the three
+asserted lower bounds by change of variable.
+\end{proof}
+
+\begin{remark}
+The strict Fourier requirement $2\kappa-3<1/8$ gives
+$\kappa<25/16$. At $8/5$ it would take a saving beyond $1/5$,
+and the formal regular exponent would be $17/870$.
+The independent repetition constraint $(2-\kappa)s>10$
+already fails for fixed $s>0$ once $\kappa\ge2-10/s$.
+The row $\kappa=4$ predicts size $H$ for both the count and
+the remainders. It is an open target. See
+\leanref{BeyondBox/SquareSieve/Ratio}{41}{BeyondBox.SquareSieve.ratio_table} and
+\leanref{BeyondBox/SquareSieve/Family}{92}{BeyondBox.SquareSieve.target_values}.
+\end{remark}
+
+\paragraph{Inputs and references.}
+The fixed-pair inequality, geometric chart presentations and analytic
+models remain explicit hypotheses. For the progression count see
+I. Soprunov, \emph{A short proof of the prime number theorem for
+arithmetic progressions}, Theorem 2.1,
+\url{https://academic.csuohio.edu/soprunov-ivan/wp-content/uploads/sites/93/2023/02/primes.pdf}.
+For total ramification of Eisenstein extensions see
+A. Sutherland, \emph{18.785 Number Theory I}, Lecture 11,
+\url{https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf}.
+For tame inertia and the discriminant-index rule see
+J. Wang, \emph{Malle's conjecture for $S_n\times A$ for $n=3,4,5$},
+Section 2, \url{https://arxiv.org/abs/1705.00044}.
+For the quadratic discriminants and ramification criterion see
+B. Conrad and A. Landesman, \emph{Math 154 Algebraic Number Theory},
+\url{https://virtualmath1.stanford.edu/~conrad/154Page/handouts/undergraduate-number-theory.pdf}.
+For the conjectural benchmark see G. Malle,
+\emph{On the distribution of Galois groups},
+J. Number Theory 92 (2002), 315--329,
+\url{https://www.sciencedirect.com/science/article/pii/S0022314X01927131}.

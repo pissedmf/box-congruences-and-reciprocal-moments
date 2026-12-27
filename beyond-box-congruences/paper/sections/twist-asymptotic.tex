@@ -1,0 +1,266 @@
+\subsection*{Small twists. From directions to occupied rows}
+
+Let $f(T)=T^3+AT+B$ be separable, $G(a,b)=a^3+Aab^2+Bb^3$
+and $Q(a,b)=bG(a,b)$. A row is a positive squarefree $d\le X$.
+In a row take the rational $x$ for which $d y^2=f(x)$ with $y\in\Q$
+and
+\[
+ 0<\widehat h_d(x)\le(1/8+\alpha)\log d.
+\]
+Write $\mathcal A_\alpha$ for the total number of entries and $N_\alpha$
+for the number of occupied rows. The model takes the normalized duplication limit on the rational
+$x$-line. The height comparison bounds the numerator and positive
+denominator of $x$ in lowest terms and gives a finite row. The results below distinguish algebraic and analytic
+implications from the arithmetic inputs needed to apply them.
+
+\paragraph{The unrestricted volume.}
+Let $Z=vG(t,u^2v)$ and $c>0$. For every real $A,B$ and $\alpha\ge0$,
+the region in $u,v>0$ defined by
+\[
+ 0<Z\le1,\qquad
+ |t|,u^2v\le Z^{1/4+2\alpha},\qquad u\le c Z^{4\alpha}
+\]
+has infinite three-dimensional Lebesgue measure.
+\leanref{BeyondBox/TwistAsymptotic/Volume}{65}{BeyondBox.TwistAsymptotic.proposed_volume_infinite}
+
+\begin{proof}
+Choose $x_0$ with $f(x_0)=3/8$ by the intermediate value theorem.
+Put $t=rx$, $u=r^2s$, $v=z/r^3$ for $r>0$.
+Then $Z=zG(x,s^2z)$ is independent of $r$. At $(x,s,z,r)=(x_0,1,1,0)$
+the inequalities $1/4<Z<1/2$, $|rx|,rs^2z<Z^{1/4+2\alpha}$ and
+$r^2s<c Z^{4\alpha}$ are strict.
+Continuity gives a common
+$0<\delta\le1$ such that these inequalities hold whenever each coordinate
+increases from its central value by less than $\delta$. For each
+$r=\delta/2^{n+1}$, $n=0,1,\ldots$, this gives a rectangular box of
+side lengths $r\delta,r^2\delta,\delta/r^3$ inside the region.
+Their $u$-intervals are pairwise disjoint. Each has measure $\delta^3$,
+so countable additivity proves the assertion.
+\end{proof}
+
+This concerns the unrestricted volume in J.~Petit,
+\emph{On the number of quadratic twists with a rational point of almost minimal height},
+\url{https://arxiv.org/pdf/2004.02500v3}, Section~3.3, pp.~16--19,
+with $c=\sqrt{C_0}$. An extra logarithm in the discrete problem requires
+a separate counting argument. The comparison below uses the cubic factor
+count on p.~3 of that version.
+
+\paragraph{Height and branch multiplicity.}
+Let $D$ denote the homogeneous duplication pair
+\[
+ \bigl(a^4-2Aa^2b^2-8Bab^3+A^2b^4,\ 4Q(a,b)\bigr).
+\]
+The height used in the count is
+$\tfrac12\lim_n4^{-n}h(D^n(x,1))$. The uniform one-step height defect
+gives $|\widehat h_d(x)-\tfrac12\log H(x)|\le C_E$ by a geometric sum.
+Here $H(a/b)=\max(|a|,b)$ in lowest terms.
+For a rational root $r$ write
+\[
+ T_r(x)=\frac{rx+2r^2+A}{x-r},\qquad c_r=3r^2+A\ne0.
+\]
+Expanding and eliminating $B=-r^3-Ar$ gives
+$(x-r)^4D(T_r(x),1)=c_r^2D(x,1)$.
+The projective heights agree from the first iterate on. A root lands
+at infinity in one step. If $T_r(x)=x$, the identity
+\[
+ D_1(x,1)-rD_2(x,1)=(x^2-2rx-2r^2-A)^2
+\]
+shows that two steps suffice. Both types have height zero.
+This supplies the height hypotheses for the concrete count.
+\leanref{BeyondBox/TwistAsymptotic/HeightLaw}{50}{BeyondBox.TwistAsymptotic.canonical_data}
+\leanref{BeyondBox/TwistAsymptotic/Count}{52}{BeyondBox.TwistAsymptotic.occupied_iff}
+
+The coordinate $T_r(x)$ has ordinate $c_ry/(x-r)^2$ on the same twist.
+If $T_r(x)=T_s(x)$ for distinct roots, elementary subtraction gives
+$f(-r-s)=0$ and $T_{-r-s}(x)=x$. This cannot happen at positive height.
+Consequently every occupied row has at least $w=1+\#\{r\in\Q:f(r)=0\}$
+entries. This also equals the number $j$ of rational linear factors of
+$Q$, since the finite linear factors are precisely $T-r$.
+\leanref{BeyondBox/TwistAsymptotic/Orbit}{59}{BeyondBox.TwistAsymptotic.orbit_card}
+\leanref{BeyondBox/TwistAsymptotic/Factors}{78}{BeyondBox.TwistAsymptotic.linear_factors_card}
+
+\paragraph{Short-range collision bound.}
+Writing $x=a/b$ in lowest terms with $b>0$, we have
+$Q(a,b)=d(b^2y)^2=dm^2$ with $m$ a positive integer.
+Indeed the squared reduced denominator of $b^2y$ divides squarefree $d$.
+The height comparison gives $H(x)\ll d^\beta$ with
+$\beta=1/4+2\alpha$, whence $m\ll d^{4\alpha}$ by the quartic bound.
+Two entries from one row with fixed square parts $m,m'$ give
+\[
+ [a:b:a':b']=[x:1:zy:z],\quad
+ Q(zy,z)=u^2Q(x,1),\quad z=b'/b,\quad y=a'/b',\quad u=m'/m.
+\]
+Here $y$ denotes the second direction. Its projective chart recovers
+both directions, and the first in lowest terms together with $m$
+recovers $d$.
+
+On a rational line through this point choose a second vector $(p,0,q,r)$.
+If $p=0$, the quartic $Q(zy+tq,z+tr)$ would be constant and nonzero.
+First setting $t=-z/r$ rules out $r\ne0$, then the cubic coefficient
+rules out $q\ne0$. Thus $p\ne0$, and the line gives a linear graph
+$M$ with $Q(Mv)=u^2Q(v)$.
+If infinity maps to a finite root $r$,
+postcompose with the homogeneous matrix of $T_r$, whose quartic
+multiplier is $c_r^2$. We now have
+$Q(pt+q,d)=v^2 f(t)$ with $v\ne0$. Comparing the cubic and quadratic
+coefficients gives $dp^3=v^2$ and $q=0$.
+For $B\ne0$ the constant term gives $d^4=v^2$, so $p=d$.
+For $B=0$, separability gives $A\ne0$ and the linear term gives
+$p^2=d^2$. The square multiplier excludes $p=-d$.
+Therefore $y=x$ or $y=T_r(x)$.
+\leanref{BeyondBox/TwistAsymptotic/Lines}{82}{BeyondBox.TwistAsymptotic.line_rigid}
+
+The two partial derivatives of $Q$ can vanish together away from the
+origin only if $4A^3+27B^2=0$. Indeed for $b\ne0$ their vanishing implies
+$Ab^2=-3a^2$ and $Bb^3=2a^3$. This proves smoothness in both blocks.
+We use as input P.~Salberger, \emph{Counting rational points on
+projective varieties}, Theorem~0.5,
+\url{https://doi.org/10.1112/plms.12508}.
+At height $P$ the surface has $O(P^{3/2}\log^4 P)$ points off all lines
+and a bounded number of exceptional lines, uniformly in the coefficients.
+If two distinct rational chart points are on any one geometric line,
+their span supplies the rational line just considered. Thus discarding
+only the rational-line coincidences adds at most one point per
+exceptional line.
+\leanref{BeyondBox/TwistAsymptotic/Salberger}{68}{BeyondBox.TwistAsymptotic.salberger_of_uniform}
+
+Picking one direction in each occupied row leaves at most $w$ entries
+on its translates. Charge every other entry to its ordered pair with
+the chosen direction. Taking $P\asymp X^\beta$ and summing over
+$m,m'$ yields
+\[
+  0\le\mathcal A_\alpha-wN_\alpha
+  \ll X^{8\alpha+3\beta/2}\log^4 X
+  = X^{3/8+11\alpha} O(\log^4 X).
+\]
+For $\alpha<1/88$ the exponent is strictly less than $1/2$.
+
+\paragraph{The leading term.}
+Write $\lambda$ for the number of distinct monic irreducible factors of
+$f$ over $\Q$ and $\ell=\lambda+1$.
+Let $V$ be the area of $0<Q\le1$.
+To see finiteness, use the unit sphere in the maximum norm. If $G\ne0$,
+remove the factor $b$. Otherwise $b\ne0$, $r=a/b$ is a simple real
+root and removing $a-rb$ leaves the nonzero value $b^3 f'(r)$.
+By compactness finitely many neighbourhoods suffice, on each of which
+the removed linear factor has absolute value at most a constant times
+$|Q|$. Scaling back gives strips of width $O(H^{-3})$ in each shell
+$H\le\|(a,b)\|<2H$, hence area $O(H^{-2})$. The dyadic sum converges.
+Positivity follows from a nonempty open subset of $0<Q<1$.
+\leanref{BeyondBox/TwistAsymptotic/Area}{106}{BeyondBox.TwistAsymptotic.realQ_finite}
+\leanref{BeyondBox/TwistAsymptotic/Area}{127}{BeyondBox.TwistAsymptotic.realQ_positive}
+
+The directional sieve has a local-density constant $C_Q$ and
+$K=VC_Q/(2w)$. With its arithmetic and truncation data instantiated
+for these rows it supplies the limit $wK P(4\alpha)$ on division
+by $\sqrt X(\log X)^\ell$, where
+\[
+  P(L)=\frac{L^\ell-(4j/3)(3L/4-1/8)_+^\ell}{\ell!}.
+\]
+This is positive for $0<L\le1/2$, since the clipped length is at most
+$L/2$ and $4j/3\le4\ell/3<2^\ell$ for $\ell\ge2$.
+The collision estimate gives $K P(4\alpha)$ for the normalized $N_\alpha$
+in the open short range.
+At $1/88$ the same upper bound follows from
+$wN_\alpha\le\mathcal A_\alpha$. For the lower bound first fix a smaller
+positive threshold and then use continuity as it tends to $1/88$.
+For arbitrary fixed $\alpha>0$ one may use the result at
+$\min(\alpha,1/100)$ as a lower bound. Dividing by the cubic scale
+$\sqrt X(\log X)^\lambda$ therefore gives a divergent ratio.
+\leanref{BeyondBox/TwistAsymptotic/Bridge}{93}{BeyondBox.TwistAsymptotic.short_one_point}
+\leanref{BeyondBox/TwistAsymptotic/Bridge}{103}{BeyondBox.TwistAsymptotic.cubic_scale_divergence}
+
+\paragraph{Longer cutoffs.}
+The comparison with the quartic size gives the lower bound
+$\widehat h_d\ge(\log d)/8-O_E(1)$ for every positive-height entry.
+Suppose that directions on exceptional rows are covered, apart from a
+fixed finite initial segment, by first coordinates of $O(X^{1/3})$
+independent pairs. Elsewhere use the rank-one parametrization of all
+qualifying points modulo torsion, with a primitive generator of height $h_0$.
+A multiplier $k\ge1$ gives $w$ directions of height $k^2h_0$.
+For $c=1/8+\alpha<1/2$, a multiplier $k\ge2$ would force
+$c\log d\ge(\log d)/2-O_E(1)$. Only $k=1$ survives on sufficiently
+large rows, so $\mathcal A_\alpha-wN_\alpha=O(X^{1/3})$.
+Consequently the corresponding long-range directional estimate gives
+the proposed limit through $\alpha=1/8$.
+For the upper bound at every fixed $\alpha>0$ select one entry per
+occupied row. Its projective height is $O(X^{1/4+2\alpha})$ and its
+quartic value is $dm^2$ with $d\le X$. The quartic radical-density
+estimate gives $N_\alpha\ll_\eps X^{1/2+\eps}$.
+\leanref{BeyondBox/TwistAsymptotic/Bridge}{114}{BeyondBox.TwistAsymptotic.extended_one_point}
+\leanref{BeyondBox/TwistAsymptotic/Coefficient}{23}{BeyondBox.TwistAsymptotic.canonical_upper}
+
+\paragraph{Above the determinant transition.}
+At the model square part $m=H^2/\sqrt X$, the area prediction
+$H^2/m^2=X/H^2$ falls below one for $H>\sqrt X$.
+For $1/8\le\alpha_1<\alpha_2\le0.1252$ consider dyadic pairs $H,J$
+with the exponent of $H$ in a closed positive-length interval strictly
+between $1/4+2\alpha_1$ and $1/4+2\alpha_2$, and
+$H^{0.002}\le J\le H^{0.004}$. Write $H=t^{1000}$,
+$W^2J=H$ and $R^2D=H^3J$ with $D\asymp X$.
+The arithmetic construction seeks primitive positive pairs
+\[
+ b=ju^2,\qquad G(a,b)=eq^2,\qquad j,e\text{ squarefree}.
+\]
+Since $G(a,b)\equiv a^3\bmod b$, the label $d=je$ is squarefree.
+The primitive fraction $a/b$ recovers $a,b$, hence $j,u,e,q$.
+For $a\asymp H$, $b\ll H$ and $d\asymp X$, the two height
+inequalities put the entry strictly between the cutoffs for large $X$.
+
+Here is the role of the discrepancy estimate used to populate a block.
+A root $\theta$ modulo $q^2$ and a congruence $x\equiv\theta y\bmod q^2$
+imply $q^2\mid G(x,y)$. If $|x|,y\le U$, $y>0$ and
+$(1+|A|+|B|)U^3<q^2$, then $G(x,y)=0$.
+Monicity makes $x/y$ an integral root $r$. A complementary factor
+$b_0^2\mid q^2$ coprime to $r-\theta$ with $b_0^2>U$ is impossible
+since $b_0^2\mid y$. This rules out short resonances under the
+specified balance and width conditions.
+The formal discrepancy lemma combines this alternative with Dirichlet
+approximation and explicit Erd\H{o}s--Tur\'an and Weyl inequalities as
+inputs. For the standard inequalities see \emph{Fractional parts of
+generalized polynomials at prime arguments}, Theorem~2.5,
+\url{https://www.sciencedirect.com/science/article/abs/pii/S0022247X24004256},
+and \emph{Rational solutions of certain equations involving norms},
+Lemma~3.1, \url{https://doi.org/10.1007/BF02392841}.
+\leanref{BeyondBox/TwistAsymptotic/Resonance}{96}{BeyondBox.TwistAsymptotic.no_short_vector}
+\leanref{BeyondBox/TwistAsymptotic/Weyl}{101}{BeyondBox.TwistAsymptotic.nonresonant_discrepancy}
+
+With the block estimates supplied, Markov's inequality removes shared
+primes and excessive reciprocal-prime weight, leaving at least
+$\mu JR(\log X)^{\lambda-1}$ moduli for a fixed $\mu>0$.
+The regular tests retain at least half the initial expectation, itself
+at least $\mu HW/R^2$. For groups of exceptional tests at scale $M$,
+the primitive-vector and fibre estimates are summed with
+$U=t^{62}M^2$, $M\le t^{270}$. Including the large-square and
+large-common-factor losses gives at most $6t^{-4}H^2/(WR)$ in total.
+Now
+\[
+   JWH/R=H^2/(WR)=\sqrt D .
+\]
+For sufficiently large scales the survivors in a block number
+$\gg\sqrt X(\log X)^{\lambda-1}$.
+The dyadic indices are recovered from the candidate records and there
+are $\gg(\log X)^2$ distinct indices. Thus the directional gain is
+$\gg\sqrt X(\log X)^{\lambda+1}$. The same pair estimate at the upper
+cutoff and the orbit lower bound at the lower cutoff transfer this
+gain to newly occupied twists. If both normalized counts have limits,
+the upper one is strictly larger.
+\leanref{BeyondBox/TwistAsymptotic/Coefficient}{58}{BeyondBox.TwistAsymptotic.canonical_gain}
+\leanref{BeyondBox/TwistAsymptotic/Coefficient}{74}{BeyondBox.TwistAsymptotic.increasing_coefficients}
+
+\paragraph{Which hypotheses are used?}
+The infinite-volume calculation uses no counting estimate.
+For $0<\alpha\le1/88$, \leanref{BeyondBox/TwistFrames/Main}{64}{TwistFrames.actual_short_one_point}
+uses the number field data for the irreducible factors and the
+uniform surface estimate. For $0<\alpha\le1/8$,
+\leanref{BeyondBox/TwistCrossing/Transfer}{54}{TwistCrossing.extended_one_point} uses the same number field
+data together with the radical and Kummer presentations,
+the truncation inequality and the group and height data for pairs.
+At the end of the chapter we give the shorter collision argument
+that avoids assuming an uncut parameter estimate.
+The all-cutoff upper bound \leanref{BeyondBox/TwistExtended/Upper}{64}{TwistExtended.actual_upper}
+uses only nonsingularity, the binary presentation and truncation.
+The transfer at the transition takes the arithmetic blocks and
+the pair bound as arguments. We return to the construction of
+those blocks after the independent test below. A full equivalent
+above $1/8$ remains open.

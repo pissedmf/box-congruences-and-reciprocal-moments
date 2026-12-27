@@ -1,0 +1,569 @@
+version: "v0.4"
+project:
+  name: "Beyond Box Congruences"
+  description: "Arithmetic counting, quadratic correlations, local laws, specializations and small points on twists."
+  authors: ["Aditya Bhattad"]
+  responsible_maintainers: ["Aditya Bhattad"]
+  license: "Apache-2.0"
+sources:
+  - title: "Beyond Box Congruences"
+    type: "research synthesis"
+    location: "beyond-box-congruences/paper/BeyondBoxCongruences.pdf"
+    relationship: "formalizes"
+    note: "RESULTS.md indexes 32 entries from the combined paper. INPUTS.md lists additional hypotheses."
+  - title: "Box congruences and reciprocal moments"
+    type: "formalized theorem"
+    location: "box-congruences-and-moments/paper/BoxCongruences.pdf"
+    relationship: "background"
+    note: "This repository contains the imported BoxMoments library and separate metadata for that work."
+  - title: "Bounded-degree truncated height inequality"
+    type: "formalized theorem"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean"
+    relationship: "background"
+    note: "The declaration block is adapted to Lean 4.37.1. The theorem is a premise."
+  - title: "CSLib Frontier, Fejer and interval approximation modules"
+    type: "formalized theorem"
+    authors: ["Davide Paglieri", "Samuel Schlesinger", "Abdulrahman Diaa"]
+    id: "https://github.com/cslib-community/cslib-frontier/tree/866dfc40e7c97b577ca6cb6142a04a68343f4e5d/CslibFrontier/Foundations/Analysis/SpecialFunctions"
+    relationship: "background"
+    note: "Four adapted files in BeyondBox/Vendor. VENDOR.md records changes and attribution."
+classification:
+  arxiv: ["math.NT", "math.AG", "math.PR"]
+  msc2020: ["11D79", "11L07", "11K06", "11N37", "11G05", "11R45"]
+status:
+  scope: >-
+    BeyondBox.lean and the BeyondBox directory under box-congruences-and-moments/lean.
+    The selected statements below represent every entry in beyond-box-congruences/RESULTS.md.
+    Proofs with analytic, arithmetic or geometric premises establish implications.
+    The imported Box development, vendor sources and independent challenge template are outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BeyondBox.ProjectedBoxes.visible_asymptotic"
+      file: "box-congruences-and-moments/lean/BeyondBox/ProjectedBoxes/Visible.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.DivisorTransfer.transfer_of_strict"
+      file: "box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.energy"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Energy.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ProgressionShift.quarter_threshold"
+      file: "box-congruences-and-moments/lean/BeyondBox/ProgressionShift/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.reciprocal_estimate"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Reciprocal.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.bilinear_estimate"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Bilinear.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.norm_set"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Levels.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.circles"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Circle.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.structured_of_cosets"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Freiman.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ArithmeticChart.mixed_estimate"
+      file: "box-congruences-and-moments/lean/BeyondBox/ArithmeticChart/Comparison.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SparseApplications.cubics"
+      file: "box-congruences-and-moments/lean/BeyondBox/SparseApplications/Cubics.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SparseApplications.sparse_curve"
+      file: "box-congruences-and-moments/lean/BeyondBox/SparseApplications/Windows.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PlaneEstimate.area"
+      file: "box-congruences-and-moments/lean/BeyondBox/PlaneEstimate/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PlaneEstimate.full_expansion"
+      file: "box-congruences-and-moments/lean/BeyondBox/PlaneEstimate/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.StructuredEnergy.surface_under_estimate"
+      file: "box-congruences-and-moments/lean/BeyondBox/StructuredEnergy/Consequences.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.StructuredEnergy.one_structured"
+      file: "box-congruences-and-moments/lean/BeyondBox/StructuredEnergy/One.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Limit.conjecture_one"
+      file: "box-congruences-and-moments/lean/BeyondBox/Limit/Conjecture.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Limit.pair_correlation"
+      file: "box-congruences-and-moments/lean/BeyondBox/Limit/Quadratic.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Limit.Restricted.truelsen"
+      file: "box-congruences-and-moments/lean/BeyondBox/Limit/Truelsen.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Endpoint.divergence"
+      file: "box-congruences-and-moments/lean/BeyondBox/Endpoint/Obstruction.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Endpoint.criterion"
+      file: "box-congruences-and-moments/lean/BeyondBox/Endpoint/Criterion.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Thin.quadratic"
+      file: "box-congruences-and-moments/lean/BeyondBox/Windows/Quadratic.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Targets.consecutive"
+      file: "box-congruences-and-moments/lean/BeyondBox/Targets/Consecutive.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Correlation.Cantor.rsz"
+      file: "box-congruences-and-moments/lean/BeyondBox/Avoid/Counterexample.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Spectrum.simultaneous_result"
+      file: "box-congruences-and-moments/lean/BeyondBox/Ordinary/Simultaneous.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Spectrum.metric_and_ordered"
+      file: "box-congruences-and-moments/lean/BeyondBox/MetricLaw/Uniform.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Spectrum.scale_spectrum"
+      file: "box-congruences-and-moments/lean/BeyondBox/Obstruction/Dimension.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Pairs.Centers.eleven_tenths_centers"
+      file: "box-congruences-and-moments/lean/BeyondBox/Centers/Eleven.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.MovingObstruction.centers_converse"
+      file: "box-congruences-and-moments/lean/BeyondBox/MovingObstruction/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PellGaps.Quad.circle"
+      file: "box-congruences-and-moments/lean/BeyondBox/PellGaps/Path.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.DoublePell.billiard_quadratic"
+      file: "box-congruences-and-moments/lean/BeyondBox/DoublePell/Scope.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.BilliardLaw.billiard_criterion"
+      file: "box-congruences-and-moments/lean/BeyondBox/BilliardLaw/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.BilliardLaw.billiard_prediction13"
+      file: "box-congruences-and-moments/lean/BeyondBox/BilliardLaw/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PowerJets.modular"
+      file: "box-congruences-and-moments/lean/BeyondBox/PowerJets/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ModularMoment.exact_from_models"
+      file: "box-congruences-and-moments/lean/BeyondBox/ModularMoment/Models.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.HyperTranslate.variance_weil"
+      file: "box-congruences-and-moments/lean/BeyondBox/HyperTranslate/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.HyperTransfer.signed_transfer"
+      file: "box-congruences-and-moments/lean/BeyondBox/HyperTransfer/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.CommonFrequency.unconditional"
+      file: "box-congruences-and-moments/lean/BeyondBox/CommonFrequency/Average.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.CommonFrequency.subset_average"
+      file: "box-congruences-and-moments/lean/BeyondBox/CommonFrequency/Strong.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.MultiplierMoment.balanced_exceptions"
+      file: "box-congruences-and-moments/lean/BeyondBox/MultiplierMoment/Balanced.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SignedTest.quarter_test"
+      file: "box-congruences-and-moments/lean/BeyondBox/SignedTest/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ApproxPath.all_approximants"
+      file: "box-congruences-and-moments/lean/BeyondBox/ApproxPath/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SphereCaps.spherical_caps"
+      file: "box-congruences-and-moments/lean/BeyondBox/SphereCaps/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SphereBands.one_band_of_principal"
+      file: "box-congruences-and-moments/lean/BeyondBox/SphereBands/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SphereBands.two_band_cover"
+      file: "box-congruences-and-moments/lean/BeyondBox/SphereBands/TwoBands.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SphereRestriction.torus_regular"
+      file: "box-congruences-and-moments/lean/BeyondBox/SphereRestriction/Reparam.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.LocalAssembly.balanced"
+      file: "box-congruences-and-moments/lean/BeyondBox/LocalAssembly/Balanced.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.LocalAssembly.joint_law"
+      file: "box-congruences-and-moments/lean/BeyondBox/LocalAssembly/Synthesis.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ProductDensity.full_threshold"
+      file: "box-congruences-and-moments/lean/BeyondBox/ProductDensity/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ProductDensity.iid_threshold"
+      file: "box-congruences-and-moments/lean/BeyondBox/ProductDensity/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.ProductDensity.sums"
+      file: "box-congruences-and-moments/lean/BeyondBox/ProductDensity/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.DivisorProfile.c09_local_law"
+      file: "box-congruences-and-moments/lean/BeyondBox/DivisorProfile/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.DivisorBoundary.critical_fails_tightness"
+      file: "box-congruences-and-moments/lean/BeyondBox/DivisorBoundary/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PowerProbability.single_liminf"
+      file: "box-congruences-and-moments/lean/BeyondBox/PowerProbability/Winning.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.PowerProbability.exact_supported_exponent"
+      file: "box-congruences-and-moments/lean/BeyondBox/PowerProbability/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.GranvilleTwists.granville_integral"
+      file: "box-congruences-and-moments/lean/BeyondBox/GranvilleTwists/Synthesis.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.GranvilleTwists.granville_rational"
+      file: "box-congruences-and-moments/lean/BeyondBox/GranvilleTwists/Synthesis.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.NewPoints.uniform_points"
+      file: "box-congruences-and-moments/lean/BeyondBox/NewPoints/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.NewPoints.uniform_abel"
+      file: "box-congruences-and-moments/lean/BeyondBox/NewPoints/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SpecializationFields.FibreAlgebra.unmarked_fields"
+      file: "box-congruences-and-moments/lean/BeyondBox/SpecializationFields/Unmarked.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SymmetricCover.sextic_specializations"
+      file: "box-congruences-and-moments/lean/BeyondBox/SymmetricCover/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.Icosahedron.geometric_group"
+      file: "box-congruences-and-moments/lean/BeyondBox/Icosahedron/Geometric.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.WeightedDiagonal.icosahedral_of_geometric_data"
+      file: "box-congruences-and-moments/lean/BeyondBox/WeightedDiagonal/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.QuotientLift.prescribed_sign"
+      file: "box-congruences-and-moments/lean/BeyondBox/QuotientLift/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.SquareAlgebra.Example.power_index"
+      file: "box-congruences-and-moments/lean/BeyondBox/SquareAlgebra/Index.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.CubicSurface.bounds"
+      file: "box-congruences-and-moments/lean/BeyondBox/CubicSurface/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.FieldConsequences.many_extensions"
+      file: "box-congruences-and-moments/lean/BeyondBox/FieldConsequences/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.RankAssembly.Inputs.all_ranks"
+      file: "box-congruences-and-moments/lean/BeyondBox/RankAssembly/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.TwistLogTest.split_counterexample"
+      file: "box-congruences-and-moments/lean/BeyondBox/TwistLogTest/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.TwistFrames.actual_short_one_point"
+      file: "box-congruences-and-moments/lean/BeyondBox/TwistFrames/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.TwistCrossing.extended_one_point"
+      file: "box-congruences-and-moments/lean/BeyondBox/TwistCrossing/Transfer.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+    - declaration: "BeyondBox.TwistCrossing.gain"
+      file: "box-congruences-and-moments/lean/BeyondBox/TwistCrossing/Main.lean"
+      sorry_count: 0
+      axioms: ["Classical.choice","Quot.sound","propext"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.37.1, Mathlib, Lake, scripts/verify_beyond.py and leanchecker."
+  notes: >-
+    Aditya Bhattad directed the project and credits 6.3 Astra with the primary research.
+    OpenAI Codex (GPT-6) developed the Lean proofs, revised the exposition and ran the checks.
+fidelity:
+  divergences: >-
+    The revised edition explains alternative proofs and exposes extra input data.
+    Some results use geometric presentations, research estimates or open hypotheses.
+    The scope is the combined text. Earlier individual drafts can differ.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The build, dependency audit and kernel replay are documented in beyond-box-congruences/VERIFICATION.md.
+    Independent human review of statement fidelity, applications and priority remains outstanding.
+alignment:
+  namespace: "BeyondBox"
+  statements:
+    - source: "Chapters 1–2, A02, Visible points"
+      lean: "BeyondBox.ProjectedBoxes.visible_asymptotic"
+      status: "Conditional proof. The visible count uses completion and the Box estimate. The separate divisor transfer assumes an open centered moment."
+    - source: "Chapters 1–2, A02, Reduced divisor classes"
+      lean: "BeyondBox.DivisorTransfer.transfer_of_strict"
+      status: "Conditional proof. The visible count uses completion and the Box estimate. The separate divisor transfer assumes an open centered moment."
+    - source: "Chapter 2, A03, Energy and the quarter threshold"
+      lean: "BeyondBox.ArithmeticChart.energy"
+      status: "Conditional proof. The progression estimate uses models and the covering theorem. The character sum adds a complete-moment estimate."
+    - source: "Chapter 2, A03, Energy and the quarter threshold"
+      lean: "BeyondBox.ProgressionShift.quarter_threshold"
+      status: "Conditional proof. The progression estimate uses models and the covering theorem. The character sum adds a complete-moment estimate."
+    - source: "Chapter 2, A04, Products and reciprocal moments"
+      lean: "BeyondBox.ArithmeticChart.reciprocal_estimate"
+      status: "Conditional proof. The weighted moment and its bilinear consequence retain the measured-block assumptions."
+    - source: "Chapter 2, A04, Products and reciprocal moments"
+      lean: "BeyondBox.ArithmeticChart.bilinear_estimate"
+      status: "Conditional proof. The weighted moment and its bilinear consequence retain the measured-block assumptions."
+    - source: "Chapter 2, A05, Circles and mixed norms"
+      lean: "BeyondBox.ArithmeticChart.norm_set"
+      status: "Conditional proof. The norm estimates use the geometric comparison. The rank and length examples are finite deductions."
+    - source: "Chapter 2, A05, Circles and mixed norms"
+      lean: "BeyondBox.ArithmeticChart.circles"
+      status: "Conditional proof. The norm estimates use the geometric comparison. The rank and length examples are finite deductions."
+    - source: "Chapters 2–3, A06, Overlapping measurements"
+      lean: "BeyondBox.ArithmeticChart.structured_of_cosets"
+      status: "Conditional proof. The arithmetic replacement and lift are proved. The compatible geometric presentations are inputs."
+    - source: "Chapters 2–3, A06, Overlapping measurements"
+      lean: "BeyondBox.ArithmeticChart.mixed_estimate"
+      status: "Conditional proof. The arithmetic replacement and lift are proved. The compatible geometric presentations are inputs."
+    - source: "Chapter 3, A07, Cubic thresholds and weighted observations"
+      lean: "BeyondBox.SparseApplications.cubics"
+      status: "Conditional proof. The bound uses the sparse comparison and curve data. A cylinder supplies a lower example."
+    - source: "Chapter 3, A07, Cubic thresholds and weighted observations"
+      lean: "BeyondBox.SparseApplications.sparse_curve"
+      status: "Conditional proof. The bound uses the sparse comparison and curve data. A cylinder supplies a lower example."
+    - source: "Chapter 3, A08, Area estimate on path-free plane curves"
+      lean: "BeyondBox.PlaneEstimate.area"
+      status: "Conditional proof. The conditional proof joins the local obstruction, specialization, strict comparison and the passage to sets."
+    - source: "Chapter 3, A08, Expansion outside affine compositions"
+      lean: "BeyondBox.PlaneEstimate.full_expansion"
+      status: "Conditional proof. The conditional proof joins the local obstruction, specialization, strict comparison and the passage to sets."
+    - source: "Chapter 3, A09, Structured sections of a surface"
+      lean: "BeyondBox.StructuredEnergy.surface_under_estimate"
+      status: "Conditional proof. The surface result uses the plane theorem. General mixed energy is open. The Gaussian example has separate analytic hypotheses."
+    - source: "Chapter 3, A09, One structured input"
+      lean: "BeyondBox.StructuredEnergy.one_structured"
+      status: "Conditional proof. The surface result uses the plane theorem. General mixed energy is open. The Gaussian example has separate analytic hypotheses."
+    - source: "Chapter 4, B03, Pair correlation below type three"
+      lean: "BeyondBox.Pairs.Limit.conjecture_one"
+      status: "Conditional proof. Two analytic estimates enter the fixed-scale conclusions, including Truelsen 2.2."
+    - source: "Chapter 4, B03, Pair correlation below type three"
+      lean: "BeyondBox.Pairs.Limit.pair_correlation"
+      status: "Conditional proof. Two analytic estimates enter the fixed-scale conclusions, including Truelsen 2.2."
+    - source: "Chapter 4, B03, Consecutive residue targets"
+      lean: "BeyondBox.Pairs.Limit.Restricted.truelsen"
+      status: "Conditional proof. Two analytic estimates enter the fixed-scale conclusions, including Truelsen 2.2."
+    - source: "Chapter 4, B04, Large convergent jumps"
+      lean: "BeyondBox.Pairs.Endpoint.divergence"
+      status: "Proved. Necessity and divergence use no analytic inputs. Sufficiency adds the unit rectangle estimate."
+    - source: "Chapter 4, B04, Continued-fraction criterion"
+      lean: "BeyondBox.Pairs.Endpoint.criterion"
+      status: "Conditional proof. Necessity and divergence use no analytic inputs. Sufficiency adds the unit rectangle estimate."
+    - source: "Chapter 4, B05, Arcs shorter by logarithmic factors"
+      lean: "BeyondBox.Pairs.Thin.quadratic"
+      status: "Conditional proof. The proof adds Shiu’s estimate. The endpoint at a square root of the logarithm remains open here."
+    - source: "Chapter 4, B05, Arcs shorter by logarithmic factors"
+      lean: "BeyondBox.Pairs.Targets.consecutive"
+      status: "Conditional proof. The proof adds Shiu’s estimate. The endpoint at a square root of the logarithm remains open here."
+    - source: "Chapter 4, B06, Pair statistics and the fourth correlation"
+      lean: "BeyondBox.Pairs.Correlation.Cantor.rsz"
+      status: "Proved. The counterexample and its dimension use no external estimate. Distribution of random-window counts is a separate question."
+    - source: "Chapter 4, B06, Ordinary pairs together with fourth-order failure"
+      lean: "BeyondBox.Pairs.Spectrum.simultaneous_result"
+      status: "Proved. The counterexample and its dimension use no external estimate. Distribution of random-window counts is a separate question."
+    - source: "Chapter 4, B07, Almost every coefficient"
+      lean: "BeyondBox.Pairs.Spectrum.metric_and_ordered"
+      status: "Proved. The almost-sure law and upper dimensions are proved directly. The lower dimensions use mass transference."
+    - source: "Chapter 4, B07, Dimension at a prescribed threshold"
+      lean: "BeyondBox.Pairs.Spectrum.scale_spectrum"
+      status: "Conditional proof. The almost-sure law and upper dimensions are proved directly. The lower dimensions use mass transference."
+    - source: "Chapter 4, B08, A fixed coefficient and moving centers"
+      lean: "BeyondBox.Pairs.Centers.eleven_tenths_centers"
+      status: "Proved. The metric bounds and converse are direct. The all-center upper estimate uses two literature inputs."
+    - source: "Chapter 4, B08, Failure at every center"
+      lean: "BeyondBox.MovingObstruction.centers_converse"
+      status: "Proved. The metric bounds and converse are direct. The all-center upper estimate uses two literature inputs."
+    - source: "Chapter 4, B09, Circular minimum gaps"
+      lean: "BeyondBox.PellGaps.Quad.circle"
+      status: "Proved. The two Pell constructions use no external estimate."
+    - source: "Chapter 4, B09, Two simultaneous differences"
+      lean: "BeyondBox.DoublePell.billiard_quadratic"
+      status: "Proved. The two Pell constructions use no external estimate."
+    - source: "Chapter 4, B10, Metric gap criterion"
+      lean: "BeyondBox.BilliardLaw.billiard_criterion"
+      status: "Conditional proof. Three estimates enter the lower-envelope criterion. The upper envelope remains open here."
+    - source: "Chapter 4, B10, Metric gap criterion"
+      lean: "BeyondBox.BilliardLaw.billiard_prediction13"
+      status: "Conditional proof. Three estimates enter the lower-envelope criterion. The upper envelope remains open here."
+    - source: "Chapter 5, C01, Modular mean values"
+      lean: "BeyondBox.PowerJets.modular"
+      status: "Conditional proof. The proof derives the product-jet estimate from jet-flatness. Resolution, graph and height inputs remain. A different sixth-moment premise in the pair reduction is open."
+    - source: "Chapter 5, C01, Diameter-independent counts"
+      lean: "BeyondBox.ModularMoment.exact_from_models"
+      status: "Conditional proof. The proof derives the product-jet estimate from jet-flatness. Resolution, graph and height inputs remain. A different sixth-moment premise in the pair reduction is open."
+    - source: "Chapter 5, C02, Average over shifts of a hyperbola"
+      lean: "BeyondBox.HyperTranslate.variance_weil"
+      status: "Conditional proof. There are separate versions using the completed sum and the Box estimate. The proposed saving at a fixed center is open."
+    - source: "Chapter 5, C02, Transfer to one center"
+      lean: "BeyondBox.HyperTransfer.signed_transfer"
+      status: "Conditional proof. There are separate versions using the completed sum and the Box estimate. The proposed saving at a fixed center is open."
+    - source: "Chapter 4, C03, One frequency for all target pairs"
+      lean: "BeyondBox.CommonFrequency.unconditional"
+      status: "Proved. The finite identities are direct. The two-translation estimate takes character and box bounds."
+    - source: "Chapter 4, C03, Two translated windows"
+      lean: "BeyondBox.CommonFrequency.subset_average"
+      status: "Conditional proof. The finite identities are direct. The two-translation estimate takes character and box bounds."
+    - source: "Chapter 5, C04, Varying the multiplier"
+      lean: "BeyondBox.MultiplierMoment.balanced_exceptions"
+      status: "Proved. The direct estimate and selected paths are proved. The maximal estimate uses a twisted prefix bound. Truelsen 1.2 and the universal 11/10 problem remain open."
+    - source: "Chapter 5, C04, A signed test for Truelsen’s conjecture"
+      lean: "BeyondBox.SignedTest.quarter_test"
+      status: "Conditional proof. The direct estimate and selected paths are proved. The maximal estimate uses a twisted prefix bound. Truelsen 1.2 and the universal 11/10 problem remain open."
+    - source: "Chapter 5, C04, A coefficient for all close approximants"
+      lean: "BeyondBox.ApproxPath.all_approximants"
+      status: "Proved. The direct estimate and selected paths are proved. The maximal estimate uses a twisted prefix bound. Truelsen 1.2 and the universal 11/10 problem remain open."
+    - source: "Chapter 5, C05, Lattice points in spherical caps"
+      lean: "BeyondBox.SphereCaps.spherical_caps"
+      status: "Conditional proof. The comparison uses a curve estimate and the fixed resolutions with their height identities."
+    - source: "Chapter 5, C06, One band and a cover for two bands"
+      lean: "BeyondBox.SphereBands.one_band_of_principal"
+      status: "Conditional proof. The hypotheses depend on the dimension. The two-band argument gives a cover and leaves a count within its sections open."
+    - source: "Chapter 5, C06, One band and a cover for two bands"
+      lean: "BeyondBox.SphereBands.two_band_cover"
+      status: "Conditional proof. The hypotheses depend on the dimension. The two-band argument gives a cover and leaves a count within its sections open."
+    - source: "Chapter 5, C06, Restriction and polynomial bands"
+      lean: "BeyondBox.SphereRestriction.torus_regular"
+      status: "Conditional proof. The hypotheses depend on the dimension. The two-band argument gives a cover and leaves a count within its sections open."
+    - source: "Chapter 5, C07, Uniform localized Titchmarsh law"
+      lean: "BeyondBox.LocalAssembly.balanced"
+      status: "Conditional proof. The uniform argument constructs the search and sieve parameters from four stated analytic inputs."
+    - source: "Chapter 5, C07, Uniform localized Titchmarsh law"
+      lean: "BeyondBox.LocalAssembly.joint_law"
+      status: "Conditional proof. The uniform argument constructs the search and sieve parameters from four stated analytic inputs."
+    - source: "Chapter 5, C08, Sharp density thresholds for random products"
+      lean: "BeyondBox.ProductDensity.full_threshold"
+      status: "Proved. The simultaneous density theorem and sharp threshold use no outside estimate."
+    - source: "Chapter 5, C08, Sharp density thresholds for random products"
+      lean: "BeyondBox.ProductDensity.iid_threshold"
+      status: "Proved. The simultaneous density theorem and sharp threshold use no outside estimate."
+    - source: "Chapter 5, C08, Sharp density thresholds for random products"
+      lean: "BeyondBox.ProductDensity.sums"
+      status: "Proved. The simultaneous density theorem and sharp threshold use no outside estimate."
+    - source: "Chapter 5, C09, A uniform local law for divisors"
+      lean: "BeyondBox.DivisorProfile.c09_local_law"
+      status: "Conditional proof. The uniform law uses prime estimates and a coupling. The endpoint obstruction uses Erdős–Kac."
+    - source: "Chapter 5, C09, The critical divisor window fails"
+      lean: "BeyondBox.DivisorBoundary.critical_fails_tightness"
+      status: "Conditional proof. The uniform law uses prime estimates and a coupling. The endpoint obstruction uses Erdős–Kac."
+    - source: "Chapter 5, C10, One prime and absolute winning"
+      lean: "BeyondBox.PowerProbability.single_liminf"
+      status: "Proved. The metric exponent and the one-prime game are proved. The homogeneous two-prime assertion remains open."
+    - source: "Chapter 5, C10, Exact exponent for supported products"
+      lean: "BeyondBox.PowerProbability.exact_supported_exponent"
+      status: "Proved. The metric exponent and the one-prime game are proved. The homogeneous two-prime assertion remains open."
+    - source: "Chapter 6, D01, Distinct signed twists"
+      lean: "BeyondBox.GranvilleTwists.granville_integral"
+      status: "Conditional proof. The proofs take height presentations and a translated lattice estimate."
+    - source: "Chapter 6, D01, Distinct signed twists"
+      lean: "BeyondBox.GranvilleTwists.granville_rational"
+      status: "Conditional proof. The proofs take height presentations and a translated lattice estimate."
+    - source: "Chapter 6, D02, New points of fixed degree"
+      lean: "BeyondBox.NewPoints.uniform_points"
+      status: "Conditional proof. The geometric comparison needs models. The Abel refinement adds a projective estimate."
+    - source: "Chapter 6, D02, Abel slices and field density"
+      lean: "BeyondBox.NewPoints.uniform_abel"
+      status: "Conditional proof. The geometric comparison needs models. The Abel refinement adds a projective estimate."
+    - source: "Chapter 6, D03, Distinct unmarked fields"
+      lean: "BeyondBox.SpecializationFields.FibreAlgebra.unmarked_fields"
+      status: "Conditional proof. The field count uses local and global data. The numerical radius uses two separate interval enclosures."
+    - source: "Chapter 6, D03, A symmetric cover of degree six"
+      lean: "BeyondBox.SymmetricCover.sextic_specializations"
+      status: "Conditional proof. The field count uses local and global data. The numerical radius uses two separate interval enclosures."
+    - source: "Chapter 6, D04, The geometric alternating group"
+      lean: "BeyondBox.Icosahedron.geometric_group"
+      status: "Proved. The geometric group is computed. The density bounds retain the cover, height and ramification inputs."
+    - source: "Chapter 6, D04, Weighted diagonals and the squarefree supply"
+      lean: "BeyondBox.WeightedDiagonal.icosahedral_of_geometric_data"
+      status: "Conditional proof. The geometric group is computed. The density bounds retain the cover, height and ramification inputs."
+    - source: "Chapter 6, D04, Prescribed quadratic quotient"
+      lean: "BeyondBox.QuotientLift.prescribed_sign"
+      status: "Conditional proof. The geometric group is computed. The density bounds retain the cover, height and ramification inputs."
+    - source: "Chapter 6, D05, An explicit quintic order"
+      lean: "BeyondBox.SquareAlgebra.Example.power_index"
+      status: "Proved. The quintic example is proved. The lower bounds use standard curve and projection results, field theory, prime distribution and height models."
+    - source: "Chapter 6, D05, Improved field lower bounds"
+      lean: "BeyondBox.CubicSurface.bounds"
+      status: "Conditional proof. The quintic example is proved. The lower bounds use standard curve and projection results, field theory, prime distribution and height models."
+    - source: "Chapter 6, D05, Many unramified extensions"
+      lean: "BeyondBox.FieldConsequences.many_extensions"
+      status: "Conditional proof. The quintic example is proved. The lower bounds use standard curve and projection results, field theory, prime distribution and height models."
+    - source: "Chapter 7, D06, Distinct twists with independent points"
+      lean: "BeyondBox.RankAssembly.Inputs.all_ranks"
+      status: "Conditional proof. The rank and one-point results have different hypotheses. New twists give an increment beyond 1/8, where the full equivalent is open."
+    - source: "Chapter 7, D06, Four logarithms in the split example"
+      lean: "BeyondBox.TwistLogTest.split_counterexample"
+      status: "Conditional proof. The rank and one-point results have different hypotheses. New twists give an increment beyond 1/8, where the full equivalent is open."
+    - source: "Chapter 7, D06, One-point count through 1/88"
+      lean: "BeyondBox.TwistFrames.actual_short_one_point"
+      status: "Conditional proof. The rank and one-point results have different hypotheses. New twists give an increment beyond 1/8, where the full equivalent is open."
+    - source: "Chapter 7, D06, One point through 1/8"
+      lean: "BeyondBox.TwistCrossing.extended_one_point"
+      status: "Conditional proof. The rank and one-point results have different hypotheses. New twists give an increment beyond 1/8, where the full equivalent is open."
+    - source: "Chapter 7, D06, Newly qualifying twists above 1/8"
+      lean: "BeyondBox.TwistCrossing.gain"
+      status: "Conditional proof. The rank and one-point results have different hypotheses. New twists give an increment beyond 1/8, where the full equivalent is open."

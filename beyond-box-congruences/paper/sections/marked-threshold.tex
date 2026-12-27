@@ -1,0 +1,101 @@
+\subsection*{Choosing all thresholds in the labelled factor comparison}
+
+Write $L$ for the logarithm of the outer product and $Y$ for the
+integer product bound in the finite comparison.  Assume that $\log Y$
+and the logarithms of the starts of the common shifted dyadic cover
+lie in $[L/2,2L]$.  The bound $Y$ can include a fixed multiplicative
+factor.  Fix positive $\eta<1/16$ and nonnegative integers $f,r$.
+We allow at most $L^f$ adaptive cells and seek an error at most
+$15Y/L^r$.  Rounding the desired powers up to integers suffices when
+$L\ge1$.
+
+Put $T=L^{\eta/16}$ and choose a positive integer $d$ with
+$d\eta/16\ge2$.  For large $L$,
+\[
+ T\ge256,\qquad 1+2L\le T^d.
+\]
+Use the Hughes parameters $\vartheta=1/2-\eta/2$ and $\kappa=\eta/4$.
+When $0\le\rho$, $\rho+8\eta\le\alpha_i\le1/2$, all log-band lower
+limits, including those of the reserve, exceed or equal $T^4$.
+Their upper limits are at most $L^{1/2-\eta}$.
+For $L/2\le y\le2L$ one has
+\[
+ 16T\le y^\kappa,\quad T\le y^{1-\kappa},\quad
+ L^{1/2-\eta}\le y^\vartheta\le L/2,\quad
+ TL^{1/2-\eta}\le L/2 .
+\]
+Indeed $L^\kappa=T^4$, $TL^{1/2-\eta}\le L^\vartheta$ and
+$TL^\vartheta\le L$.  Replacing $L$ by $y$ in any power with exponent
+in $[0,1]$ costs at most a factor of two.  Taking
+$\lceil\log L/\log2\rceil$ indices therefore includes every eligible
+band.  This count is at most $4d\log T$.
+\leanref{BeyondBox/MarkedThreshold/Layout}{40}{BeyondBox.MarkedThreshold.band_indices}
+\leanref{BeyondBox/MarkedThreshold/WindowScale}{85}{BeyondBox.MarkedThreshold.WindowScale.window}
+\leanref{BeyondBox/MarkedThreshold/Fit}{35}{BeyondBox.MarkedThreshold.fit}
+
+Let $t$ be the number of coordinates including the modulus.  Put
+\[
+ z=d(t+1)^2+df+d+1,\qquad p=6z+dr,\qquad
+ J=T^z,\quad P=T^p,\quad R=L^r .
+\]
+Thus $J^6 R\le P$.  These exponents are independent of the slot count.
+Invoke the prime estimate of S. D. Hughes,
+\emph{Two-point Chowla and multiplicative functions at shifted primes},
+Theorems 12 and 36, \url{https://arxiv.org/pdf/2612.15815v1},
+with saving exponent $2p+2$.  This fixes $K=k+1$, the cutoff exponent
+$B$ and the remaining constants.  We use the maximal
+Bombieri--Vinogradov input for $\theta$ with exponent $p+6$ and
+levels up to the cube root of the dyadic length.  See R. C. Vaughan,
+\emph{The Bombieri--Vinogradov theorem}, Section 1,
+\url{https://personal.science.psu.edu/rcv4/Bombieri.pdf}.
+Both inputs are hypotheses.
+\leanref{BeyondBox/MarkedThreshold/Offers}{41}{BeyondBox.MarkedThreshold.HughesInput}
+\leanref{BeyondBox/MarkedThreshold/Offers}{45}{BeyondBox.MarkedThreshold.DistributionInput}
+
+Now set
+\[
+ b=dB+2p+1,\qquad w=\lfloor T^b\rfloor+1,\qquad
+ j=\lfloor2(p+8)\log T\rfloor+1 .
+\]
+All fixed constants, including $K$, are at most $T$ eventually.
+The elementary limit $(\log T)^m=o(T)$ for every fixed $m$ gives
+$\log w\le T$, $j\le T$, and
+$8(t-1)(4d\log T)^K\le T$.  In particular $P^2\le w\le Y$,
+and the band product bound follows from $K\le T$.  For every
+dyadic start $x$ the Hughes start parameter can be taken in $[T,16T]$
+by the alignment argument, since $C_*\log\log x\le T$ eventually.
+Also $(\log x)^B\le w\le\exp((\log x)^{1-\kappa})$.
+The prime error on one window is at most $x/(2P^2)$ since
+$\log x\ge T$ and its fixed error constant is at most $T$.
+Summing over the starts costs at most $Y/P^2$.
+\leanref{BeyondBox/MarkedThreshold/Threshold}{51}{BeyondBox.MarkedThreshold.eventually_ready}
+\leanref{BeyondBox/MarkedThreshold/Offers}{53}{BeyondBox.MarkedThreshold.PrimeOffer.window}
+
+For a nonempty designated piece $(a,2a]$ one has
+$\log(2a)\ge T^4$.  The level $N=w^j$ satisfies
+$\log N\le T^2$, so $N^3\le a$.  The maximal $\theta$ error is
+at most $Ta/(\log a)^{p+6}$.  Including the reciprocal totient
+factor proved in the marked comparison gives
+\[
+ \bigl(1+4(1+4\log N)(1+\log N)\bigr)
+     \frac{Ta}{(\log a)^{p+6}}
+ \le \frac{a\log 2}{2P}.
+\]
+In fact the parenthesized factor is at most $T^5/4$ and
+$\log a\ge T$.  Also $2^j\ge T^{p+8}$ since $\log2\ge1/2$,
+and $4(1+4\log w)\le T^2$.  This yields the required sieve
+remainder, at most $1/P$.
+\leanref{BeyondBox/MarkedThreshold/Progressions}{30}{BeyondBox.MarkedThreshold.level_cube}
+\leanref{BeyondBox/MarkedThreshold/Progressions}{50}{BeyondBox.MarkedThreshold.progression_budget}
+\leanref{BeyondBox/MarkedThreshold/Truncation}{59}{BeyondBox.MarkedThreshold.sieve_order_error}
+
+Finally $64(1+\log Y)\le J$ and $(1+\log Y)^{(t+1)^2}\le J$.
+These inequalities absorb the period, the number of designated
+pieces and the pointwise bounds.  The Euler tail is at most $1/P$
+in the displacement estimate since $w\ge P^2$.
+Applying the finite comparison gives the claimed $15Y/L^r$ uniformly
+over the partitions, the list choices and the two ranges.
+The same $K$ works for the fine grid used for the coupling and the
+three cells used to test any chosen subbox.
+\leanref{BeyondBox/MarkedThreshold/Uniform}{55}{BeyondBox.MarkedThreshold.Frame.uniform}
+\leanref{BeyondBox/MarkedThreshold/Main}{26}{BeyondBox.MarkedThreshold.eventual_marked}

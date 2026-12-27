@@ -1,0 +1,231 @@
+\section[Higher correlations]{A higher correlation counterexample compatible with the pair law}
+\label{sec:rsz}
+
+For an irrational $\alpha$ let $\beta_1<\cdots<\beta_N$ be the
+increasing rearrangement of the fractional parts of $\alpha n^d$.
+For a continuous symmetric test $f$ invariant under simultaneous
+translation and compactly supported modulo that translation, write
+\begin{align*}
+ R_k&=N^{-1}\sum_{j_1<\cdots<j_k}
+           f(N\beta_{j_1},\ldots,N\beta_{j_k}),\\
+ I_k&=\int_{0\le x_2\le\cdots\le x_k}
+           f(0,x_2,\ldots,x_k)\,dx_2\cdots dx_k .
+\end{align*}
+Symmetry permits summation over subsets of the original indices.
+We use ordinary differences on the line in this definition.
+
+\begin{theorem}[Quadratic correlations]\label{thm:rsz}
+There is a set $E\subset(0,1)$ of Hausdorff dimension $3/4$ on which
+the following conclusions hold. For every sufficiently large $b$ and
+every $a\in\Z$,
+\begin{equation}\label{eq:regular-rsz}
+ |\alpha-a/b|>\frac1{b^2(\log b)^2},\qquad
+ |\alpha-a/b|\le b^{-2}\ \Longrightarrow\
+                     \max_{s^2\mid b}s\le(\log b)^2 .
+\end{equation}
+For squares, $R_2\to I_2$ for every admissible test. Simultaneously
+for $s>0$ and $0<\sigma<6/5$,
+\[
+ \#\{1\le m<n\le N:\|\alpha(n^2-m^2)\|\le sN^{-\sigma}\}
+                  \sim sN^{2-\sigma}.
+\]
+There are fixed nonnegative smooth tests for which
+$\limsup R_4>I_4$ and $\limsup R_k=\infty$ for each $k\ge5$.
+\end{theorem}
+
+The two arithmetic conditions imply type $2+\eps$ for every $\eps>0$
+and, writing each convergent denominator as $b=b_0s^2$ with $b_0$
+squarefree, $b_0\ge b/(\log b)^4$ eventually. Indeed convergents
+have error at most $1/b^2$. This disproves the all-orders correlation
+prediction of Rudnick, Sarnak and Zaharescu
+\href{https://www.math.tau.ac.il/~rudnick/papers/rsz.pdf}{(p.~38,
+equation (1.5))}. The argument leaves open weak convergence of
+nearest-neighbour gaps and the random-window question in
+\href{https://arxiv.org/abs/2005.01490}{Technau and Walker,
+Conjecture 1.2}. We follow the idea of \src{Quadratic_Correlations}
+with a separated construction and a different variance proof.
+
+\subsection{A cluster outside convergent accuracy}
+
+For $d\ge2$ require infinitely many memberships in
+\begin{equation}\label{eq:offset}
+ \left[A/q+2/q^2,A/q+3/q^2\right],\qquad q=p^d.
+\end{equation}
+The construction uses prime $p$ and unit $A$. The implication from
+recurrence to clustering only needs arbitrarily large integer $p$.
+Take $L$ maximal with $(10L)^{d+1}\le p^{d-1}$ and set $N=Lp$.
+Then $p^{d-1}\le(20L)^{d+1}$ for large $p$. For each multiple $n$
+of $p$ up to $N$, the integral term $An^d/q$ drops out and
+\[
+ 0\le N\{\alpha n^d\}\le 3N^{d+1}/q^2\le 3/1000=:\rho .
+\]
+Let $\chi$ be a smooth transition from zero on $(-\infty,0]$ to one
+on $[1,\infty)$ with values in $[0,1]$. Use
+$f_k(x)=\prod_{i,j}\chi(2-((x_i-x_j)/\rho)^2)$.
+Its value on this cluster is one, and a nonzero value forces diameter
+below $2\rho$. For $L\ge2k$ we have
+\[
+ I_k\le(2\rho)^{k-1},\qquad
+ R_k\ge \frac{\binom Lk}{Lp}\ge\frac{L^{k-1}}{2^k k!\,p}.
+\]
+For $d=2,k=4$ the last term is at least $1/3200000>(2\rho)^3$.
+For $d=3,k=3$ it is at least $1/20000>(2\rho)^2$. The same bound
+diverges for $d=2,k\ge5$ and for $d\ge4,k=3$. This leaves the
+quadratic third correlation undecided.
+
+\subsection{A nested family carrying the recurrence}
+
+Write $C=8^d$. At a step with parent intervals of common length
+$1/R$, choose $P$ sufficiently large, with $R^2\le\log P$, and set
+$X=P^d$. The primes $P<p\le8P$ number $M\gg P/\log(8P)$ by the
+elementary Chebyshev bounds. For each grid $q=p^d$, take unit
+fractions $A/q$ in the middle half of the parent and use children
+with left endpoint $A/q+2/q^2$ and length $1/R'$ where
+$R'=(CX)^2$. These lie inside both the parent and \eqref{eq:offset}.
+Delete a center at distance less than
+\[
+                  \Delta=(100C^2 RMX)^{-1}
+\]
+from a center of a different grid. For a fixed $q,q'$ this requires
+$0<|Aq'-A'q|\le\Delta qq'$. Each determinant specifies at most one
+$A$ in a complete residue interval modulo $q$. The cost per grid
+over all other grids is at most $2M\Delta(CX)^2=X/(50R)$.
+The original middle half has at least $X/(2R)-1$ numerators and the
+nonunits cost at most $CX/P$. Thus at least $X/(4R)$ remain per
+grid per parent. The spacing within a grid is at least $1/(CX)$.
+We choose $P$ so large that $\Delta\ge10/X^2$. Here for $d=2$
+one can already use $M\le8P$. The retained children are separated
+by at least $\Delta/2$.
+
+Keep exactly $B=\lfloor MX/(16R)\rfloor$ children in each parent.
+Start from $[0,1]$. Divide its address interval $[0,1)$ into equal
+half-open pieces at each refinement and map each address to the
+point of the nested closed intervals. At a stage with $m$ parents
+each has mass $1/m$. All mass estimates below hold for outer
+measure of preimages, so arbitrary exceptional sets may be used.
+At a radius $1/R'\le t\le1/R$, counting centers on the $M$ grids
+and using $1/B\le32R/(MX)$ bounds the mass of a ball by
+\[
+                O_d\big(R(t+1/X)/m\big).
+\]
+For $0<s<(d+1)/(2d)$ we have $1/(mB)\le(R')^{-s}$ at all large
+stages, by the lower bound on $M$ and $R^2\le\log P$. Hence
+$1/m\le R^{-s}$ eventually. For $t\ge1/X$ the ball bound is
+$O_d(t^s)$. For $t<1/X$, separation instead gives
+$O_d(R^2t+1/(mB))=O_d(t^s)$ since $R^2\le X^{1-s}$ eventually.
+The mass distribution principle gives dimension at least
+$(d+1)/(2d)$ even after discarding a null set of addresses. Conversely
+the recurrence in $(0,1)$ is covered for each $p$ by $O(p^d)$
+intervals of length $p^{-2d}$. The series converges at every larger
+dimension exponent.
+
+\subsection{Excluding unwanted approximations}
+
+We detail the estimate that allows the recurrence and
+\eqref{eq:regular-rsz} to coexist. For $b^{-4}\le w\le b^{-2}$ the
+mass of points within $w$ of any fraction $a/b$ satisfies
+\begin{equation}\label{eq:avoid-mass}
+             \ll_d b w\sqrt{\log b}.
+\end{equation}
+Choose the step $P\le b^4<P_{\rm next}$, so $R\le2\sqrt{\log b}$.
+At the next step the grid error is at most $w$. Inside one current
+child the possible $a/b$ number $O(1+b/R')$. Applying the next
+mesh bound to the ball about each of them bounds the mass fraction
+in that child by $O_d((b+R')w)$, also bounded by one.
+
+If $16b>X^2$ this proves \eqref{eq:avoid-mass}. Otherwise $q\mid b$
+is impossible for an active grid. Indeed the interval of possible
+$a/b$ starts strictly above $A/q$, since then $w\le q^{-2}$,
+and ends below $A/q+1/b$ since $3b/q^2+bw<1$. For $q\nmid b$
+the determinant $Ab-aq$ is nonzero by coprimality and has magnitude
+at most $Z=qb(w+3/X^2)$. For $h=(b,q)$ only nonzero multiples of
+$h$ occur. Each allows at most $h$ choices of $A$ modulo $q$, hence
+at most $2Z$ choices in total. Summing over the grids and dividing
+by the number of children shows that the fraction of active
+children is $O_d(Rb(w+3/X^2))$. If $w\ge X^{-2}$ this suffices.
+For smaller $w$ multiply by the local bound $O_d(X^2w)$.
+This proves \eqref{eq:avoid-mass} in every case.
+
+In $2^j\le b<2^{j+1}$ take $w=4/(j^2 b^2)$. The sum of the
+bounds is $O_d(j^{-3/2})$. Use $w=b^{-2}$ also for $b$ divisible
+by some $s^2$ with $4s>j^2$. There are $O(2^j/j^2)$ such $b$ by
+summing multiples, so the same bound holds. Borel--Cantelli yields
+\eqref{eq:regular-rsz}, using $\log b\ge j/2$. In particular these
+coefficients are irrational. This finishes the higher-degree claim
+and the arithmetic and higher-order parts of Theorem~\ref{thm:rsz}.
+
+\subsection{Ordinary pairs on the same set}
+
+The exceptional-set estimate proved in Section~\ref{sec:metric-scale}
+bounds the dimension of the exceptional coefficients for all widths
+at least a constant times $N^{-\sigma}$ by $2\sigma/(2+\sigma)$.
+For rational $0<\sigma<6/5$ this is strictly below $3/4$. Remove the
+union of these exceptional preimages, of address measure zero by the
+ball estimates. Every smaller real exponent is covered by some such
+rational exponent, with every fixed positive multiplier.
+
+To remove wrap around zero let $U_N$ count observations in
+$[-u/N,u/N)$ modulo one. For fixed $u>0$ and $N$ large the
+square-frequency estimate of Section~\ref{sec:metric-scale} gives
+$\int_0^1 U_N^2\ll_u\log N$. If $U_N^2\ge\eps N$ somewhere,
+the same inequality with $u+1$ holds throughout distance $N^{-3}$.
+Equal cells of length comparable to $N^{-3}$ therefore cover
+the bad points at cost $O_{u,\eps}((\log N)^{-5})$ for the gauge
+$r^{2/3}/(\log(1/r))^6$. Summing over powers of two bounds the
+exceptional dimension by $2/3$. Between neighbouring powers of two
+compare with the larger size and twice the width multiplier.
+A countable choice of integral multipliers and tolerances tending
+to zero proves $U_N^2=o(N)$ simultaneously for every $u$ off a
+null family of addresses.
+
+A circular pair within $s/N$ that crosses the cut has both ends
+in this boundary set for $u=s+1$. Hence ordinary positive distances,
+scaled by $N$ and counted with weight $1/N$, have limiting mass $s$
+on $[0,s]$. The mass at zero tends to zero by comparison with any
+positive $s$. Uniform step approximation on a compact interval
+then gives the limit against $y\mapsto f(0,y)$ and proves
+Theorem~\ref{thm:rsz}. The Lean theorem
+\leanref{BeyondBox/Ordinary/Simultaneous}{61}{Pairs.Spectrum.simultaneous_result} uses no external analytic
+estimate.
+
+\subsection{Dimension of the exact congruence obstruction}
+
+Let $T(N,q)$ count ordered tuples of four distinct indices in
+$[1,N]$ whose squares all agree modulo $q$. The set of $\alpha$
+in $[0,1]$ admitting, for fixed $B,c>0$ and infinitely many $N$,
+some $a/q$ with
+\[
+        |\alpha-a/q|\le B/N^3,\qquad T(N,q)\ge cN
+\]
+has dimension $3/4$ when we take the union over $B,c$. This remains
+true on imposing \eqref{eq:regular-rsz} and both pair conclusions
+of the theorem. For the lower bound take $q=p^2,N=Lp$ as above.
+Four disjoint blocks of $\lfloor L/4\rfloor$ multiples of $p$ give
+at least $(L/8)^4\gg N$ tuples and the error is at most $3/N^3$.
+
+For the upper bound $q\le N^2$ since distinct squares occur. There
+are at most $2N^2 A/q$ ordered first pairs, where
+$A=\max_{w\le N^2}\tau(w)$, by factoring every nonzero difference
+of squares divisible by $q$. Take $g$ largest with $g^2\mid q$.
+For fixed $i$, each $j$ with $q\mid(j-i)(j+i)$ permits a split
+$q=de$ with $d\mid j-i$ and $e\mid j+i$. For each split, differences
+of solutions are divisible by $[d,e]=q/(d,e)\ge q/g$. Thus
+\[
+            T(N,q)\le 2N^2Aq^{-1}\big(A(2Ng/q+3)\big)^2 .
+\]
+If $Ng\le q$, then $q\ll_c NA^3$. Otherwise
+$q^3/g^2\ll_c N^3A^3$. Writing $q=g^2m$, either estimate gives
+$g^4m^3\ll_{c,\eps} N^{3+\eps}$ by the divisor bound of BC.
+
+Fix $s>3/4$ and choose $3/4<r<s$ and $\eps>0$ with
+$(3+\eps)r<3s$. In $X\le N<2X$ the number of possible fractions
+is at most a constant times
+\[
+ X^{(3+\eps)r}\sum_{g,m\ge1}g^{2-4r}m^{1-3r}
+       \ll_r X^{(3+\eps)r}.
+\]
+The intervals of radius $BX^{-3}$ have summable $s$-cost over dyadic
+$X$. Take a countable union over integer upper bounds for $B$ and
+positive reciprocal integer lower bounds for $c$. The formal endpoint
+is \leanref{BeyondBox/Mechanism/Exact}{81}{Pairs.Multiplicity.with_pair_laws}. The dimension of the
+whole fourth-order failure set may be larger.

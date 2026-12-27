@@ -1,0 +1,32 @@
+\paragraph{Disjoint boxes for the square divisors.}
+In the transition estimate put \(k=\lambda-1\), so \(0\le k\le2\).
+Let \(L=\log R\ge400\log2\), and define
+\[
+ B=\left\lfloor\frac{L}{\lambda\log2}\right\rfloor,\qquad
+ N=\left\lfloor\frac{L}{200\log2}\right\rfloor .
+\]
+Choose \(e_i\in\{0,\ldots,N-1\}\) independently for \(1\le i\le k\).
+Set \(R_i=2^{B+e_i}\) on these axes and
+\(R_\lambda=R/\prod_{i\le k}R_i\). For \(\lambda=1\) this gives the
+single interval \([R,2R)\). Each free logarithm differs from
+\(L/\lambda\) by at most \(L/200\), by the defining floor inequalities.
+The final logarithmic error is the negative sum of those errors, hence
+at most \(L/100\) in absolute value. In particular
+\[
+ \left|\frac{\log R_i}{\log R}-\frac1\lambda\right|<0.02,
+ \qquad R_i\ge R^{1/4}.
+\]
+For \(\lambda\ge2\), we also have
+\(\log(2R_i)\le\log2+(1/2+1/100)L\le0.55L\).
+Thus every start eventually exceeds any fixed threshold for a local
+mean estimate, and every \(q_i\in[R_i,2R_i)\) obeys the required upper
+bound in the multifactor case.
+
+Two different exponent tuples differ on a free axis. On that axis
+the larger start is at least twice the smaller, so the half-open boxes
+are disjoint. There are exactly \(N^k\ge(L/(400\log2))^k\) boxes.
+This gives the factor \((\log R)^{\lambda-1}\) in the per-block count.
+See \leanref{BeyondBox/CrossBoxes/Main}{58}{BeyondBox.CrossBoxes.balanced_boxes} and
+\leanref{BeyondBox/CrossBoxes/Main}{92}{BeyondBox.CrossBoxes.boxes}. The finite product decomposition uses
+\emph{Mathlib, Big operators over finite ordinals},
+\url{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Fin.html}.

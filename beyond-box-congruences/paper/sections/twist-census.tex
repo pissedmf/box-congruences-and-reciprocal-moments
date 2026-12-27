@@ -1,0 +1,92 @@
+\subsection{From the moving height test to the profile census}
+
+In the proposed one-point formula, count the rational directions before
+passing to distinct twists. Let $A(X)$ denote this direction count
+with $0<\widehat h\le(1/8+\alpha)\log d$ and $0<d\le X$ squarefree.
+Fix a nonsingular cubic and $0<\alpha\le 1/8$. Use the profile labels
+of the directional sieve. The following construction is
+\leanref{BeyondBox/TwistCensus/Main}{72}{BeyondBox.TwistCensus.physical}.
+
+For a primitive pair $v=(a,b)$ with $Q(v)>0$ put $Q(v)=dm^2$,
+where $d$ is squarefree. Then $b\ne0$ and the direction $a/b$ gives
+a point with ordinate $m/b^2$ on $E_d$. Conversely, clearing the
+denominator of the square in a rational point gives the same integer
+factorization. Each reduced direction has exactly two vector
+representatives, obtained by choosing the sign of the denominator.
+The equality for positive heights is
+\leanref{BeyondBox/TwistCensus/Count}{82}{BeyondBox.TwistCensus.twice}. The canonical height comparisons
+of \leanref{BeyondBox/TwistAsymptotic/Count}{42}{BeyondBox.TwistAsymptotic.height_data} and
+\leanref{BeyondBox/TwistAsymptotic/Count}{47}{BeyondBox.TwistAsymptotic.height_upper} bound its difference
+from $\frac12\log H(v)$ by a constant $c$, where
+$H(v)=\max(|a|,|b|)$. Consequently every excluded nonpositive height
+lies in the single finite box $H\le e^{2c}$. Even after including
+these vectors the count is $2A(X)+O(1)$, uniformly in $X$.
+
+The moving test implies
+\[
+ H(v)\le e^{2c}d^{1/4+2\alpha},\qquad
+ m\le (1+|A|+|B|)^{1/2}e^{4c}d^{4\alpha}.
+\]
+Here the second assertion uses $dm^2=Q(v)\le(1+|A|+|B|)H(v)^4$.
+In particular $H(v),m\ll\sqrt d$. For any fixed $\eta>0$ and
+sufficiently large $X$, the second estimate places every vector
+in the enlarged profile simplex with logarithmic budget $4\alpha+\eta$.
+Assign it to the profile of its actual root modulo $m^2$.
+This assignment is single valued, so the sum of the profile counts
+equals the vector count.
+
+To verify the packing estimate take either $Y=X$ or $Y=\eta^2 X$,
+and put $x=\sqrt Y$ and $U^2=xm$. For a fixed root, every determinant
+of two vectors in its span is divisible by $m^2$. Split according to
+the sign of $b$ and a coordinate of largest absolute value, fixing
+a rule for ties. Within each of the four classes distinct vectors
+give distinct directions. The absolute difference of their slopes
+equals the absolute determinant divided by the product of their
+heights. In $H<U$ these slopes lie in $[-1,1]$ and have spacing
+at least $m^2/U^2$. This costs $O(1+x/m)$ per root.
+
+In $R\le H<2R$ with $R\ge U$, normalize each vector to the unit
+square boundary by dividing by $H$. There $|Q|\le U^4/R^4$.
+The finite cover in \leanref{BeyondBox/TwistAsymptotic/Cusp}{95}{BeyondBox.TwistAsymptotic.Cusp.cover}
+gives finitely many linear forms $b$ or $a-rb$, each with its own
+bound $O(U^4/R^4)$ on the corresponding patch. Two normalized
+vectors on one patch have determinant $O(U^4/R^4)$ by expanding
+in that linear form. In each slope chart this bounds the diameter
+while the spacing is at least $m^2/(4R^2)$. This proves the annular
+bound $O(1+U^4/(m^2R^2))$ in
+\leanref{BeyondBox/TwistCensus/Arc}{92}{BeyondBox.TwistCensus.Fan.arcs}. Both constants are uniform
+in $m$ and $Y$.
+
+Finally choose the initial finite box large enough to contain the
+moving test and the real cutoff $H\le U/\eta$ for $Y=X$.
+Since $U^4=Xm^2$, the latter window with $\eta^2 X<d\le X$
+is exactly the primitive region $\eta^2 U^4<Q\le U^4$,
+$H\le U/\eta$, with the prescribed exact square part and root label.
+The profile structure and its Euler weights enter separately.
+
+\paragraph{Identifying the linear factors.}
+A polynomial B\'ezout identity with the derivative proves separability
+of $x^3+Ax+B$ over $\Q$ when $4A^3+27B^2\ne0$.
+The monic irreducible factors occur once and their degrees sum to three.
+Thus there is at most one nonlinear factor. Add the denominator branch,
+represented by $(1,0)$, to the reduced primitive pairs for the rational
+roots. Exclude primes dividing the discriminant or a determinant of two
+distinct branch representatives. The remaining primes distinguish the
+branches in the projective root set, since equal root labels force
+the determinant to be divisible by $p^2$.
+
+Assign each such branch its own color, and assign all remaining roots
+the color for the nonlinear factor. When all factors are linear the
+four distinct colors already exhaust the projective root set, by the
+degree bound and simple lifting. Reduction from modulus $p^{2h}$
+to modulus $p^2$ is injective on projective roots at a good prime.
+For the affine roots this follows from uniqueness of the simple lift
+modulo $p^{2h}$ of a root modulo $p$. The point at infinity is distinct
+in the other chart. Consequently, if the reduced color is that of a
+branch vector $w$, the full root is also the root of $w$. Its entire
+span satisfies $p^{2h}\mid\det(v,w)$, with nonzero determinant when
+$Q(v)>0$. These are the required integral linear forms in
+\leanref{BeyondBox/TwistCensus/Branches}{93}{BeyondBox.TwistCensus.Branch.colors}. The local root count for
+each linear color is one. The possible remaining color has count
+equal to the affine root count modulo $p$ less the number of rational
+roots, as in \leanref{BeyondBox/TwistCensus/DegreeOne}{30}{BeyondBox.TwistCensus.Branch.residual_count}.

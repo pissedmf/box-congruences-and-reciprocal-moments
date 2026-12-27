@@ -1,0 +1,138 @@
+\subsection{Adjacent weights in the translated row}
+
+Let $P=q^{1/31}$, $H=\lfloor P^{20}\rfloor$, $K=\lfloor P^9\rfloor$.
+Here $q$ is prime and $a\ne0\bmod q$.
+For real weights $b$ put
+\[
+ \begin{aligned} A_b(y)&=\frac1K\sum_{u=1}^H b_u\sum_{r=1}^K
+  \#\{1\le v\le H: au(y+v)\equiv r\bmod q\},\\ V(b)&=\frac1q\sum_{y\bmod q}\left|A_b(y)-\frac Hq\sum_{u=1}^H b_u\right|^2 .\end{aligned}
+\]
+Each pair $(u,r)$ determines one residue for $y+v$, which gives the
+displayed mean. Write $c=-a^{-1}$, $x_u=c/u$ in $\F_q$ and
+$|x|_q$ for the least absolute value of an integral representative.
+Use $e_q(z)=\exp(2\pi i z/q)$ and put
+\[
+ I_m(x)=\sum_{r=1}^m e_q(rx),\qquad
+ S_b(t)=\sum_{u=1}^H b_u e_q(t x_u),\qquad
+ F_b(k)=\sum_{u=1}^H b_u I_K(kx_u)=\sum_{r=1}^K S_b(kr).
+\]
+By character orthogonality and Parseval in $y$,
+\[
+ V(b)=\frac1{K^2q^2}\sum_{k\ne0}|I_H(k)|^2 |F_b(k)|^2 .
+\]
+The formalization uses $c$ as the multiplier in the Fourier
+expression. The congruence interpretation is
+\leanref{BeyondBox/AdjacentWeights/Fourier}{66}{BeyondBox.AdjacentWeights.row_formula} and the centering and identity are
+\leanref{BeyondBox/AdjacentWeights/Fourier}{106}{BeyondBox.AdjacentWeights.centered_zero} and
+\leanref{BeyondBox/AdjacentWeights/Fourier}{43}{BeyondBox.AdjacentWeights.parseval}.
+
+\begin{theorem}
+For all sufficiently large primes and every $a$, one can choose opposite
+signs on $(2j-1,2j)$, with a final unpaired index given weight zero,
+such that
+\[
+ V(b)\ge P^9/4096000000\gg H^4/(q^2K).
+\]
+For $0<\delta\le 1/2$ one choice of $w=1\pm\delta b$ has positive
+entries, discrepancy $\left|\sum_{u\in I}(w_u-1)\right|\le2\delta$
+on every interval $I\subseteq[1,H]$, and
+$V(w)\ge\delta^2P^9/4096000000$.
+\end{theorem}
+
+\begin{proof}
+Take $X=\lfloor P^{11}/6\rfloor$ and $Z=16P^{22}$.
+These constants make the real part of $I_H(k)$ at least $H/2$
+for $1\le k\le X$. For any $x$ the number $M$ of these $k$ with
+$|kx|_q\le q/(12K)$ is at least $P^2/400$. To see this, distribute
+the residues $ix$ for $1\le i\le X$ into $12K$ equal arcs.
+From any fixed element of a nonempty arc, every other element of that
+arc gives an index difference $\pm k$ of the indicated kind.
+Thus $X\le12K(1+2M)$ and the bound follows for large $P$.
+
+We give the argument excluding many simultaneous returns. For each
+$1\le u<H$, count positive pairs $(k,z)$ with $k\le X$, $z\le Z$,
+$z\equiv kx_u$ and $|kx_{u+1}|_q\le Z$. We will discard the $u$ with
+at least $P^2/10000$ such pairs, for each of $c$ and $-c$.
+Suppose first there are two pairs $(k,z),(l,w)$ with $kw\ne lz$.
+Choose signed lifts $v,t$ of $kx_{u+1},lx_{u+1}$ of size at most $Z$.
+Then
+\[
+ (h,n,m)=\frac1q(zt-wv,\;vl-tk,\;kw-lz)
+\]
+is integral. Indeed, writing $z=\alpha k+qA$, $w=\alpha l+qB$,
+$v=\beta k+qC$, $t=\beta l+qD'$ with integral lifts
+$\alpha,\beta$ of $x_u,x_{u+1}$ gives $n=Cl-D'k$, $m=kB-lA$ and
+$h=-\alpha n-\beta m+q(AD'-BC)$. In particular,
+\[
+ h u(u+1)+cn(u+1)+cmu\equiv0\bmod q,\quad
+ |h|\le512P^{13},\quad |n|,|m|\le32P^2 .
+\]
+Here $m$ is nonzero even modulo $q$. The quadratic is nonzero since a
+zero polynomial forces first $h$, then $n$ and then $m$ to vanish.
+There are at most two roots per triple and only $O(P^{17})$ triples.
+This counts all nonparallel projections at once. No minimum-area
+selection is necessary.
+\leanref{BeyondBox/AdjacentWeights/Cross}{79}{BeyondBox.AdjacentWeights.cross_bound}
+\leanref{BeyondBox/AdjacentWeights/Cross}{187}{BeyondBox.AdjacentWeights.exceptional_card}
+
+In the remaining case the $N$ projected pairs are on one ray.
+Among all positive solutions of $z\equiv kx_u$ on this ray in the
+box take $(k_0,z_0)$ with least $k_0$. Positive differences along the
+ray are again solutions in the box. Consequently the quotients
+$\lfloor k/k_0\rfloor$ are distinct positive integers and each is at
+most both $X/k_0$ and $Z/z_0$. Thus $Nk_0\le X$ and $Nz_0\le Z$,
+even when the observed set omits the first solution.
+If $N\ge P^2/10000$, then $k_0\le10000P^9$ and $z_0\le160000P^{20}$.
+For fixed $k_0$ the product $uz_0\equiv ck_0$ has $O(P^9)$ possible
+values. Each has $q^{o(1)}$ divisors, so the discarded set has
+size $O(P^{18+o(1)})$. The divisor bound here is the
+uniform bound up to $q^2$ supplied by \leanref{BoxMoments/Lines/Size}{22}{BoxMoments.Lines.divisor}.
+The finite proof uses the weaker bound $P$ at this step.
+\leanref{BeyondBox/AdjacentWeights/Ray}{70}{BeyondBox.AdjacentWeights.first_hit}
+\leanref{BeyondBox/AdjacentWeights/Joint}{150}{BeyondBox.AdjacentWeights.few}
+
+Splitting the first lift by sign, the two exclusions leave at least
+$P^2/1000$ frequencies on each of at least $P^{20}/8$ odd indices $u$
+with $|kx_u|_q\le q/(12K)$ and $|kx_{u+1}|_q>Z$.
+On these frequencies the cosine bound gives $\Re I_K(kx_u)\ge K/2$,
+while the geometric bound gives $|I_K(kx_{u+1})|\le2q/Z=P^9/8$.
+Writing $d_{j,k}=\Re(I_K(kx_{2j-1})-I_K(kx_{2j}))$, each such pair
+therefore has $M_j=\sum_{k\le X}d_{j,k}^2\ge P^{20}/64000$.
+\leanref{BeyondBox/AdjacentWeights/Contrast}{124}{BeyondBox.AdjacentWeights.contrast_energy}
+
+Average over signs $e_k$ common to all pairs and put
+$L_j=\sum_k e_k d_{j,k}$. Adding one sign at a time gives
+$\mathbb E L_j^2=M_j$ and $\mathbb E L_j^4\le3M_j^2$ by expansion.
+For $R=\sqrt{M_j}$ the inequality
+$9R^2 t^2\le27R^3|t|+t^4$ follows by splitting at $|t|=3R$.
+Averaging yields $\mathbb E |L_j|\ge R/5$. Hence one common
+choice gives $\sum_j |L_j|\ge P^{30}/16000$.
+Taking $b_{2j-1}=\operatorname{sgn}(L_j)$ with sign $+1$ at zero
+and $b_{2j}=-b_{2j-1}$ gives
+\[
+ P^{30}/16000\le\sum_{k=1}^X e_k\Re F_b(k)
+ \le \sqrt{X\sum_{k=1}^X|F_b(k)|^2}.
+\]
+The lower bound for $I_H$, $X\le P^{11}$ and Parseval give the claimed
+constant. The parallelogram identity averages the two perturbed
+variances to $V(1)+\delta^2 V(b)$. An interval can cut only two pairs.
+\leanref{BeyondBox/AdjacentWeights/Perturb}{98}{BeyondBox.AdjacentWeights.eventual_obstruction}
+\end{proof}
+
+
+At $\delta=P^{-1}$ this gives $V(w)\ge P^7/4096000000$.
+Consequently interval discrepancy of size $O(P^{-1})$ does not give
+a uniform $o(P^7)$ bound on the weighted variance. The argument leaves
+the unweighted interval problem open. It gives no conclusion about
+repeated selection of exceptional multipliers by convergents, the
+universal $11/10$ claim or the full Truelsen conjecture.
+
+\paragraph{Sources.}
+This is the diagnostic in \emph{Beyond Box Congruences}, the subsection
+on prescribing zero and the common frequency. The proof uses the
+adjacent-denominator argument in \emph{Shared frequencies in averages
+of modular hyperbolas and the role of interval weights} with the direct
+cross-product count above. The implementation uses Mathlib's
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.html}{additive characters of cyclic groups}
+and
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Divisors.html}{finite sets of divisors}.

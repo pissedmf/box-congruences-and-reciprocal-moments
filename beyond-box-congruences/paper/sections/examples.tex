@@ -1,0 +1,58 @@
+\paragraph{Two examples of exponent three.}
+Both examples satisfy
+$r^2\|r\alpha\|\to\infty$ over all positive integer denominators.
+One has the uniform pair law. In the other, $R(N,s)$ has infinite
+upper limit for every $s>0$. We give explicit constructions with
+a small change of digits from \src{Quadratic_Endpoint}.
+
+Begin with $(p_{-1},q_{-1})=(1,0)$ and $(p_0,q_0)=(0,1)$, and put
+\[
+ (p_{n+1},q_{n+1})=a_n(p_n,q_n)+(p_{n-1},q_{n-1}),
+ \qquad a_n\ge4 .
+\]
+The determinants have absolute value one, so the fractions are
+reduced. As $q_n\ge4^n$ and consecutive fractions differ by
+$1/(q_n q_{n+1})$ in absolute value, they have a limit $\alpha$ with
+\[
+ |\alpha-p_n/q_n|\le2/(q_n q_{n+1}).
+\]
+Suppose $q_n^2/q_{n+1}\to\infty$. Given $r\ge1$, take $n$ with
+$q_n\le4r<q_{n+1}$. For every integer $b$, $b/r$ differs from
+$p_{n+1}/q_{n+1}$, so
+\[
+ r^3|\alpha-b/r|\ge r^2/(2q_{n+1})
+                   \ge q_n^2/(32q_{n+1}).
+\]
+Here we used $q_{n+2}\ge4q_{n+1}$.
+Thus $r^2\|r\alpha\|\to\infty$, forcing irrationality and
+$\mu(\alpha)\le3$. If $b/r\ne p_n/q_n$, spacing from this latter
+fraction improves the lower bound to $r^2/(2q_n)\ge r/8$.
+
+At a prescribed jump take
+$a_n=4+\lfloor q_n/((n+1)W_n)\rfloor$, $1\le W_n\le g(q_n)^3$.
+Then
+\[
+ \frac{q_n^2}{(n+1)W_n}\le q_{n+1}
+ \le 5q_n+\frac{q_n^2}{(n+1)W_n}.
+\]
+The factor $(n+1)g(q_n)^3$ is at most $q_n^\varepsilon$
+eventually for each $\varepsilon>0$. Thus infinitely many jumps
+give $\mu(\alpha)\ge3$, and $q_n^2/q_{n+1}$ tends to infinity
+along the jumps.
+
+For the first number use a jump at every step with $W_n=g(q_n)^3$.
+Then $g(q_n)^3q_{n+1}/q_n^2\to0$.
+The two spacing bounds, distinguishing equality with $p_n/q_n$
+in reduced form, give~\eqref{pa:regular}.
+
+For the second number start each even step with $q_n$ odd and
+choose $4\le a_n<4+2^{n+1}$ such that $2^{n+1}\mid q_{n+1}$,
+using invertibility of $q_n$ modulo $2^{n+1}$. This step has
+$q_{n+1}\le7\cdot 2^n q_n$, so again $q_n^2/q_{n+1}\to\infty$.
+At every odd step take a jump with $W_n=1$. The next denominator
+is odd, and at these jumps $g(q_n)\ge 1+n/2$. Consequently
+$g(q_n)^3q_{n+1}/q_n^2$ is unbounded. The approximation upper
+bound and~\eqref{pa:fold} give the asserted divergence directly.
+In Lean \leanref{BeyondBox/Examples/Boundary}{53}{Examples.passing} and \leanref{BeyondBox/Examples/Boundary}{45}{Examples.failing} construct
+both numbers without the analytic inputs. The conclusion
+\leanref{BeyondBox/Examples/Boundary}{59}{Examples.two} uses the inputs for the first pair law.

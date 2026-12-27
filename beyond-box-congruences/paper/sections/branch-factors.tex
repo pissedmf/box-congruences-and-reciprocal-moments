@@ -1,0 +1,297 @@
+\subsection*{Branch factors, diagonal comparison and height tails}
+
+We use \(m\) for the number of sheets, \(B=2m+2g-2\) for the
+ramification degree and \(r\) for the degree of the reduced branch
+form \(F\). Write \(H_t\) for the sup norm of a primitive representative
+and put
+\[
+ R_t=\prod_{p\mid F(t)}p,\qquad K_t=\frac{|F(t)|}{R_t},\qquad
+ W_t=\frac{H_t^r}{R_t}.
+\]
+Here and below binary forms are evaluated at the chosen representative.
+All values \(F(t)\) under consideration are nonzero. A bounded number
+of representatives per rational coordinate is allowed.
+
+\begin{sourceclaim}
+The arithmetic inputs are the sheet lengths at each branch orbit,
+the Riemann--Hurwitz identity, and the identification of tame inertia
+and the tame discriminant exponent in the sheet action. In the regular
+Galois case the specialization rule is Theorem~2.2 of
+K\"onig and Legrand, \emph{Density results for specialization sets of
+Galois covers}, \url{https://arxiv.org/pdf/1904.05051}.
+For a general finite cover the local power charts and the tame
+different formula in the permutation action are additional inputs.
+The geometric estimates use the rational truncated height inequality
+on the line and on the two successive blowups specified below.
+\end{sourceclaim}
+
+\begin{lemma}
+Let \(e_{ij}\) be the cycle lengths, including fixed sheets, in orbit
+\(i\). Put \(a_i=\sum_j(e_{ij}-1)\) and
+\(\Delta=\prod_i F_i^{a_i}\). Then \(1\le a_i<m\), \(r\ge3\), and
+\(2a_i<B\). At a good prime of depth \(k\) on that orbit, write
+\(d_i(k)\) for the local discriminant exponent. Then
+\[
+ d_i(k)=\sum_j(e_{ij}-\gcd(e_{ij},k)),\qquad
+ 0\le a_i k-d_i(k)\le m(k-1)\quad(k\ge1).
+\]
+In particular every good prime of depth one ramifies, and every
+ramified good prime divides the reduced branch value.
+\end{lemma}
+\begin{proof}
+Some cycle moves a sheet and all lengths are positive. Subtracting one
+from every length gives the asserted bounds on the index. The identity
+\(B=\sum_i a_i\deg F_i\le mr\) and \(2m<B\) give the branch count.
+On a block of length \(e\), the \(k\)-th power acts by addition of
+\(k\) on \(\Z/e\Z\). Its orbits are the cosets of the subgroup generated
+by \(k\), of order \(e/\gcd(e,k)\). Subtract the orbit count from the
+number of sheets. For \(k\ge1\), the loss on one block equals
+\[
+ e(k-1)-(k-\gcd(e,k)).
+\]
+It lies between zero and \(e(k-1)\), since \(1\le\gcd(e,k)\le k\)
+and \(e\ge1\). Sum over blocks. At depth one this gives \(d_i(1)=a_i\).
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Cycles}{35}{BeyondBox.BranchFactors.Pattern.orbit_index}
+\leanref{BeyondBox/BranchFactors/Tame}{64}{BeyondBox.BranchFactors.Pattern.loss_le}
+\leanref{BeyondBox/BranchFactors/Specialization}{33}{BeyondBox.BranchFactors.BranchData.TameAction.good}
+\leanref{BeyondBox/BranchFactors/Tame}{127}{BeyondBox.BranchFactors.BranchData.three_le}
+
+\begin{lemma}
+Given the analytic power charts at each fixed prime and local constancy
+on the compact complement, there is a constant \(c_p\ge1\) such that
+primitive vectors of finite branch depth \(k\) have their local algebra
+and all component depths determined modulo \(p^{k+c_p}\).
+The mass of depth at least \(k\ge1\) is \(O(p^{-k})\), uniformly in \(p\).
+\end{lemma}
+\begin{proof}
+Work in the two charts obtained by dividing by a unit coordinate.
+Near a rational branch point the local coordinate \(z\) vanishes there
+and its valuation differs from the branch depth by a bounded amount.
+In particular \(|z|_p\ge p^{-k-b}\) for a fixed \(b\). Take a common
+multiple \(E\) of all local indices. Choose \(d\) so that
+\(p^{-d}<|E|_p^2\). If \(|z'-z|_p\le p^{-k-b-d}\), then
+\(|z'/z-1|_p<|E|_p^2\). Hensel's lemma for \(X^E-z'/z\) at \(1\)
+gives a unit \(u\in\Q_p\) with \(u^E=z'/z\). This also works at primes
+dividing \(E\). The formal proof uses
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Padics/Hensel.html}{Mathlib's Hensel lemma}. On a chart \(z=c_j w^{e_j}\), replace \(w\) by
+\(u^{E/e_j}w\). The map is invertible and commutes with conjugation,
+so the geometric fibres are equivariantly bijective. The passage from
+the analytic charts to the algebra label uses the classification of
+finite \'etale algebras by their geometric points with Galois action.
+Uniformity follows by the Lebesgue number lemma for the open cover
+of the full integral coordinate chart, including the branch points.
+For the actual chart polynomial \(P\), the bound
+\(|P(t)-P(\alpha)|_p\le|t-\alpha|_p\) even permits \(b=0\) at a root
+\(\alpha\). If two vectors agree modulo \(p^n\) for \(n\ge1\), each
+unit coordinate of one is a unit in the other, and their slopes agree
+to the same precision by clearing the denominators. The
+component valuations are at most \(k\), so congruence modulo
+\(p^{k+1}\) suffices for them directly.
+
+For the mass estimate, a projective residue line modulo \(p^k\)
+has \(p^{k-1}(p-1)\) primitive representatives. Haar invariance gives
+each vector class mass \(p^{-2k}\). At a good prime the derivative has norm one
+whenever \(|P(t)|_p<1\). Hensel's lemma lifts that residue to a unique
+root \(\alpha\) of \(P\) in the disc. Factoring off \(t-\alpha\)
+leaves a polynomial of norm one throughout the disc by the derivative
+condition. Thus the polynomial norm there is the distance to the
+root. Each chart has at most \(r\) lifted roots, which suffices for
+the upper bound.
+At a fixed remaining prime, for each chart polynomial \(P\) and
+each \(x\in\Z_p\) one has on a neighbourhood
+\[
+ p^{-b_x}|t-x|_p\le |P(t)|_p .
+\]
+At a root this follows by factoring off \(t-x\) and using simplicity.
+At other points use continuity and \(|t-x|_p\le1\).
+Compactness gives finitely many centres and a single \(b\).
+Depth \(k>b\) is covered by one projective line modulo \(p^{k-b}\)
+per centre. The smaller depths are absorbed by enlarging the
+constant, and the exceptional primes are finite.
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Orbit}{70}{BeyondBox.BranchFactors.PowerCharts.equivariant}
+\leanref{BeyondBox/BranchFactors/SimpleRoot}{168}{BeyondBox.BranchFactors.Patches.precision}
+\leanref{BeyondBox/BranchFactors/VectorPrecision}{152}{BeyondBox.BranchFactors.LocalForm.simultaneously}
+\leanref{BeyondBox/BranchFactors/LocalMass}{141}{BeyondBox.BranchFactors.LocalForm.mass}
+\leanref{BeyondBox/BranchFactors/GoodDepth}{45}{BeyondBox.BranchFactors.LocalForm.simple_mass}
+\leanref{BeyondBox/BranchFactors/LocalMass}{167}{BeyondBox.BranchFactors.uniform_depth}
+
+\begin{lemma}
+Set \(\omega=2/B\), \(\theta=m\omega<1\), and
+\(\ell_i(k)=a_i k-d_i(k)\). Writing \(r_{p,i}\) for the number of
+projective roots of \(F_i\) at a good prime, one has
+\[
+ I_p=1-p^{-2}+(1-p^{-1})^2\sum_i r_{p,i}
+       \sum_{k\ge2}p^{-k}\big(p^{\omega\ell_i(k)}-1\big).
+\]
+The product converges absolutely and is positive.
+\end{lemma}
+\begin{proof}
+The mass contributed by a simple root at depth at least \(k\) is
+\((1-p^{-1})p^{-k}\). Subtract the mass at depth at least \(k+1\).
+On the complement of all depths \(k\ge2\), the correction is one,
+so taking the excess over the primitive mass gives the formula.
+For \(0\le b<1\) and \(n=k-2\) the uniform majorant is
+\[
+ p^{-k}\big(p^{b(k-1)}-1\big)
+ \le p^{b-2}\big(2^{b-1}\big)^n.
+\]
+Use \(b=\theta\) for the discriminant and any \(b\in(0,1)\) for
+the repeated-factor moment. Since \(b-2<-1\), the errors from one
+are absolutely summable over the primes. At fixed bad primes
+the contribution at depth \(k\) is bounded by a constant times
+\(p^{(\theta-1)k}\) by the depth estimate and
+\(\nu_p\Delta\le m\nu_p F\). The integrands are strictly positive
+on positive primitive mass. Summability of the logarithms gives
+a strictly positive limit.
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Realization}{39}{BeyondBox.BranchFactors.LocalForm.integral_eq}
+\leanref{BeyondBox/BranchFactors/Geo}{84}{BeyondBox.BranchFactors.Pattern.series}
+\leanref{BeyondBox/BranchFactors/Places}{71}{BeyondBox.BranchFactors.Place.product}
+\leanref{BeyondBox/BranchFactors/Euler}{86}{BeyondBox.BranchFactors.positive_product}
+
+\begin{lemma}
+For \(a=\max_i a_i\), the region \(0<|\Delta|\le1\) has finite
+positive area, and its area at sup norm at least \(L\ge1\)
+is \(O(L^{2-B/a})\).
+\end{lemma}
+\begin{proof}
+In the chart \(|y|\le |x|\), put \(t=y/x\) and \(f(t)=\Delta(1,t)\).
+At any real zero of \(f\) precisely one simple reduced factor vanishes,
+so the order is at most \(a\). Near each \(t_0\in[-1,1]\) one has
+\(|t-t_0|^a\le C_{t_0}|f(t)|\), by extracting that power of the local
+parameter which actually vanishes and bounding the remaining factor
+away from zero. A finite subcover suffices. In the shell
+\(R\le|x|\le2R\), the sublevel condition implies
+\(|t-t_0|\le C R^{-B/a}\) for some centre in this fixed finite set.
+Thus \(|y-t_0x|\le2C R^{1-B/a}\). Integrate this strip in \(y\)
+and then in \(x\) to obtain \(O(R^{2-B/a})\). Interchange the two
+coordinates for the other chart and sum over \(R=2^nL\).
+The series converges since \(B>2a\). The bounded part has finite
+area. Scale a point with nonzero value toward the origin until its
+absolute value is strictly between zero and one, then use continuity.
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Forms}{182}{BeyondBox.BranchFactors.BranchData.archimedeanOfForms}
+\leanref{BeyondBox/BranchFactors/Forms}{46}{BeyondBox.BranchFactors.BranchData.Archimedean.area}
+\leanref{BeyondBox/BranchFactors/Forms}{67}{BeyondBox.BranchFactors.BranchData.positive_constant}
+\leanref{BeyondBox/BranchFactors/Scaling}{91}{BeyondBox.BranchFactors.region_scale}
+
+\begin{proposition}
+Assume the truncated height inequality on the fixed models and the
+comparison data described below. Then for every \(\eps>0\),
+\[
+ W_t\ll H_t^{2+\eps},\qquad
+ \#\{t:H\le H_t<2H,\ W_t\ge Y\}\ll H^\eps(1+H^2/Y)
+\]
+for \(H\ge2,\ Y\ge1\).
+\end{proposition}
+\begin{proof}
+On the line the log canonical height is \((r-2)\log H_t+O(1)\)
+and the counting function is bounded by \(\log R_t+O(1)\).
+Choose the rational error parameter below \(\eps\) and absorb the
+bounded-height exceptional set. This gives the first bound.
+
+For the second, fix \(s\ge3\) and first blow up the small diagonal
+above the reduced branch divisor. The canonical discrepancy is \(s-1\),
+the new boundary contributes one, and the old boundary contributes
+\(-s\), for a net change of zero. The strict diagonal meets the
+boundary transversally. In coordinates \(z_1,z_i/z_1\) at the
+direction \([1:\cdots:1]\), the ratios on the strict diagonal are
+one and the remaining boundary is \(z_1=0\). Blow up the strict
+diagonal and retain only the strict transform of the preceding
+boundary. The new exceptional divisor has coefficient \(s-2\).
+The model data in Lean require this height comparison, the estimate
+of the counting function by \(\sum_i\log R_{t_i}+O(1)\), an ample-height
+bound by a fixed multiple of \(1+\sum_i\log H_{t_i}\), and the local
+exceptional height lower bound \(\log p-O(1)\) when the tuple has
+common reduction away from the boundary. The geometric realization
+of these data is external to the deduction.
+
+Apply the truncated inequality with sufficiently small rational error.
+For \(\kappa=\eps/8\), outside the zero set of a fixed nonzero
+polynomial in affine coordinates it gives
+\[
+ (s-2)\log p
+ \le\sum_{i=1}^s\big((2+\kappa)\log H_{t_i}-\log W_{t_i}\big)+O(1)
+ \le s\big((2+\kappa)\log(2H)-\log Y\big)+O(1).
+\]
+The exceptional polynomial is chosen before imposing the height
+bounds. Choose \(s\) so that
+\((s-2)\eps/2>4+s\eps/8\). For a sufficiently large fixed \(D\) set
+\[
+ n=\left\lceil D H^{\eps/2}\max(1,H^2/Y)\right\rceil .
+\]
+Write \(b=\log\max(1,H^2/Y)\). Since \(b\le2\log H\), every \(p>n\)
+contradicts the previous comparison on such a tuple. The term
+\((s-2)\log D\) absorbs all fixed constants.
+
+Here one can avoid averaging over a prime interval. Choose an integer
+\(d>2r/\eps\). By
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html}{Bertrand's postulate as formalized in Mathlib},
+choose one prime in each of
+\((2^j n,2^{j+1}n]\), \(0\le j<d\). Taking \(D\) larger if needed,
+all these primes are good and their product exceeds
+\(n^d>|F(t)|\) for every parameter under consideration. Thus each
+parameter reduces away from the branch divisor at one of them.
+For each prime and each of its \(p+1\) residues, the parameters
+reducing there away from the boundary must have only boundedly many
+distinct affine coordinates. Otherwise their Cartesian power contains
+a tuple on the prescribed open, by repeated univariate interpolation
+using the fixed coordinate degrees. This contradicts the comparison.
+The multiplicity of a coordinate is bounded, and summing over the
+chosen primes gives \(O(n)\), as required.
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Model}{35}{BeyondBox.BranchFactors.Line.pointwise}
+\leanref{BeyondBox/BranchFactors/Model}{85}{BeyondBox.BranchFactors.Blowups.comparison}
+\leanref{BeyondBox/BranchFactors/Grid}{84}{BeyondBox.BranchFactors.Chart.card_bound}
+\leanref{BeyondBox/BranchFactors/Diagonal}{99}{BeyondBox.BranchFactors.dyadic}
+
+\begin{proposition}
+Let \(T=X^{1/B}\), \(z=B/m>2\), and \(d_t=|\operatorname{Disc}A_t|\).
+For every \(\delta>0\) and
+\(\sigma<\min(2,\delta(z-2))\) the number of parameters with
+\(d_t\le X\) and \(H_t\ge T^{1+\delta}\) is \(O(T^{2-\sigma})\).
+For \(u>0\), \(0<\alpha\le2u\), and \(\eps>0\), the number with
+\(H_t\le T^u\) and \(K_t>T^\alpha\) is
+\(O(T^{2u-\alpha+\eps})\).
+\end{proposition}
+\begin{proof}
+Let \(Z\) be a fixed product of bad primes. At good primes use
+the loss estimate. At bad primes use
+\(\nu_p\Delta\le m\nu_p F\). Prime by prime this gives
+\[
+ |\Delta(t)|\mid d_t(Z K_t)^m .
+\]
+Also \(K_t\ll W_t\) by the degree bound for \(F\).
+The complementary factors satisfy
+\[
+ H_t^B\prod_i|F_i(t)|^{m-a_i}\ll H_t^{rm}.
+\]
+Multiply by \(|\Delta(t)|\) and cancel \(K_t^m\) using
+\(|F(t)|=R_tK_t\). One obtains \(H_t^B\ll d_tW_t^m\), uniformly
+even near a real branch point. Thus \(d_t\le T^B\) gives
+\((H_t/T)^z\ll W_t\).
+
+Combining with the pointwise estimate of exponent
+\(2+(z-2)/2\) gives \(H_t\le T^D\) for some fixed \(D\)
+when \(T\) is sufficiently large. A dyadic block starting at
+\(H\ge T^{1+\delta}\) has size
+\[
+ \ll H^\eta(1+T^zH^{2-z})
+ \le T^{D\eta}(1+T^{2-\delta(z-2)}).
+\]
+There are \(O(1+\log T^D)=O_\eta(T^{D\eta})\) such blocks.
+Take \(2D\eta=\min(2-\sigma,\delta(z-2)-\sigma)>0\).
+For the second assertion \(W_t\gg T^\alpha\). Each block contributes
+\(O(T^{u\eta}(1+T^{2u-\alpha}))\), and heights below four contribute
+only a bounded number. Choose \(2u\eta=\eps\) to absorb the dyadic
+sum. The specified constants \(\delta=1/500\), \(u=1+\delta\),
+\(\alpha=1/100\), and \(\sigma=(1-2m/B)/2000\) satisfy these strict
+height inequalities.
+\end{proof}
+\leanref{BeyondBox/BranchFactors/Factors}{94}{BeyondBox.BranchFactors.BranchData.loss_dvd}
+\leanref{BeyondBox/BranchFactors/Cover}{81}{BeyondBox.BranchFactors.Cover.lower}
+\leanref{BeyondBox/BranchFactors/Cutoff}{62}{BeyondBox.BranchFactors.Cover.height_discard}
+\leanref{BeyondBox/BranchFactors/Cutoff}{73}{BeyondBox.BranchFactors.k_discard}
+\leanref{BeyondBox/BranchFactors/Counting}{64}{BeyondBox.BranchFactors.Cover.discarded_bound}
