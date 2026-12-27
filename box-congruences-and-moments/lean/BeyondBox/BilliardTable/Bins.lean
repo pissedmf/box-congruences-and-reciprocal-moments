@@ -120,7 +120,8 @@ theorem exists_wide : ∃ T, Wide T := by
   let S := ∑' j, geo (1/4) j
   refine ⟨max 20 (64*S), le_max_left _ _, ?_⟩
   have hl : 20 ≤ max 20 (64*S) := le_max_left _ _
-  exact (le_max_right _ _).trans (by nlinarith)
+  exact (le_max_right _ _).trans
+    (le_self_pow₀ ((by norm_num : (1 : ℝ) ≤ 20).trans hl) (by decide : 2 ≠ 0))
 
 variable {m : ℕ} {T : ℝ} {n : Counts m}
 

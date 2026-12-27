@@ -1,0 +1,11 @@
+module
+
+public import BeyondBox.SparseApplications.OnePlace
+public import BeyondBox.SparseApplications.Optimum
+public import BeyondBox.SparseApplications.Cubics
+public import BeyondBox.SparseApplications.Sharp
+public import BeyondBox.SparseApplications.Smooth
+public import BeyondBox.SparseApplications.Windows
+public import BeyondBox.SparseApplications.Application
+public import BeyondBox.SparseApplications.MeasuredInput
+public import BeyondBox.SparseApplications.Digits
