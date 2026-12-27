@@ -8,6 +8,8 @@ For a unit product in a box of volume $M$, the paper obtains a bound of order $M
 
 [Beyond Box Congruences](beyond-box-congruences) extends the Lean project to overlapping linear measurements, polynomial paths, [divisor smoothing](beyond-box-congruences/smoothing.md), [products in rational arcs](beyond-box-congruences/rectangles.md), [quadratic pair correlation](beyond-box-congruences/quadratic.md), [the exact continued-fraction criterion](beyond-box-congruences/endpoint.md), [shrinking windows](beyond-box-congruences/thin.md) and [the exact spectrum of pair scales](beyond-box-congruences/metric.md). The [higher-correlation counterexample](beyond-box-congruences/correlations.md) treats the all-orders conjecture of Rudnick, Sarnak and Zaharescu. The construction yields a set of dimension $3/4$ on which the ordinary pair law holds and fourth-order correlation fails. The fixed-scale results derive the proposed resolutions of Heath-Brown's Conjecture 1 and Truelsen's Conjecture 2.2 from two explicitly stated published estimates. The [project history](history.md) records what changed and which questions remain open.
 
+The [moving-target theorem](beyond-box-congruences/targets.md) fixes the irrational coefficient and varies the center. [Smallest gaps](beyond-box-congruences/spacing.md) describes the two Pell constructions and the metric criterion for the rectangular spectrum.
+
 ## Explore the proofs
 
 | Start here | What to look for |

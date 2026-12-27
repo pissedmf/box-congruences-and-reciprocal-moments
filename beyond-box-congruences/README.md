@@ -1,8 +1,15 @@
 # Beyond Box Congruences
 
-This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing, a rational product asymptotic, a continued-fraction criterion for quadratic pair correlation, shrinking windows, higher correlations and the exact spectrum of power scales. A complete proof of the collection is still in progress.
+This is a working formalization of the follow-up to [Box Congruences and Reciprocal Moments](../box-congruences-and-moments). It shares that project's Lean toolchain and imports the earlier results directly. The current installments cover measured blocks, polynomial paths, divisor smoothing, a rational product asymptotic, a continued-fraction criterion for quadratic pair correlation, shrinking windows, higher correlations, the exact spectrum of power scales, moving centers and extreme spacings. A complete proof of the collection is still in progress.
 
 **Aditya Bhattad** directed this project and supplied the research manuscripts. He credits **6.3 Astra** with the primary mathematical research. **OpenAI Codex (GPT-6)** wrote the Lean development and verification scripts, revised the exposition and developed alternative proofs during formalization. See the [project history](../history.md).
+
+## Moving centers, extreme gaps and divisor sums
+
+* [Fixed coefficient and variable center](targets.md) gives a simultaneous almost-everywhere rate, dimension estimates, uniform convergence below both thresholds, and a converse at every center. The separate upper estimate for all arcs uses two published theorems.
+* [Smallest gaps](spacing.md) separates the circular sequence from the ordered spectrum. It locates the Pell constructions and the metric lower-envelope criterion.
+* [Divisor transfer](../box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Main.lean) proves the implication from an open centered translation moment to the error bound $O_\varepsilon(N^\varepsilon q^{1/(2r+2)}\sqrt{N/q})$ on every reduced class. The proof uses the [unit-adjusted centering](../box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Center.lean), [four moving strips](../box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Strips.lean) and [decreasing subgraphs](../box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Descent.lean). It imports the earlier two-factor box estimate through [HyperCompletion](../box-congruences-and-moments/lean/BeyondBox/HyperCompletion/Bridge.lean).
+* [The conductor example](../box-congruences-and-moments/lean/BeyondBox/Diagnostics/Loss.lean) forces a loss of at least $p^{2h}/4$ at volume equal to the modulus. Its proof applies the [original necessity theorem](../box-congruences-and-moments/lean/BoxMoments/Arithmetic/Necessity.lean) to the full unit supports.
 
 ## Measured blocks and polynomial paths
 

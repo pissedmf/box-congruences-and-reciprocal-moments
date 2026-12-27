@@ -4,6 +4,14 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 27 December 2026 · Moving targets and the smallest gaps
+
+Fixing an irrational coefficient and varying the center gives a [simultaneous rate for both lists](beyond-box-congruences/targets.md). At exponent two and scale $11/10$ the exceptional dimension is at most $2/11$, and the absolute error for almost every center is $O(N^{9/20+\varepsilon})$. Separate arguments yield uniform convergence and the all-center obstruction. The upper estimate involving Hooley's function uses published inputs.
+
+Two [Pell constructions](beyond-box-congruences/spacing.md) give the order of the smallest circular gap for real quadratic irrationals and bounds for gaps in the rectangular spectrum. The metric criterion implies lower-envelope prediction (13) of Aistleitner, El-Baz and Munsch under the three published inputs recorded in the guide. The upper-envelope problem is separate.
+
+The [divisor-transfer proof](box-congruences-and-moments/lean/BeyondBox/DivisorTransfer/Main.lean) uses exact cancellation of complete periods, a balanced translation window and a recursive subdivision of a decreasing subgraph. The centered moment estimate remains open. The [conductor example](box-congruences-and-moments/lean/BeyondBox/Diagnostics/Loss.lean) explains why volume alone cannot control the reciprocal moment.
+
 ## 26 December 2026 · Almost sure limits near the inverse-square scale
 
 [The uniform metric theorem](beyond-box-congruences/metric.md#almost-every-coefficient) reaches intervals of length $(\log N)^{2+\varepsilon}/N^2$ and all larger widths up to the stated fixed cutoff. In the ordered statistic it covers the entire range $0<t<2$ simultaneously. The proof cuts off repeated approximations and uses a harmonic estimate for equal products. The [exact dimension theorem](beyond-box-congruences/metric.md#exact-dimension-at-each-threshold) gives $2t/(2+t)$ for the failures and for each threshold level. The upper bounds are unconditional. The lower bounds use the mass transference principle of Beresnevich and Velani through an explicit rational-grid consequence. We obtain this same dimension for either choice of behavior at the threshold, simultaneously for the centered and ordered laws.
