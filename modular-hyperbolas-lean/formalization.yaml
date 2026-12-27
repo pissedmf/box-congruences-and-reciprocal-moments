@@ -2,8 +2,8 @@ version: "v0.4"
 project:
   name: "Modular hyperbolas in translated boxes"
   description: "Lean proofs of local and combinatorial results and a conditional reduction of two counting bounds."
-  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
-  responsible_maintainers: ["Aditya"]
+  authors: ["Aditya Bhattad"]
+  responsible_maintainers: ["Aditya Bhattad"]
   license: "Apache-2.0"
 sources:
   - title: "Modular hyperbolas in translated boxes at arbitrary moduli"
@@ -70,6 +70,10 @@ automation:
       framework: "OpenAI Codex"
       models: ["GPT-6"]
       tool_setup: "Parallel proof development with Lean 4.37.1, mathlib, Lake and leanchecker."
+  notes: >-
+    Aditya Bhattad supplied the manuscript and directed this project.
+    OpenAI Codex (GPT-6) wrote the Lean proofs and checks. The original
+    manuscript acknowledges ChatGPT/Codex assistance.
 fidelity:
   divergences: "The original reduction assumes Geometry. The optional companion proof derives the two counting results by clustered interpolation under (V) and resolution and curve data. The numerical obstruction uses blowup and class identities."
 review:

@@ -2,8 +2,8 @@ version: "v0.4"
 project:
   name: "Box congruences and reciprocal moments"
   description: "Clustered interpolation, conditional counting in short boxes, and reciprocal moments."
-  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
-  responsible_maintainers: ["Aditya"]
+  authors: ["Aditya Bhattad"]
+  responsible_maintainers: ["Aditya Bhattad"]
   license: "Apache-2.0"
 sources:
   - title: "Box congruences and reciprocal moments"
@@ -93,6 +93,9 @@ automation:
       framework: "OpenAI Codex"
       models: ["GPT-6"]
       tool_setup: "Lean 4.37.1, mathlib, Lake, the declaration audit in lean/Audit.lean and leanchecker."
+  notes: >-
+    Aditya Bhattad directed the project and credits 6.3 Astra with the primary
+    mathematical research. OpenAI Codex (GPT-6) wrote the Lean proofs and checks.
 fidelity:
   divergences: "Section 2.5 uses finite local expansions. Shared parameters in Section 3 are fixed by sampling. Geometric background hypotheses appear in the theorem types. The general mixed problem retains a possible loss."
 review:

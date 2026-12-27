@@ -126,6 +126,6 @@ The example calculations use exact integers. The included [vector figure](paper/
 
 ## Provenance
 
-Aditya ([@pissedmf](https://github.com/pissedmf)) supplied the six drafts and directed the project. OpenAI Codex prepared the integrated exposition, Lean proofs, audit scripts and reader guide. The supplied drafts do not name authors. No priority or independent human review is claimed. See the [source concordance](paper/sections/notes.tex), [project metadata](formalization.yaml) and [comparison metadata](lean/formalization.yaml).
+Aditya Bhattad ([@pissedmf](https://github.com/pissedmf)) supplied the six drafts and directed the project. He credits **6.3 Astra** with the primary mathematical research. OpenAI Codex (GPT-6) prepared the integrated exposition, Lean proofs, audit scripts and reader guide. No priority or independent human review is claimed. See the [source concordance](paper/sections/notes.tex), [project metadata](formalization.yaml) and [comparison metadata](lean/formalization.yaml).
 
 The normalization and clustered interpolation come from *Polynomial congruences in short boxes*, Lemmas 2.1 and 2.2. The geometric choices follow §6 of the first three drafts and §§7–8 of *Joint reciprocal collisions*. The [reference list](paper/sections/notes.tex) and [guide to inputs](INPUTS.md) identify external mathematics. The adapted statement file is credited in [Upstream.lean](lean/BoxMoments/Vojta/Upstream.lean) under the [Apache-2.0 license](../LICENSE).

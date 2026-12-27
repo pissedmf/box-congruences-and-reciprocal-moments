@@ -8,8 +8,8 @@ project:
     and a three-prime example forcing long periods at exponent five. These four
     statements have Lean proofs over Mathlib. The conditional counting theorems
     in the accompanying paper are outside the comparison.
-  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
-  responsible_maintainers: ["Aditya"]
+  authors: ["Aditya Bhattad"]
+  responsible_maintainers: ["Aditya Bhattad"]
   license: "Apache-2.0"
 sources:
   - title: "Box congruences and reciprocal moments"
@@ -89,14 +89,13 @@ automation:
         statements and proof scripts, reconciled the drafts, and ran independent
         statement, axiom and kernel checks.
       prompting_notes: >-
-        Aditya supplied the manuscripts, directed the scope and requested an
+        Aditya Bhattad supplied the manuscripts, directed the scope and requested an
         audit of external results. Published work was to be cited and used as
         input where needed. Codex carried out the automated Lean development.
   notes: >-
-    The human contributor is the project owner and proposed maintainer on GitHub
-    (pissedmf). The AI credit describes automated work and does not imply an
-    endorsement by OpenAI. The origin of the drafts before this project
-    has not been independently established.
+    Aditya Bhattad (pissedmf) directed the project and credits 6.3 Astra
+    with the primary mathematical research. OpenAI Codex (GPT-6) wrote
+    the Lean proofs, exposition and verification scripts.
 fidelity:
   divergences: >-
     The interval proof uses an elementary estimate in place of a prime product

@@ -60,7 +60,7 @@ The [recorded check](VERIFICATION.txt) covers 209 declarations, including the in
 
 ## Provenance
 
-Aditya supplied the source and directed the project. OpenAI Codex generated the Lean proofs and ran the automated checks. The supplied anonymous manuscript credits ChatGPT/Codex assistance. The manuscript and its auxiliary programs are not included. The source file `Modular_Hyperbolas_Revised.tex` has SHA-256 `239849103df8cdd4f7c5937c6e72d03e287a3bf01efb3df911d4066e73fb363f`.
+Aditya Bhattad supplied the source and directed the project. OpenAI Codex (GPT-6) generated the Lean proofs and ran the automated checks. The supplied anonymous manuscript credits ChatGPT/Codex assistance. The manuscript and its auxiliary programs are not included. The source file `Modular_Hyperbolas_Revised.tex` has SHA-256 `239849103df8cdd4f7c5937c6e72d03e287a3bf01efb3df911d4066e73fb363f`.
 
 The stand-alone project's only direct dependency is mathlib. The optional companion file imports the neighboring [BoxMoments library](../box-congruences-and-moments/lean). [OpenAI's family 383](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md) and its [bounded-degree theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean) provide the statement used as an explicit premise in the companion proof. The [degree-one specialization](../box-congruences-and-moments/lean/BoxMoments/Vojta/Finite.lean) is checked locally. The [independent verification report](https://math.mit.edu/~drew/vojta/) concerns the OpenAI statements.
 
