@@ -4,6 +4,14 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 27–28 December 2026 · Hexagon preprints
+
+Hexagon published [Box congruences and reciprocal moments](https://hexagonmath.org/2612.09620v1) on 27 December and [Beyond Box Congruences](https://hexagonmath.org/2612.09630v1) on 28 December. The [accompanying repository revision](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/d8fb81ec18ee6b6fea70bce3a40fe19e8376468c) contains the Lean sources, proof graphs and verification records. The Hexagon source archive for Beyond groups sections by chapter and adds Unicode mappings for mathematical symbols.
+
+The revised abstract of Beyond makes the assumption in Section 5.5 explicit. The positive multipliers are independent and identically distributed, as in the [Lean definition of the random environment](box-congruences-and-moments/lean/BeyondBox/ProductDensity/Products.lean#L56-L57). The paper and proofs were unchanged.
+
+Cite Beyond as [hexagon:2612.09630v1](https://hexagonmath.org/2612.09630v1), the identifier in the public catalog and [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630v1). At publication the PDF carried a v2 stamp whose margin link returned 404.
+
 ## 27 December 2026 · Small points on twists
 
 For the split curve $d y^2=x^3-x$, a [direct count](beyond-box-congruences/guide#step-log) gives a lower bound of order $\sqrt X(\log X)^4$ for each fixed positive $\alpha$ under the stated quartic-surface estimate. The four logarithms come from four independent harmonic sums. At $\alpha=1/240$ this disagrees with the cubic power of the logarithm in the positive-height count in [Petit’s preprint, version 3, page 3](https://arxiv.org/pdf/2004.02500v3#page=3). This comparison concerns that formulation. It uses [Salberger’s Theorem 0.5](https://doi.org/10.1112/plms.12508).

@@ -1,6 +1,8 @@
 # Box congruences and reciprocal moments
 
-[Read the 60-page paper](paper/BoxCongruences.pdf) · [Follow the proofs](guide) · [Download the interactive graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/box-congruences-and-moments/guide/ProofGraph.html) · [Inspect four independent statements](lean/Challenge.lean)
+[Read the 60-page paper](paper/BoxCongruences.pdf) · [hexagon:2612.09620v1](https://hexagonmath.org/2612.09620v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09620v1)
+
+[Follow the proofs](guide) · [Download the interactive graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/box-congruences-and-moments/guide/ProofGraph.html) · [Inspect four independent statements](lean/Challenge.lean)
 
 How many points of a translated integer box can have the same product modulo $q$? What changes if one counts sums of reciprocals instead? In a box of volume $M$ the product problem has scale $1+M/q$. For reciprocal sums every subset of the lists can produce a different obstruction. The paper develops a common geometric argument and tracks these obstructions prime by prime.
 
