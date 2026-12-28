@@ -114,6 +114,8 @@ python3 scripts/verify.py
 
 Lean 4.37.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) are pinned. The script checks the adapted statement source, builds the library and solution, checks 71 expanded statements, audits private and public declarations, and replays the proof modules. To run Comparator in a separate checkout see the [comparison instructions](lean#reproduce). See the [companion instructions](../modular-hyperbolas-lean#reproduce) for the earlier manuscript.
 
+The [paper directory](paper) contains all 21 files needed to build the paper. On 28 December 2026, [Hexagon’s source ZIP](https://hexagonmath.org/src/2612.09620v1) omitted the overview figure. If you use that ZIP, save [route.pdf](paper/route.pdf) beside `BoxCongruences.tex`. For copying formulas, use the [repository PDF](paper/BoxCongruences.pdf). Some symbols in Hexagon’s PDF copy as letters.
+
 To reproduce the numerical examples and compile the paper, start in the directory containing this README.
 
 ```sh
