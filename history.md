@@ -1,5 +1,7 @@
 # Project history
 
+[Landmark results](landmarks.md) pairs each named problem with the answer proposed here, its hypotheses and the corresponding proof. [Box](box-congruences-and-moments/guide#numbered-results) and [Beyond](beyond-box-congruences/RESULTS.md) have separate indexes of the full results.
+
 Dates record work in this repository and its predecessor. They indicate when results were checked or added to the project. Priority in the literature and independent mathematical review are separate questions.
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.

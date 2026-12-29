@@ -2,7 +2,7 @@
 
 [Read the paper](paper/BeyondBoxCongruences.pdf) · [hexagon:2612.09630v1](https://hexagonmath.org/2612.09630v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630v1)
 
-[Index of results](RESULTS.md) · [Proof guide](guide) · [Download the interactive graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/beyond-box-congruences/guide/ProofGraph.html) · [Inputs](INPUTS.md) · [History](../history.md)
+[Landmark results](../landmarks.md) · [Index of results](RESULTS.md) · [Proof guide](guide) · [Download the interactive graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/beyond-box-congruences/guide/ProofGraph.html) · [Inputs](INPUTS.md) · [History](../history.md)
 
 The starting point is the [Box estimate](../box-congruences-and-moments) for a product in one residue class. Three questions lead beyond it. What if several measurements share variables? What precision survives when we add together many nearby counts? When do two parameters name the same object?
 
