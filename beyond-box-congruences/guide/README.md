@@ -955,11 +955,11 @@ Uses [Curve bound and resolutions](#step-curve)
 
 ### Ch. 5 · Main · One band and a cover for two bands
 
-**Conditional proof** · Control projected agreement on a cone. In dimension four the two-band cover has sections of dimension at most two. Counting within both narrow bands is open.
+**Conditional proof** · The one-band estimate applies for $d\ge3$ and uses projected agreement on a cone. In dimension four the two-band cover has sections of dimension at most two. Counting within both narrow bands is open.
 
 Uses [Curve bound and resolutions](#step-curve)
 
-[Paper source](../paper/sections/sphere-bands.tex#L23) · [`SphereBands.one_band_of_principal`](../../box-congruences-and-moments/lean/BeyondBox/SphereBands/Main.lean#L46) · [`SphereBands.two_band_cover`](../../box-congruences-and-moments/lean/BeyondBox/SphereBands/TwoBands.lean#L49)
+[Paper source](../paper/sections/sphere-bands.tex#L24) · [`SphereBands.one_band_of_principal`](../../box-congruences-and-moments/lean/BeyondBox/SphereBands/Main.lean#L46) · [`SphereBands.two_band_cover`](../../box-congruences-and-moments/lean/BeyondBox/SphereBands/TwoBands.lean#L49)
 
 <a id="step-restriction"></a>
 
@@ -1298,7 +1298,7 @@ Uses [Count connected specializations](#step-params) · [Arithmetic and geometri
 
 Uses [Distinct unmarked fields](#step-fields)
 
-[Paper source](../paper/sections/new-points.tex#L296) · [`NewPoints.Sextic.symmetric_cover`](../../box-congruences-and-moments/lean/BeyondBox/NewPoints/Galois.lean#L99) · [`SymmetricCover.sextic_specializations`](../../box-congruences-and-moments/lean/BeyondBox/SymmetricCover/Endpoint.lean#L38) · [`SymmetricCover.cStar_radius`](../../box-congruences-and-moments/lean/BeyondBox/SymmetricCover/Main.lean#L26)
+[Paper source](../paper/sections/new-points.tex#L314) · [`NewPoints.Sextic.symmetric_cover`](../../box-congruences-and-moments/lean/BeyondBox/NewPoints/Galois.lean#L99) · [`SymmetricCover.sextic_specializations`](../../box-congruences-and-moments/lean/BeyondBox/SymmetricCover/Endpoint.lean#L38) · [`SymmetricCover.cStar_radius`](../../box-congruences-and-moments/lean/BeyondBox/SymmetricCover/Main.lean#L26)
 
 <a id="step-icosa"></a>
 

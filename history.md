@@ -6,13 +6,19 @@ Dates record work in this repository and its predecessor. They indicate when res
 
 Aditya Bhattad supplied the manuscripts and directed the project. He credits **6.3 Astra** with the primary research. **OpenAI Codex (GPT-6)** integrated and revised the exposition, wrote the Lean proofs and checks, and developed several alternative arguments during formalization.
 
+## 29–30 December 2026 · Scope of the claims
+
+The expanded [Box abstract](https://hexagonmath.org/2612.09620v2) identifies the three consequences for Cilleruelo and Garaev and the sharp cases of the reciprocal moment estimate. The Box manuscript is unchanged.
+
+The revised Beyond paper identifies the range $d\ge3$ in the [one-band estimate](landmarks.md#spherical-lattice-points). The [new-points comparison](landmarks.md#new-points) credits Barcau and Țurcaș for unconditional quadratic density zero, and discusses results of Khawaja and Siksek and of Mocanu and Țurcaș. The proposed contribution in this section is a conditional power saving for each fixed degree over the rationals. The theorem statements and Lean proofs are unchanged.
+
 ## 27–28 December 2026 · Hexagon preprints
 
 Hexagon published [Box congruences and reciprocal moments](https://hexagonmath.org/2612.09620v1) on 27 December and [Beyond Box Congruences](https://hexagonmath.org/2612.09630v1) on 28 December. The [accompanying repository revision](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/tree/d8fb81ec18ee6b6fea70bce3a40fe19e8376468c) contains the Lean sources, proof graphs and verification records. The Hexagon source archive for Beyond groups sections by chapter and adds Unicode mappings for mathematical symbols.
 
 The revised abstract of Beyond makes the assumption in Section 5.5 explicit. The positive multipliers are independent and identically distributed, as in the [Lean definition of the random environment](box-congruences-and-moments/lean/BeyondBox/ProductDensity/Products.lean#L56-L57). The paper and proofs were unchanged.
 
-Cite Beyond as [hexagon:2612.09630v1](https://hexagonmath.org/2612.09630v1), the identifier in the public catalog and [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630v1). At publication the PDF carried a v2 stamp whose margin link returned 404.
+The original release of Beyond has identifier [hexagon:2612.09630v1](https://hexagonmath.org/2612.09630v1) in the public catalog and [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630v1). At publication the PDF carried a v2 stamp whose margin link returned 404.
 
 ## 27 December 2026 · Small points on twists
 

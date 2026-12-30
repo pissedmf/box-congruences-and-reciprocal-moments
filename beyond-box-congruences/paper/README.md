@@ -11,7 +11,7 @@ The text follows the combined paper. Proof sections expand its arguments and rec
 Use a current TeX Live distribution with pdfLaTeX. Run the following commands in this directory, or copy `BeyondBoxCongruences.tex` and the entire `sections` folder together into an empty directory. No Lean installation, bibliography tool or network service is needed to typeset it.
 
 ```sh
-export SOURCE_DATE_EPOCH=1798333200 FORCE_SOURCE_DATE=1 TZ=UTC
+export SOURCE_DATE_EPOCH=1798646400 FORCE_SOURCE_DATE=1 TZ=UTC
 for run in 1 2 3
 do
     pdflatex -no-shell-escape -file-line-error -halt-on-error -interaction=nonstopmode BeyondBoxCongruences.tex || exit 1
@@ -20,4 +20,4 @@ done
 
 The reference build used pdfTeX 1.40.29 from TeX Live 2026. It produced 327 pages from 135 TeX files. Rebuilding from an extracted source archive gave the same PDF bytes. Font, package and engine versions can affect the bytes on another system.
 
-The PDF contains 2,846 link annotations. Internal destinations, source paths and declaration lines were checked locally. External research links are provided for reference. The Lean checks are documented in [the verification record](../VERIFICATION.md).
+The PDF contains 2,852 link annotations. Internal destinations, source paths and declaration lines were checked locally. External research links are provided for reference. The Lean checks are documented in [the verification record](../VERIFICATION.md).

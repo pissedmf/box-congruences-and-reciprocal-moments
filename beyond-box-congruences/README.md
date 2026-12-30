@@ -1,6 +1,8 @@
 # Beyond Box Congruences
 
-[Read the paper](paper/BeyondBoxCongruences.pdf) · [hexagon:2612.09630v1](https://hexagonmath.org/2612.09630v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630v1)
+[Read the paper](paper/BeyondBoxCongruences.pdf) · [Latest Hexagon record](https://hexagonmath.org/2612.09630) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09630)
+
+The [30 December revision](../history.md) specifies $d\ge3$ for the Zhang–Zhu one-band bound and [compares the new-point estimates with prior work](../landmarks.md#new-points). The theorem statements and Lean proofs are unchanged.
 
 [Landmark results](../landmarks.md) · [Index of results](RESULTS.md) · [Proof guide](guide) · [Download the interactive graph](https://github.com/pissedmf/box-congruences-and-reciprocal-moments/raw/refs/heads/main/beyond-box-congruences/guide/ProofGraph.html) · [Inputs](INPUTS.md) · [History](../history.md)
 
